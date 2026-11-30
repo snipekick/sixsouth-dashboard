@@ -34,6 +34,11 @@
   },
   {
     "meta": {},
+    "body": "# IDEATION \u2014 2026-11-30 (launched 11:00 WIB, journal 2026-11-30T11:02:41+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (7 flags total, including 5 `published cash-rate policy.fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`. Pending orders (`CPIN.JK`, `GJTL.JK`, `SMSM.JK`) and `awaiting_pm_sizing` (`T-INDO-ICBP-001`, `T-INDO-ANTM-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-11-28`); memo not edited. `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows, 0% fetch failures, live prices. `fund record --book INDO`: 99 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0% fetch failures, live prices, flows `STALE`.\n- **Step 4 & 4b (no new cards):** No un-carded screen or kill-revisit candidate cleared the fast-disqualify sniff test in either book. In `INDO`, all 12 `MOMENTUM` rows and both brief kill-revisits (`TAPG.JK`, `ELSA.JK`) already have cards\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {},
     "body": "# WEEKLY_DEEP Session Journal \u2014 2026-11-28 (Sat)\n\nSession launched `2026-11-28T10:00:33+07:00` WIB; journal written `2026-11-28T10:28:12+07:00` WIB. **Four INDO deep-dives built from the `COVERAGE` `ADVANCE` backlog: two survived to `PASS_REDUCED 0.25x` at patient limit entries (`T-INDO-ANTM-001` at Rp2,150, `T-INDO-ICBP-001` at Rp6,325) and two were `KILL`ed after revision and bounded re-attack (`T-INDO-EXCL-001` `valuation`, `T-INDO-SSMS-001` `fragile_estimates`).** Macro = DELTA (markers intact, `balance_of_payments_pressure` / `CAUTIOUS` held, `asof: 2026-11-28`). Post-mortem queue empty (0 open). No ingestion (empty inbox). GLOBAL = 0 deep-dives (100% cash, `+4.55pp` vs benchmark since inception). Both new `PASS_REDUCED` theses cleared Voss (`CLEAR_WITH_NOTES`) and wait in `awaiting_pm_sizing` pending Monday prelude `refresh-adv`.\n\n## State at entry\n- **QC:** `WARN`, 6 flags (5 `published cash-rate policy.fx_carry_rates` `asof > 60d`: `EUR`, `JPY`, `GBP`, `CNH`, `MXN` + 1 additional flag). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0 open (`T-INDO-ERAA-001` closed 2026-11-07).\n- **GLOBAL:** NAV `$1,014,914.14`, `100.0%` cash\u2026",
     "persona": ""
   },
@@ -882,17 +887,6 @@
   {
     "meta": {},
     "body": "# IDEATION Session Journal \u2014 2026-10-22 (Thu)\n\nSession 2026-10-22T11:00:18+07:00 \u2192 2026-10-22T11:10:46+07:00. **Early exit per step 4: no un-carded candidate clears the fast-disqualify sniff test in either book.** No cards written; no hygiene actions due (nothing at the 21-day boundary, no invalidated signals); one WARN filed (GLOBAL screen price-window lag). The GLOBAL sweep carried no new information at all \u2014 its price window ends at the 2026-10-20 close, so today's rows and ranks are identical to 10-21's; the two genuinely new INDO rows (GGRM, MAPI) fail on grounds the prior thirteen sessions established, both now dossier-anchored.\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already filed to HUMAN_ATTENTION at 06:35 by US_CLOSE, not IDEATION's, not re-filed. Governor **NONE** both books; `kill_actions_due` []; `reviews_open` []; pending orders []. GLOBAL 100% cash / 0 names (NAV $1,010,930.67, DD 0.0%, week_trades 0/10); INDO 88.7% cash / 2 names (ERAA +12.38%, MEDC +8.92% since entry; NAV IDR 15.407bn, gross 11.3%, DD 0.15%, week_trades 1/10). Deployment vs the 60\u201395% band: GLOBAL 0.0%, INDO 11.3% \u2014 both\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-22T20:03:24.832072+07:00",
-      "book": "GLOBAL",
-      "title": "US_PREOPEN 2026-10-22 \u2014 no trading actions; no kills fired, governor NONE, nothing staged, no Macro-FX thesis",
-      "thesis": "",
-      "kind": "pass"
-    },
-    "body": "North Book, 20:00 WIB US_PREOPEN (six South duty / North Book; tier cheap). QC WARN, not CRITICAL \u2014 single standing flag MARKET_PARAM_STALE: published cash-rate policy fx_carry_rates.CNH value 1.40 asof 2026-08-22 aged past the 60d threshold. It is US-close-diagnosed and already escalated at 2026-10-22T06:35 with owner OPS/MONTHLY_IC (policy-rate proxy, unchanged since the May-2025 PBoC cut, not suspected wrong); GLOBAL holds no FX positions so no carry or mark depends on it, and no action this session would consume it. Flag carried, no new escalation, no CRITICAL restriction. (a) Kill exits: none fired. GLOBAL fund record shows 0 holdings / 100% cash / gross 0.0%, kill_actions_due empty, kill_monitoring_suspended empty, and fund record is {}. No fired kill exists, so no exit ticket is missing and no fail-closed breach arises; live_theses are the two INDO names (T-INDO-ERAA-001, T-INDO-MEDC-001), South Book, out of scope here. Historical GLOBAL kill-ledger rows (SMFG, T-GLOBAL-0700HK-001; 2026-10-19) correspond to no held position. (b) Governor de-gross: GLOBAL governor state NONE, live false, dd 0.0% vs review -8.0% / degross -15.0% \u2014 not DEGROSS, so the wrapper's deterministic\u2026",
     "persona": ""
   }
 ]
