@@ -60,6 +60,17 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-11-30T20:00:57.081083+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-11-30 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-11-30T20:00:56+07:00] QC=WARN (7 total flags; sample: published cash-rate policy fx_carry_rates EUR/JPY/GBP/AUD/CNH asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,014,914.14, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-11-30T20:00:17+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 41.07 vs max_fill 24.72, gap 66.1%) and T-GLOBAL-TSM-002 (last 353.34 vs max_fill 247.20, gap 42.9%) \u2014 price triggers, no action. Pending INDO orders (CPIN.JK, GJTL.JK, SMSM.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-11-30 (Mon)\n\nSession launched `2026-11-30T13:00:33+07:00` WIB; journal written `2026-11-30T13:22:54+07:00` WIB. **Queue worked strictly in runbook order: (a) both `awaiting_pm_sizing` buy verdicts (`T-INDO-ICBP-001`, `T-INDO-ANTM-001`) cleared Monday `fund record` refresh and were sized by Gunawan (`2.50%` NAV starter each); (c) `T-INDO-AMRT-001` remains in `revise_queue` only because `fund record` has no `superseded` state (cured by judged `T-INDO-AMRT-002`); (e) two newest universe- and price/ADV-eligible `ADVANCE` cards (`fund record` -> `T-INDO-JSMR-003`, `fund record` -> `T-INDO-TOWR-003`) completed isolated two-phase construction, Bear attack, Analyst revision, bounded re-attack, and Judge `KILL` (`valuation`).** Session stopped at the ` `PROMOTED`, supersedes `T-INDO-TOWR-002`) | Phase 1 -> Phase 2 (1,167w) -> Bear `KILL_REC` (398w) -> Rev (295w) -> Re-attack (147w) -> Judge (270w) | **KILL** (`valuation`) | none |\n| T-INDO-JSMR-003 | (e) ADVANCE (`fund record` -> `PROMOTED`, supersedes `T-INDO-JSMR-002`) | Phase 1 -> Phase 2 (1,138w) -> Bear `KILL_REC` (392w) -> Rev (273w) -> Re-attack (153w) -> Judge (252w) | **KILL** (`valuation`) |\u2026",
     "persona": ""
@@ -882,11 +893,6 @@
       "kind": "other"
     },
     "body": "Session launched 2026-10-23T13:00:17+07:00 (CONSTRUCT, Mon/Wed/Fri 13:00). Step 1 queue inventory: (a) `awaiting_pm_sizing` empty; (b) `judged_missing_levels` empty; (c) `revise_queue` empty, but ONE thesis is `attacked` with no verdict \u2014 T-INDO-AADI-001, returned by the Judge 2026-10-21 as REVISE (construction defects); oldest-first puts it at the head of the queue; (d) `buy_verdict_sized_zero` empty; (e) no ADVANCE idea cards \u2014 fund record holds 20 cards (5 PROMOTED, 4 WATCH, 11 DISCARD) and none carries `verdict: ADVANCE`. The two judged-unticketed theses (T-GLOBAL-NVO-002, T-INDO-TINS-001) are already sized and risk-checked, resting at value-anchored limits far below spot (NVO last 39.06 vs max_fill 24.72, gap 58.0%; TINS 3,840 vs 819, gap 368.9%) \u2014 no section 3 action belongs to CONSTRUCT.\n\n**Chain processed: T-INDO-AADI-001 (AADI.JK, PT Adaro Andalan Indonesia, INDO, long, thermal coal, `commodity_capex_turnaround` + VAL_COMMODITY_CYCLICAL).** Every stage was an isolated spawn; an `fund record observe --session CONSTRUCT` ran immediately before each and every one was refused with `write_failed` \u2014 the known 2026-10-21T14:39 defect, fail-soft, work unaffected.\n- **Revision 2**\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION Session Journal \u2014 2026-10-23 (Fri)\n\nSession 2026-10-23T11:00:17+07:00 \u2192 2026-10-23T11:11:52+07:00. **3 cards written (GLOBAL 1, INDO 2), all DISCARD; 1 row declined without a card; no hygiene action due; no new escalation.** Not an early exit \u2014 three genuinely new un-carded rows (SONY, MA, PGEO) appeared on a GLOBAL price window that is finally current, and each was worked to a free kill. **No ADVANCE and no WATCH today:** every un-carded row fails the valuation-anchored target check, so Saturday's triage gets three pre-killed names plus hard re-advance gates instead of four cold screen rows.\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 filed to HUMAN_ATTENTION at 06:35 by US_CLOSE, not IDEATION's, not re-filed. Governor **NONE** both books; `kill_actions_due` []; `reviews_open` []; pending orders [].\n- GLOBAL 100% cash / 0 names (NAV $1,011,038.13, DD 0.0%, week_trades 0/10); INDO 88.4% cash / 2 names (NAV IDR 15.460bn, gross 11.6%, DD 0.22%, week_trades 1/10; MEDC +15.5%, ERAA +11.4% since entry). Deployment vs the 60\u201395% band: GLOBAL 0.0%, INDO 11.6% \u2014 both below (standing WEEKLY_DEEP/IC matter, no\u2026",
     "persona": ""
   }
 ]
