@@ -1,5 +1,38 @@
 [
   {
+    "meta": {
+      "date": "2026-11-30T08:45:56.572433+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-11-30: triggers reviewed; GJTL and SMSM staged entries confirmed, CPIN pending, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-11-30T08:45:56+07:00] QC WARN (price cache 47h old over weekend; stale fx_carry_rates >60d for EUR/JPY/GBP/AUD; qc_flags_total 8; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -1.23%, gross_pct 19.45%, cash_pct 80.5%, n_names 4), no de-gross tickets. Entry staging INDO: staged 2, blocked 0. Confirmed staged entry ORD-20261130084519-GJTL.JK-2de0 (buy 401,100 GJTL.JK limit 1100, max_chase_pct 3.0%, 2.979% NAV at max fill, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 2.98%, entry 1100, kill price<800 / <605 exit_full, target 2300). Confirmed staged entry ORD-20261130084519-SMSM.JK-7c8b (buy 445,100 SMSM.JK limit 1630, max_chase_pct 3.0%, 4.899% NAV at max fill, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 5.0%, entry 1630, kill price<1200 exit_full, target 2300). Existing pending order ORD-20261127084520-CPIN.JK-48d3 (buy 134,000 CPIN.JK limit 2200, risk PASS) remains aligned with fund record Waiting for price (no fault, no action): T-INDO-AKRA-001 (last\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-11-30T08:45:19.686594+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry SMSM.JK",
+      "thesis": "T-INDO-SMSM-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-SMSM-001: buy 445,100 SMSM.JK limit 1630 (max chase 3%, max fill 1678.9) = 4.90% NAV at most. Target 5.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261130084519-SMSM.JK-7c8b is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-11-30T08:45:19.400472+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry GJTL.JK",
+      "thesis": "T-INDO-GJTL-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-GJTL-001: buy 401,100 GJTL.JK limit 1100 (max chase 3%, max fill 1133) = 2.98% NAV at most. Target 2.98% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261130084519-GJTL.JK-2de0 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# WEEKLY_DEEP Session Journal \u2014 2026-11-28 (Sat)\n\nSession launched `2026-11-28T10:00:33+07:00` WIB; journal written `2026-11-28T10:28:12+07:00` WIB. **Four INDO deep-dives built from the `COVERAGE` `ADVANCE` backlog: two survived to `PASS_REDUCED 0.25x` at patient limit entries (`T-INDO-ANTM-001` at Rp2,150, `T-INDO-ICBP-001` at Rp6,325) and two were `KILL`ed after revision and bounded re-attack (`T-INDO-EXCL-001` `valuation`, `T-INDO-SSMS-001` `fragile_estimates`).** Macro = DELTA (markers intact, `balance_of_payments_pressure` / `CAUTIOUS` held, `asof: 2026-11-28`). Post-mortem queue empty (0 open). No ingestion (empty inbox). GLOBAL = 0 deep-dives (100% cash, `+4.55pp` vs benchmark since inception). Both new `PASS_REDUCED` theses cleared Voss (`CLEAR_WITH_NOTES`) and wait in `awaiting_pm_sizing` pending Monday prelude `refresh-adv`.\n\n## State at entry\n- **QC:** `WARN`, 6 flags (5 `published cash-rate policy.fx_carry_rates` `asof > 60d`: `EUR`, `JPY`, `GBP`, `CNH`, `MXN` + 1 additional flag). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0 open (`T-INDO-ERAA-001` closed 2026-11-07).\n- **GLOBAL:** NAV `$1,014,914.14`, `100.0%` cash\u2026",
     "persona": ""
@@ -860,33 +893,6 @@
       "kind": "pass"
     },
     "body": "North Book, 20:00 WIB US_PREOPEN (six South duty / North Book; tier cheap). QC WARN, not CRITICAL \u2014 single standing flag MARKET_PARAM_STALE: published cash-rate policy fx_carry_rates.CNH value 1.40 asof 2026-08-22 aged past the 60d threshold. It is US-close-diagnosed and already escalated at 2026-10-22T06:35 with owner OPS/MONTHLY_IC (policy-rate proxy, unchanged since the May-2025 PBoC cut, not suspected wrong); GLOBAL holds no FX positions so no carry or mark depends on it, and no action this session would consume it. Flag carried, no new escalation, no CRITICAL restriction. (a) Kill exits: none fired. GLOBAL fund record shows 0 holdings / 100% cash / gross 0.0%, kill_actions_due empty, kill_monitoring_suspended empty, and fund record is {}. No fired kill exists, so no exit ticket is missing and no fail-closed breach arises; live_theses are the two INDO names (T-INDO-ERAA-001, T-INDO-MEDC-001), South Book, out of scope here. Historical GLOBAL kill-ledger rows (SMFG, T-GLOBAL-0700HK-001; 2026-10-19) correspond to no held position. (b) Governor de-gross: GLOBAL governor state NONE, live false, dd 0.0% vs review -8.0% / degross -15.0% \u2014 not DEGROSS, so the wrapper's deterministic\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-21T14:39:41+07:00",
-      "book": "INDO",
-      "title": "CONSTRUCT 2026-10-21 \u2014 1 chain, REVISE (construction defect), no ticket staged",
-      "thesis": "T-INDO-AADI-001",
-      "kind": "chain_open"
-    },
-    "body": "Session launched 2026-10-21T13:00:17+07:00. Queue inventory (step 1): (a) `awaiting_pm_sizing` empty; (b) `judged_missing_levels` empty; (c) `revise_queue` empty and no draft/attacked thesis with no verdict (all 47 thesis files are judged/killed/live); (d) `buy_verdict_sized_zero` empty; (e) **one** ADVANCE idea card in fund record \u2014 fund record (drafted by IDEATION 2026-10-21T11:09). Every other card is DISCARD, WATCH or PROMOTED. The two judged-unticketed theses (T-GLOBAL-NVO-002, T-INDO-TINS-001) are already sized, risk-checked and resting at value-anchored limits far below spot (NVO 38.42 vs max_fill 24.72, gap 55.4%; TINS 3,740 vs max_fill 819, gap 356.7%) \u2014 no \u00a73 sizing action belongs to CONSTRUCT. INDO quota: 3 new theses drafted this ISO week (ASII-002, KLBF-002, TOWR-002) against a cap of 5, so one AADI chain is available.\n\n**Chain processed: T-INDO-AADI-001 (AADI.JK, PT Adaro Andalan Indonesia, INDO, long, thermal coal, `dividend_income_anchor` + VAL_COMMODITY_CYCLICAL).** Stages reached, all as isolated spawns with a `--session CONSTRUCT` observe immediately before each (every observe was refused with `write_failed`; refused observations are fail-soft and did not alter\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION Session Journal \u2014 2026-10-21 (Wed)\n\nSession 2026-10-21T11:00:17+07:00 \u2192 2026-10-21T11:18:40+07:00. **4 cards written (GLOBAL 2, INDO 2); 2 hygiene actions; 1 escalation.** Not an early exit: the INDO USD-earning commodity-export pocket cleared the fast-disqualify sniff test on fresh dossier evidence, which is what step 4's early-exit clause was holding out for.\n\n## State at entry\n- QC **OK, 0 flags**. Governor NONE both books; pending_orders []; kill_actions_due []; reviews_open []. GLOBAL 100% cash / 0 names (NAV $1,010,823.22); INDO 89.2% cash / 2 names (ERAA +1.9%, MEDC +7.37%; NAV IDR 15.32bn, gross 10.8%, DD \u22120.07%). Both books sit below the 60\u201395% deployment band (GLOBAL 0.0%, INDO 10.8%).\n- judged_unticketed: **T-GLOBAL-NVO-002** (last 38.42 vs max_fill 24.72, gap 55.4%) and **T-INDO-TINS-001** (last 3,740 vs max_fill 819, gap 356.7%) \u2014 both still far outside entries.stage_within_pct, so fund record correctly writes nothing. Recorded for the next trading session; not IDEATION's to execute.\n- Macro frontmatter (asof 2026-10-19, frontmatter read only): `balance_of_payments_pressure`, risk_appetite **CAUTIOUS**. Tilts: FAVOR nickel/ID supply-discipline; NEUTRAL\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-20T08:45:59.952838+07:00",
-      "book": "INDO",
-      "title": "staged entry MEDC.JK confirmed against thesis",
-      "thesis": "T-INDO-MEDC-001",
-      "kind": "entry"
-    },
-    "body": "Staged tranche ORD-20261020084518-MEDC.JK-307f (buy 172,300 MEDC.JK limit 1400, max chase 5% -> max fill 1470) still matches T-INDO-MEDC-001: entry_plan limit 1400 / max_chase 5% (valid_until 2026-12-31), target 2250, kill 920. Current 1260 is below the 1400 limit (fills at limit or better) and 37.0% above the 920 kill \u2014 no averaging down through a kill level. Tranche 1.669% NAV against PM cap 6.00% NAV; thesis live, no re-size or REVISE needed. Ticket left in place for the 09:00 open.",
     "persona": ""
   }
 ]
