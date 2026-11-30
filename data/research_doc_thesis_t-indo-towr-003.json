@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-TOWR-003",
+  "title": "Sarana Menara Nusantara (TOWR.JK)",
+  "meta": {
+    "id": "T-INDO-TOWR-003",
+    "book": "INDO",
+    "ticker": "TOWR.JK",
+    "name": "Sarana Menara Nusantara",
+    "sector": "INFRASTRUCTURE",
+    "factors": [
+      "infra_towers",
+      "idr_defensive"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "derated_compounder_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-INDO-TOWR-002",
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-11-30T13:07:31+07:00",
+    "drafted": "2026-11-30T13:09:57+07:00",
+    "judged": "2026-11-30T13:22:15+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 372.0,
+    "target": 558.0,
+    "kill": 236.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "10Y lease-adjusted DCF (10.5% WACC, 3.5% tg) cut from Rp674 per Bear Pts 0b/3/6 (fixed-asset D&A Rp1,923bn/yr cuts Rp674 AFFO yield to 10.4%; Sewa Menara -3.1% YoY)",
+    "price": 372.0,
+    "price_asof": "2026-11-30"
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 50.0,
+    "p_down": 0.6,
+    "down_pct": -36.6,
+    "net_div_yield_pct_pa": 3.42,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 1.1,
+    "horizon_years": 3.0,
+    "carry_pct": 10.26,
+    "kelly_full_pct": 5.1
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.4,
+    "source": "the base-rate library derated_compounder_rerating (0.40, +50/-30, 3y, n=15); p_up 0.40 (registry prior)",
+    "library": {
+      "rate": 0.4,
+      "base_up_pct": 50.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 236.0,
+      "action": "exit_full",
+      "note": "ARB-adjusted exit fill (-25% band below Rp315 Bear falsification) per Bear Pt 5; fundamental break remains Rp315"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-10-31",
+      "action": "review",
+      "condition": "Rp24.9tn 8.69% or 9M27 receivables/CFO divergence persists"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 1.55,
+      "action": "exit_full",
+      "name": "tenancy_ratio",
+      "source": "annual/quarterly LK (last 1.67x FY25, fund record p.10)"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 0.0,
+      "action": "review",
+      "name": "lease_income_yoy_pct",
+      "source": "quarterly LK Note 37 (last +2.1% 9M26) for two prints"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        12735.8,
+        13327.9,
+        14927.2,
+        15599.0,
+        16222.9
+      ],
+      "ebit": [
+        7265.9,
+        7497.7,
+        7687.5,
+        7955.5,
+        8192.6
+      ],
+      "net_income": [
+        3335.4,
+        3678.3,
+        3757.4,
+        3867.1,
+        4086.8
+      ],
+      "eps": [
+        66.66,
+        63.19,
+        64.33,
+        66.2,
+        69.96
+      ],
+      "dps": [
+        15.9,
+        13.76,
+        14.15,
+        14.56,
+        15.39
+      ]
+    },
+    "valuation": {
+      "method": "EV/EBITDAaL + AFFO yield vs 10y FR (7.45%), cross-checked with 10Y lease-adjusted DCF",
+      "bear": {
+        "value": 315.0,
+        "basis": "7.2x FY27E Bear EBITDAaL Rp8,850bn (XLSMART churn + +100bp IDR rate shock) less Rp45,306bn bridge; ~21.7% AFFO yield"
+      },
+      "base": {
+        "value": 674.0,
+        "basis": "8.5x FY27E EBITDAaL Rp9,959bn less Rp45,306bn bridge; 12.9% AFFO yield (+541bp vs 7.45% 10y FR); DCF Rp558/sh at 10.5% WACC"
+      },
+      "bull": {
+        "value": 1005.0,
+        "basis": "9.5x FY27E Bull EBITDAaL Rp10,950bn (colocation >1.75x + BI easing) less Rp45,306bn bridge; 10.3% AFFO yield"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-11-30T13:09:57+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-11-30T13:13:50+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-11-30T13:18:56+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-11-30T13:20:38+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-11-30T13:22:15+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "What I believe the market narrative is: PT Sarana Menara Nusantara Tbk (TOWR.JK) is Indonesia's largest independent tower and fibre operator backed by the Djarum group, where investors debate whether 10-year contracted cash flows and connectivity growth offset XLSMART merger churn, margin-dilutive services mix, and ~4x floating-rate IDR debt under BI tightening."
+    },
+    {
+      "heading": "Earnings quality gate",
+      "detail": null,
+      "markdown": "- **Accruals & cash conversion (3y + 9M26):** Raw `(NI \u2212 CFO)/avg assets` is negative: **\u22128.36%** (FY23), **\u22128.17%** (FY24), **\u22128.60%** (FY25), **\u22126.52%** (9M26) (`coverage/companies/TOWR.JK/sources/S3.txt` p.7\u20138; `fund record` p.1,4,7). Deducting financing-classified interest/hedging and PSAK 73 lease payments (`fund record` p.464; `fund record` p.8), adjusted CFO still exceeds NI (`\u22121.68%` FY24, `\u22123.20%` FY25, `\u22122.71%` 9M26).\n- **Divergence flag (optics-class):** Unaudited 9M26 CFO fell \u22125.1% YoY to Rp8,145.5bn despite +14.2% revenue growth (`fund record` p.7) as net trade receivables doubled (+108.7% to Rp4,119.3bn, incl. Rp370.7bn past-due unimpaired, `fund record` Note 6/49) and inventory+WIP rose from Rp8.5bn to Rp840.0bn (`fund record` p.1) on genset sales and DATA/BMG consolidation. Monitor Q4 audited true-up.\n- **IDX board, audit & konglo status:** Unqualified FY25 audit by EY member KAP Purwanto Susanti dan Surja (`fund record` p.450); no special notation, monitoring board, PSAK 16 revaluation, or share pledge (`coverage/companies/TOWR.JK/report.md` \u00a76; `fund record`). `fund record show`: `konglo: false`, `hsc.listed: false`, free float 26.67% (>15% minimum).\n- **Related-party & structure flags (optics-class):** 9M26 related-party revenue is 1.2% (Rp134.7bn, `fund record` Note 46) and COGS 0.7% (Rp27.0bn). Djarum-affiliated BCA holds Rp3,865.0bn net bank debt (9% of bank debt, 12% of finance cost, `fund record` Note 24/46). July 2025 pro-rata rights issue raised Rp5,496.8bn at Rp680/sh (+15.8% shares to 59,098.1m issued; Sapta Adhikari 45.29% + Dwimuria 19.95% subscribed/standby; repaid Protelindo debt, `fund record` p.14,62; `fund record` Note 33). Sep-26 Rp500bn buyback (`fund record`) and Oct-26 CIMB Rp2tn extension to Oct-27 (`fund record`) are clean."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": null,
+      "markdown": "`data/dossiers/TOWR.fund record` (asof 2026-10-19, 42d <60d) mis-parses FY25 EBITDA at Rp6,592.6bn by omitting COGS D&A; audited FY25 EBIT (Rp7,497.7bn) + D&A (Rp3,073.3bn) = **Rp10,571.0bn** (`fund record` p.462, Note 32). Built strictly from primary LK (`fund record`, `fund record`) and `fund record`:\n1. **Tenancy, concentration & mix:** FY25 had 36,247 towers and 60,540 tenants (1.67x vs 1.64x FY24, `fund record` p.10). 9M26 revenue mix: XLSMART **38%** (`fund record` Note 37, vs 42% FY25), Indosat **32%**, Telkomsel **11%**. XLSMART's 10y Jun-24 take-or-pay (`fund record` p.621) and 9M26 rebound (+17% rev, +94% NI, Nov-18 news) curb default risk, while duplicate-site churn caps lease growth (+2.1% YoY in 9M26 to Rp8,681.8bn). Services doubled (+101% YoY to Rp2,378.3bn: connectivity Rp1,637.9bn, gensets Rp536.6bn, `fund record` Note 37). We forecast FY26E revenue **Rp14,927.2bn** (+12.0%, 9M26 + Q4 run-rate incl. DATA), slowing to **+4.5% FY27E** and **+4.0% FY28E** as connectivity/FTTH scale and gensets normalize. Planned Jan-27 Protelindo\u2013KIN\u2013DNT internal merger (`fund record` Note 16; Nov-17 news) aids admin efficiency only.\n2. **Margins & capex:** Low-margin services cut 9M26 GM to 63.6% (vs 68.6% FY25) and EBIT margin to 51.5% (`fund record` p.7, Note 43 recurring other opex). We model GM drifting 63.5%\u219262.5% and opex 12.0% (EBIT margin **51.5%\u219250.5%**; D&A 21.8%\u219221.2%; EBITDA margin 73.3%\u219271.7%). Peak PPE capex (37.5% in 9M26, Rp4,146.4bn, `fund record` p.7) glides to 31.0% FY27E and 28.5% FY28E.\n3. **Leases, debt & AFFO:** 9M26 cash lease payments were Rp1,061.1bn (FY25 Rp1,257.8bn; ~Rp1,350bn/yr ongoing). Debt at 30 Sep 2026 is **Rp46,428.2bn** (~84% IDR; hedged USD/JPY Rp7,248.8bn carries \u2212Rp36.3bn pre-tax 1% FX sensitivity) with **Rp24.9tn** <1yr maturities and **Rp242.9bn** pre-tax sensitivity per +100bp IDR (`fund record` Note 48\u201349). Under `balance_of_payments_pressure` (BI-Rate 5.75%), blended debt cost rises from 6.2% to **6.4% (FY27E\u201328E)**; NCI is 3.0% (BMG/DATA, `fund record` p.5); effective tax 21.0% (`fund record` p.462).\n4. **Valuation (FY27E EV/EBITDAaL + AFFO yield):** FY27E EBITDA Rp11,309bn less Rp1,350bn cash leases = **Rp9,959bn EBITDAaL**; less Rp936bn maintenance PPE capex (6% rev), Rp2,911bn net cash interest, Rp1,052bn cash tax = **Rp5,060bn AFFO** (Rp86.6/sh). Bridge: Rp44,996.4bn net financial debt + Rp716.9bn NCI \u2212 Rp407.5bn associates = **Rp45,305.8bn** across 58,413.0m shares (`fund record` p.1\u20133, Note 33). **Base Rp674/sh** at 8.5x EBITDAaL (12.9% AFFO yield, +541bp over 7.45% 10y FR `fund record`; 10Y lease-adjusted DCF cross-check Rp558/sh at 10.5% WACC, 3.5% tg)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** TOWR at Rp372 (~5.8x FY26E P/E, ~6.1x EV/EBITDA) is a melting-ice-cube tower with XLSMART churn, falling margins, and unhedged/floating refinancing risk.\n**Why wrong (and New evidence since T-INDO-TOWR-002 kill at Rp364 on 2026-10-19):** T-002 failed the hurdle using Yahoo's broken EBITDA (Rp6,592bn), assuming 100% unhedged USD debt, and lacking tenancy/D&A filings. Primary `fund record`/`fund record` and Nov-26 evidence resolve all three: (1) 84% of debt is IDR with hedged FX (\u2212Rp36.3bn pre-tax per 1% IDR, Note 48\u201349) and audited FY25 EBITDA is Rp10,571bn; (2) tenancy rose 1.64x\u21921.67x in FY25 (`fund record` p.10) while XLSMART's 9M26 rev +17% / NI +94% (2026-11-18) plus its 10y Jun-24 take-or-pay mitigate anchor distress; (3) Protelindo\u2013KIN\u2013DNT merger (2026-11-17) streamlines ops, and at Rp372 FY27E AFFO yield is **23.3%** (+1,585bp over 7.45% 10y FR).\n**What proves us wrong:** Tenancy 8.69%, or receivables write-offs forcing a dividend cut."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "House coverage (`coverage/companies/TOWR.JK/report.md`, `2026-11-13`) is BUY, TP Rp728 (`fund record` `tp_final` Rp735.8, DCF `v0` Rp556.7 at 10.28% WACC). Our Base Rp674 sits 7\u20138% below house TP (+21% above house DCF): (1) **Method**: we anchor on 8.5x FY27E EBITDAaL (deducting Rp1,350bn PSAK 73 leases) + AFFO yield (12.9%, +541bp vs 7.45% FR), whereas house DCF penalizes terminal capex above D&A (26.0% vs 20.5%); (2) **Debt/NCI**: house WACC uses 9.45% marginal pre-tax Kd (`rf 7.45%+2.0%`) vs LK 4.65\u20138.69% IDR rates; we step P&L Kd 6.2%\u21926.4% and lift NCI 0.2%\u21923.0% for BMG/DATA; (3) **Peer citation**: house \u00a74 mislabels TOWR's own 6.0x EV/EBITDA as peer median (`fund record` actual median 14.53x, skewed by CENT 37.6x)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. 9M26 lease income grew +2.1% YoY (`fund record` Note 37), trailing CPI (3.28%), while GM fell \u22125.0pp to 63.6% on low-margin services (`fund record` p.7).\n2. 9M26 CFO fell \u22125.1% YoY (Rp8,145.5bn) as net receivables doubled to Rp4,119.3bn (`fund record` Note 6).\n3. Rp24.9tn debt matures <1yr with Rp242.9bn/+100bp IDR sensitivity (`fund record` Note 49) under `balance_of_payments_pressure` (BI 5.75%).\n4. Top-3 tenants = 81% of 9M26 revenue (XLSMART 38%, Note 37); stock fell \u221218.3% in Oct selloff (`T-INDO-TOWR-002`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is Nov 2029 and the position lost >30%. XLSMART/Indosat overlap drives renewal decommissioning (`tenancy =5.75% pushing Rp24.9tn refi >8.69%, and receivable impairments force a dividend cut. Breaking Rp315 triggers a \u00b125% IDX ARB gap filling near Rp236 (\u221236.6%)."
+    },
+    {
+      "heading": "Flow & ownership checklist",
+      "detail": null,
+      "markdown": "`fund record` `{}` (**flows stale**, 0 readings \u2014 no flow narrative). Public float is 27.82% (`fund record` Note 33; `fund record` 27.36%; `fund record` 26.67%, >15% compliant); Djarum holds 65.24% (Sapta Adhikari 45.29%, Dwimuria 19.95%), Lingkarmulia Indah 5.33%, treasury 1.16%. No pledges; Sep-26 Rp500bn buyback (`fund record`), Oct-26 CIMB Rp2tn extension (`fund record`), Nov-17 Protelindo\u2013KIN\u2013DNT merger."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "Conviction 3/5. 30d ADV Rp20.86bn/d (`the liquidity feed`): 10% NAV (Rp1.53bn) exits in 0.37d at 20% ADV (=1.3). **Own-Kelly** (`p_up 0.48`): `236.6%` full / `59.1%` quarter (ARB-stress \u221236.6% at Rp236: `70.3%` full / `17.6%` quarter). **Library-Kelly** (`0.55`, `+35/\u221220`): `146.4%` full / `36.6%` quarter. Clean audit; no konglo/HSC."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "0. **Fact-check:** `fund record`/`fund record` verify 36,247 towers, 1.67x tenancy, Rp10,571bn EBITDA, Rp46,428.2bn debt (Rp24.9tn 90d +190%, `Note 6`). Priors echo consensus. [MATERIAL]\n\n3. **Catalyst:** `horizon: long`, `catalyst_date: null`. Assumes Q4 tenancy avoids TBIG's 1H26 drop (`1.73x\u21921.68x`, `fund record`), smooth Rp24.9tn refi, and 8.5x rerating (+21% above Rp558 DCF) despite BI 5.75% + MSCI overhang. [MATERIAL]\n\n4. **Base rate & sleeve:** `infra_tower_compounder` (0.55, +35% cap) mislabels an +81.2% rerating play down 70% with falling core rent; `T-002` requires `derated_compounder_rerating` (0.40, +50/\u221230). `COVERAGE` uncalibrated (`n=0`). [FATAL]\n\n5. **Sizing math:** `315<372<674` coherent; `the sizing engine` caps 10% (0.37d exit at 20% ADV). Dual defect: \u221215.3% down (Rp315, near Rp316 52w low) ignores \u221236.6% ARB gap (Rp236); Rp674 exceeds Rp558 DCF (+50%). At 0.40 prior + \u221236.6% ARB fill, annualized EV is `4.3%/yr` (Rp674) and `0.4%/yr` (Rp558) \u2014 failing 7.45% FR and 11.45% hurdle. [FATAL]\n\n6. **New disconfirming fact:** `fund record` Note 47 (`p.198\u2013199`) shows core Tower Rental (`Sewa Menara`) **fell \u22123.1% YoY** (`Rp6,377.6bn\u2192Rp6,178.2bn`) and Tower CFO \u221222.9% (`Rp6,767.1bn\u2192Rp5,219.9bn`), masked in `Note 37` (+2.1%) by fibre (+17.7%) and BMG/DATA M&A (`Note 1c/14`: +Rp645.8bn goodwill, +Rp966.3bn debt). [FATAL]\n\n7. **Pre-mortem:** FTTH/genset pivot traps cash in receivables (`Indosat +195%`) while `Sewa Menara` bleeds toward the 5.0x debt/EBITDA covenant (`Note 49` p.207), forcing dilutive equity below Rp372. [MATERIAL]\n\n8. **Anti-gaming:** `estimates_committed_at` (`13:07:31`) < `draft` (`13:09:57`); `model` matches body/`exit_plan`. Clean. [MINOR]\n\n9. **Grades:** 3 FATAL (4,5,6), 5 MATERIAL (0,1,2,3,7), 1 MINOR (8).\n\n10. **Stop objecting:** `<= Rp305` (clears 11.5%/yr hurdle at 0.40 prior + \u221236.6% ARB fill), with sourced maintenance capex and Q4 `Sewa Menara` stabilisation.\n\n11. **Verdict: KILL_RECOMMENDED.** Core `Sewa Menara` rent is already shrinking (\u22123.1% YoY, `Note 47`), and pricing `derated_compounder_rerating` (0.40) with the thesis's own \u221236.6% ARB gap cuts EV to 0.4%\u20134.3%/yr, below 7.45% FR."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "**Cuts bought:** Pt 4 moved `archetype` to `derated_compounder_rerating` (`p_up` 0.48\u21920.40); Pts 0b/3/6 cut `target` Rp674\u2192Rp558 (`up_pct` +81.2%\u2192+50.0%); Pt 5 widened `kill_criteria`/`down_pct` Rp315 (\u221215.3%)\u2192Rp236 (\u221236.6% ARB fill).\n\n0. **Fact-check \u2014 conceded.** `fund record`: Note 16 is ROU assets (merger: Nov-17 news); Note 38 fixed-asset D&A Rp1,442.4bn 9M26 (Rp1,923.2bn/yr) replaces Rp936bn, cutting FY27E AFFO to Rp4,073bn (Rp69.7/sh; 10.4% yield at Rp674, +290bp vs FR); Note 44/49: USD 270m CCS/NDOs, \u2212Rp37.8bn/1% FX.\n1. **Estimates \u2014 conceded.** Core \u22122%/yr + normalized services (Rp9.1tn EBITDAaL \u00d7 7.2x = Rp346/sh; `fund record` bear DCF Rp175) breaks Rp372.\n2. **Variant \u2014 conceded in part.** Core rent drop, Rp24.9tn 90d receivables +190% (`Note 6`) explain the discount; XLSMART 9M26 NI +94% limits default risk.\n3. **Catalyst \u2014 conceded.** No near-term catalyst; Rp674 sat +21% above Rp558 DCF, so target cut to Rp558.\n4. **Base rate \u2014 conceded.** `T-002` and \u22123.1% core rent require `derated_compounder_rerating` (0.40, +50/\u221230); `p_up` 0.40.\n5. **Sizing math \u2014 conceded.** Rp372\u2192Rp558 (+50.0%) and Rp236 ARB fill (\u221236.6%) at `p_up` 0.40 yield EV +1.1%/3y (0.4%/yr), below 7.45% FR / 11.45% hurdle (`up/|down| 1.58`). Entry `Rp315 clears 11.45%/yr (Rp316\u2192Rp558: 4.0\u20136.1%/yr).\n11. **Verdict \u2014 concede `KILL_RECOMMENDED`.** Re-underwrite on Q4 `Sewa Menara` stabilisation (`>=0%` YoY), audited maintenance capex clarity, and receivables reversal.\n\n**Re-attack (Drew, bounded):**\nA. **Honesty:** Clean concession\u2014no unattributed drift. Every cut cites a Bear point: `archetype`/`p_up` `0.48\u21920.40` (Pt 4), `target` `Rp674\u2192Rp558` (`up_pct +81.2%\u2192+50.0%`, Pts 0b/3/6), `kill` `Rp315\u2192Rp236` (`down_pct \u221215.3%\u2192\u221236.6%`, Pt 5). `estimates_committed_at` (`13:07:31`) and `model:` remain untouched.\nB. **Arithmetic:** Exact. `236Rp315`) clears the hurdle; `Rp558` matches `10.5%`-WACC DCF.\nD. **Verdict: KILL_RECOMMENDED confirmed.** `0.4%/yr` EV trails `7.45%` FR with core tower rent shrinking; revisit only post-Q4 `Sewa Menara` stabilization (`>=0%` YoY) and receivables reversal."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**Verdict: KILL** (`reason_tag: valuation`). *Standing correction:* Given the inception 35/40 kill bias (12/28 leaving gains; `fund record` absent `n=0`) and INDO at 19.65% gross / 80.35% cash (4 live + 3 pending + 2 sized vs 8-name floor), I reject marginal or price-only kills and kill only for dispositive flaws. Chain verified: `the thesis linter` passes; monotonic `stage_log` (`13:07:31` commit  `13:20:38` re-attack); verbatim Bear logs; `## House coverage reconciliation` aligns revised `Rp558` DCF (`10.5%` WACC) with House `Rp556.7`.\n\n1. **Dispositive valuation flaw & no coherent entry:** At `derated_compounder_rerating` (`p_up 0.40`, `n=15`), revised `Rp558` target (`+50.0%`) and `Rp236` ARB-gap kill (`-36.6%` below `Rp315` bear) yield `+1.1%/3y` (`0.4%/yr`), trailing `7.45%` 10y FR and `11.45%/yr` hurdle (`the sizing engine` `1.18%`). No `PASS at a price` clears above `Rp315`: even `Rp316` yields `6.1%/yr` (` Rp6,178.2bn`) with Tower CFO `-22.9%` (`Rp6,767.1bn -> Rp5,219.9bn`), masked by fibre/BMG/DATA M&A. Note 6 receivables doubled (`+108.7%` to `Rp4,119.3bn`, >90d `+189.7%`), and Note 38 fixed-asset D&A (`Rp1,923.2bn/yr`) compresses AFFO yield.\n3. **Base rate & Drew's strongest sentence:** `0.40` prior is upheld. Thesis fails Drew's strongest claim: shrinking core rent and `-22.9%` Tower CFO cannot clear `7.45%` FR under BI `5.75%` tightening (`Rp24.9tn` `=0%` YoY) and receivables reversal.*"
+    }
+  ]
+}

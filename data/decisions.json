@@ -12,6 +12,17 @@
   },
   {
     "meta": {
+      "date": "2026-11-30T13:03:54.052448+07:00",
+      "book": "INDO",
+      "title": "ICBP.JK sizing: script 10.00% vs Judge-reduced 2.50% vs PM 2.50% NAV",
+      "thesis": "T-INDO-ICBP-001",
+      "kind": "sizing"
+    },
+    "body": "2026-11-30T13:03:15+07:00. Price at decision Rp7,225.0 (fund record Rp57,677,022,167/day). fund record size: script_pct 10.00% NAV (binding: constitution_cap; kelly_full 82.28%, kelly_quarter 20.57%, 15.4% correlation haircut on 9% idr_defensive/domestic_cycle load, liquidity_cap 528.07%, book_heat_before 1.33%). Judge PASS_REDUCED 0.25x sets 2.50% NAV PM ceiling; Risk Officer Voss CLEAR_WITH_NOTES. Chosen pm_pct 2.50% NAV (no further PM cut beyond Judge 0.25x starter in an 80.35%-cash / 4-live-name book vs 60-95% band; <0.01d exit at 20% ADV). Flows stale (n=0, no foreign flow estimate). Entry plan: limit Rp6,325, max_chase 3% (max fill Rp6,514.75; last close Rp7,225.0 is +10.90% above max fill, beyond stage_within_pct 10.0%, so fund record holds as waiting price trigger), valid_until 2027-02-28. Ticket dry-run (fund record ticket): 58,600 sh (586 lots), est Rp381,764,350 (2.497% NAV, 0.003% remaining). Pro-forma exposure & heat: CONSUMER moves from 9.25% live (+2.00% pending CPIN.JK) to 13.75% NAV (<30% cap); domestic_cycle from 9.25% (+9.88% pending CPIN/GJTL/SMSM) to 21.63% (<40% soft cap); idr_defensive 4.63% to 7.13%; book heat +0.13pp to 1.46% live (~1.95% incl. pending\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-11-30T08:45:19.686594+07:00",
       "book": "INDO",
       "title": "auto-staged entry SMSM.JK",
@@ -33,8 +44,24 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-11-30T13:03:54.293820+07:00",
+      "book": "INDO",
+      "title": "ANTM.JK sizing: script 10.00% vs Judge-reduced 2.50% vs PM 2.50% NAV",
+      "thesis": "T-INDO-ANTM-001",
+      "kind": "sizing"
+    },
+    "body": "2026-11-30T13:03:15+07:00. Price at decision Rp2,740.0 (fund record Rp218,191,938,667/day). fund record size: script_pct 10.00% NAV (binding: constitution_cap; kelly_full 100.00%, kelly_quarter 25.00%, 0.0% correlation haircut, liquidity_cap 1997.68%, book_heat_before 1.33%). Judge PASS_REDUCED 0.25x sets 2.50% NAV PM ceiling; Risk Officer Voss CLEAR_WITH_NOTES. Chosen pm_pct 2.50% NAV (no further PM cut beyond Judge 0.25x starter; aligns with macro nickel / ID supply-discipline FAVOR tilt in an 80.35%-cash / 4-live-name book vs 60-95% band; <0.01d exit at 20% ADV). Flows stale (n=0, no foreign flow estimate). Entry plan: limit Rp2,150, max_chase 3% (max fill Rp2,214.50; last close Rp2,740.0 is +23.73% above max fill, beyond stage_within_pct 10.0%, so fund record holds as waiting price trigger), valid_until 2027-02-28. Ticket dry-run (fund record ticket): 172,600 sh (1,726 lots), est Rp382,222,700 (2.50% NAV, 0.0% remaining). Pro-forma exposure & heat: METALS / nickel_ev / gold move from 0.0% to 2.50% NAV (<30% sector / <40% soft factor cap; zero overlap with live holdings, distinct commodity drivers from MIND ID peer PTBA.JK 4.80%); book heat +0.20pp (nickel_ev -8.0%) to 1.53%\u2026",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# IDEATION \u2014 2026-11-30 (launched 11:00 WIB, journal 2026-11-30T11:02:41+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (7 flags total, including 5 `published cash-rate policy.fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`. Pending orders (`CPIN.JK`, `GJTL.JK`, `SMSM.JK`) and `awaiting_pm_sizing` (`T-INDO-ICBP-001`, `T-INDO-ANTM-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-11-28`); memo not edited. `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows, 0% fetch failures, live prices. `fund record --book INDO`: 99 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0% fetch failures, live prices, flows `STALE`.\n- **Step 4 & 4b (no new cards):** No un-carded screen or kill-revisit candidate cleared the fast-disqualify sniff test in either book. In `INDO`, all 12 `MOMENTUM` rows and both brief kill-revisits (`TAPG.JK`, `ELSA.JK`) already have cards\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {},
+    "body": "# CONSTRUCT Session Journal \u2014 2026-11-30 (Mon)\n\nSession launched `2026-11-30T13:00:33+07:00` WIB; journal written `2026-11-30T13:22:54+07:00` WIB. **Queue worked strictly in runbook order: (a) both `awaiting_pm_sizing` buy verdicts (`T-INDO-ICBP-001`, `T-INDO-ANTM-001`) cleared Monday `fund record` refresh and were sized by Gunawan (`2.50%` NAV starter each); (c) `T-INDO-AMRT-001` remains in `revise_queue` only because `fund record` has no `superseded` state (cured by judged `T-INDO-AMRT-002`); (e) two newest universe- and price/ADV-eligible `ADVANCE` cards (`fund record` -> `T-INDO-JSMR-003`, `fund record` -> `T-INDO-TOWR-003`) completed isolated two-phase construction, Bear attack, Analyst revision, bounded re-attack, and Judge `KILL` (`valuation`).** Session stopped at the ` `PROMOTED`, supersedes `T-INDO-TOWR-002`) | Phase 1 -> Phase 2 (1,167w) -> Bear `KILL_REC` (398w) -> Rev (295w) -> Re-attack (147w) -> Judge (270w) | **KILL** (`valuation`) | none |\n| T-INDO-JSMR-003 | (e) ADVANCE (`fund record` -> `PROMOTED`, supersedes `T-INDO-JSMR-002`) | Phase 1 -> Phase 2 (1,138w) -> Bear `KILL_REC` (392w) -> Rev (273w) -> Re-attack (153w) -> Judge (252w) | **KILL** (`valuation`) |\u2026",
     "persona": ""
   },
   {
@@ -860,33 +887,6 @@
   {
     "meta": {},
     "body": "# IDEATION Session Journal \u2014 2026-10-23 (Fri)\n\nSession 2026-10-23T11:00:17+07:00 \u2192 2026-10-23T11:11:52+07:00. **3 cards written (GLOBAL 1, INDO 2), all DISCARD; 1 row declined without a card; no hygiene action due; no new escalation.** Not an early exit \u2014 three genuinely new un-carded rows (SONY, MA, PGEO) appeared on a GLOBAL price window that is finally current, and each was worked to a free kill. **No ADVANCE and no WATCH today:** every un-carded row fails the valuation-anchored target check, so Saturday's triage gets three pre-killed names plus hard re-advance gates instead of four cold screen rows.\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 filed to HUMAN_ATTENTION at 06:35 by US_CLOSE, not IDEATION's, not re-filed. Governor **NONE** both books; `kill_actions_due` []; `reviews_open` []; pending orders [].\n- GLOBAL 100% cash / 0 names (NAV $1,011,038.13, DD 0.0%, week_trades 0/10); INDO 88.4% cash / 2 names (NAV IDR 15.460bn, gross 11.6%, DD 0.22%, week_trades 1/10; MEDC +15.5%, ERAA +11.4% since entry). Deployment vs the 60\u201395% band: GLOBAL 0.0%, INDO 11.6% \u2014 both below (standing WEEKLY_DEEP/IC matter, no\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-22T08:45:52.816712+07:00",
-      "book": "INDO",
-      "title": "IDX_PREOPEN 2026-10-22: no action \u2014 no kills due, no staged entries, governor NONE",
-      "thesis": "",
-      "kind": "pass"
-    },
-    "body": "Triggers reviewed at 08:45 WIB, no trading action taken. (1) Kills: kill_actions_due empty and kill_monitoring_suspended empty \u2014 no fired kill to verify, no missing ticket. (2) Governor: NONE on INDO (gross 11.17%, cash 88.8%, DD 0.0%), so no de-gross sells and no buy veto in force. (3) Entry staging: fund record staged nothing and blocked nothing for INDO; the only candidate, T-INDO-TINS-001, is waiting because last 3,780 is 361.5% above its max fill 819 \u2014 a price trigger, not a fault, so no ticket and no journal line required by the runbook. orders_pending is empty. (4) QC is WARN only: published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 aged past 60d; already diagnosed and escalated by US_CLOSE 2026-10-22T06:35 with owner OPS/MONTHLY_IC, and the FX layer is irrelevant to this IDR book, so no new escalation and no CRITICAL restriction. (5) Kill revisit PNBN.JK (-16.0% vs kill price, prior kill T-INDO-PNBN-001) noted as an IDEATION input only \u2014 no intraday re-entry is permitted. Live theses ERAA (+9.31%) and MEDC (+8.57%) remain inside their kill/target bands (35.7% and 53.3% to kill respectively), so no exit action. Pass, not a failure: nothing in the South Book meets\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-22T16:07:45.999932+07:00",
-      "book": "INDO",
-      "title": "IDX_CLOSE 2026-10-22: no fired kills, no review_condition due, no trading action \u2014 club report validated",
-      "thesis": "",
-      "kind": "pass"
-    },
-    "body": "IDX-hours trigger review at 16:00 WIB (step 6). (1) Fired unconditional kills: kill_actions_due [] and kill_monitoring_suspended [] on the brief, fund record {} \u2014 nothing fired, so nothing to confirm. (2) review_condition, judged on brief/dossier facts: ERAA (T-INDO-ERAA-001) date-kill 2027-03-31 not reached; its KPI criterion cash_conversion CFO/NI LTM < 0.4 is below threshold on the last reported print (0.19x in the FY25/H1-26 accounts), but the criterion's own gate is the Q3-2026 LK due 2026-10-31 and the condition was adjudicated at judgment 2026-10-19 \u2014 the entry was restructured to a 560 limit and the thesis kept live against that number \u2014 so it does not hold today as a fresh trigger and re-arguing it would renegotiate a decision three days old. MEDC (T-INDO-MEDC-001) reserve-replacement criterion is satisfied on the FY25 AR2025 2P table (493 to 564 mmboe) and its date-kill 2027-09-30 is not reached \u2014 does not hold. No new evidence arrived to re-open either: the IDX keterbukaan endpoint is unconfigured, so fund record returned unchecked for ERAA.JK and MEDC.JK (fail-soft, no web crawl improvised); SEC was up and returned only generic 6-K rows for NVO, which is not a holding\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION Session Journal \u2014 2026-10-22 (Thu)\n\nSession 2026-10-22T11:00:18+07:00 \u2192 2026-10-22T11:10:46+07:00. **Early exit per step 4: no un-carded candidate clears the fast-disqualify sniff test in either book.** No cards written; no hygiene actions due (nothing at the 21-day boundary, no invalidated signals); one WARN filed (GLOBAL screen price-window lag). The GLOBAL sweep carried no new information at all \u2014 its price window ends at the 2026-10-20 close, so today's rows and ranks are identical to 10-21's; the two genuinely new INDO rows (GGRM, MAPI) fail on grounds the prior thirteen sessions established, both now dossier-anchored.\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already filed to HUMAN_ATTENTION at 06:35 by US_CLOSE, not IDEATION's, not re-filed. Governor **NONE** both books; `kill_actions_due` []; `reviews_open` []; pending orders []. GLOBAL 100% cash / 0 names (NAV $1,010,930.67, DD 0.0%, week_trades 0/10); INDO 88.7% cash / 2 names (ERAA +12.38%, MEDC +8.92% since entry; NAV IDR 15.407bn, gross 11.3%, DD 0.15%, week_trades 1/10). Deployment vs the 60\u201395% band: GLOBAL 0.0%, INDO 11.3% \u2014 both\u2026",
     "persona": ""
   }
 ]

@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-JSMR-003",
+  "title": "Jasa Marga (JSMR.JK)",
+  "meta": {
+    "id": "T-INDO-JSMR-003",
+    "book": "INDO",
+    "ticker": "JSMR.JK",
+    "name": "Jasa Marga",
+    "sector": "INFRASTRUCTURE",
+    "factors": [
+      "infra_towers",
+      "domestic_cycle"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "infra_tower_compounder",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-INDO-JSMR-002",
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-11-30T13:08:44+07:00",
+    "drafted": "2026-11-30T13:10:32+07:00",
+    "judged": "2026-11-30T13:22:23+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 2610.0,
+    "target": 2927.0,
+    "kill": 1980.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Cut from Rp4,865 on Bear Pt 1: 28y (FY53E) fund record dcf_life at house 10.28% WACC (20y core = Rp322/sh)",
+    "price": 2610.0,
+    "price_asof": "2026-11-30"
+  },
+  "ev": {
+    "p_up": 0.3,
+    "up_pct": 12.1,
+    "p_down": 0.7,
+    "down_pct": -27.0,
+    "net_div_yield_pct_pa": 5.4,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": -11.4,
+    "horizon_years": 3.0,
+    "carry_pct": 16.2,
+    "kelly_full_pct": -149.3
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.3,
+    "source": "the base-rate library infra_tower_compounder (0.55 rate); cut to 0.30 (Pts 1+2+3+4+6) on AVOID rate regime, Rp10.2tn refi wall, 28.1% minority, SPM freeze, and unverified LK",
+    "library": {
+      "rate": 0.55,
+      "base_up_pct": 35.0,
+      "base_down_pct": -20.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 1980.0,
+      "action": "exit_full",
+      "note": "falsifies post-build harvest thesis (below 52w low Rp2,060 toward Bear Rp1,620)"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-03-31",
+      "action": "review",
+      "condition": "FY2026 audited LK gross debt >85tn OR cash interest >5.0tn"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 5.5,
+      "action": "review",
+      "name": "cash_interest_fy27_annualized",
+      "source": "FY2026-2027 LK filings"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        31755.9,
+        29890.2,
+        29322.3,
+        29938.1,
+        30806.3
+      ],
+      "ebit": [
+        8792.8,
+        9177.2,
+        9837.0,
+        10750.0,
+        11700.0
+      ],
+      "net_income": [
+        4533.0,
+        3659.5,
+        3476.8,
+        3805.9,
+        4289.3
+      ],
+      "eps": [
+        624.56,
+        504.22,
+        479.04,
+        524.38,
+        590.98
+      ],
+      "dps": [
+        156.23,
+        156.23,
+        148.5,
+        162.56,
+        183.2
+      ]
+    },
+    "valuation": {
+      "method": "Concession-Life DCF (50% 32y FCFF WACC 9.5% / 50% Amortized Parent FCFE Ke 13.5%, zero TV; AFFO-yield & EV/EBITDA cross-checked)",
+      "bear": {
+        "value": 1620.0,
+        "basis": "28y FY53E life, -1.0pp rev/yr, -1.5pp EBITm, +3pp 5y capex, 7.25% debt, WACC 10.5%/Ke 14.5% (FCFF 757 / FCFE 2,488)"
+      },
+      "base": {
+        "value": 4865.0,
+        "basis": "32y FY57E life, 3.5% LT g, 16% LT capex, 6.25% debt, WACC 9.5%/Ke 13.5% (FCFF 4,540 / FCFE 5,192); 10% AFFO yield = 4,750-5,260"
+      },
+      "bull": {
+        "value": 8900.0,
+        "basis": "35y FY60E life, +1.5pp rev/yr, +1.5pp EBITm, -3pp 5y capex, 14.5% LT capex, WACC 8.75%/Ke 12.5% (FCFF 9,268 / FCFE 8,537)"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-11-30T13:10:32+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-11-30T13:15:29+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-11-30T13:19:15+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-11-30T13:21:10+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-11-30T13:22:23+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "What I believe the market narrative is: Jasa Marga is priced as a levered state-owned toll-road builder trapped in negative free cash flow and sticky IDR interest-rate drag, obscuring the post-build cash-harvest inflection as Trans-Java capex winds down and biennial inflation-linked tariff resets compound core toll EBITDA."
+    },
+    {
+      "heading": "Earnings quality gate",
+      "detail": null,
+      "markdown": "- **Accruals & cash conversion (clean):** Deriving implied CFO = FCF + |Capex| from `data/dossiers/JSMR.fund record#L38-L42` gives Rp4,166.0bn (FY23A), Rp5,903.5bn (FY24A), and Rp5,661.2bn (FY25A). Against consolidated NI (`fund record`, Rp6,749.5bn / Rp5,605.6bn / Rp4,807.0bn) and avg assets (`data/dossiers/JSMR.fund record#L31`), the 3y accruals ratio averages `+0.51%` (+2.29%, -0.21%, -0.55%; parent basis `+0.02%`), well below 10%. Consolidated CFO/NI recovered from 0.62x (FY23A non-cash fair-value gains) to 1.05x (FY24A) and 1.18x (FY25A; parent 1.55x).\n- **IDX status & unaudited 9M26:** Main Board listed with no special-monitoring notation (`coverage/companies/JSMR.JK/report.md#L96,L282-L283`). 9M26 LK are unaudited (`fund record#L21-L28`: parent NI Rp2,650bn, -2.57% yoy; `fund record#L22`: core profit Rp2,740bn, +5.02% yoy); Q4 true-ups on Gending-Paiton amortisation (24 km opened Oct 2026, `fund record#L29`) remain a watch item. Auditor identity could not be confirmed from archived sources (`fund record#L486-L488`).\n- **Flags (0 manipulation-class; 3 optics-class):**\n  1. *Service-concession pass-through & one-offs:* Zero-margin construction revenue (Rp5,150bn in 9M26, -21.41% yoy, `fund record#L27`) depresses blended margins (`67.0%` disclosed operating EBITDA margin in FY25A/9M26, `fund record#L30`, `fund record#L18`, vs `44.5%` blended on consolidated revenue `Rp29,890.2bn`, `data/dossiers/JSMR.fund record#L21`). Non-operating concession/fair-value gains in FY23-FY25 (`fund record#L44-L45`) do not recur.\n  2. *Project-level minority leakage:* Following late-2024 JTT equity financing (35%-38.75% sold, `fund record#L255-L256`, `fund record#L233`), balance-sheet minority interest sits at Rp26,006.1bn (FY25A) and P&L minority took Rp1,147.5bn (`23.9%` of consolidated NI, `fund record`).\n  3. *SOE governance & BUMN Karya overhang:* State-controlled (`fund record#L96-L97`) with SOE contractor related-party construction (`fund record#L491-L493`), potential BUMN Karya toll acquisitions (`fund record#L65-L68`), and a 2026-11-26 RUPSLB approving a two-subsidiary merger and BoD reshuffle (`coverage/news/triage/2026-fund record#L1006-L1015`)."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": null,
+      "markdown": "Committed `2026-11-30T13:08:44+07:00` prior to viewing any price/flow data. Shares outstanding fixed at 7,257.87m (`data/dossiers/JSMR.fund record#L35`; unapproved buyback excluded, `fund record#L11-L17`).\n\n- **Top-line & margins:** Operating 1,318 km of 1,736 km concessions (42% national share; 981m 9M26 transactions, `fund record#L26-L30`). Core toll + other operating revenue grew +7.9% yoy to Rp15,600bn in 9M26 (toll +6.8% to Rp14,300bn; other +21.5% to Rp1,300bn) while construction shrank -21.4% to Rp5,150bn (`fund record#L12-L13`, `fund record#L27`). Biennial CPI-linked tariff resets (8-10 sections due in 2026, `fund record#L34-L40`; macro deck CPI `3.28%`, `fund record`) + ~4% traffic drive FY26E-FY28E consolidated revenue of **Rp29,322.3bn / Rp29,938.1bn / Rp30,806.3bn** as zero-margin pass-through fades. Anchoring FY26E EBIT to 9M26 actuals (Rp7,187.0bn across Q1-Q3, `data/dossiers/JSMR.fund record#L50-L54`) plus Q4 Nataru uplift net of new-section amortisation (`fund record#L38-L43`) yields **Rp9,837.0bn**, rising to **Rp10,750.0bn** (FY27E) and **Rp11,700.0bn** (FY28E) at a stable ~67% toll EBITDA margin (`fund record#L18`).\n- **Rates, debt & earnings:** Under `balance_of_payments_pressure` / `CAUTIOUS` (`the macro regime memo#L3-L12`; BI-Rate held `5.75%`, 10y SUN `7.45%`, `fund record`), net debt rises from Rp68,431.4bn (5.14x FY25A disclosed EBITDA) to ~Rp71.3T peak in FY27E on the Rp17.92T Yogyakarta-Bawen facility (`fund record#L44`). Modeling blended debt cost stepping from `6.00%` (FY26E, Rp4,512.4bn) to **`6.25%`** (FY27E-FY28E, Rp5,075.4bn / Rp5,387.9bn), `20%` effective tax (`fund record#L150`), and `22.5%` minority leakage yields parent net income of **Rp3,476.8bn / Rp3,805.9bn / Rp4,289.3bn** (EPS **Rp479.04 / Rp524.38 / Rp590.98**; 31% payout per FY25 AGM `fund record#L12`: DPS **Rp148.50 / Rp162.56 / Rp183.20**).\n- **Valuation & AFFO hurdle (`fund record`):** Because concessions revert to the state (`fund record#L145-L146`), we use a finite-life DCF (`FY26E-FY57E`, 32y, zero TV, 16% LT capex/rev) blending 50% consolidated FCFF at `9.5%` WACC (`7.45%` rf + `6.69%` ERP * 0.90 beta = `13.47%` Ke; `7.5%` pre-tax Kd; 30% economic minority deduction -> **Rp4,540/sh**) and 50% amortized-debt parent FCFE at `13.5%` Ke (**Rp5,192/sh**) -> Base **Rp4,865/sh** (Bear **Rp1,620/sh**, Bull **Rp8,900/sh**). Cross-checks: parent FY27E-FY28E AFFO (using full D&A as maintenance capex) is **Rp475-Rp526/sh**, clearing the `7.45%` 10y SUN + ~255bp leverage spread (`10.0%` hurdle) at **Rp4,750-Rp5,260/sh**; `8.5x` FY27E EBITDA (Rp15,241bn) less net debt and MinBS implies **Rp4,838/sh**."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At Rp2,610 (~5.4x FY26E P/E, ~19% implied parent AFFO yield), JSMR is a permanently FCF-negative SOE toll builder vulnerable to `5.75%` BI-Rate funding drag and MSCI Small Cap deletion (`2026-11-12`, `fund record`), pricing near-zero forward revenue growth (`fund record#L367-L372`).\n**Why wrong (new evidence vs killed T-INDO-JSMR-002):** `T-INDO-JSMR-002` (killed 2026-10-03 at Rp2,540) failed on an unresolved Rp15.6tn gross-debt gap and unmodeled capex normalization. New evidence resolves that gap: 9M26/FY25 LK verify gross debt (Rp75.2tn FY25A, Rp77.8tn 3Q26, `fund record#L227,L469`); construction pass-through contracted -21.4% yoy while core toll+other grew +7.9% (`fund record#L12`, `fund record#L27`); Gending-Paiton (24km) closed out Trans-Java build in Oct 2026 (`fund record#L29`); Yogyakarta-Bawen carries ring-fenced Rp17.92tn financing (`fund record#L44`); and the 2026-11-26 RUPSLB consolidated two subsidiaries (`fund record`). Parent AFFO (Rp475-526/sh FY27E-28E) clears 10y SUN (`7.45%`) by >1,070bp at Rp2,610.\n**What proves us wrong:** Cost of debt >7.0%, ministerial tariff deferral across 2026-27 resets, capex failing to taper, or value-transferring BUMN Karya bailout acquisitions."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Committed Base (**Rp4,865/sh**) sits 30% below house coverage target (**Rp6,902** / `fund record` `tp_final` **Rp6,953**, `fund record`, `fund record`). Differences: (1) **Horizon/TV:** house weights 60% `dcf_life` (`FY60E`, Rp4,392), 10% Gordon-perpetuity `dcf_fcff` (`life_end: null`, Rp6,746), and 30% pack-EBITDA `ev_ebitda` (Rp5,488), then rolls forward (+13% to `tp_base` Rp5,598) and weights a Rp14,842 bull case 25%; we enforce zero perpetuity TV (32y `FY57E` blend: Rp4,540 FCFF / Rp5,192 amortized FCFE) without bull-skew uplift. (2) **FY26E-28E P&L:** we anchor FY26E EBIT/NI (Rp9,837bn / Rp3,477bn) strictly to 9M26 actuals (`fund record`) and step FY27E+ debt cost to `6.25%` (`6.0%` house) for `5.75%` BI-Rate stickiness. (3) **AFFO:** we state parent AFFO/sh explicitly (`Rp475/sh` FY27E) vs `fund record` defining it at consolidated EV."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **Active macro headwind:** `balance_of_payments_pressure` / `CAUTIOUS` holds `INDO rate-sensitive: AVOID` (`the macro regime memo#L12`); BI-Rate `5.75%` and 10y SUN `7.45%` (`fund record#L105,L164`) outpace 2y-lagged CPI tariff resets.\n2. **Leverage & minority drain:** 3Q26 gross debt Rp77.8tn (net debt Rp71.4tn) and `Rp26.4tn` balance-sheet minority (`fund record#L468-L471`) take ~22.5-23.9% of profit and absorb shocks first.\n3. **MSCI deletion & SOE overhang:** MSCI Global Small Cap removal (2026-11-12, `fund record#L79`) drives mechanical outflows; BUMN Karya toll acquisition risk (`fund record#L65-L68`) and 2026-11-26 RUPSLB BoD reshuffle (`fund record`) create capital-allocation uncertainty."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is 2029 and the position lost 35%. Path: BI hikes to 6.5%, pushing debt >7.0%; PU defers 2027-28 tariff hikes; JSMR absorbs distressed BUMN Karya assets above intrinsic value. Shares gap 1-2 IDX ARB bands (-25%/band, Rp1,960->Rp1,470) past Rp1,980 kill before liquidity clears."
+    },
+    {
+      "heading": "Flow & ownership checklist",
+      "detail": null,
+      "markdown": "Flows **STALE** (`fund record` `{}`, 0 readings). Ownership (`fund record#L77-L80`): insiders `74.27%`, institutions `17.45%`, free float `24.57%` (IDX 2026-11-14). Liquidity: 30d ADV `Rp17.94bn/d`, 0 zero-volume days; MSCI Small Cap deletion (`2026-11-12`) adds overhang. Disclosures: unapproved buyback (`fund record`), 2026-11-26 RUPSLB subsidiary merger & BoD reshuffle (`fund record`)."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "Conviction **3.5/5**. Symmetry `up/|down|` = `101.6/26.0` = **3.91** (library `1.75`; V5.4: +16.2pp div up-leg only, 1.0pp drag both). **Own-Kelly:** 143.1% full / 35.8% quarter (`p_up 0.50`, -5pp vs 0.55 prior for macro AVOID + SOE risk). **Library-Kelly:** 146.4% full / 36.6% quarter. `the sizing engine`: `recommended_pct 10.0%` (constitution cap; 20% ADV*7d = 164% NAV,  15.4% haircut; `infra_towers` 0%; heat 1.33%->1.83%). SOE BUMN Karya/RUPSLB risk warrants starter/half sizing despite full Kelly."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "0. **Fact-check:** 9M26 EBIT Rp7,187bn (`data/dossiers/JSMR.fund record#L50-L54`), 3Q26 debt Rp77.8tn/ND Rp71.4tn/MinBS Rp26.4tn (`coverage/companies/JSMR.JK/datapack.json#L468-L471`) verify. Yet `8.5x` FY27E EBITDA Rp4,838 uses FY25A ND/MinBS (`68.4tn`/`26.0tn`); 3Q26 yields **Rp4,371** (-9.6%). Rp77.8tn *confirms* `T-INDO-JSMR-002`'s Rp78.1tn bear debt; zero LK PDFs (`fund record#L486-L488`, auditor unconfirmed) leave capitalized interest unverified. `[MATERIAL]`\n1. **Estimates:** **Fragile \u2014 single-assumption dependency.** 32y (`FY57E`) lacks a segment expiry table while `T-INDO-JSMR-001#L51` cites 13 core 2005 sections expiring ~2045 (`20y`). Re-running `fund record` `dcf_life` at `20y` cuts FCFF equity from Rp5,324 to **Rp1,141** (9.5% WACC) or **Rp322/sh** (house 10.28%). Beta 0.90 (9.5% WACC/13.5% Ke) understates 3.8x D/E vs house 10.28%/16.1%: `28y`+10.5% WACC = **Rp2,598**. AFFO sets capex=D&A (masking Rp22tn FY26-27E capex), fails 10% hurdle at Rp4,865 (9.76%Rp1,470`, `-43.7%`). Reports 143.1% Kelly vs `the sizing engine` 100%/25% (rec 10%). `[MATERIAL]`\n6. **New facts:** (a) Current debt jumped **+171%** (9m) to **Rp10,204.3bn** (`fund record#L233,L437`, 0.42x current ratio, 2027 refi wall); (b) 9M26 minority hit **28.1%** (`fund record#L351-L450`) vs 22.5%; (c) BPJT froze 2026 resets on SPM (`fund record#L23-L31`). `[MATERIAL]`\n7. **Pre-mortem steelman:** Omitted **recapitalization**: Rp22tn FY26-27E capex + Rp10.2tn short debt + Karya deal forces rights issue/minority sale, diluting AFFO/sh. `[MATERIAL]`\n8. **Anti-gaming:** `estimates_committed_at` (`13:08:44`) precedes `draft` (`13:10:32`); Phase 1 price-clean. Uncapped Kelly (`143.1%`) vs script (`100%`) and `base_rate.rate: 0.55` vs 0.50 is looseness; no QC flag. `[MINOR]`\n9. **Grades:** Pt 1 `[FATAL]`; Pts 0, 2\u20137 `[MATERIAL]`; Pt 8 `[MINOR]`.\n10. **Stop-objecting:** **<=Rp2,050/sh** (~25y concession/10.5% WACC/7.5% debt), conditional on FY26 audited LK cash-interest, expiry schedule, no Karya bailout.\n11. **Verdict:** **KILL_RECOMMENDED.** Confirming Rp77.8tn debt validated `T-002`'s bear case, leaving equity a thin stub behind Rp97.8tn debt/minorities whose value collapses below entry on realistic concession-life, WACC, or refi shocks."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "**Answering Drew (ANALYST_INDO). Conceding `KILL_RECOMMENDED`.**\n\n0. **Conceded.** 3Q26 ND `Rp71.4tn` / MinBS `Rp26.4tn` cut `8.5x` EBITDA to `Rp4,371/sh` (`-9.6%`); zero LK PDFs leave capitalized interest unverified.\n1. **Conceded `[FATAL]`.** Re-running `fund record` `dcf_life` confirms `20y` (`FY45E`) yields `Rp322/sh` (`10.28%` WACC) or `Rp1,141/sh` (`9.5%`), and `28y` at `10.5%` WACC yields `Rp2,598/sh`; without an expiry table, `32y` and `0.90` beta (`13.5%` Ke vs `16.1%`) fail. `Rp22.0tn` FY26-27E capex (`12.0tn+10.0tn`) invalidates `maint=D&A`, and `Rp4,865` fails `10%` AFFO.\n2. **Conceded.** `INDO rate-sensitive: AVOID` (`5.75%` BI / `7.45%` SUN), floating refi, `74.3%` state control, Karya risk, MSCI exit, and stale `fund record` warrant the risk premium.\n3. **Conceded.** `fund record#L23-L31` confirms BPJT stalled the 3 filed 2026 resets pending SPM fixes; buyback unapproved (`fund record`).\n4. **Conceded.** `+86.4%` breaches `+35%` cap (`the base-rate library`); `p_up 0.50` unwarranted vs `T-002` `0.30`.\n5. **Conceded.** `-25.0%` under-budgets `-25%` ARB gap (`-43.7%` at `Rp1,470`); `the sizing engine` caps Kelly `100%/25%`.\n6. **Conceded.** `fund record` confirms 3Q26 current debt `+171%` to `Rp10,204.3bn` (`0.42x` CR) and 9M26 minority `28.1%` (`1,037.9/3,696.1`) vs `22.5%`, cutting parent AFFO below hurdle.\n7. **Conceded.** `Rp22.0tn` capex + `Rp10.2tn` refi wall + Karya risk create equity/minority dilution risk.\n8. **Noted.** Estimates committed cleanly pre-draft; Kelly/prior looseness corrected below.\n9. **Accepted:** Pt 1 `[FATAL]`, Pts 0, 2-7 `[MATERIAL]`, Pt 8 `[MINOR]`.\n10. **Conceded.** `2927` (`28y/10.28%` WACC, Pt 1); `p_up` `0.50->0.30` (`base_rate` `0.55->0.30`, Pts 1+2+3+4+6); `down_pct` `-25.0->-27.0` (lint-bounded ARB slippage, Pt 5); `expected_pct` `37.8->-11.4`.\n\n**Re-attack (Drew, bounded):**\nA. **Honesty:** Clean concession\u2014every cut maps to a Bear point: `target` `4,865->2,927` (Pt 1), `p_up` `0.50->0.30` (Pts 1+2+3+4+6), `down_pct` `-25.0->-27.0` (Pt 5). `estimates_committed_at` (`13:08:44`) and `model:` are untouched. Note: `base_rate.rate` was edited to `0.30` instead of keeping the `0.55` registry prior with `ev_math.p_up: 0.30`.\nB. **Arithmetic:** `1,980<2,610<2,927` coherent (`+12.1%`/`-27.0%` lint floor; `-43.7%` ARB gap). `fund record` `dcf_life` confirms `28y` (`FY53E`) `Rp2,927/sh` and `20y` (`FY45E`) `Rp322/sh`. V5.4 EV `0.30*(12.1+16.2)+0.70*(-27.0)-1.0 = -11.4%` exact; `the sizing engine` `0.0%` Kelly. At `<=Rp2,050` (`+35%` cap/`0.30` `p_up`), EV is `-4.5%` (at `-27.0%`) vs `-1.8%` stated.\nC. **Residual:** Pt 1 `[FATAL]` stands conceded, not cured: no expiry table (`20y` `Rp322\u20131,141/sh`), `Rp22.0tn` FY26\u201327E capex breaks `maint=D&A` AFFO, plus unverified LK interest, `Rp10.2tn` short debt (`0.42x` CR), `28.1%` minority, SPM freeze, and Karya overhang.\nD. **Verdict: KILL_RECOMMENDED confirmed.** `-11.4%` EV (`0%` Kelly) and `20y` core collapse leave no trade; revisit post-FY26 audited LK with verified cash interest, expiry schedule, and Karya non-bailout."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**Verdict: KILL (`reason_tag: valuation`).** Applying the standing correction (`fund record` absent `n=0`; inception-to-Oct-15 `35/40` kills, `12/28` leaving gains, excess `\"other\"` tags) amid `19.65%` INDO gross deployment (`4` live names vs 8-name minimum), I test for over-killing first; no gains are left here and `valuation` is dispositive.\n\n1. **Protocol & base rate:** `the thesis linter` passed (`problems: []`); `estimates_committed_at` (`13:08:44`) precedes `draft` (`13:10:32`), `stage_log` is monotonic (`draft -> attacked -> revision -> re_attacked`), and `## House coverage reconciliation` explains `Rp4,865` vs house `Rp6,902`. `base_rate.rate` was edited to `0.30` rather than keeping `0.55` (`infra_tower_compounder`) with `p_up: 0.30` argued, though transparently disclosed.\n2. **Dispositive flaw (Bear Pt 1 conceded):** Drew's strongest sentence holds: equity is a thin stub behind `Rp77.8tn` debt and `Rp26.4tn` minority whose value collapses under realistic concession-life and capex math. Absent a segment expiry schedule, `20y` core life (`T-INDO-JSMR-001` 2005 sections) cuts `fund record` `dcf_life` to `Rp322\u20131,141/sh`, `Rp22.0tn` FY26\u201327E capex breaks `maint=D&A` AFFO, and the conceded `28y`/10.28% WACC target (`Rp2,927/sh`) yields `-11.4%` EV (`0%` Kelly; `-4.5%` even at `<=Rp2,050`).\n3. **Prior kills (`LESSON-0002`, `LESSON-0004`):** `T-INDO-JSMR-001` (`Rp2,720`) and `T-INDO-JSMR-002` (`Rp2,540`) are not stale. New 9M26/3Q26 prints *confirmed* `Rp77.8tn` debt, spiked current debt `+171%` to `Rp10.2tn` (`0.42x` CR), pushed minority to `28.1%`, froze 2026 BPJT resets on SPM (`fund record`), and left LK cash interest unverified \u2014 impaired quality and KPI failures, not price alone. Resubmit only post-FY26 audited LK with verified cash interest, expiry schedule, and Karya non-bailout.\n\nSession close: 1 chain judged (1 KILL, 0 PASS); 0 names in this queue were passable on current audited disclosures."
+    }
+  ]
+}

@@ -50,9 +50,9 @@
     "kelly_full_pct": 163.3
   },
   "sizing": {
-    "script_pct": null,
-    "pm_pct": null,
-    "deviation_reason": "the sizing engine recommended_pct=0.0 (fail-closed ADV unknown in the liquidity feed until next prelude refresh-adv, adv_feed_gap_new_passes); script_pct/pm_pct kept null for thesis_lint compliance & awaiting_pm_sizing in CONSTRUCT Step 1(a)"
+    "script_pct": 10.0,
+    "pm_pct": 2.5,
+    "deviation_reason": "Judge PASS_REDUCED 0.25x binds (10.00% x 0.25 = 2.50% NAV starter cap); no further PM cut given Voss CLEAR_WITH_NOTES, nickel FAVOR macro tilt, 80.35% book cash, <0.01d exit at 20% ADV (Rp218.19bn), and patient Rp2,150 limit."
   },
   "base_rate": {
     "rate": 0.42,
@@ -187,6 +187,12 @@
       "at": "2026-11-28T10:24:04+07:00",
       "actor": "Voss",
       "role": "RISK_OFFICER"
+    },
+    {
+      "stage": "sized",
+      "at": "2026-11-30T13:03:15+07:00",
+      "actor": "Gunawan",
+      "role": "PM_INDO"
     }
   ],
   "kill_outcome": null,
@@ -264,7 +270,7 @@
     {
       "heading": "PM decision",
       "detail": null,
-      "markdown": "**2026-11-28 (Gunawan / PM_INDO) \u2014 FAIL-CLOSED HOLD (awaiting Monday prelude `refresh-adv`):**\n- `the sizing engine size --thesis fund record --book INDO`: `recommended_pct: 0.0` (`kelly_full_pct: 100.0`, `kelly_quarter_pct: 25.0`, `correlation_haircut_pct: 0.0`, `constitution_cap_pct: 10.0`, `book_heat_before_pct: 1.32`, binding: `liquidity_cap: 0.0` \u2014 `ADV unknown for ANTM.JK` in `the liquidity feed`, `adv_feed_gap_new_passes`). Underlying `fund record` `adv_book` is Rp232.93bn/day.\n- `flows stale` (`n=0`, no foreign flow estimate). Judge `PASS_REDUCED 0.25x` binds; Risk Officer Voss `CLEAR_WITH_NOTES` (pro-forma `2.50%` starter cap once `the liquidity feed` populates; `+0.20%` stress-day heat -> `1.52%` vs `12.0%` budget).\n- `entry_plan: {level: 2150, max_chase_pct: 3, mode: limit, valid_until: \"2027-02-28\"}`. `sizing.pm_pct` kept `null` (`script_pct: null` per `the thesis linter` dual-finite guard) and no `stage_log: sized` appended so `the session brief` keeps `T-INDO-ANTM-001` in `awaiting_pm_sizing` for Monday `CONSTRUCT` Step 1(a). No order placed."
+      "markdown": "**2026-11-30 (Gunawan / PM_INDO) \u2014 SIZED (`pm_pct: 2.50%` NAV starter, price trigger):**\n- `the sizing engine size --thesis fund record --book INDO`: `recommended_pct: 10.0` (`kelly_full_pct: 100.0`, `kelly_quarter_pct: 25.0`, `correlation_haircut_pct: 0.0`, `liquidity_cap_pct: 1997.68` on `the liquidity feed` Rp218.19bn/day, `constitution_cap_pct: 10.0`, `book_heat_before_pct: 1.33`, `book_heat_after_pct: 2.13`).\n- Judge `PASS_REDUCED 0.25x` binds (`2.50%` NAV ceiling; ~Rp382.3m, ` `1.53%` live, or `~2.15%` incl. `ICBP` + pending `CPIN`/`GJTL`/`SMSM` vs `12.0%` budget; `METALS`/`nickel_ev`/`gold` pro-forma `2.50%`, zero overlap with existing holdings). Aligns with `nickel / ID supply-discipline names: FAVOR` (`the macro regime memo`). Chosen `pm_pct: 2.50%` NAV (no further cut beyond Judge 0.25x in an 80.35%-cash / 4-live-name book). `flows stale` (`n=0`, no foreign flow estimate).\n- `entry_plan: {level: 2150, max_chase_pct: 3, mode: limit, valid_until: \"2027-02-28\"}` (max fill Rp2,214.5; last close Rp2,740.0 is `+23.73%` above max fill > `stage_within_pct: 10.0%`, so `the entry stager` holds as waiting price trigger; no order typed).\n\n*Prior (2026-11-28):* FAIL-CLOSED HOLD pending `refresh-adv` (`the liquidity feed` populated 2026-11-30)."
     }
   ]
 }

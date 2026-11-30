@@ -34,7 +34,7 @@
     "max_chase_pct": 3.0,
     "entry_mode": "limit",
     "target_rationale": "Revised 12.5% WACC DCF Rp9,654 less Rp80/sh zero-USD-cash FX stress (8.8x FY26E EV/EBIT)",
-    "price": 7200.0,
+    "price": 7225.0,
     "price_asof": "2026-11-30"
   },
   "ev": {
@@ -50,9 +50,9 @@
     "kelly_full_pct": 82.3
   },
   "sizing": {
-    "script_pct": null,
-    "pm_pct": null,
-    "deviation_reason": "the sizing engine recommended_pct=0.0 (fail-closed ADV unknown in the liquidity feed until next prelude refresh-adv, adv_feed_gap_new_passes); script_pct/pm_pct kept null for thesis_lint compliance & awaiting_pm_sizing in CONSTRUCT Step 1(a)"
+    "script_pct": 10.0,
+    "pm_pct": 2.5,
+    "deviation_reason": "Judge PASS_REDUCED 0.25x binds (10.00% x 0.25 = 2.50% NAV starter cap); no further PM cut given Voss CLEAR_WITH_NOTES, 80.35% book cash, <0.01d exit at 20% ADV (Rp57.68bn), and patient Rp6,325 limit."
   },
   "base_rate": {
     "rate": 0.4,
@@ -181,6 +181,12 @@
       "at": "2026-11-28T10:24:34+07:00",
       "actor": "Voss",
       "role": "RISK_OFFICER"
+    },
+    {
+      "stage": "sized",
+      "at": "2026-11-30T13:03:15+07:00",
+      "actor": "Gunawan",
+      "role": "PM_INDO"
     }
   ],
   "kill_outcome": null,
@@ -258,7 +264,7 @@
     {
       "heading": "PM decision",
       "detail": null,
-      "markdown": "**2026-11-28 (Gunawan / PM_INDO) \u2014 FAIL-CLOSED HOLD (awaiting Monday prelude `refresh-adv`):**\n- `the sizing engine size --thesis fund record --book INDO`: `recommended_pct: 0.0` (`kelly_full_pct: 82.28`, `kelly_quarter_pct: 20.57`, `correlation_haircut_pct: 15.1` on 9% `idr_defensive`/`domestic_cycle` load, `constitution_cap_pct: 10.0`, `book_heat_before_pct: 1.32`, binding: `liquidity_cap: 0.0` \u2014 `ADV unknown for ICBP.JK` in `the liquidity feed`, `adv_feed_gap_new_passes`). Underlying `fund record` `adv_book` is Rp57.57bn/day.\n- `flows stale` (`n=0`, no foreign flow estimate). Judge `PASS_REDUCED 0.25x` binds; Risk Officer Voss `CLEAR_WITH_NOTES` (pro-forma `2.50%` starter cap once `the liquidity feed` populates; `+0.13%` stress-day heat -> `1.45%` vs `12.0%` budget).\n- `entry_plan: {level: 6325, max_chase_pct: 3, mode: limit, valid_until: \"2027-02-28\"}`. `sizing.pm_pct` kept `null` (`script_pct: null` per `the thesis linter` dual-finite guard) and no `stage_log: sized` appended so `the session brief` keeps `T-INDO-ICBP-001` in `awaiting_pm_sizing` for Monday `CONSTRUCT` Step 1(a). No order placed."
+      "markdown": "**2026-11-30 (Gunawan / PM_INDO) \u2014 SIZED (`pm_pct: 2.50%` NAV starter, price trigger):**\n- `the sizing engine size --thesis fund record --book INDO`: `recommended_pct: 10.0` (`kelly_full_pct: 82.28`, `kelly_quarter_pct: 20.57`, `correlation_haircut_pct: 15.4` on 9% `idr_defensive`/`domestic_cycle` load, `liquidity_cap_pct: 528.07` on `the liquidity feed` Rp57.68bn/day, `constitution_cap_pct: 10.0`, `book_heat_before_pct: 1.33`, `book_heat_after_pct: 1.83`).\n- Judge `PASS_REDUCED 0.25x` binds (`2.50%` NAV ceiling; ~Rp382.3m, ` `1.46%` live, or `~1.95%` incl. pending `CPIN`/`GJTL`/`SMSM` vs `12.0%` budget; `CONSUMER` pro-forma `13.75%` vs `30%`, `domestic_cycle` `21.63%` vs `40%` soft cap). Chosen `pm_pct: 2.50%` NAV (no further cut beyond Judge 0.25x in an 80.35%-cash / 4-live-name book). `flows stale` (`n=0`, no foreign flow estimate).\n- `entry_plan: {level: 6325, max_chase_pct: 3, mode: limit, valid_until: \"2027-02-28\"}` (max fill Rp6,514.75; last close Rp7,225.0 is `+10.90%` above max fill > `stage_within_pct: 10.0%`, so `the entry stager` holds as waiting price trigger; no order typed).\n\n*Prior (2026-11-28):* FAIL-CLOSED HOLD pending `refresh-adv` (`the liquidity feed` populated 2026-11-30)."
     }
   ]
 }
