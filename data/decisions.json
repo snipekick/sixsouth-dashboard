@@ -33,6 +33,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-01 (launched 11:00:34 WIB, journal 2026-12-01T11:02:06+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (7 flags total, including 5 `published cash-rate policy.fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`. Pending orders (`CPIN.JK`, `GJTL.JK`, `SMSM.JK`, `ICBP.JK`, `LSIP.JK`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-11-28`); memo not edited. `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0% fetch failures, live prices. `fund record --book INDO`: 99 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 5.1% fetch failures (`BBCA.JK`, `BMRI.JK`, `BBNI.JK`, `BRIS.JK`, `ARTO.JK`), live prices, flows `STALE`.\n- **Step 4 & 4b (no new cards):** No un-carded screen or kill-revisit candidate cleared the fast-disqualify sniff test in either book. In `INDO`, all 12\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-11-30T08:45:56.572433+07:00",
       "book": "INDO",
@@ -888,17 +893,6 @@
   {
     "meta": {},
     "body": "# IDEATION Session Journal \u2014 2026-10-26 (Mon)\n\nSession 2026-10-26T11:00:22+07:00 \u2192 2026-10-26T11:10:03+07:00. **2 cards written (GLOBAL 1, INDO 1 \u2014 both un-carded new rows); 3 terminal 21-day DISCARDs deleted; 1 dossier built; 1 WARN filed.** Both new rows were worked to a conclusion, so no early exit.\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already filed at 06:35 by US_CLOSE on 10-22, not IDEATION's, not re-filed. Governor **NONE** both books; `kill_actions_due` []; `reviews_open` []; pending orders [].\n- GLOBAL 100% cash / 0 names (NAV $1,011,145.60, DD 0.0%, week_trades 0/10); INDO 88.8% cash / 2 names (NAV IDR 15.392bn, gross 11.19%, DD \u22120.33%, week_trades 0/10; MEDC +12.02%, ERAA +5.71% since entry). Deployment vs the 60\u201395% band: GLOBAL 0.0%, INDO 11.2% \u2014 both below (standing WEEKLY_DEEP/IC matter, no new escalation).\n- judged_unticketed: **T-GLOBAL-NVO-002** (last 39.43 vs max_fill 24.72, gap 59.5%) and **T-INDO-TINS-001** (last 3,900 vs max_fill 819, gap 376.2%) plus T-INDO-AADI-001 \u2014 all far outside entries.stage_within_pct. Recorded for the next trading session; not IDEATION's to execute.\n- Macro\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-26T14:08:12.230155+07:00",
-      "book": "GLOBAL",
-      "title": "CONSTRUCT 2026-10-26 \u2014 1 chain, REVISE (construction defect), no ticket staged",
-      "thesis": "T-GLOBAL-MRK-001",
-      "kind": "other"
-    },
-    "body": "Session launched 2026-10-26T13:00:18+07:00. Queue inventory (step 1): (a) `awaiting_pm_sizing` empty; (b) `judged_missing_levels` empty; (c) `revise_queue` empty, but **one attacked thesis with no verdict** \u2014 T-GLOBAL-MRK-001 (attacked 2026-10-24T10:38:44, the only open chain on either book); (d) `buy_verdict_sized_zero` empty; (e) **no ADVANCE idea cards** \u2014 every `PROMOTED` card (GLOBAL-MRK, INDO-AADI, INDO-ERAA, INDO-MEDC, INDO-TINS) is already the sourcing record for a judged or live thesis, and no card is unconsumed. The three judged-unticketed theses (AADI, NVO-002, TINS-001) are already sized and risk-checked and rest at value-anchored triggers far below spot (AADI 11,375 vs max_fill 7,070; NVO 39.43 vs 24.72; TINS 3,900 vs 819) \u2014 no \u00a73 sizing action belongs to CONSTRUCT.\n\n**Chain processed: T-GLOBAL-MRK-001 (MRK, GLOBAL, long, `momentum_continuation` + MOMENTUM_CONTINUATION card).** All stages isolated spawns, each preceded by `fund record observe --session CONSTRUCT --stage  --book GLOBAL` (every observe refused with `write_failed`; refused observations are fail-soft and did not alter the work):\n- **Revision** (ANALYST_GLOBAL, mid) 2026-10-26T13:14:02 \u2014 answers all 6 of\u2026",
     "persona": ""
   }
 ]
