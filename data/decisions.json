@@ -1,6 +1,39 @@
 [
   {
     "meta": {
+      "date": "2026-12-01T08:46:06.947281+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-01: triggers reviewed; ICBP and LSIP staged entries confirmed, CPIN/GJTL/SMSM pending, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-01T08:45:59+07:00] QC WARN (stale fx_carry_rates >60d for EUR/JPY/GBP/AUD/CNH; qc_flags_total 7; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -1.14%, gross_pct 19.48%, cash_pct 80.5%, n_names 4), no de-gross tickets. Entry staging INDO: staged 2, blocked 0. Confirmed staged entry ORD-20261201084522-ICBP.JK-dc82 (buy 58,500 ICBP.JK limit 6325, max_chase_pct 3.0%, 2.497% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.25, pm_pct 2.5%, entry 6325, kill price<4975 exit_full, target 9574). Confirmed staged entry ORD-20261201084522-LSIP.JK-6441 (buy 26,600 LSIP.JK limit 1430 tick-rounded from 1434, max_chase_pct 0.0%, 0.249% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.25, pm_pct 0.25%, entry 1434, kill price<1145 exit_full, target 4883). Existing pending orders ORD-20261127084520-CPIN.JK-48d3 (buy 134,000 CPIN.JK limit 2200, risk PASS), ORD-20261130084519-GJTL.JK-2de0 (buy 401,100 GJTL.JK limit 1100, risk PASS), and ORD-20261130084519-SMSM.JK-7c8b (buy 445,100\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-01T08:45:22.652386+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry LSIP.JK",
+      "thesis": "T-INDO-LSIP-002",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-LSIP-002: buy 26,600 LSIP.JK limit 1430 (max chase 0%, max fill 1430) = 0.25% NAV at most. Target 0.25% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261201084522-LSIP.JK-6441 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-01T08:45:22.374883+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry ICBP.JK",
+      "thesis": "T-INDO-ICBP-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-ICBP-001: buy 58,500 ICBP.JK limit 6325 (max chase 3%, max fill 6514.75) = 2.50% NAV at most. Target 2.50% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261201084522-ICBP.JK-dc82 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-11-30T08:45:56.572433+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-11-30: triggers reviewed; GJTL and SMSM staged entries confirmed, CPIN pending, no other action",
@@ -866,33 +899,6 @@
       "kind": "other"
     },
     "body": "Session launched 2026-10-26T13:00:18+07:00. Queue inventory (step 1): (a) `awaiting_pm_sizing` empty; (b) `judged_missing_levels` empty; (c) `revise_queue` empty, but **one attacked thesis with no verdict** \u2014 T-GLOBAL-MRK-001 (attacked 2026-10-24T10:38:44, the only open chain on either book); (d) `buy_verdict_sized_zero` empty; (e) **no ADVANCE idea cards** \u2014 every `PROMOTED` card (GLOBAL-MRK, INDO-AADI, INDO-ERAA, INDO-MEDC, INDO-TINS) is already the sourcing record for a judged or live thesis, and no card is unconsumed. The three judged-unticketed theses (AADI, NVO-002, TINS-001) are already sized and risk-checked and rest at value-anchored triggers far below spot (AADI 11,375 vs max_fill 7,070; NVO 39.43 vs 24.72; TINS 3,900 vs 819) \u2014 no \u00a73 sizing action belongs to CONSTRUCT.\n\n**Chain processed: T-GLOBAL-MRK-001 (MRK, GLOBAL, long, `momentum_continuation` + MOMENTUM_CONTINUATION card).** All stages isolated spawns, each preceded by `fund record observe --session CONSTRUCT --stage  --book GLOBAL` (every observe refused with `write_failed`; refused observations are fail-soft and did not alter the work):\n- **Revision** (ANALYST_GLOBAL, mid) 2026-10-26T13:14:02 \u2014 answers all 6 of\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# WEEKLY_DEEP Session Journal \u2014 2026-10-24 (Sat)\n\nSession launched 2026-10-24T10:00:17+07:00. **Four deep-dives worked, three killed by their own arithmetic before any Bear/Judge spawn was spent (CRM, AMMN, DSNG); one chain survives into construction (MRK, GLOBAL). One material audit finding (the DSNG \u2212002 liquidity kill was a ~30\u00d7 unit error). Macro = DELTA. No post-mortem, no ingestion, no escalation of a trading trigger.**\n\n## State at entry\n- QC **WARN, 1 flag** \u2014 `MARKET_PARAM_STALE: published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`, first_seen 2026-10-22T06:30:03, filed to HUMAN_ATTENTION 2026-10-22T06:35 by US_CLOSE. Not this session's, not re-filed; re-affirmed in step 10 (the CNH value is a PBOC policy-rate proxy, legitimately flat since the May-2025 cut; no FX positions anywhere).\n- Governor **NONE** both books; `kill_actions_due` []; `reviews_open` []; `kill_monitoring_suspended` []. Staging waiting-list: **T-INDO-TINS-001** only (last 3,840 vs max_fill 819, gap 368.9% \u2014 far outside `entries.stage_within_pct` 10.0, so `fund record` correctly writes nothing).\n- GLOBAL: NAV **$1,011,145.60**, 100% cash, **0 holdings** (`deployed_pct` 0.0, below band)\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-23T14:35:14.888964+07:00",
-      "book": "INDO",
-      "title": "SIZE AADI.JK 2.5% NAV starter \u2014 waiting price trigger at 7,000",
-      "thesis": "T-INDO-AADI-001",
-      "kind": "sizing"
-    },
-    "body": "Decision: SIZE \u2014 PASS_REDUCED honored at the Judge's 0.25 multiplier. fund record script_pct 10.0% (binding constraint constitution_cap 10.0%; quarter-Kelly 25.0%, correlation haircut 11.0%) -> pm_pct 2.5% NAV = IDR 386.4m, 55,200 sh at 7,000. No further downward deviation.\n\nPrice at decision: AADI.JK last IDR 11,675 (2026-10-23); 30d ADV ~IDR 125bn/day. Entry 7,000 = 40.0% below the tape. Flows: flows stale (market-data snapshot is {}), so the liquidity-driven-fill condition is unverifiable \u2014 a monitor, not a size input.\n\nWhy the Voss ceiling and not below: book heat rises 0.81% -> 1.01% (budget 12%), 6.99pp headroom to REVIEW; deployment 11.6% vs the 60-95% band with 2 of 8 names. Drew's and the Judge's honest read is that the +11.3pp EV is a carry clip; a quarter-Kelly starter is the correct expression of that, and a smaller size would not change the conclusion while widening an already-attributed deployment gap. The 88.4% cash flag is no reason to size this name up.\n\nEntry plan: level 7,000, max_chase 1% (max fill 7,070), mode limit, valid_until 2026-12-31. Max fill 7,070 sits 39.4% below the 11,675 close vs entries.stage_within_pct 10.0, so fund record will NOT write a ticket\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-23T14:40:13.537757+07:00",
-      "book": "INDO",
-      "title": "CONSTRUCT 2026-10-23 \u2014 1 chain: AADI PASS_REDUCED 0.25, sized 2.5% NAV, no ticket (resting price trigger at 7,000)",
-      "thesis": "T-INDO-AADI-001",
-      "kind": "other"
-    },
-    "body": "Session launched 2026-10-23T13:00:17+07:00 (CONSTRUCT, Mon/Wed/Fri 13:00). Step 1 queue inventory: (a) `awaiting_pm_sizing` empty; (b) `judged_missing_levels` empty; (c) `revise_queue` empty, but ONE thesis is `attacked` with no verdict \u2014 T-INDO-AADI-001, returned by the Judge 2026-10-21 as REVISE (construction defects); oldest-first puts it at the head of the queue; (d) `buy_verdict_sized_zero` empty; (e) no ADVANCE idea cards \u2014 fund record holds 20 cards (5 PROMOTED, 4 WATCH, 11 DISCARD) and none carries `verdict: ADVANCE`. The two judged-unticketed theses (T-GLOBAL-NVO-002, T-INDO-TINS-001) are already sized and risk-checked, resting at value-anchored limits far below spot (NVO last 39.06 vs max_fill 24.72, gap 58.0%; TINS 3,840 vs 819, gap 368.9%) \u2014 no section 3 action belongs to CONSTRUCT.\n\n**Chain processed: T-INDO-AADI-001 (AADI.JK, PT Adaro Andalan Indonesia, INDO, long, thermal coal, `commodity_capex_turnaround` + VAL_COMMODITY_CYCLICAL).** Every stage was an isolated spawn; an `fund record observe --session CONSTRUCT` ran immediately before each and every one was refused with `write_failed` \u2014 the known 2026-10-21T14:39 defect, fail-soft, work unaffected.\n- **Revision 2**\u2026",
     "persona": ""
   }
 ]
