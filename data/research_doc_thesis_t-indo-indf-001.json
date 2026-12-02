@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-INDF-001",
+  "title": "Indofood Sukses Makmur (INDF.JK)",
+  "meta": {
+    "id": "T-INDO-INDF-001",
+    "book": "INDO",
+    "ticker": "INDF.JK",
+    "name": "Indofood Sukses Makmur",
+    "sector": "CONSUMER",
+    "factors": [
+      "idr_defensive",
+      "cpo"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "holdco_discount_narrowing",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-02T13:07:33+07:00",
+    "drafted": "2026-12-02T13:10:16+07:00",
+    "judged": "2026-12-02T13:24:38+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 6250.0,
+    "target": 10650.0,
+    "kill": 4575.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Corrected Base FCFF DCF Rp17,760 (-Rp485 Q3 net debt, -Rp183 Satgas PKH escrow) less 40% persistent Salim/minority holdco discount = 6.8x FY27E P/E (<7.41x 4y mean)",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.33,
+    "up_pct": 70.4,
+    "p_down": 0.67,
+    "down_pct": -26.8,
+    "net_div_yield_pct_pa": 4.18,
+    "fee_tax_drag_pct": 1.2,
+    "expected_pct": 8.2,
+    "horizon_years": 3.0,
+    "carry_pct": 12.54,
+    "kelly_full_pct": 35.9
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.33,
+    "source": "the base-rate library#holdco_discount_narrowing",
+    "library": {
+      "rate": 0.33,
+      "base_up_pct": 28.0,
+      "base_down_pct": -18.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 4575.0,
+      "action": "exit_full",
+      "note": "Corrected Bear DCF Rp11,451 at 60% peak holdco discount (0.55x FY25A BVPS, -22.5% below 52w low Rp5,900); thesis-invalidating level, NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2029-12-02",
+      "action": "review",
+      "condition": "3y holdco_discount_narrowing horizon elapsed without re-rating toward Rp10,650"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 17.0,
+      "action": "review",
+      "name": "consolidated_ebit_margin_pct",
+      "source": "INDF quarterly/annual LK (Laba Usaha / Net Sales)"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        115786.5,
+        123493.2,
+        137694.9,
+        145956.6,
+        153984.2
+      ],
+      "ebit": [
+        23088.2,
+        24569.1,
+        27952.1,
+        28461.5,
+        30180.9
+      ],
+      "net_income": [
+        8641.6,
+        10684.7,
+        11545.8,
+        13741.1,
+        14708.2
+      ],
+      "eps": [
+        984.0,
+        1217.0,
+        1315.0,
+        1565.0,
+        1675.0
+      ],
+      "dps": [
+        280.0,
+        290.0,
+        329.0,
+        391.0,
+        419.0
+      ]
+    },
+    "valuation": {
+      "method": "FCFF DCF (WACC 12.0%, g 3.5%, 10y fade)",
+      "bear": {
+        "value": 12119.0,
+        "basis": "WACC 13.0%, g 2.5%, rev -2.5pp/yr, EBIT margin -180bp on wheat/CPO squeeze + IDR FX drag"
+      },
+      "base": {
+        "value": 18428.0,
+        "basis": "WACC 12.0%, g 3.5%, 10y EBIT margin fade 20.3%->17.5%, 31.3% economic NCI deduction"
+      },
+      "bull": {
+        "value": 28282.0,
+        "basis": "WACC 11.0%, g 4.5%, rev +2.0pp/yr, EBIT margin +150bp on volume recovery + FX relief"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-02T13:10:16+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-02T13:15:42+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-02T13:19:09+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-02T13:20:56+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-02T13:24:38+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "- **Dossier vs LK reconciliation:** `data/dossiers/INDF.fund record` L23-24 carries FY2025/FY2024 EBIT of Rp23,712.2bn/Rp23,616.9bn and EBITDA of Rp24,821.5bn/Rp21,586.9bn; audited FY2025 LK (`coverage/companies/INDF.JK/sources/S2.txt` L11415, p.6 L164-165; `coverage/companies/INDF.JK/facts.yaml` F2-F5) reports `Laba Usaha` of Rp24,569.1bn/Rp23,088.2bn and D&A of Rp4,166.4bn/Rp4,017.4bn (EBITDA Rp28,735.5bn/Rp27,105.5bn). FY2025 `Laba Usaha` includes a Rp952.2bn net operating FX gain (Note 28, `fund record` L23754, F53; FY2024 Rp77.7bn), which we strip from forward opex (~14.2% of sales).\n- **Operating drivers:** 9M2026 actual sales rose +11.6% YoY to Rp101,490bn with EBIT Rp20,800bn (+14.9%, 20.5% margin; `fund record` L4-7, F27-28), setting FY2026E at Rp137,694.9bn (+11.5%) and 20.3% EBIT margin (Rp27,952.1bn). In FY2027E, agri-deck wheat jumps from spot 217.25 to 293.5 (+35%) alongside USD/IDR 18,350; Bogasari (~18% of COGS, ~85% lagged pass-through; `fund record` p.291 F11/F15/F23) compresses group EBIT margin -80bp to 19.5% on +6.0% sales growth, recovering to 19.6% in FY2028E (+5.5% sales) as pass-through catches up. Agribusiness (733kt CPO output vs Rp21.04trn revenue, `fund record` p.63 F24/F34) buys external CPO at the margin for refining, leaving modest two-sided CPO exposure at deck 1,240.\n- **Below-EBIT & minorities:** ICBP's $2.75bn USD bonds (Rp46,150.5bn face value end-2025, Note 19 `fund record` L22046, F59) drove Rp1,905.5bn FY2025 financing FX loss (Note 30 `fund record` L23822) and kept 9M2026 parent NI flat at Rp7,870bn vs Rp9,370bn core profit (`fund record` L10-14, F29-30). FY2026E assumes -Rp4,000bn non-op drag (FX + final tax); USD/IDR stabilizing at 18,350 vs 18,249 spot cuts FY2027E non-op drag to -Rp800bn, lifting parent NI +19% to Rp13,741.1bn. Tax 22.5%; NCI 31.3% (FY2025 `fund record` L11505: Rp4,871.7bn/Rp15,556.4bn, reflecting 19.5% outside ICBP, F21, and Agribusiness).\n- **FCFF DCF (VAL_COMPOUNDER_QUALITY):** 2026E\u20132028E avg reinvestment rate 12.5% (capex 4.3%\u21924.2% vs D&A 3.37%, NWC 13.5% sales) and 51.8% ROIIC (`g = 6.5%`), fading over 10y to 3.5% terminal g and 17.5% EBIT margin. WACC 12.0% (inside 11\u201313% IDR band: 12.7% Ke, 8.5% pre-tax Kd). Rolled to Dec-2026 (EV Rp241,359bn less net debt Rp5,828bn incl. Rp9,837.5bn money-market/mutual funds Note 5, \u00d768.7% parent share / 8,780.4m shares `fund record` L11315 F9) = **Rp18,428/sh** (exit EV/EBIT 8.99x). Owner-earnings bridge FY2025A: parent NI Rp10,684.7bn vs 68.7%\u00d7FCF Rp9,576.2bn. Sensitivity (Base Rp18,428): WACC 11\u201313% \u2192 Rp20,956\u201316,433; g 2.5\u20134.5% \u2192 Rp17,368\u201319,772; EBIT margin \u00b11.5pp \u2192 Rp16,729\u201320,129."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: Indofood Sukses Makmur (INDF.JK) is viewed as a conglomerate-discounted holding vehicle for ~80.5%-owned ICBP plus Bogasari flour milling and Salim-group CPO plantations, priced for FX translation volatility on ICBP's USD bonds and slow holding-company capital allocation."
+    },
+    {
+      "heading": "Earnings quality gate",
+      "detail": null,
+      "markdown": "- **Accruals & FCF:** Consolidated `(NI - CFO)/avg assets` was **-1.9%** in FY2025 (`(15,556.4 - 19,540.7)/209,847.6`) and **-2.3%** in FY2024 (`(13,077.5 - 17,508.0)/194,150.7`; `fund record` L11428, L11697, L11213). CFO/NI ran 125.6% (FY2025) and 133.9% (FY2024); FCF Rp13,939.2bn covers Rp4,623.1bn total dividends (`fund record` L11640) 3.0x.\n- **Divergence flags:** Net trade receivables rose +14.1% YoY to Rp10,591.4bn vs +6.7% sales (`fund record` L11183-84, Note 6 L18517; 81.4% current, >90d Rp99.2bn covered 2.4x); inventories +4.1% vs +8.8% COGS (clean).\n- **IDX / accounting / governance:** Main Board, no special monitoring or notations (`fund record` L163). KAP Purwanto Susanti dan Surja (EY) gave an unmodified FY2025 opinion (`fund record` L10480-98; KAM: Rp56,352.1bn Pinehill goodwill); 9M2026 is unaudited (`fund record`). PSAK 16 fixed assets at cost (`fund record` L14990); PSAK 73 leases Rp390.1bn (0.2% of assets). Salim-affiliated sales 8.41%, purchases 0.52% of COGS (Note 31 `fund record` L24209-42). First Pacific holds 50.07%, no pledged shares disclosed, flat 8,780.4m shares.\n- **Gate verdict:** Zero manipulation-class flags; **optics-class only** (RP sales 8.41%, receivables >1.5x sales growth, FY2025 Rp952.2bn operating FX gain, USD bond translation swings)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At Rp7,400 (5.6x FY26E P/E, 0.89x FY25A P/BV, ~4.5x EV/EBITDA; `fund record`, `fund record`), INDF is ex-growth as flat 9M2026 parent NI signals weak staples demand, Bogasari wheat-cost compression, and Salim holdco/minority leakage.\n**Why wrong:** Operating earnings accelerated in 9M2026 (sales +11.6%, EBIT +14.9% to 20.5% margin, core profit +11.3%; `fund record` L4-14), masked below EBIT by non-cash FX translation on ICBP's 2031\u20132052 USD bonds (`fund record` L22046). At Rp7,150 limit entry (5.4x FY26E P/E, 4.6x FY27E P/E), our Rp12,900 target applies a 30% persistent holdco discount to Phase 1 Base DCF Rp18,428, requiring only 8.2x FY27E P/E (between own 4y mean 7.41x and peer median 10.28x, `fund record` L1965/1988)\u2014passing the multiple-survival test while UNVR's Rp20.5T food sale highlights packaged-food scarcity value. Rising DPS (Rp290, `fund record` F8; 3.65% net yield at 10% WHT) and the Rp750bn buyback (`fund record`) underpin carry.\n**What proves us wrong:** Two quarters of EBIT margin <17.0% as wheat inflation overwhelms Bogasari pass-through, or value-extractive Salim related-party transfers."
+    },
+    {
+      "heading": "Market microstructure & liquidity",
+      "detail": null,
+      "markdown": "- **Tape, EV & Kelly:** `fund record` prints Rp7,400 (#12 MOMENTUM: +23.59% 6m, +13.85% 1m, -1.33% off Rp7,500 52w high; 52w low Rp5,900); limit Rp7,150 (max fill Rp7,364, Rp25 tick, \u00b120% ARA/ARB, `the fund rules` L185-191) avoids chasing a 1m spike while staying inside `stage_within_pct: 10%`. Macro regime for packaged food is NEUTRAL (`fund record`). EV (`p_up=0.40` unshaded `derated_compounder_rerating` prior, n=15): `up_pct=+80.4%`, `down_pct=-28.7%` (kill Rp5,100; ARB-20% gap Rp4,080 = -42.9%), `net_div=3.65%/yr`, `drag=1.2%` \u2192 V5.4 `expected_pct=+18.1%`, `up/|down|=2.80` raw (`3.02` V5.4 vs 1.67 library). **Own-Kelly: 64.7% full / 16.2% quarter** (26.7% / 6.7% ARB-adjusted) vs **Library-Kelly: 13.3% / 3.3%**.\n- **Liquidity & ownership:** ADV Rp49.96bn/day (3m ADTV Rp43.86bn, 0 zero-volume days, `fund record` L73) \u2192 10% INDO book = 0.15d exit at 20% ADV. Free float 48.58% (not HSC, `fund record` L1640-52); First Pacific 50.07%. **Flows stale** (`fund record` `{}`). Flag fail-closed feed gap: `the price snapshot` and `the liquidity feed` omit INDF.JK until next prelude refresh (`the sizing engine` returns 0% until refreshed). Note live `T-INDO-ICBP-001` overlap (`CONSUMER`, `idr_defensive`)."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Phase 1 Base DCF (Rp18,428) sits 6.5% below house `dcf_fcff` (Rp19,708, `fund record` L1510): both deduct 31.3% economic NCI, but we enforce 12.0% WACC (within 11\u201313% IDR band vs house 11.24%, ~-Rp1,350/sh) and fade EBIT margin 20.3%\u219217.5% vs house 20.6%\u219218.3%. Target Rp12,900 sits 6% below house TP Rp13,736 (`fund record`; `tp_final` Rp13,954): both reject full DCF convergence for a controlled holdco, but house blends 60% P/E (8.84x) + 25% EV/EBITDA (6.84x) + 15% DCF, whereas we apply a 30% persistent holdco discount to Base DCF Rp18,428 (8.2x FY27E P/E)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. FY2025 net trade receivables grew +14.1% YoY vs +6.7% sales (`fund record` L11183-84), and 2026Q3 NWC rose to Rp22,050.8bn from Rp16,255.9bn at end-2025 (`fund record` L329/453).\n2. FY2025 `Laba Usaha` benefited from Rp952.2bn net operating FX gain (`fund record` L23754), while $2.75bn USD bonds (`fund record` L22046) caused Rp1,905.5bn financing FX loss (L23822) and kept 9M2026 parent NI flat at Rp7.87trn (`fund record` L10).\n3. Agri deck forecasts wheat +35% (217.25\u2192293.5 in FY27E) at USD/IDR 18,350 (`the macro regime memo`), testing Bogasari pass-through amid flat FMCG volumes (`fund record` p.23 F43).\n4. Salim related-party sales were 8.41% of FY2025 revenue (`fund record` L24209), 31.3% of NI goes to minorities (`fund record` L11505), and Pinehill goodwill is Rp56,352.1bn (25.9% of assets, `fund record` L10725)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and this position lost 30%. The most likely reason is wheat inflation (+35% deck spike) and consumer downtrading compressed Bogasari/CBP margins (EBIT <17%), while persistent BoP pressure weakened IDR past 20,000, deepening USD-bond translation losses and widening the Salim holdco discount past 60%, driving an ARB-locked exit below Rp5,100 (~Rp4,080, -42.9%)."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "0. **Fact-check:** FY25 sales Rp123.5trn, EBIT Rp24.57trn, NCI 31.3%, 9M26 core Rp9.37trn (`fund record` L11415/11505, `fund record`), ICBP $2.75bn bonds (L22046) verify. **Gaps:** (a) L55 `net debt Rp5,828bn` is unreconciled vs FY25 (`Rp17,650bn`, `fund record` L32-33, L11180) and Q3 `fund record` (`Rp16,161bn` less `Rp4,127bn` investments = `Rp12,033bn`, `-Rp485/sh` DCF); (b) L63/82 mislabel total goodwill `Rp56,352bn` (L11205) as Pinehill (`Rp52.2trn` L10638), and 68.7% FCF (`Rp9,576bn`) ignores cash trapping\u2014FY25 INDF dividends were `Rp2,458.5bn` (L11640) vs `Rp2,164.5bn` to NCI (L23245). [MATERIAL]\n1. **Estimates:** Phase-1 Base (`Rp18,428`) and Bear (`Rp12,119`, +64% over spot) rely on Phase-2 holdco tuning: 30% discount (`Rp12,900` target), 57.9% (`Rp5,100` kill). At today\u2019s **~60% discount** (`7,400/18,428`), Base=`Rp7,371`, Bear=`Rp4,848` (4y mean `7.41x`, `fund record`), failing `VAL_COMPOUNDER_QUALITY` #4. [MATERIAL]\n2. **Variant:** 5.6x P/E prices real risks: Bogasari (`Rp2.83trn` EBIT, 11.6% margin, F11/F15) faces +35% FY27E wheat (`217.25->293.5`) + IDR `18,350` (`the macro regime memo`); Agribusiness (`733kt` CPO vs `Rp21.04trn` sales, F24/F34) is net-short feedstock; receivables `+14.1%` vs `+6.7%` sales (L11183), Q3 NWC `+35.6%` (`Rp22,051bn`), `8.41%` RP sales (F36). [MATERIAL]\n3. **Catalyst:** No `catalyst_date`; `#12 MOMENTUM` (+13.85% 1m) lacks an upstreaming trigger. `Rp750bn` buyback (`fund record`) is 1.19% of cap; `fund record` `{}` is STALE. [MATERIAL]\n4. **Base rate:** Picks `derated_compounder_rerating` (0.40, omitting challenger shares vs Mie Sedaap/Wilmar, `the base-rate library` L68) over `holdco_discount_narrowing` (0.33, L90-98). At `p_up=0.33` and 50% persistent discount (`Rp9,214`), `EV=-7.3%`. [MATERIAL]\n5. **Sizing & overlap:** `5100=60%. [MINOR]\n8. **Anti-gaming:** `estimates_committed_at` (`13:07:33`) < `draft` (`13:10:16`); `stage_log` clean; Phase-1 `Rp5,828bn` net debt unreconciled. [MINOR]\n9. **Grades:** Assigned above. [MINOR]\n10. **Stop objecting at:** `<= Rp6,250/sh` (~0.75x BVPS, 65% discount to corrected DCF), with Q3 net debt, Rp2.34trn escrow haircut, `holdco_discount_narrowing` (0.33)/challenger shares, and ICBP overlap resolved. [MATERIAL]\n11. **Verdict:** **MAJOR_REVISION** \u2014 Post-hoc 30%/57.9% holdco tuning on an unreconciled DCF, omitting a Rp2.34trn forestry escrow, parent dividend-upstream limits, and staged ICBP overlap, creates illusory EV at Rp7,150."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "0. **Concede:** Q3 net debt is Rp12,033bn (`fund record` L432-441: 77,788-61,627-4,127) vs Rp5,828bn (double-counted Note 5 Rp9,837.5bn), -Rp485/sh DCF; total goodwill is Rp56,352bn (`fund record` L11205) vs PCL Rp52.2trn (L10638); FY25 parent dividends Rp2,458.5bn (L11640) vs NCI Rp2,164.5bn (Note 24 L23245) confirm upstream limits.\n1. **Adjust (Bear 1 & 10):** Cut `entry_plan.level` to **Rp6,250** (0.75x FY25A BVPS, 64.8% discount to corrected DCF Rp17,760) and `exit_plan.target` to **Rp10,650** (40% persistent discount = 6.8x FY27E P/E 20%) \u2192 returns to Drew."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Re-attack (revision round 1)",
+      "markdown": "0. **Revision audit:** Dani answered points 0\u201310 honestly: switched to `holdco_discount_narrowing` (`0.33`), deducted `-Rp485/sh` Q3 net debt and `-Rp183/sh` Satgas PKH escrow (Base `Rp17,760`, Bear `Rp11,451`), and cut `entry/target/kill` to `6,250/10,650/4,575`. Yet `model.valuation` stays `18,428/12,119`, challenger shares remain missing, and `catalyst_date` is `null`. [MINOR]\n1. **Sub-cash & negative ARB-EV:** Revised `expected_pct: +8.2%` over 3y (`+2.67%/yr`) pays under half INDO idle cash (`5.50%/yr`, `17.4%` 3y) and trails the `~11.2%/yr` hurdle by `850bp`. Under an ARB-20% kill gap (`Rp3,660`, `-41.4%`), **ARB-gapped EV is `-1.6%`**. [FATAL]\n2. **No hurdle-clearing entry:** Even at a 40% discount (`Rp10,650`), clearing `5.50%` cash requires `=50%` payout/upstreaming catalyst OR `<=Rp4,925/sh` with `ICBP.JK` unstaged.\n4. **Verdict:** **KILL_RECOMMENDED** \u2014 Honest revisions yield `+2.67%/yr` EV (<`5.50%` cash) and `-1.6%` ARB-EV, with no hurdle-clearing entry above kill."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**VERDICT: KILL (`reason_tag: valuation`).** *Standing correction:* Given inception's 35/40 kill bias (12/28 scored kills left gains; `fund record` absent, `n=0`) and INDO at 80.0% cash / 4 live names vs the 8-name floor, I test `PASS_REDUCED` at a price and `REVISE` before killing. Dispositive flaw: honest revisions yield `+2.67%/yr` EV (`+8.2%` 3y, below `5.50%` cash) and `-1.6%` ARB-gapped EV, with no hurdle-clearing entry inside the 5y range (`>=Rp5,875`).\n\n1. **Process & coverage:** `the thesis linter` passes (`problems: []`); `estimates_committed_at` (`13:07:33`) precedes `draft` (`13:10:16`), `stage_log` is monotonic (`ANALYST_INDO -> BEAR -> ANALYST_INDO -> BEAR`), Bear logs are verbatim, and no `INDF.JK` cooldown exists in `the kill ledger`. Coverage (BUY TP Rp13,736) reconciles via 12.0% WACC, 40% holdco discount, Q3 net debt (`-Rp485/sh`), and `Rp2,337.5bn` Satgas PKH escrow (`-Rp183/sh`, `fund record` Note 12).\n2. **Base rate & `6a` / `LESSON-0004` check:** Switching to `holdco_discount_narrowing` (`p_up: 0.33`) is warranted given `25.7%` FCF upstreaming (`Rp2,458.5bn` parent dividend vs `Rp9,576bn` FCF), `8.41%` RP sales, and `catalyst_date: null`. Not a Rule `6a` defect (`p_up` unshaded, `up/|down| 2.92`, `the sizing engine` un-gapped Kelly `35.89%`/`8.97%` quarter). Not a `LESSON-0004` price objection: clearing `~11.2%/yr` requires `=50%` upstreaming catalyst plus Satgas PKH resolution and challenger-share data, or `<=Rp4,925/sh` with `ICBP.JK` unstaged.\n\n*Session close: 1 chain judged (0 PASS / 0 PASS_REDUCED / 0 REVISE / 1 KILL); unpassable as built without a binding upstreaming catalyst.*"
+    }
+  ]
+}

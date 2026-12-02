@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-KLBF-003",
+  "title": "Kalbe Farma (KLBF.JK)",
+  "meta": {
+    "id": "T-INDO-KLBF-003",
+    "book": "INDO",
+    "ticker": "KLBF.JK",
+    "name": "Kalbe Farma",
+    "sector": "HEALTHCARE",
+    "factors": [
+      "idr_defensive",
+      "domestic_cycle"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "derated_compounder_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-INDO-KLBF-002",
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-02T13:05:16+07:00",
+    "drafted": "2026-12-02T13:08:29+07:00",
+    "judged": "2026-12-02T13:19:04+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 715.0,
+    "target": 751.0,
+    "kill": 450.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Cut from Rp1,077 to committed Bear DCF Rp751/sh on Bear points 0, 1, and 6 (1.04% D&A, Rp1,471.8bn BS MI, 5.49% Q3 MI, Q3 10.24% EBIT / 27.53% opex run-rate).",
+    "price": 795.0,
+    "price_asof": "2026-12-02"
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 5.0,
+    "p_down": 0.6,
+    "down_pct": -37.1,
+    "net_div_yield_pct_pa": 2.52,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": -18.2,
+    "horizon_years": 3.0,
+    "carry_pct": 7.56,
+    "kelly_full_pct": -414.0
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.4,
+    "source": "the base-rate library derated_compounder_rerating (rate 0.40, +50/-30, 3y, n=15); p_up held at 0.40",
+    "library": {
+      "rate": 0.4,
+      "base_up_pct": 50.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 450.0,
+      "action": "exit_full",
+      "note": "25% IDX ARB gap below Rp600 trigger (Pre-mortem L84; Bear point 5), -37.1% from Rp715"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 11.5,
+      "action": "review",
+      "name": "fy26_ebit_margin_pct",
+      "source": "FY2026 audited LK (EBIT/revenue)",
+      "note": "EBIT margin <11.5% falsifies SG&A offset or shows GM break"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 36.5,
+      "action": "review",
+      "name": "trailing_2q_gross_margin_pct",
+      "source": "Quarterly LK (Q4-26/Q1-27)",
+      "note": "2 consecutive quarters <36.5% falsifies pricing/mix recovery"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-06-30",
+      "action": "review",
+      "condition": "FY2026 AGMS holds payout 1.5x book"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        32627.8,
+        35324.5,
+        38680.3,
+        41581.3,
+        44492.0
+      ],
+      "ebit": [
+        4067.4,
+        4545.0,
+        4680.3,
+        5364.0,
+        5917.4
+      ],
+      "net_income": [
+        3240.6,
+        3665.0,
+        3650.8,
+        4224.9,
+        4685.2
+      ],
+      "eps": [
+        70.16,
+        80.51,
+        81.13,
+        94.71,
+        105.03
+      ],
+      "dps": [
+        36.0,
+        20.0,
+        24.3,
+        37.9,
+        47.3
+      ]
+    },
+    "valuation": {
+      "method": "10y FCFF DCF (WACC 12.0%, terminal g 4.0%)",
+      "bear": {
+        "value": 751.0,
+        "basis": "WACC 12.75%, g 3.5%, GM -200bp (35.6-36.8%) on sustained IDR/JKN squeeze, rev -200bp; 6.9x exit EV/EBIT"
+      },
+      "base": {
+        "value": 1077.0,
+        "basis": "WACC 12.0%, g 4.0%, GM 37.6%->38.8%, rev 9.5%->4.0%, 3Q26 net cash Rp4,785bn post-buyback; 8.2x exit EV/EBIT"
+      },
+      "bull": {
+        "value": 1538.0,
+        "basis": "WACC 11.25%, g 4.5%, GM +200bp on IDR stability & biologics mix, rev +150bp; 9.9x exit EV/EBIT"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-02T13:08:29+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-02T13:13:04+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-02T13:16:08+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-02T13:17:26+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-02T13:19:04+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "**Operating model (IDR bn; `data/dossiers/KLBF.fund record` L18-54, `coverage/companies/KLBF.JK/facts.yaml`, `fund record`, `sources/S3,S4,S10-S14`):**\n- **Revenue:** FY24A Rp32,627.8bn (+7.2%), FY25A Rp35,324.5bn (+8.3%). 9M26 Rp28,974.0bn (+11.5% YoY; `fund record` L11, `fund record` L44) slowed from H1 +14.04% (Rp19.47tn; `fund record` L28, F1-F2) to Q3 +6.5% (Rp9,495bn) as Distribution's third-party-principal surge (+21.6% 9M; F12) normalized; Prescription +6.5% (JKN-capped; F10), Consumer Health +9.9% (F11), Nutritionals +4.1% (`fund record` L26 prose typo means growth). Projected: FY26E +9.5% (Rp38,680.3bn), FY27E +7.5% (Rp41,581.3bn), FY28E +7.0% (Rp44,492.0bn).\n- **Margins & EBIT:** 9M26 GP Rp10,903.7bn = 37.63% GM (-216bp vs FY25A 39.79%; `fund record` L43) on weak IDR (18,249->18,350), imported APIs (`fund record` L10-19), and Distribution mix (37% of H1 sales; F5-F8). Despite `fund record` L13 prose, H1 NI fell 3.0% YoY (Rp1,919.4bn vs Rp1,970bn; dossier L54, F3-F4) as GP squeeze outweighed SG&A leverage (~25.5% vs 26.9% FY25A). Modeled FY26E GM 37.6%, SG&A 25.5% -> EBIT Rp4,680.3bn (12.1%), recovering modestly via selective OTC hikes and biologics/oncology mix (`fund record` L20-23) to 38.2%/12.9% FY27E (Rp5,364.0bn) and 38.5%/13.3% FY28E (Rp5,917.4bn).\n- **NI, EPS, DPS:** Net interest (+Rp145/220/275bn on 3Q26 net cash Rp5,285bn), 22% tax, 3% EPMT minority give parent NI Rp3,650.8/4,224.9/4,685.2bn; post-Rp500bn buyback (`fund record` L14-27, 45.00bn avg / 44.61bn end shares), EPS Rp81.13/94.71/105.03 (vs KLBF Rp81.44 proforma). Fiscal-year DPS: FY24A Rp36 (52%, F13), FY25A Rp20 (25.6%, F19), stepping to 30%/40%/45% -> Rp24.3/37.9/47.3.\n- **FCFF DCF & Phase-2 EV check:** 10y fade (reinvestment 27.9%, ROIIC 29.2%, WACC 12.0%, g 4.0%; D&A 1.5%, capex 2.5-2.6% `fund record`, NWC 26.0%->25.5%; FCFF Rp2,038/3,180/3,384bn FY26-28E). Base EV Rp44,604bn + Rp4,785bn post-buyback cash - Rp1,338bn MI = **Rp1,077/sh** (8.2x Yr10 EV/EBIT < 9.5x Yr1). Top-3 sensitivities: GM \u00b1200bp (~Rp300), WACC \u00b175bp (~Rp120), growth \u00b1150-200bp (~Rp100). Bear **Rp751**, Bull **Rp1,538**. **At spot Rp795** (+5.9% above Bear Rp751; +35.5% upside vs Rp600 kill = -24.5%), `p_up=0.40` yields only +1.8% 3y EV (0.6%/yr) \u2014 failing hurdle discipline. Patient limit **Rp715** (-10.1% vs spot, below Bear Rp751, within `stage_within_pct: 10%` at 736.5 max fill) + **Rp1,077** target + **Rp600** kill (`p_up=0.40` registry prior, `net_div_yield=3.1%/yr` on FY26E Rp24.3\u00d70.9, `drag=1.0%`) gives **EV +13.3%**, `up/|down|=3.44` (V5.4 legs 58.9/17.1 vs 1.67 library), **own-Kelly 132.1% full / 33.0% quarter** vs **library-Kelly 13.3% / 3.3%**."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: Kalbe Farma (`KLBF.JK`) is Indonesia's largest listed pharmaceutical and healthcare consumer group with resilient prescription, consumer health, nutritionals, and distribution franchises, but its gross margin is structurally exposed to USD/IDR depreciation via imported active pharmaceutical ingredients (APIs) and JKN/BPJS generic pricing ceilings."
+    },
+    {
+      "heading": "Earnings quality gate",
+      "detail": null,
+      "markdown": "- **Accruals (3y):** `(NI - CFO) / avg assets` (`data/dossiers/KLBF.fund record` L25,L31,L40-41): FY23A -0.52%, FY24A -5.47%, FY25A +1.31%; 3y avg **-1.56%** (<10%). CFO/NI averaged 114% (89% FY25); 9M26 NWC rose to Rp9,891bn (25.8% LTM sales; `fund record` L128) to buffer API inventory (`fund record`, `fund record`).\n- **IDX & governance:** Main-board LQ45/IDX80 (`fund record`), no *pemantauan khusus*/notation flags; 9M26 LK unaudited (`fund record` L10). Debt Rp294bn (<1% assets) keeps PSAK 73 immaterial; PSAK 16 footnotes unavailable (`fund record` L89-90). Family-controlled; no share pledges or rights dilution. **Optics-class flag:** Nov 2026 OJK Rp200m/Rp75m fine on KLBF/EPMT for POJK 42/2020 affiliate-transaction procedure breach (`fund record` L46-48, F16); EPMT (~37% H1 sales, 3% PAT minority) carries delisting/free-float watch (`fund record` L34). Zero manipulation flags. **Gate: PASS.**"
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At Rp795 (~9.8x FY26E EPS, ~6.5x EV/EBIT), imported-API FX pressure (`usd_idr` 18,249->18,350), JKN generic caps, and the FY25 dividend cut (Rp20, 25.6% payout) signal permanent UNVR-style compounder erosion. Prior `T-INDO-KLBF-002` failed (2026-10-19) because pre-9M26 estimates used a 0.60\u00d7 seasonal-NI shortcut (Rp673 target), leaving sub-cash EV above Rp410 kill.\n\n**Why wrong:** Post-kill new evidence refutes impairment: (1) 9M26 LK (`fund record`, Nov 2) confirmed +11.5% YoY sales across all four divisions and SG&A efficiency (~25.5% vs 26.9% FY25A), lifting FY26E EBIT ~3% YoY even at a 37.6% GM trough; (2) 3Q26 net cash grew to Rp5,285bn (`fund record` L1590-1591) funding a Rp500bn buyback (`fund record`, ~1.5% share reduction); (3) full 10y FCFF DCF yields Rp1,077/sh at 8.2x Yr10 EV/EBIT (<9.5x Yr1). Waiting for **Rp715** (< Bear Rp751) captures +50.6% re-rating upside plus 3.1%/yr net carry without chasing a +25% bounce off Oct's Rp635 low.\n\n**What proves us wrong:** Two quarters of GM <36.5%, FY26 EBIT margin <11.5%, Prescription turning negative under JKN cuts, or an overpriced EPMT buy-in."
+    },
+    {
+      "heading": "Market microstructure & liquidity",
+      "detail": null,
+      "markdown": "- **Tape & liquidity (`the price snapshot`, `the liquidity feed`, `fund record`):** Rp795.0 (asof 2026-12-02, +21.4% off 52w low Rp655, w52 high Rp1,255); 30d ADV **Rp30.44bn/day**, zero zero-volume days. A 10% INDO position (~Rp1.5bn) is 4.9% of 1d ADV (~0.25d exit at 20% participation 15% March 2027 floor, **not** on Nov 11/13 383-stock HSC list; `fund record` L1533-1546); insiders 64.98%, institutions 11.66% (`fund record` L55-56). `fund record` `{}` -> **flows stale**. Macro (`the macro regime memo`): `balance_of_payments_pressure / CAUTIOUS`; `KLBF.JK` (`idr_defensive`/`domestic_cycle`) is **NEUTRAL** to rate-sensitive AVOID (net cash insulates rates; weak IDR hurts API COGS)."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "House coverage (`fund record` v1, Nov 12; idea card `fund record` TP Rp1,059; Dec 2 `fund record` L1429-1525 `tp_final` Rp1,068.3, BUY) sits very close to our Base DCF (**Rp1,077/sh**, +0.8% vs `tp_final`, -2.4% vs standalone house DCF Rp1,103): (1) house blends 55% DCF (Rp1,103) + 30% peer EV/EBITDA (Rp804, 6.4x) + 15% peer P/E (Rp732, 8.8x) rolled 12m forward (`tp_base` Rp1,053), whereas we anchor 100% on un-rolled 10y DCF so distressed state-generic multiples do not dilute value; (2) both use 12.0% WACC / 4.0% g and FY26E EBIT Rp4,680.3bn, while we trim FY27\u201328E GM (38.2%/38.5% vs 38.4%/38.6%) and deduct the Rp500bn buyback cash from 3Q26 net cash (Rp4,785bn vs Rp5,285bn) over 44.61bn shares; (3) house bear `v0` Rp782 (`tp` Rp866) sits near spot Rp795, whereas our Bear Rp751 + 20% ARB cushion anchors limit entry **Rp715** and kill **Rp600**."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. 9M26 gross margin fell 216bp to 37.63% (Rp10,903.7bn/Rp28,974.0bn; `fund record` L43) and H1 NI dropped 3.0% YoY to Rp1,919.4bn (`data/dossiers/KLBF.fund record` L54; `fund record` L29).\n2. Revenue slowed from +14.04% in H1 (`fund record` L28) to +6.5% in Q3 (`fund record` L19), with Nutritionals +4.1% YoY (`fund record` L26) and Distribution (+21.6%) diluting mix.\n3. FY25A payout was cut to 25.6% (Rp20/sh; `fund record` L198-200 vs 45-55% policy, `fund record` L14), while 9M26 NWC hit Rp9,891bn (`fund record` L128) and FY25 CFO/NI eased to 89%.\n4. Nov 2026 OJK fined KLBF Rp200m / EPMT Rp75m under POJK 42/2020 (`fund record` L46-48), and EPMT faces potential delisting (`fund record` L34).\n5. Weak-IDR macro deck (18,249->18,350; `the macro regime memo`) and absent local-challenger OTC market-share series (`fund record` L75) leave margin recovery exposed."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and this position lost 30%. The most likely reason is `balance_of_payments_pressure` driving USD/IDR past 19,500\u201320,000 alongside harsh JKN e-catalogue cuts and imported OTC share gains, pinning gross margin below 35.5% and keeping payout <=25%. On an adverse EPMT delisting or governance headline, a 25% IDX ARB gap below our Rp600 kill (~Rp450, -37.1% from Rp715) locked in the impairment loss."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "0. **Fact-check:** Revenue, H1 NI (`-3.0%`), `Rp500bn` buyback (`fund record`), OJK fine (`fund record`) verify. Defects: (a) `1.5%` D&A (L52) is **uncited** (+44% vs `1.04%` FY25A/`fund record` L88, ~Rp30/sh); (b) DCF deducts `Rp1,338bn` MI vs Q3-26 `Rp1,471.8bn` (`fund record` L413) and holds `3%` P&L MI despite Q3 `5.49%` (L407/431); (c) `30%` payout (`Rp24.3`, `nd 3.1%`) contradicts `Rp20` (`25.6%`, `fund record`, `2.52%` net). [FATAL]\n\n1. **Estimates:** `GM \u00b1200bp` swings DCF `~Rp300/sh` to `Rp751` (single-assumption dependency). FY26E EBIT `Rp4,680bn` requires Q4 `12.74%` (`Rp1,236bn`) after Q3 `10.24%`. At `10.2%` EBIT, `1.04%` D&A, `26%` NWC (`Rp9,891bn`, inventory `+16.4%` vs FY25A), `5.5%` MI, DCF nears `Rp715`. [MATERIAL]\n\n2. **Variant:** `4/5` PHARMA peers are `SELL`; `DVLA.JK` (`fund record` L5-10) shows Rx pricing breaks margin even where brands hold, `fund record` L27 confirms no local Rx APIs, and `the macro regime memo` models IDR `18,249->19,000`. `Rp1,077` echoes House DCF (`Rp1,103`), discarding `Rp732\u2013804` peers. [MATERIAL]\n\n3. **Catalyst:** `catalyst_date: null`; Dec 17 buyback expiry removes bid. `Rp715` (`-10.1%` vs `Rp795`) risks adverse selection\u2014filling on Q4/Q1 misses tripping `11.5%` EBIT / `36.5%` GM kills. [MATERIAL]\n\n4. **Base rate:** `derated_compounder_rerating` (`0.40`, `3y`) lacks local-challenger share data (`fund record` L75, card #6); `Rp715->1,077` needs `6.1x->8.2x` (`+34%`) exit EV/EBIT (`52.3%` TV). [MATERIAL]\n\n5. **Sizing & EV:** Unedited, `13.3%/3y` = `4.3%/yr` (`4.0%/yr` at `Rp20`)\u2014**sub-cash** (`5.50%`) and **sub-hurdle** (`11.2%/yr`). Truncating `down_pct` to `-16.1%` (`Rp600`, half `-30%` prior) hides `-37.1%` ARB gap (`Rp450`, L83), cutting EV to `0.2%/yr` (`0.8%` quarter-Kelly). No entry `>Rp600` clears `11.2%/yr` (`\u2264Rp590` at `600`; `\u2264Rp525` at `450`). [FATAL]\n\n6. **New fact:** Uncited `fund record` Q3-26 shows opex/rev jumping `+284bp` (`24.69%->25.06%->27.53%`, >FY25A `26.92%`), EBIT margin falling `13.62%->11.77%->10.24%` (`1,077`) via DCF tweaks (`WACC -50bp`, `g +100bp`, `1.5%` D&A) despite weaker Q3 (`LESSON-0002` fail). [MATERIAL]\n\n9. **Grades:** 3 FATAL (0,5,6), 5 MATERIAL (1,2,3,4,8), 1 MINOR (7).\n\n10. **Stop objecting at:** No entry `>Rp600` clears `11.2%/yr` at `0.40` prior; stop only if Q4-26 audited LK proves EBIT `\u226512.0%` / opex `\u226425.5%` AND entry `\u2264Rp590` (`\u2264Rp560` at `Rp440` ARB kill).\n\n11. **Verdict: KILL_RECOMMENDED.** Strongest: Q3-26 broke the thesis premise (`27.53%` opex, `10.24%` EBIT, `8.61%` net margin), and even on uncited DCF upgrades `Rp715` earns `4.3%/yr`\u2014sub-cash (`5.5%`), sub-hurdle (`11.2%`), with no clearing entry `>Rp600`."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "0. **Concede.** Verified in `fund record` L88, `fund record` L407-431, `fund record`: (a) `1.5%` D&A is uncited vs `1.04%` (`~-Rp30/sh`); (b) BS MI is `Rp1,471.8bn` vs `Rp1,338bn` (`-Rp3/sh`), Q3 P&L MI `5.49%` (9M `3.54%`); (c) FY25 DPS `Rp20` (`25.6%`) cuts `Rp715` net yield `3.1%->2.52%`.\n1. **Concede.** FY26E EBIT `Rp4,680.3bn` requires Q4 `12.74%` after Q3 `10.24%`. At `1.04%` D&A, `26%` NWC (`Rp9,891bn`, inventory `+16.4%`), `5.5%` MI, value drops toward Bear DCF `Rp751` (target `Rp1,077->751`).\n2. **Concede.** `4/5` PHARMA peers are `SELL`; `DVLA.JK` Rx compression, `fund record` absent local Rx APIs, and `the macro regime memo` weak IDR (`19,000 lt`) favour peer checks (`Rp732-804`) over `Rp1,077`.\n3. **Concede.** `catalyst_date: null`; Dec 17 buyback expiry removes bid, creating adverse-selection risk at `Rp715`.\n4. **Concede.** Lacks local-challenger share data (card #6); `Rp1,077` relied on `52.3%` TV and `+34%` exit EV/EBIT expansion.\n5. **Concede.** Original `13.3%/3y` (`4.3%/yr`; `4.0%/yr` at `Rp20`) is sub-cash (`5.50%`) and sub-hurdle (`11.2%/yr`). Widening `down_pct` (`-16.1%->-37.1%`, `Rp450` ARB gap from `Pre-mortem`, `kill_criteria[0]` `600->450`) and cutting target (`1,077->751`, `up_pct` `50.6%->5.0%`) gives `expected_pct: -18.2%` (`-1.8%` even at `Rp1,044`). No coherent entry `>Rp450` clears `11.2%/yr` (needs `FY25A `26.92%`), EBIT margin fell to `10.24%` (`kill` clears `11.2%/yr`."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Re-attack (revision round 1)",
+      "markdown": "Every FATAL and MATERIAL point (0\u20138) is cleanly conceded without unattributed drift: Pts 0/1/6 cut `target` `Rp1,077->751` (`up_pct 50.6%->5.0%`), Pt 0c cut `nd` `3.1%->2.52%` (`Rp20` DPS), and Pt 5 widened `kill` `Rp600->450` (`down_pct -16.1%->-37.1%`), moving `ev_math` >20% (`expected_pct 13.3%->-18.2%`). `estimates_committed_at` (`13:05:16`) and `Bear attack log` remain untouched (`model.lines` still carries stale `Rp4,680.3bn` EBIT / `Rp24.3` DPS vs `Rp751` target).\n\nArithmetic reconciles exactly: `0.40\u00d7(5.0+7.56)+0.60\u00d7(-37.1)-1.0 = -18.2%`; V5.4 `up/|down| = 11.56/38.1 = 0.30` (vs `1.67` library), negative EV leaving zero coherent entry above `Rp450` (`=12.0%` / opex `<=25.5%` and EPMT minority/buy-in terms."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**Verdict: KILL** (`reason_tag: valuation`). *Standing correction:* Given the inception 35/40 kill bias (12/28 leaving gains; `fund record` absent, `n=0`) and INDO at 19.98% gross / 80.0% cash (4 live names vs 8-name floor), I reject marginal or price-only kills and kill only for dispositive flaws. Chain verified: `the thesis linter` passes; monotonic `stage_log` (`13:05:16` commit  `13:17:26` re-attack); verbatim Bear logs; `## House coverage reconciliation` aligns `Rp1,077` vs House `Rp1,068.3` before Q3 concessions.\n\n1. **Dispositive valuation flaw (no Rule 6a defect):** `up/|down| 0.30` reflects genuinely no trade, not triple-haircutting (`p_up 0.40` unshaded). At conceded `Rp751` Bear DCF (`+5.0%`), `Rp450` ARB-gap kill (`-37.1%`), and `Rp20` FY25 DPS (`2.52%` net yield), `expected_pct` is `-18.2%`; no coherent entry `>Rp450` clears `~11.2%/yr` (`1,077` earned `4.0-4.3%/yr`, sub-cash (`5.50%`).\n2. **`LESSON-0002` / `LESSON-0004` satisfied (operational impairment & uncited input):** Spot (`Rp795`) sits `+26.2%` above `T-INDO-KLBF-002`'s `Rp630` kill, and `fund record` Q3-26 printed deterioration breaking thesis KPIs: opex/rev `+284bp` (`24.69%->25.06%->27.53%`), EBIT margin `10.24%` (`=12.0%` / opex `<=25.5%` and clarifies EPMT minority/buy-in terms at a clearing entry. *Session close:* 1 chain judged (0 PASS / 0 PASS_REDUCED / 0 REVISE / 1 KILL); unpassable if rebuilt given Q3-26 impairment and `-18.2%` EV."
+    }
+  ]
+}
