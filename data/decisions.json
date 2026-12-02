@@ -22,6 +22,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-02 (launched 11:00:35 WIB, journal 2026-12-02T11:02:14+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (9 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`. Pending orders (`GJTL.JK`, `SMSM.JK`, `ICBP.JK`, `LSIP.JK`, `CPIN.JK`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-11-28`); memo not edited. `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices. `fund record --book INDO`: 99 names, 7 `NEGLECTED` rows, 12 `MOMENTUM` rows (0 `WASHOUT`), 4.0% fetch failures (`BBNI.JK`, `BRIS.JK`, `ARTO.JK`, `BJTM.JK`), live prices, flows `STALE`.\n- **Step 4 & 4b:**\n  - **INDO `INDF.JK` (`#12 MOMENTUM`, `Rp7,400`, `-1.33%` off 52w high, ADV `Rp50.0bn`; house\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-01T08:46:06.947281+07:00",
       "book": "INDO",
@@ -900,11 +905,6 @@
   {
     "meta": {},
     "body": "# IDEATION Session Journal \u2014 2026-10-28 (Wed)\n\nSession 2026-10-28T11:00:21+07:00 \u2192 2026-10-28T11:10:47+07:00. **Coverage gate session:** 3 cards rewritten (INDO 3, GLOBAL 0), 1 re-affirmed, 0 deleted, 0 escalations. No new screen card cleared the fast-disqualify sniff test; the session's work was step 4b \u2014 the coverage engine's published ratings now differ from the card stack (PTBA BUY, ASII BUY, ADRO\u2192HOLD).\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, owner OPS/MONTHLY_IC, not re-filed. Governor **NONE** both books; `kill_actions_due` [] ; `reviews_open` [] (nothing for the next trading session on either count); `pending_orders` [].\n- GLOBAL 100% cash / 0 names (NAV $1,011,575.58, DD 0.0%, week_trades 0/10); INDO 89.1% cash / 2 names (NAV IDR 15.353bn, gross 10.91%, DD \u22120.58%, week_trades 0/10; MEDC +7.37%, ERAA +4.76% since entry). Deployment GLOBAL 0.0% / INDO 10.9% vs the 60\u201395% band \u2014 both below; standing IC/WEEKLY_DEEP matter, not re-escalated here.\n- Live theses ERAA (550 vs target 960 / kill 420) and MEDC (1,385 vs 2,250 / 920). `judged_unticketed`: T-INDO-AADI-001, T-GLOBAL-NVO-002\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# CONSTRUCT Session Journal \u2014 2026-10-28 (Wed)\n\nSession 2026-10-28T13:00:22+07:00 \u2192 2026-10-28T15:14:00+07:00. **Queue worked: 1 revise-chain judged, 1 new thesis built and judged, 1 sizing block escalated.** GLOBAL 0 tickets, INDO 0 tickets (one PASS_REDUCED left unsized by a deterministic refusal).\n\n## Queue as found (session_brief, step 1)\n- (a) `awaiting_pm_sizing`: **empty**. (b) `judged_missing_levels`: **empty**. (d) `buy_verdict_sized_zero`: **empty**.\n- (c) `revise_queue`: **T-GLOBAL-MRK-001** (status attacked, verdict REVISE). No other draft/attacked thesis without a verdict.\n- (e) ADVANCE idea cards: **INDO-PTBA** (sleeve COVERAGE, house BUY, 2026-10-28) \u2014 the only ADVANCE card. Quota clear: 0/5 GLOBAL and 0/8 INDO new theses drafted this ISO week (MRK drafted 2026-10-24, prior week).\n- Not in any queue, left untouched: `judged_unticketed` T-INDO-AADI-001, T-GLOBAL-NVO-002, T-INDO-TINS-001 (all sized; waiting on price, gap 65.5% / 58.3% / 355.4% \u2014 trading-session matter).\n- Clocks: QC WARN (1 flag, CNH market param \u2014 already logged). Governor NONE both books. GLOBAL 100% cash / 0 names; INDO 89.2% cash / 2 names, 10.8% deployed vs 60\u201395% band.\n\n## Per-thesis outcome\n\u2026",
     "persona": ""
   }
 ]
