@@ -1,6 +1,28 @@
 [
   {
     "meta": {
+      "date": "2026-12-02T08:45:57.612466+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-02: triggers reviewed; CPIN staged entry confirmed, GJTL/SMSM/ICBP/LSIP pending, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-02T08:45:57+07:00] QC WARN (qc_flags_total 9; stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates USD/EUR/JPY/GBP; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -0.68%, gross_pct 19.85%, cash_pct 80.2%, n_names 4), no de-gross tickets. Entry staging INDO: staged 1, blocked 0. Confirmed staged entry ORD-20261202084517-CPIN.JK-6bf4 (buy 135,300 CPIN.JK limit 2200, max_chase_pct 3.0%, 1.999% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.25, pm_pct 2.0%, entry 2200, kill price<1800 exit_full, target 3480). Existing pending orders ORD-20261130084519-GJTL.JK-2de0 (buy 401,100 GJTL.JK limit 1100, risk PASS), ORD-20261130084519-SMSM.JK-7c8b (buy 445,100 SMSM.JK limit 1630, risk PASS), ORD-20261201084522-ICBP.JK-dc82 (buy 58,500 ICBP.JK limit 6325, risk PASS), and ORD-20261201084522-LSIP.JK-6441 (buy 26,600 LSIP.JK limit 1430, risk PASS) remain pending. Waiting for price (no fault, no action): T-INDO-AKRA-001 (last 1290.0 vs max_fill 1102.1, gap 17.0%)\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-02T08:45:17.565031+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry CPIN.JK",
+      "thesis": "T-INDO-CPIN-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-CPIN-001: buy 135,300 CPIN.JK limit 2200 (max chase 3%, max fill 2266) = 2.00% NAV at most. Target 2.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261202084517-CPIN.JK-6bf4 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-01T08:46:06.947281+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-01: triggers reviewed; ICBP and LSIP staged entries confirmed, CPIN/GJTL/SMSM pending, no other action",
@@ -883,22 +905,6 @@
   {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-10-28 (Wed)\n\nSession 2026-10-28T13:00:22+07:00 \u2192 2026-10-28T15:14:00+07:00. **Queue worked: 1 revise-chain judged, 1 new thesis built and judged, 1 sizing block escalated.** GLOBAL 0 tickets, INDO 0 tickets (one PASS_REDUCED left unsized by a deterministic refusal).\n\n## Queue as found (session_brief, step 1)\n- (a) `awaiting_pm_sizing`: **empty**. (b) `judged_missing_levels`: **empty**. (d) `buy_verdict_sized_zero`: **empty**.\n- (c) `revise_queue`: **T-GLOBAL-MRK-001** (status attacked, verdict REVISE). No other draft/attacked thesis without a verdict.\n- (e) ADVANCE idea cards: **INDO-PTBA** (sleeve COVERAGE, house BUY, 2026-10-28) \u2014 the only ADVANCE card. Quota clear: 0/5 GLOBAL and 0/8 INDO new theses drafted this ISO week (MRK drafted 2026-10-24, prior week).\n- Not in any queue, left untouched: `judged_unticketed` T-INDO-AADI-001, T-GLOBAL-NVO-002, T-INDO-TINS-001 (all sized; waiting on price, gap 65.5% / 58.3% / 355.4% \u2014 trading-session matter).\n- Clocks: QC WARN (1 flag, CNH market param \u2014 already logged). Governor NONE both books. GLOBAL 100% cash / 0 names; INDO 89.2% cash / 2 names, 10.8% deployed vs 60\u201395% band.\n\n## Per-thesis outcome\n\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION Session Journal \u2014 2026-10-27 (Tue)\n\nSession 2026-10-27T11:00:22+07:00 \u2192 2026-10-27T11:08:00+07:00. **No new candidates \u2014 screens unchanged vs card stack.** 0 cards written (GLOBAL 0, INDO 0), 1 card re-stamped, 0 deleted, 0 escalations filed. Early exit under step 4: every un-carded row on both screens carries a standing decline (2026-08-17\u202610-26) and none clears the fast-disqualify sniff test.\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 filed 2026-10-22 by US_CLOSE, owner OPS/MONTHLY_IC, not IDEATION's and not re-filed. Governor **NONE** both books; `kill_actions_due` []; `reviews_open` []; pending_orders [].\n- GLOBAL 100% cash / 0 names (NAV $1,011,468.06, DD 0.0%, week_trades 0/10); INDO 88.6% cash / 2 names (NAV IDR 15.428bn, gross 11.36%, DD \u22120.09%, week_trades 0/10; MEDC +12.41%, ERAA +9.52% since entry). Deployment vs the 60\u201395% band: GLOBAL 0.0%, INDO 11.4% \u2014 both below (standing WEEKLY_DEEP/IC matter; the 10-19 WARN `deployment_pipeline_fault` already attributes it to entry levels, and \"the remedy is not a lower bar\" \u2014 no new escalation).\n- judged_unticketed: **T-GLOBAL-NVO-002** (last 39.05\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-26T08:45:44.944112+07:00",
-      "book": "INDO",
-      "title": "IDX_PREOPEN 2026-10-26 no-action: triggers reviewed, no tickets",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "QC WARN (price cache 47h old; fx_carry CNH stale) \u2014 not CRITICAL, session proceeds. Governor NONE. kill_actions_due empty; pending_orders empty \u2014 no kill exits to verify. Entry staging INDO: staged none, blocked none; waiting AADI (gap 60.9%) and TINS (gap 376.2%) remain price triggers above max fill, no action. Live ERAA +9.5% / MEDC +14.7% vs entry, both far from kill (420 / 920). PNBN revisit noted (-14.3% since kill) but no new theses intraday per mandate. No tickets created; 08:4x WIB, well before 09:00 clock law. No HUMAN_ATTENTION additions.",
     "persona": ""
   }
 ]
