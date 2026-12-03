@@ -33,6 +33,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-03 (launched 11:00:41 WIB, journal 2026-12-03T11:03:02+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (9 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending orders (`ICBP.JK`, `LSIP.JK`, `CPIN.JK`, `GJTL.JK`, `SMSM.JK`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-11-28`); memo not edited. `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices. `fund record --book INDO`: 99 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices, flows `STALE`.\n- **Step 4 & 4b:**\n  - **INDO `GGRM.JK` (`#12 MOMENTUM`, `Rp17,575`, `-19.1%` off 52w high, ADV `Rp16.9bn`; house coverage `BUY`, TP\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-02T08:45:57.612466+07:00",
       "book": "INDO",
@@ -912,17 +917,6 @@
       "kind": "sizing"
     },
     "body": "Deterministic anchor fund record size = 10.0% NAV (constitution_cap 10.0 binding; Kelly quarter 25.0 x 0.93 correlation haircut; liquidity cap 225%; book_heat_after 1.23%). Judge PASS_REDUCED size_multiplier 0.50 binds: pm_pct = 0.50 x 10.0 = 5.0% NAV (~IDR 763.6m). Voss CLEAR_WITH_NOTES at <=5.0% NAV; governance cap (Japfa Ltd related-party disclosure unverified; Rp1.05tn interim possibly parent cash-upstreaming) blocks any add above 5.0%. Price at decision 1,740; entry 1,500 limit (max fill 1,545) sits 11.2% below close, outside stage_within_pct 10%, so fund record writes NO ticket \u2014 rests as an intended waiting price trigger until 2027-03-31; the trade fills only if the market falls another 13.8%. Target 2,450, kill 1,125 unchanged. Deployment context: INDO gross 10.4% vs 60-95% band (standing IC gap); flows stale (0 readings). Voss conditions precedent before any add: related-party disclosure verified in audited LK notes, and DPS kill re-based to FY2026E.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-31T12:12:12.465217+07:00",
-      "book": "INDO",
-      "title": "AKRA.JK sized 2.5% NAV (PASS_REDUCED 0.25) \u2014 waiting limit 1,070",
-      "thesis": "T-INDO-AKRA-001",
-      "kind": "sizing"
-    },
-    "body": "Judge PASS_REDUCED with size_multiplier 0.25. Script anchor recommended_pct 10.0% (binding constitution_cap; liquidity_cap 324.75% non-binding at refreshed ADV IDR 35.42bn/day; book heat 0.73% -> 1.43%). PM takes 2.50% NAV = 0.25 x 10.0, downward deviation only. Price at decision 1,420 (2026-10-30 close); entry limit 1,070 rests as a waiting price trigger 24.6% below spot, max fill 1,102.1 (level x 1.03); fund record tickets only inside the 10% staging band, nothing stages now. Upside target 1,490, kill 860 unchanged. Voss CLEAR-with-notes at the 0.25-bound size: ADV now resolves (IDR 35.42bn/day, tape clears), tail-inclusive size cap 2.50%, entry rests at a price. Deployment context: INDO 89.6% cash, below the 60-95% band. Carry-guard: carry +16.4pp vs down leg -19.63 leaves total loss negative, guard not tripped. Flows STALE (0 readings); no flow fact underwritten. Rules: LESSON-0001, LESSON-0002.",
     "persona": ""
   }
 ]
