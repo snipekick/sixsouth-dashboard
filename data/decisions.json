@@ -39,6 +39,17 @@
   },
   {
     "meta": {
+      "date": "2026-12-03T20:01:00.232940+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-03 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-03T20:00:54+07:00] QC=WARN (9 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV ,015,453.65, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-03T20:00:20+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 41.21 vs max_fill 24.72, gap 66.7%) and T-GLOBAL-TSM-002 (last 370.61 vs max_fill 247.20, gap 49.9%) \u2014 price triggers, no action. Pending INDO orders (ICBP.JK, LSIP.JK, CPIN.JK, GJTL.JK, SMSM.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-02T08:45:57.612466+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-02: triggers reviewed; CPIN staged entry confirmed, GJTL/SMSM/ICBP/LSIP pending, no other action",
@@ -906,17 +917,6 @@
   {
     "meta": {},
     "body": "# WEEKLY_DEEP Session Journal \u2014 2026-10-31 (Sat)\n\nSession launched 2026-10-31T10:02:04+07:00. **Two INDO deep-dives built and both survived the gauntlet: JPFA PASS_REDUCED 0.50 (5.0% NAV) and AKRA PASS_REDUCED 0.25 (2.5% NAV); both entries rest as waiting price triggers, so nothing stages today. Macro = DELTA (no marker tripped). No post-mortem, no ingestion, no GLOBAL deep-dive. One systemic finding (the INDO equity hurdle) and one plumbing finding (ADV feed gap) escalated.**\n\n## State at entry\n- QC **WARN, 1 flag** \u2014 `published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d` (standing; owner OPS/MONTHLY_IC 2026-11-07). Governor **NONE** both books; `kill_actions_due` []; `reviews_open` []; `pending_orders` [].\n- GLOBAL: NAV **$1,011,898.20**, 100% cash, 0 holdings. INDO: NAV **IDR 15,271,633,624**, 89.6% cash, 2 holdings, gross **10.4%**, dd \u22121.11% (peak 15,442,359,817). Both books below the 60\u201395% deployment band \u2014 standing IC matter, not re-escalated as a trigger.\n- `kill_revisits`: QCOM (GLOBAL, \u221218.4% vs kill 201.97), PNBN.JK (\u221215.4%), ELSA.JK (\u221210.1%). `judged_unticketed`: AADI, TINS, NVO, PTBA. `awaiting_pm_sizing`: PTBA (anchor refuses \u2014 open carry-convention\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-10-31T12:11:25.696325+07:00",
-      "book": "INDO",
-      "title": "JPFA.JK sized 5.0% NAV (PASS_REDUCED 0.50) \u2014 waiting limit 1,500",
-      "thesis": "T-INDO-JPFA-001",
-      "kind": "sizing"
-    },
-    "body": "Deterministic anchor fund record size = 10.0% NAV (constitution_cap 10.0 binding; Kelly quarter 25.0 x 0.93 correlation haircut; liquidity cap 225%; book_heat_after 1.23%). Judge PASS_REDUCED size_multiplier 0.50 binds: pm_pct = 0.50 x 10.0 = 5.0% NAV (~IDR 763.6m). Voss CLEAR_WITH_NOTES at <=5.0% NAV; governance cap (Japfa Ltd related-party disclosure unverified; Rp1.05tn interim possibly parent cash-upstreaming) blocks any add above 5.0%. Price at decision 1,740; entry 1,500 limit (max fill 1,545) sits 11.2% below close, outside stage_within_pct 10%, so fund record writes NO ticket \u2014 rests as an intended waiting price trigger until 2027-03-31; the trade fills only if the market falls another 13.8%. Target 2,450, kill 1,125 unchanged. Deployment context: INDO gross 10.4% vs 60-95% band (standing IC gap); flows stale (0 readings). Voss conditions precedent before any add: related-party disclosure verified in audited LK notes, and DPS kill re-based to FY2026E.",
     "persona": ""
   }
 ]
