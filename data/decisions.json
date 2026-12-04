@@ -1,6 +1,28 @@
 [
   {
     "meta": {
+      "date": "2026-12-04T08:46:00.450445+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-04: triggers reviewed; LSIP staged entry confirmed, CPIN/GJTL/SMSM pending, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-04T08:46:00+07:00] QC WARN (qc_flags_total 9; stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates USD/EUR/JPY/GBP; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -0.84%, gross_pct 19.69%, cash_pct 80.3%, n_names 4), no de-gross tickets. Entry staging INDO: staged 1, blocked 0. Confirmed staged entry ORD-20261204084520-LSIP.JK-144c (buy 26,700 LSIP.JK limit 1430, max_chase_pct 0.0%, 0.249% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.25, pm_pct 0.25%, entry_plan level 1434 tick-rounded to 1430, max_chase_pct 0, kill price<1145 exit_full, target 4883). Existing pending orders ORD-20261202084517-CPIN.JK-6bf4 (buy 135,300 CPIN.JK limit 2200, risk PASS), ORD-20261203084524-GJTL.JK-2612 (buy 403,500 GJTL.JK limit 1100, risk PASS), and ORD-20261203084524-SMSM.JK-09b1 (buy 447,700 SMSM.JK limit 1630, risk PASS) remain pending. Waiting for price (no fault, no action): T-INDO-AKRA-001 (last 1265.0 vs max_fill 1102.1, gap 14.8%), T-INDO-ANTM-001 (2800.0 vs\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-04T08:45:20.931009+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry LSIP.JK",
+      "thesis": "T-INDO-LSIP-002",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-LSIP-002: buy 26,700 LSIP.JK limit 1430 (max chase 0%, max fill 1430) = 0.25% NAV at most. Target 0.25% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261204084520-LSIP.JK-144c is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-03T08:46:05.138031+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-03: triggers reviewed; GJTL and SMSM staged entries confirmed, ICBP/LSIP/CPIN pending, no other action",
@@ -907,16 +929,6 @@
       "kind": "pass"
     },
     "body": "Triggers reviewed at 08:45 WIB, no trading action. (1) Kills: kill_actions_due and kill_monitoring_suspended empty; no fired kill to verify and orders_pending is empty, so no missing-ticket breach. Live ERAA 482 is 14.8% above kill 420 and MEDC 1,390 is 51.1% above kill 920; no exit due. (2) Governor NONE (INDO gross 10.4%, cash 89.6%, DD -1.11%), so no de-gross sells and no buy veto. (3) Entry staging: staged none, blocked none. Four theses are waiting on price triggers, no journal line required: AADI last 11,475 vs max fill 7,070 (+62.3%), AKRA 1,375 vs 1,102.1 (+24.8%), JPFA 1,740 vs 1,545 (+12.6%), TINS 3,660 vs 819 (+346.9%). INDO deployment 10.4% is below the 60-95% band, but the runbook permits no new theses intraday and no staged ticket is fillable, so no action. (4) QC is WARN not CRITICAL: price cache 47h old is the Monday weekend artifact already documented as qc_price_cache_false_positive; the brief shows stale_any false and both live theses stale false. CNH fx_carry_rates asof 2026-08-22 past 60d is already escalated for the 2026-11-07 MONTHLY_IC re-stamp and has no bearing on the IDR book. No new escalation. (5) Open review T-INDO-ERAA-001 catalyst_unresolved (Q3 LK\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION Session Journal \u2014 2026-11-02 (Mon)\n\nSession 2026-11-02T11:00:22+07:00 \u2192 2026-11-02T11:10:52+07:00. **Cards: GLOBAL 2 (QCOM re-stamped DISCARD\u2192WATCH; V DISCARD), INDO 2 (ITMG DISCARD; PNBN DISCARD). 0 ADVANCE written. No escalations filed; one open review noted for the next trading session.**\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, owner OPS/MONTHLY_IC, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**; `pending_orders` **[]**.\n- **`reviews_open`: T-INDO-ERAA-001** \u2014 `catalyst_unresolved 2026-10-31@2026-Q4`, action review, created 2026-11-02T08:45. **Noted for the next trading session; not IDEATION's to execute.**\n- GLOBAL 100% cash / 0 names (NAV $1,011,898.20, DD 0.0%, week_trades 0/10). INDO 89.4% cash / 2 names (NAV IDR 15,302,152,024, gross 10.57%, DD \u22120.91%, week_trades 0/10; MEDC +6.98%, ERAA \u22122.86% since entry). Deployment GLOBAL 0.0% / INDO 10.6% vs the 60\u201395% band \u2014 both below; standing IC/WEEKLY_DEEP matter, not re-escalated.\n- Live theses ERAA (510 vs target 960 / kill 420) and MEDC (1,380 vs 2,250 / 920). `judged_unticketed` AADI (gap 62.3%), TINS\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# WEEKLY_DEEP Session Journal \u2014 2026-10-31 (Sat)\n\nSession launched 2026-10-31T10:02:04+07:00. **Two INDO deep-dives built and both survived the gauntlet: JPFA PASS_REDUCED 0.50 (5.0% NAV) and AKRA PASS_REDUCED 0.25 (2.5% NAV); both entries rest as waiting price triggers, so nothing stages today. Macro = DELTA (no marker tripped). No post-mortem, no ingestion, no GLOBAL deep-dive. One systemic finding (the INDO equity hurdle) and one plumbing finding (ADV feed gap) escalated.**\n\n## State at entry\n- QC **WARN, 1 flag** \u2014 `published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d` (standing; owner OPS/MONTHLY_IC 2026-11-07). Governor **NONE** both books; `kill_actions_due` []; `reviews_open` []; `pending_orders` [].\n- GLOBAL: NAV **$1,011,898.20**, 100% cash, 0 holdings. INDO: NAV **IDR 15,271,633,624**, 89.6% cash, 2 holdings, gross **10.4%**, dd \u22121.11% (peak 15,442,359,817). Both books below the 60\u201395% deployment band \u2014 standing IC matter, not re-escalated as a trigger.\n- `kill_revisits`: QCOM (GLOBAL, \u221218.4% vs kill 201.97), PNBN.JK (\u221215.4%), ELSA.JK (\u221210.1%). `judged_unticketed`: AADI, TINS, NVO, PTBA. `awaiting_pm_sizing`: PTBA (anchor refuses \u2014 open carry-convention\u2026",
     "persona": ""
   }
 ]
