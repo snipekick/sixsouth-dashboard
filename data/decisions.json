@@ -38,6 +38,17 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-12-04T20:00:53.772371+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-04 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-04T20:00:49+07:00] QC=WARN (9 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,015,561.59, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-04T20:00:19+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 41.58 vs max_fill 24.72, gap 68.2%) and T-GLOBAL-TSM-002 (last 376.05 vs max_fill 247.20, gap 52.1%) \u2014 price triggers, no action. Pending INDO orders (CPIN.JK, GJTL.JK, SMSM.JK, LSIP.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-04 (Fri)\n\nSession launched `2026-12-04T13:00:45+07:00` WIB; journal written `2026-12-04T13:24:46+07:00` WIB. **Queue worked strictly in runbook order: queues `(a)`, `(b)`, and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (`status: attacked`, `verdict: REVISE`, cured by judged `T-INDO-AMRT-002` per `2026-11-30` / `2026-12-02` precedent, left untouched); queue `(e)` built the two newest universe-eligible INDO `ADVANCE` cards (`fund record` -> `T-INDO-GGRM-001`, `fund record` -> `T-INDO-DMAS-002`) through isolated Phase 1/2 construction, Bear attack, Analyst revision, bounded re-attack, and Judge `KILL` (`valuation`).** Session stopped at the ` `PROMOTED`) | Phase 1 -> Phase 2 (1,180w) -> Bear `KILL_REC` (382w) -> Rev (283w) -> Re-attack `KILL_REC` (162w) -> Judge (277w) | **KILL** (`valuation`) | none |\n| T-INDO-DMAS-002 | (e) ADVANCE (`fund record` -> `PROMOTED`, supersedes `T-INDO-DMAS-001`) | Phase 1 -> Phase 2 (1,123w) -> Bear `KILL_REC` (387w) -> Rev (279w) -> Re-attack `KILL_REC` (160w) -> Judge (260w) | **KILL** (`valuation`) | none |\n\n## Step 1 \u2014 Queue Inventory & Triage\n\n- **Queues (a), (b), (d):** Empty\u2026",
     "persona": ""
@@ -906,17 +917,6 @@
   {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-11-05 (Wed, second launch)\n\nSession 2026-11-05T16:05:39+07:00 \u2192 2026-11-05T18:06:00+07:00. **Queue worked: 3 theses under V5.4 \u2014 2 sized and 1 killed; 0 new theses built; 0 tickets typed by this session.** Ten role spawns, all INDO: Voss \u00d72, Gunawan \u00d72, Aldrich \u00d72, Dani \u00d72, Drew \u00d72. GLOBAL had no queue item and no spawn.\n\nThis is a second launch of the same session-day: the first CONSTRUCT ran 11:44:57 \u2192 12:31:36 (catch-up journal `fund record`), and the V5.4 data-fix (`1479212d`, owner ruling) was committed at 16:05:14 as this session's prelude. The 16:05 launch was fired to run the V5.4 re-size queue that ruling created.\n\n## Queue as found (session_brief, step 1)\n- (a) `awaiting_pm_sizing`: **T-INDO-AADI-001, T-INDO-PTBA-001, T-INDO-TINS-001** (all judged PASS_REDUCED; AADI and TINS sizing cleared by the owner's V5.4 ruling, PTBA never sized) \u2192 step 3.\n- (b) `judged_missing_levels`: **empty**. (c) `revise_queue` / any no-verdict `draft`/`attacked`: **empty** at entry. (d) `buy_verdict_sized_zero`: **empty at entry** \u2014 AADI became one when the anchor returned 0.0 (below).\n- (e) ADVANCE idea cards: **none**. All cards are PROMOTED (AADI, AKRA\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-04T16:05:52.049190+07:00",
-      "book": "INDO",
-      "title": "IDX_CLOSE 2026-11-04: no fired kills, no review_condition due, ERAA catalyst unresolved \u2014 no trading action; club report validated",
-      "thesis": "",
-      "kind": "pass"
-    },
-    "body": "IDX-hours trigger review at 16:00 WIB (step 6), on the brief and thesis files only. (1) Fired unconditional kills: kill_actions_due [], kill_monitoring_suspended [], fund record {} \u2014 nothing fired, so nothing to confirm. (2) review_condition triggers: none due. ERAA (T-INDO-ERAA-001) date-kill 2027-03-31 not reached; price 490 vs kill 420 (16.7% above, live mark, stale=false). MEDC (T-INDO-MEDC-001) date-kill 2027-09-30 not reached; price 1,240 vs kill 920 (34.8% above); reserve-replacement KPI confirmed >1.0 on the FY25 AR2025 2P table (564 vs 493 mmboe). (3) Open review item: ERAA catalyst_unresolved 2026-10-31@2026-Q4 \u2014 the Q3-2026 LK (CFO-conversion/GM gate) is still not reachable: the IDX disclosure feed is unconfigured and marks ERAA.JK and MEDC.JK unchecked (fail-soft, no web crawl improvised); the KPI cash_conversion CFO/NI LTM remains untestable and is NOT inferred. No exit/trim: no kill has fired and the item is a review, not a conditional exit; the 2026-10-31 escalation stands and it resolves on the first session with the official LK. (4) Staging: waiting entries T-INDO-AADI-001, AKRA-001, JPFA-001, TINS-001 remain price-gated (gaps 62.3%, 24.8%, 12.6%, 346.9% to max\u2026",
     "persona": ""
   }
 ]
