@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-DMAS-002",
+  "title": "Puradelta Lestari (DMAS.JK)",
+  "meta": {
+    "id": "T-INDO-DMAS-002",
+    "book": "INDO",
+    "ticker": "DMAS.JK",
+    "name": "Puradelta Lestari",
+    "sector": "PROPERTY",
+    "factors": [
+      "property_rates",
+      "domestic_cycle"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "property_nav_discount_narrowing",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-INDO-DMAS-001",
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-04T13:07:52+07:00",
+    "drafted": "2026-12-04T13:11:23+07:00",
+    "judged": "2026-12-04T13:24:09+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 105.0,
+    "target": 130.0,
+    "kill": 75.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Revision (Bear Point 1): 50% haircut on 521ha non-industrial land + 30% on 25ha industrial + separate KJPP IP Rp597.7bn + Hotel Rp171.2bn + JV + ex-div net cash - net liabilities = Rp210.1/sh ex-div RNAV; at 38% structural discount = Rp130/sh (1.07x post-interim BV Rp121.4). Entry Rp105 (<0.86x BV) tested; EV -1.3%.",
+    "price": 166.0,
+    "price_asof": "2026-12-04"
+  },
+  "ev": {
+    "p_up": 0.38,
+    "up_pct": 23.8,
+    "p_down": 0.62,
+    "down_pct": -28.6,
+    "net_div_yield_pct_pa": 9.0,
+    "fee_tax_drag_pct": 1.2,
+    "expected_pct": -1.3,
+    "horizon_years": 2.5,
+    "carry_pct": 22.5,
+    "kelly_full_pct": -10.0
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.38,
+    "source": "the base-rate library property_nav_discount_narrowing (IDX developers 2.5y, +45/-25, n=12; applied p_up 0.38 = registry prior, Bear Point 3 removes +5pp)",
+    "library": {
+      "rate": 0.38,
+      "base_up_pct": 45.0,
+      "base_down_pct": -25.0,
+      "horizon_y": 2.5
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 83.0,
+      "action": "review",
+      "note": "Bear Point 3 fundamental Bear: 60% non-ind / 40% ind haircut -> RNAV Rp171.9/sh at 52% discount = Rp83/sh; NOT a stop"
+    },
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 75.0,
+      "action": "exit_full",
+      "note": "Bear Point 3 ARB-adjusted sizing exit (-28.6% from Rp105; -10% gap below Bear Rp83 under the fund rules L183 35% ARB band Rp50-200; full 35% gap = Rp68)"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-04-30",
+      "action": "review",
+      "condition": "FY2026 audited LK and Q1-2027 results fail to confirm >Rp2.8trn FY26 revenue, final dividend, and new GIIC zone schedule"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 1800.0,
+      "action": "review",
+      "name": "annualised_revenue_run_rate_idr_bn",
+      "source": "quarterly LK filings"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        2032.7,
+        1309.1,
+        3050.0,
+        2400.0,
+        2450.0
+      ],
+      "ebit": [
+        1142.0,
+        623.6,
+        1513.2,
+        1151.6,
+        1170.9
+      ],
+      "net_income": [
+        1333.7,
+        800.3,
+        1714.8,
+        1351.7,
+        1384.9
+      ],
+      "eps": [
+        27.67,
+        16.6,
+        35.58,
+        28.04,
+        28.73
+      ],
+      "dps": [
+        29.0,
+        16.5,
+        32.0,
+        25.2,
+        25.9
+      ]
+    },
+    "valuation": {
+      "method": "Ex-dividend RNAV discount band (30% land-bank haircut + KJPP IP + Hotel 9% cap + pro-forma net cash - net working liabilities/advances)",
+      "bear": {
+        "value": 118.0,
+        "basis": "40% land-bank haircut -> ex-div RNAV Rp244.8/sh; 52% RNAV discount (stalled commercial-to-industrial conversion, GM -5pp, FY27E rev Rp1,980 bn)"
+      },
+      "base": {
+        "value": 175.0,
+        "basis": "30% land-bank haircut -> ex-div RNAV Rp283.0/sh; 38% structural discount (debt-free 90% payout vs 17.7% float & CAUTIOUS macro); 6.2x FY27E EPS Rp28.04"
+      },
+      "bull": {
+        "value": 231.0,
+        "basis": "20% land-bank haircut -> ex-div RNAV Rp321.1/sh; 28% discount (smooth new GIIC DC zone conversion + >Rp3.37m/sqm DC pricing, FY27E rev Rp2,700 bn)"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-04T13:11:23+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-04T13:16:58+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-04T13:20:53+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-04T13:22:21+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-04T13:24:09+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: Puradelta Lestari (DMAS.JK, Sinar Mas/Sojitz JV) is viewed as a debt-free, high-dividend Cikarang industrial estate proxy with data-centre demand tailwinds, though lumpy handovers and high customer advances make near-term earnings volatile."
+    },
+    {
+      "heading": "New evidence",
+      "detail": null,
+      "markdown": "`T-INDO-DMAS-001` was killed 2026-10-12 (`Rp184`) for nil variant edge, `+0.9%` EV below cash proxy, unreconciled cash, and missing Q3. Primary filings resolve those gaps and answer `fund record`:\n1. **H1 vs 9M-2026 (`fund record` L136, L234, L6029-6044):** Q3-2026 added Rp844.3bn revenue / Rp298.7bn NP (`fund record`) onto H1's Rp1,803.4bn / Rp1,192.3bn, lifting 9M to Rp2,647.7bn revenue, Rp1,491.0bn NP_parent, and Rp2,231.7bn OCF; Q3 presales jumped to Rp1,460bn (`9M` Rp2,610bn vs `H1` Rp1,150bn; `S9`, `S12`), though 85.35% of 9M revenue came from four data-centre buyers.\n2. **FY27 volume (`S3` L414; `S2` Note 21):** Plotted industrial land fell 53ha in 9M-2026 to 25ha (`S10` L411 vs `S3` L414); FY27E revenue normalizes \u221221% to Rp2,400bn, backed by Rp839.8bn Sep-26 contract liabilities (2026\u20132028) and Rp654.5bn 9M land purchases (`S2` L231).\n3. **Interim cash coverage (`S13`, `S14`):** Sep-30 cash (Rp1,808.2bn, zero debt) paid the Rp1,397.7bn interim (`Rp29/sh`, ex 29 Oct, paid 13 Nov), leaving Rp410.4bn below Rp839.8bn customer advances. Refusing spot `Rp166.0` (negative EV vs Base `Rp175`), limit `Rp135` clears `5.50%` cash."
+    },
+    {
+      "heading": "Earnings quality gate",
+      "detail": null,
+      "markdown": "**PASS (no manipulation-class flags); five optics-class items logged.**\n- **Accruals `(NI-CFO)/avg assets`:** FY23A `-2.0%`, FY24A `+7.8%`, FY25A `+10.1%` (`S4` L21369, L21493, L21611 \u2014 +Rp498.8bn inventory, Rp212.5bn receivables, \u2212Rp242.2bn advances), reversing to `-9.5%` in 9M-2026 (`149.6%` OCF/NI; receivables Rp0 `S2` L47; advances Rp839.8bn).\n- **Balance sheet & LK:** Inventory (Rp5,231.9bn, Note 8) and IP/PPE (Notes 13\u201314) sit at cost \u2014 zero PSAK 16 revaluation (IP KJPP fair value Rp597.7bn vs Rp179.1bn NBV). Unaudited Q3-2026 LK retains stale `30 Juni` headers in Notes 28, 39b (duplicated table), 46 (`S2` L5945, L6485, L8039) \u2014 clerical optics only. 2.5% final tax (`Rp67.6bn` 9M-26) sits in Opex (`S2` L142); `fund record` understated FY24/25 opex (`Rp623.6bn` audited FY25 EBIT vs `Rp812.5bn` pack).\n- **Governance & related parties (`S2` Notes 27, 42):** Mirawati Sensi Idris unqualified audit (`S4` L8917); unchanged 48.20bn shares; SML 57.28% / Sojitz 25.00% / public 17.72% (board/pledges unverified beyond filings). Affiliate flows are optics-class: Panahome JV revenue Rp3.48bn (`0.13%`), selling fees Rp16.44bn (`14.86%`, capped 3% SML/Sojitz deal to Mar 2027, L6959-7002), zero affiliate loans/land deals."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "FY26E revenue Rp3,050.0bn = 9M Rp2,647.7bn (`S2` L136) + Rp402bn Q4 handovers (presales target raised +42% to Rp2.95trn, `S6` L45). FY27E normalizes to Rp2,400.0bn on 25ha industrial supply (`S3` L414); FY28E reaches Rp2,450.0bn via new GIIC DC conversion (`S3` L509) and land replenishment.\n\n|IDR bn (EPS/DPS IDR)|2024A|2025A|2026E|2027E|2028E|\n|---|---:|---:|---:|---:|---:|\n|Revenue (`S4`/`S2`)|2,032.7|1,309.1|3,050.0|2,400.0|2,450.0|\n|EBIT (final tax in Opex)|1,142.0|623.6|1,513.2|1,151.6|1,170.9|\n|Net income (parent)|1,333.7|800.3|1,714.8|1,351.7|1,384.9|\n|EPS/DPS (declared)|27.67/29.0|16.60/16.5|35.58/32.0|28.04/25.2|28.73/25.9|\n\n`2026E` DPS = Rp29.0 interim paid (`S14`) + ~Rp3.0 final; `2027E-28E` = 90% payout (`S3` p.36).\n\n**Ex-Div RNAV (`48,198.1m` shares):** 546ha (`S3` L414) \u00d7 Rp3.37m/sqm (`S7` L249) = Rp18,400.2bn gross, **less 30% haircut** = Rp12,880.1bn (`Rp267.2/sh`; cross-check: Rp5,231.9bn cost at 61.2% GM = Rp13,484bn) + KJPP IP Rp597.7bn (`S2` L5059) + Hotel 9% cap Rp171.2bn + JV Rp169.2bn + ex-div net cash Rp405.5bn (`1,808.2-1,397.7-1.1-3.8`) \u2212 net working liabilities/advances Rp585.5bn (`547.0` non-inv CA \u2212 `1,132.5` non-debt liabilities, incl. `839.8` advances) = **Rp13,638.2bn (Rp283.0/sh)**. Recurring profit (Rental + Hotel + Note 35 estate mgmt `Rp167.8bn` 9M-26) ~Rp195\u2013240bn/yr covers `Rp1.07bn` lease debt >1,000x.\n- **Bear Rp118/sh:** 40% haircut \u2192 RNAV Rp244.8/sh; 52% discount (stalled conversion, GM \u22125pp).\n- **Base Rp175/sh:** 30% haircut \u2192 RNAV Rp283.0/sh; 38% structural discount (debt-free 90% payout vs 17.7% float, 25ha bank, BI 5.75% `CAUTIOUS` macro); `6.2x` FY27E EPS.\n- **Bull Rp231/sh:** 20% haircut \u2192 RNAV Rp321.1/sh; 28% discount (new GIIC DC zone + >Rp3.37m/sqm pricing)."
+    },
+    {
+      "heading": "Market microstructure & liquidity",
+      "detail": null,
+      "markdown": "Spot `Rp166.0` (2026-12-04, `the price snapshot`), mcap `Rp7,904.5bn` (`7.9x` floor), 30d ADTV `Rp22.87bn/day` (`the liquidity feed`, `11.4x` floor). Free float `17.63%` (`fund record`, >=15% compliant; `konglo: false`, `hsc.listed: false`). `fund record` `{}` (**flows stale**). Vol `51.35%` (screen); Rp1 tick, 100-sh lot; ARB bands (`25%`/`15%`) risk gap to `~Rp88\u2013100` below kill `Rp118`."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "`coverage/companies/DMAS.JK/report.md` is an unpublished/returned draft (`fund record` `RETURNED` 2026-11-18 over narrative scenario-weight text); `fund record` (2026-12-03) rates `HOLD` (`tp_base: Rp174.7`, `tp_final: Rp176.2`, `rnav_per_share: Rp282.7` vs `Rp167`). Our Base RNAV (`Rp283.0/sh`) and intrinsic value (`Rp175/sh`) match `fund record`, though our FY26E\u201327E revenue (`Rp3,050/2,400bn`) sits slightly higher on Q4 backlog and Note 35 estate income (`Rp220\u2013235bn/yr`), and we include KJPP IP (`Rp597.7bn`) less net advances (`-Rp585.5bn`). We agree spot `Rp166` is a `HOLD`; we stage a patient **limit buy at Rp135** (`52.3%` RNAV discount)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** Under `INDO rate-sensitive AVOID` (`the macro regime memo`), DMAS faces property multiple compression and a post-2026 cliff once its 25ha industrial bank sells (`S3` L414) and the Rp29 interim passes.\n**Why wrong:** The `AGAINST` macro variant half-holds: zero bank debt (`S2` L96) and USD-funded hyperscale buyers (`85.4%` top-4, Note 31) insulate operations from BI-rate/mortgage transmission, though IDR Ke (`~12%`) caps Base value at `Rp175` (38% discount). On a pullback to limit `Rp135` (`52.3%` RNAV discount, `1.10x` post-interim BV), the market prices zero conversion of the 357ha commercial reserve despite DMAS's 300ha DC conversion record (`S4` L6387-6390).\n**What proves us wrong:** Permitting/power stalls (`S4` L413-415), FY27E revenue `<Rp1,800bn` with GM `<56%`, or buyer defaults reversing `Rp839.8bn` advances (`S2` Note 21)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. Plotted industrial land fell 68% in 9M-2026 from 78ha to 25ha (`fund record` L414 vs `fund record` L411); management cites limited industrial land (`fund record` L1531).\n2. 9M-2026 revenue was 85.35% concentrated in four DC buyers (`fund record` Note 31 L6029-6044); FY25A revenue fell \u221235.6% when buyers paused (`fund record` L6866).\n3. Pro-forma post-interim cash (`Rp410.4bn`) sits below customer advances (`Rp839.8bn`, `fund record` Note 21 L5556) amid Rp654.5bn 9M land purchases (`fund record` L231).\n4. `INDO rate-sensitive AVOID` (`the macro regime memo` L12, BI 5.75%) and `17.63%` float (`fund record`) cap re-rating."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "June 2029, down 30% (ARB gap past `Rp118` toward `Rp95`): commercial-to-industrial conversion stalled on permits/PLN power (`S4` L413-415), DC capex paused, `Rp839.8bn` advances saw cancellations, FY27\u201328E revenue fell `55% RNAV discount."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "Conviction `3/5` (`limit Rp135`; `p_up 0.43` adds `+5pp` to `0.38` prior for smaller `+29.6%` vs `+45%` hurdle and zero debt). `up/|down| = 2.35` capital-only (`4.41` total after drag vs `1.80` library). **Own-Kelly:** `+217.5%` full (`100.0%` cap), `25.0%` quarter vs **Library-Kelly** (`0.38, +45/-25, drag 1.2%`): `+3.5%` full / `+0.87%` quarter. `the sizing engine`: `recommended_pct 10.0%` (`constitution_cap 10.0%` binds; `15%` haircut on `9%` `property_rates/domestic_cycle` load; `liquidity_cap 209.43%` \u2192 `<0.4` days exit at 20% ADTV; heat `1.33%\u21921.93%` vs `12.0%` budget; `0%` property currently held). ARB gap risk noted."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "1. **Fact-check & RNAV fragility.** 9M-2026 revenue (`Rp2,647.7bn`), 85.35% top-4 DC share (`fund record` L136, L6029-6044), `25ha` industrial bank (`fund record` L414), `Rp839.8bn` advances (`fund record` L5556), and `Rp410.4bn` post-interim cash (`fund record` L45; `fund record` L16-30) verify. Yet RNAV marks `521ha` non-industrial land (`357ha` commercial, `164ha` residential \u2014 95.4% of bank, 2.6% of 9M revenue, `fund record` L6013-6014) at industrial `Rp3.37m/sqm` (`fund record` L249) with a 30% haircut, and adds both `Rp597.7bn` KJPP IP (Feb-25) and `Rp171.2bn` Hotel vs `fund record` L1490 (`Rp172.0bn`). A standard 50% non-industrial haircut (`fund record` L5) cuts ex-div RNAV to `Rp210/sh` and Base value (38% discount) to `Rp130/sh` \u2014 below entry `Rp135` (single-assumption dependency). `[FATAL]`\n2. **Broken 13.0% yield & cash cover.** Nov-13 `Rp29` interim leaves `~Rp1.4\u20133.0` FY26 final (`1\u20132%` yield; `fund record` L1518). Post-interim cash (`Rp410.4bn`) covers `0.49x` of `Rp839.8bn` advances (`fund record` L5556), while 9M land purchases consumed `Rp654.5bn` (`fund record` L231; FY25 FCF `-Rp30.2bn`). Funding `70ha/yr` replenishment (`~Rp650bn/yr`) caps FCF dividend capacity at `~Rp10\u201314/sh` (`7\u20139%` net yield at `135`), not `13.0%`. `[FATAL]`\n3. **Negative EV under ARB gap & prior.** `p_up: 0.43` (+5pp above `0.38` prior) fails with FY27 presales `-20%`, `catalyst_date: null`, and `MOMENTUM #4` (+58.9% 12m) mis-keyed to `property_nav_discount_narrowing`. `down_pct: -12.6%` ignores `the fund rules` L183 `35%` ARB band (`Rp50\u2013200`, mis-stated `25%/15%`), gapping `Rp118` kills to `~Rp88\u2013100`. At `p_up=0.38`, `7.5%` cash-covered yield (+18.8pp/2.5y), and `-29.6%` ARB gap (`Rp95`), `EV = -1.2%` (`quarter-Kelly 0%`). Both-tail check: target `Rp175` matches `fund record`, but `down_pct` under-prices ARB gaps. `[FATAL]`\n4. **Disconfirming facts (`fund record`, peers).** Ready-for-sale inventory fell `-36.7%` to `Rp378.1bn`, below `Rp523.2bn` (`10%` of inventory) under binding contracts (`fund record` L4588, L4624-4634); `217.95ha` raw land saw zero conversion (`fund record` L4668-4684). Cash is `98.4%` IDR (`fund record` L8035-8037), refuting USD insulation under `BI 5.75% / AVOID` and MSCI Standalone risk (`fund record` L1610-1627); peer `KIJA.JK` trades at `0.40x` P/BV (`fund record` L1679). `[MATERIAL]`\n5. **Dead limit & hygiene.** Spot `166` sits `+19.4%` above `max_fill 139` (`stage_within_pct: 10%`); only a presales/DC/macro break fills `135`. `estimates_committed_at` (`13:07:52`) precedes `draft` (`13:11:23`), but `S4 L413-415` (cited twice) is an income table copied from `fund record` L413-415. Pre-mortem add: PLN power/permit freeze stalls conversion, triggering advance refunds. `[MATERIAL]`\n\n**Stop objecting:** `<=Rp105/sh` (<`0.86x` post-interim BV), or `<=Rp125/sh` with a dated, permitted new DC zone.\n\nDrew: KILL_RECOMMENDED \u2014 Marking 95% non-industrial land at industrial prices, assuming an uncovered 13% net yield, and ignoring 35% ARB gap risk mask negative EV on a dead limit 19% below spot.\n\n### Bounded re-attack\nNote 13/26 KJPP IP (`Rp597.7bn`) vs Note 14/45 Hotel (`Rp158.8bn` segment PPE, `fund record` L7978) is confirmed separate (minor: Dani cited Note 44). Dani's conceded math verifies cleanly: `entry 105`, `target 130` (`+23.8%`), `kill 75` (`-28.6%` ARB-adjusted), `p_up 0.38`, `9.0%` net yield (`+22.5pp/2.5y`) gives `expected_pct: -1.3%` and `the sizing engine: 0.0%` (`kelly_full 0%`).\n\nThis is a clean **KILL**, not a `LESSON-0002`/`LESSON-0004` sub-hurdle price objection:\n1. **Negative EV, not sub-hurdle:** At `Rp105` (`0.86x` post-interim BV, `-36.7%` below spot `166`), EV is outright negative (`-1.3%`). Cutting entry further (`<Rp95`) is unfillable (`stage_within_pct: 10%`) and only prints if conversion/advances break, invalidating `p_up 0.38`.\n2. **Printed impairment vs `DMAS-001`:** Unlike `DMAS-001` (`Rp184` vs `Rp166` today, `+Rp29` interim paid), `S2`/`S3` now print `25ha` industrial depletion (`-68%`), ready-for-sale inventory (`Rp378.1bn`) below contracted backlog (`Rp523.2bn`), and post-interim cash (`Rp410.4bn`) at `0.49x` of advances (`Rp839.8bn`) with zero dated catalyst.\n\nDrew (re-attack): KILL_RECOMMENDED \u2014 Negative EV (`-1.3%`, `0.0%` Kelly) at `Rp105` confirms no viable entry without a disclosed, permitted new DC zone."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "1. **Point 1 (IP separate; land cut fatal):** Verified `S2` Note 13/26 (`L4965-4968`, `L5059`, `L5749-5752`) vs Note 44 (`L7969-7978`): `Rp597.7bn` KJPP IP (school/factory/commercial) is separate from Hotel Le Premier (`Rp12.8bn` rev, PPE Note 14), not double-counted (`fund record` L1490 omitted Note 13). Still, `521ha` non-industrial land (`95.4%` of bank, `2.6%` of 9M rev `S2` L6013-6014) requires a `50%` haircut (`fund record` L5; `30%` on `25ha` industrial), cutting ex-div RNAV to `Rp210.1/sh` and Base (`38%` discount) to `Rp130/sh` (130`, `up_pct` `+29.6%->+23.8%` \u2190 Point 1.\n- `net_div_yield_pct_pa` `13.0%->9.0%` \u2190 Point 2.\n- `p_up` `0.43->0.38`, `down_pct` `-12.6%->-28.6%`, `kill_criteria` ` 105` \u2190 Points 1 & 5.\n\n**Result:** Even at `Rp105` (`0.86x` post-interim BV, `-36.7%` vs spot), `EV = -1.3%` and `the sizing engine = 0.0%` (negative EV \u2014 **KILL** warranted)."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**Verdict: KILL (`reason_tag: valuation`)**\n\n**Calibration correction:** Ledger shows `n=55` kills (`+0.5%` avg missed, `27` avoided / `27` missed) and INDO sits at `19.6%` deployed (`4` live names). I apply the standing correction against cash bias and `other` kills\u2014reserving `KILL` strictly for a dispositive flaw, not a sub-hurdle price objection.\n\n1. **Process & coverage:** `stage_log` is monotonic (`estimates_committed_at` `13:07:52` \u2192 `draft` \u2192 `attacked` \u2192 `revision` \u2192 `re_attacked`) with proper roles and verbatim Bear logs; `fund record` rates `HOLD` (`fund record` `RETURNED`).\n2. **Base rate & citations:** Revised `p_up: 0.38` matches `the base-rate library` (`property_nav_discount_narrowing`, `catalyst_date: null`). Primary `S2`/`S3`/`S14` citations verify; `S4 L413-415` was copied from `fund record` (corrected in Revision to `S4 L2749-2797`, `L6387-6403`).\n3. **Drew's strongest sentence & `LESSON-0002`/`0004`:** Prior `DMAS-001` (`Rp184`, `other`) had stale Q3/cash gaps now resolved, and spot `Rp166` is `-9.8%` lower. Under `LESSON-0004`, this is *not* a price objection: `S2`/`S3` print real impairment\u2014plotted industrial land depleted `-68%` to `25ha`, ready inventory (`Rp378.1bn`) sits below binding contracts (`Rp523.2bn`), and post-Nov-13 `Rp29` interim cash (`Rp410.4bn`) covers `0.49x` of `Rp839.8bn` advances amid `Rp654.5bn` 9M land buys.\n4. **Dispositive flaw (`valuation`, not `6a`):** The thesis is honestly built under `fund record` (`50%` non-industrial haircut \u2192 `Rp210.1` RNAV, `Rp130` target) and `the fund rules` (`35%` ARB exit `Rp75`, `-28.6%`). Even at `Rp105` (`0.86x` post-interim BV, `-36.7%` vs spot), `EV = -1.3%` (`the sizing engine: 0.0%` Kelly); lower entries are unfillable and break `p_up: 0.38`.\n\n**Session close:** 1 chain judged (`T-INDO-DMAS-002`); mix `0 PASS / 1 KILL`; DMAS.JK would not pass if rebuilt differently\u2014negative EV at `0.86x` BV reflects depleted industrial land and cash-cover math until a permitted DC zone is disclosed."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss risk check)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(PM sizing)"
+    }
+  ]
+}

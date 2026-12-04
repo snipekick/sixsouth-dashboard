@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-GGRM-001",
+  "title": "Gudang Garam (GGRM.JK)",
+  "meta": {
+    "id": "T-INDO-GGRM-001",
+    "book": "INDO",
+    "ticker": "GGRM.JK",
+    "name": "Gudang Garam",
+    "sector": "CONSUMER",
+    "factors": [
+      "idr_defensive",
+      "domestic_cycle"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "derated_compounder_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-04T13:07:21+07:00",
+    "drafted": "2026-12-04T13:09:41+07:00",
+    "judged": "2026-12-04T13:23:11+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 14250.0,
+    "target": 18500.0,
+    "kill": 11200.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Revised for Bear 2 (10.4% FY21-25 mean GM, 6.9% FY25 net opex vs committed Phase 1 11.5%/6.0% DCF Rp21,840; 9.0% GM sensitivity = Rp16,783)",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 29.8,
+    "p_down": 0.6,
+    "down_pct": -21.4,
+    "net_div_yield_pct_pa": 4.6,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 3.6,
+    "horizon_years": 3.0,
+    "carry_pct": 13.8,
+    "kelly_full_pct": 37.7
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.4,
+    "source": "the base-rate library derated_compounder_rerating (3y, n=15, +50/-30)",
+    "library": {
+      "rate": 0.4,
+      "base_up_pct": 50.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 11200.0,
+      "action": "exit_full",
+      "note": "Bear 4 ARB-safe kill (-21.4% below Rp14,250 entry; 1x20% ARB gap = Rp8,960, -37.1%); NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-07-31",
+      "action": "review",
+      "condition": "FY26 DPS 5% OR Nielsen share <13.0%"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 10.5,
+      "action": "review",
+      "name": "gross_margin_ttm",
+      "source": "coverage/companies/GGRM.JK/datapack.json"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        98655.5,
+        89369.8,
+        81684.0,
+        77600.0,
+        74884.0
+      ],
+      "ebit": [
+        1870.8,
+        2819.9,
+        7597.0,
+        6441.0,
+        5242.0
+      ],
+      "net_income": [
+        980.8,
+        1556.5,
+        5584.0,
+        4734.0,
+        3853.0
+      ],
+      "eps": [
+        510.0,
+        809.0,
+        2902.0,
+        2460.0,
+        2002.0
+      ],
+      "dps": [
+        500.0,
+        800.0,
+        2322.0,
+        1968.0,
+        1602.0
+      ]
+    },
+    "valuation": {
+      "method": "10y FCFF DCF (WACC 12.0%, terminal g -2.0%, 30-Sep-2026 net cash bridge)",
+      "bear": {
+        "value": 15089.0,
+        "basis": "WACC 12.0%, terminal g -3.0%, rev -2.5pp/yr, GM -2.5pp to 9.0% LT, opex +0.5pp, capex +0.5pp"
+      },
+      "base": {
+        "value": 21840.0,
+        "basis": "WACC 12.0%, terminal g -2.0%, GM fades 14.5%->11.5%, opex 5.2%->6.0%, 9M26 net cash Rp9,395bn"
+      },
+      "bull": {
+        "value": 27044.0,
+        "basis": "WACC 12.0%, terminal g -1.0%, rev +2.5pp/yr on illicit crackdown & SKT mix, GM +1.5pp to 13.0% LT, opex -0.5pp"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-04T13:09:41+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-04T13:15:16+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-04T13:19:22+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-04T13:20:44+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-04T13:23:11+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed before any market number",
+      "markdown": "GGRM.JK derives 98.2% of FY25 revenue from cigarettes (`coverage/companies/GGRM.JK/sources/S6.txt` Note 27 L3318), gross of Rp64,815.7bn excise/VAT (`fund record` Note 22 L3179). After +10% CHT hikes in 2023\u201324, CHT held flat in 2025\u201327 (`fund record` L215\u2013227), while Customs seized 1.8bn illicit sticks YTD 4-Dec-2026 (`coverage/companies/GGRM.JK/news.jsonl`).\n- **Revenue (`-8.6%` FY26E \u2192 `-5.0%` FY27E \u2192 `-3.5%` FY28E \u2192 `-2.0%` LT):** Anchored to 9M26 Rp61,488.2bn (-8.7% YoY, `coverage/companies/GGRM.JK/datapack.json`); Q4E Rp20,196bn holds Q1/Q3 run-rate. H1 volume fell -13.6% (`fund record` L23) on ~85% SKM HT mix (`fund record` L43), half offset by +7%/stick pricing. Flat 2027 CHT and balanced pricing (`fund record` L12\u201325) slow FY27E decline to -5.0% before hikes resume FY28E+.\n- **Margins & Tax (`GM 14.5%` FY26E \u2192 `13.8%` FY27E \u2192 `12.8%` FY28E \u2192 `11.5%` LT):** 9M26 GM doubled to 14.64% (`fund record`) as pricing met flat CHT (`fund record` L24\u201325), fading into FY21\u201323's `8.9\u201312.3%` band (`fund record` L39). Net opex dropped to 4.98% in 9M26 (-1,090 staff, `fund record` L27\u201328; lower selling spend, `fund record` L29\u201330), normalizing `5.2% \u2192 6.0%` LT. Stripping 0.30% deposit interest (`Pendapatan lainnya`, `fund record` L353) yields Operating EBIT for FCFF (`9.0%` FY26E \u2192 `5.2%` LT). Tax = 26.5% (23.8% 9M26 + Q4 unrecognized sub DTA, `fund record` Note 13c L2755); debt = Rp0 (`fund record`); payout = 80% on 1,924.088m shares (`fund record` Note 17 L3066).\n- **10y FCFF DCF (`VAL_COMPOUNDER_QUALITY`):** Valued from 30-Sep-2026 net cash Rp9,394.7bn (`fund record`; Q4-26E + FY27E\u201335E at `WACC 12.0%`, IDR 11\u201313% midpoint). Narrowing GT/brand moat (Nielsen share 27.1% \u2192 15.2%, `fund record` L62) fades ROIC `9.6% \u2192 6.8%` (`< WACC`, ~Rp15tn infra drag). As 2018\u201323 PP&E retires (`fund record` Note 8 L2527), D&A fades `3.55% \u2192 2.85%` vs capex `2.05% \u2192 2.35%` and NWC `28.5% \u2192 26.5%` (`-Rp350bn` LT release), giving terminal reinvestment `-27.2%` (`g = -27.2% \u00d7 6.8% = -1.86% \u2248 -2.0%`). PV FCFF Rp24,909bn (76.3% EV) + PV TV Rp7,717bn (23.7% EV) + Net Cash Rp9,395bn = **Rp42,021bn (Rp21,840/sh)**. Multiple-survival: Base EV/FY26E Op EBIT **4.44x**; Exit EV/FY35E Op EBIT **6.55x** (7.0x FCFF; 5.1x if capex=D&A, \u0394NWC=0).\n- **Owner Earnings (`IDR bn`):** FY25A NI `1,556.5` + D&A `3,056.8` (`fund record` Note 8 `2,808.4` + Note 9 `248.4`) - Capex `2,477.5` = **Rp2,135.8bn structural** (+Rp6,992.5bn WC/other = `9,128.3bn` FCF). FY26E: NI `5,584` + D&A `2,900` - Capex `1,675` = **Rp6,809bn structural** (+Rp2,577bn WC = `9,386bn` FCF; `9,206bn` ex-int FCFF).\n- **Sensitivity (WACC 11/12/13% \u00d7 LT GM 9.0/11.5/13.0%, g=-2%):** `Rp17,496/16,783/16,160` (9.0%), `Rp22,953/21,840/20,870` (11.5% Base), `Rp26,227/24,874/23,696` (13.0%); g `-4%..0%` moves \u00b1Rp800/sh."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, before document work",
+      "markdown": "What I believe the market narrative is: Gudang Garam (GGRM.JK) is viewed as a structurally challenged Indonesian kretek giant facing multi-year SKM volume erosion from excise hikes and downtrading, margin compression, and heavy capital diversion into the Dhoho Kediri airport and toll road megaprojects that depressed cash generation and forced dividend cuts."
+    },
+    {
+      "heading": "Earnings quality gate",
+      "detail": null,
+      "markdown": "- **Accruals & WC:** 3y `(NI - OCF)/Avg TA` = `+1.01%` (FY23), `-6.25%` (FY24), `-12.54%` (FY25), `-5.76%` (9M26); `OCF/NI` = 7.44x (FY25), 1.97x (9M26). Inventories fell Rp40,425.9bn (FY24) \u2192 Rp33,388.7bn (FY25, `fund record` Note 5 L2362) \u2192 Rp29,146.0bn (Q3-26, `fund record`), supplying ~Rp7.0tn of FY25 FCF and ~Rp2.1tn of 9M26 OCF via non-recurring leaf release.\n- **Divergence & Optics (PASS \u2014 zero manipulation-class):** Receivables (Rp1,923.3bn FY25, zero impairment, `fund record` Note 4 L2318\u20132343) fell to Rp1,748.6bn in Q3-26. FY25 EBIT included Rp257.7bn asset-sale gains (`fund record` Note 8 L2521) and Rp304.6bn curtailment (`fund record` Note 16 L2937). Unaudited 9M26 (`fund record`) awaits Q4 DTA true-ups; `fund record` `da` omits production D&A/amortisation. Cost-model PP&E (`fund record` Note 8 L1619); ROU Rp48.6bn.\n- **IDX & Governance:** Main Board, unqualified KPMG audit (`fund record` L4645\u20134652), entered LQ45 Nov 2026 (`fund record`), zero notations/pledges/dilution. Insiders hold 76.22% (`fund record` Note 17 L3057\u20133066); related-party purchases Rp147.4bn (2.95%, `fund record` Note 26 L3275\u20133277; optics-class). Infra lost Rp442.9bn FY25 (`fund record` Note 27 L3322) across Rp13.0tn Dhoho airport (`SDhI`, Aug-26 top-up `fund record` L215) and Rp2.67tn pre-COD `SSAT` toll road (`fund record` Note 1 L713), consolidated in DCF."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At Rp17,575 (6.1x FY26E P/E, 3.3x EV/Op EBIT, 0.52x BVPS), GGRM is a melting ice cube whose 9M26 margin rebound reverses and whose FCF vanishes into SKM erosion and Dhoho/SSAT burn.\n**Why wrong:** Flat 2026\u201327 CHT (`fund record` L215) plus 1.8bn illicit sticks seized YTD (`fund record`) preserves pricing; Q3-26 confirmed 14.8% GM (`fund record`), Rp0 debt, and 9M26 capex down to Rp1.01tn. Fading GM to 11.5% and g to -2% values 10y FCFF + Rp9.4tn cash at Rp21,840/sh, with 8.8% p.a. net dividend carry paying to wait.\n**What proves us wrong:** Sharp 2028 CHT hikes without pass-through (GM Rp3tn/yr infra capex cutting DPS."
+    },
+    {
+      "heading": "Market microstructure & liquidity",
+      "detail": null,
+      "markdown": "Screen `2026-12-03` close Rp17,575 (tick Rp25, ARB \u00b120%), ADV `Rp16.91bn/day` (~0.5d exit for 10% INDO cap at 20% participation). Free float 16.45% (`>15%`, `fund record`), `konglo: false`. Dropped from top-12 `MOMENTUM` on `2026-12-04`; `fund record` = `{}` (**flows stale**); absent from `the price snapshot`/`the liquidity feed` pending `needed_tickers()`."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Matches South Research (`fund record`, TP Rp23,479) on revenue (`81,684/77,600/74,884`), FY27\u201328E EBIT (`6,441/5,242`), 12.0% WACC, and -2.0% g. Base `Rp21,840` is **7.0% below** house TP because we strip 0.30% deposit interest from FCFF EBIT (avoiding Rp9,395bn cash double-count), fade D&A `3.55% \u2192 2.85%` (vs 3.9%), model 80% payout (vs 90%), and value from 30-Sep-2026."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. Nielsen share fell 27.1% (2021) \u2192 15.2% (2025) (`coverage/companies/GGRM.JK/sources/S5.txt` L62); H1-26 volume fell 13.6% vs industry -6.8% (`fund record` L23; `fund record` L14).\n2. 9M26 revenue fell 8.7% YoY to Rp61,488.2bn (`fund record`); ~85% SKM HT mix (`fund record` L43) bears Rp19,071/pack tax vs Rp6,837 SKT (`fund record` L26).\n3. Infra lost Rp442.9bn FY25 (`fund record` Note 27 L3322), `SSAT` (Rp2.67tn assets) is pre-COD (`fund record` Note 1 L713), and `SDhI` took an Aug-26 top-up (`fund record` L215)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is mid-2029 and this position lost 30% (~Rp12,300, ~1x 20% ARB gap below Rp15,089 kill): a sharp 2028 CHT/layer hike plus illicit downtrading crushed GM to ~9%, cutting EBIT to ~Rp2.5tn while an `SDhI`/`SSAT` capital call cut DPS below Rp600/sh on a thin 16.45% float ARB lock."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "- **Base-rate & EV:** `dividend_income_anchor` (`rate 0.60`, `+25/-15`, 2.5y; `library up/|down| = 1.67`, **library full/quarter-Kelly `+240% / +60.0%`**). Forward-built (`entry 17,575`, `target 21,840` `+24.3%`, `kill 15,089` `-14.1%`, 2-div net carry `8.8%/yr` up leg only, drag `1.0%`): `up/|down| = 3.00`, **`EV = +21.1%`**, **own uncapped full/quarter-Kelly `+307.7% / +76.9%`** (script-capped `100% / 25%`). At 1\u00d720% ARB gap (`Rp12,071`, `-31.3%`), EV = `+14.2%`, own full/quarter-Kelly `+97.2% / +24.3%`.\n- **Book & script:** INDO NAV Rp15.29bn (80.4% cash); overlaps `domestic_cycle` (9% load \u2192 `15%` haircut in `the sizing engine`). `the sizing engine` returns `recommended_pct: 0.0` (`ADV unknown` fail-closed); screen ADV Rp16.91bn supports 10% cap once cached."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "1. **Fact-check & \u00a73 breach:** `S4` (9M26 LK) is an unparsed scan (`fund record` C1) and `fund record` L18 misprints 9M revenue (`Rp51.48tn`). Worse, L53/L80 cite `fund record` L43, which carries CGS's spec-buy/Rp22k fair value (`fund record` L10\u201332) purged in `fund record` C8 under \u00a73 consensus quarantine. L54 cites `fund record` L353 (`Rp115.1bn` interest = 0.13% of FY25 revenue, not 0.30%). Timestamps (`13:07:21` < `13:09:41`) are valid, but \u00a73 contamination is an anti-gaming defect. **[FATAL]**\n2. **Margin fragility:** 9M26 14.64% GM relies on non-recurring aged-leaf drawdown (inventory `-28%` FY24\u2192Q3-26, `fund record` L2362/`fund record`), 9,434 cumulative job cuts (`fund record` L974\u2013977; `fund record` L27\u201328), and flat CHT. FY21\u201325 mean GM is 10.4% (`fund record` L39); net opex was 6.9\u20137.6% (`fund record` L3215) vs modeled 6.0%. Fragile \u2014 single-assumption dependency: at thesis sensitivity 9.0% GM, DCF drops to `Rp16,783` (< entry). Multiple-survival fails neutral (`6.1x` \u2192 `8.9x` FY27E / `10.9x` FY28E on falling EPS). **[MATERIAL]**\n3. **Disconfirming facts & capital trap:** Unlike thesis claims, management states Customs' crackdown brought **\"no significant positive impact\"** (`fund record` L10), illicit pricing caps GGRM hikes (`fund record` L23), and refuses to commit to holding margin vs volume (`fund record` L20\u201324). 2027 CHT's undefined new layer (`fund record` L216\u2013226) adds policy risk as share halved (`27.1%\u219215.2%`, `fund record` L62). 76.22% insiders (`fund record` L3066) sank `Rp13.0tn` into loss-making `SDhI` (`-Rp442.9bn` FY25 infra loss, `fund record` L3322; `Rp590.4bn` upgrade liability, `fund record` L3974\u20133981; Aug-26 top-up, `fund record` L215) plus `Rp2.67tn` pre-COD `SSAT` (`fund record` L713). **[MATERIAL]**\n4. **Archetype, dividend & ARB math:** `dividend_income_anchor` (`0.60` SOE prior) and `8.8%` net yield (80% payout) contradict GGRM's **20\u201340% stated dividend policy** (`fund record` L146), trailing `Rp800` (`4.1%` net), and **Rp0 2024 dividend** (`fund record` L3253\u20133262). Entered via `MOMENTUM` (dropped off top-12 `2026-12-04`); `derated_compounder_rerating` (`0.40`, `-30%`) / `momentum_continuation` (`0.50`, `-22%`) apply. Both-tail check: thesis inflates `p_up`/`carry` and sets `Rp15,089` kill (`-14.1%`) inside a \u00b120% ARB band on 16.45% float (`1\u00d7ARB` = `Rp12,071`, `-31.3%`). At `p_up 0.45`, `4.1%` net carry, and `-31.3%` ARB loss, **EV = -2.7%** (quarter-Kelly `0%`); `the liquidity feed`/`fund record` missing/stale. **[FATAL]**\n5. **Pre-mortem:** 2027 CHT new-layer rules + leaf restocking compress GM while `SSAT` capex triggers another `Rp0` dividend. **[MINOR]**\n\n**Stop-objecting price:** `Rp14,250` (pricing ~10% LT GM, `4.1%` net carry, infra zeroed, with ARB-safe kill `~Rp11,200`).\n\nDrew: KILL_RECOMMENDED \u2014 At Rp17,575 a \u00a73-contaminated thesis sells a shrinking 15%-share tobacco franchise as an 8.8%-yielding SOE cow despite a 20\u201340% payout policy, Rp0 2024 dividend, and negative (-2.7%) ARB-adjusted EV."
+    },
+    {
+      "heading": "Revision",
+      "detail": "analyst answers each numbered Bear point; may only lower estimates or widen down_pct without new evidence \u2014 raising p_up/up_pct/target requires a flagged \"new evidence\" citation",
+      "markdown": "1. **Concede (\u00a73 & citations):** `S4` is an unparsed scan (`fund record` C1), `fund record` L18 misprints `Rp51.48tn` (`fund record` L30/`fund record` `Rp61.48tn`), and `fund record` L353 `Rp115.1bn` interest is `0.13%` of FY25 revenue (not `0.30%`). Logged `CONTAMINATION` journal entry and discarded `fund record` (`fund record` C8); `~85%` SKM mix verifies in `fund record` L66-67 (`85.4%` FY25 sticks) and `fund record` L35 (`91.1%` H1-26 cigarette revenue).\n2. **Concede (margins):** 9M26 `14.64%` GM relied on `-27.9%` inventory drawdown (`fund record` L2362/`fund record`), `9,434` job cuts (`fund record` L974-977; `fund record` L27-28), and flat CHT vs `10.4%` FY21-25 mean GM (`fund record` L39) and `6.9-7.6%` net opex (`fund record` L3215). Cut `exit_plan.target` `21,840->18,500` (`Bear 2`: `10.4%` GM / `6.9%` opex; `9.0%` GM = `Rp16,783`); `6.1x->8.9x` FY27E P/E fails neutral multiple-survival.\n3. **Concede (moat & infra):** `fund record` L10/L23 confirm Customs had \"no significant positive impact\" and illicit prices cap hikes; `fund record` L20-24 refuses margin-over-volume commitment; 2027 CHT adds an undefined layer (`fund record` L216-226) as share halved (`27.1%->15.2%`, `fund record` L62), while `76.22%` insiders (`fund record` L3066) fund `SDhI` (`-Rp442.9bn`, `Rp590.4bn` liability, Aug-26 top-up `fund record` L215) and pre-COD `SSAT` (`Rp2.67tn`).\n4. **Concede (archetype, payout & ARB):** `76.22%` family control, `20-40%` policy (`fund record` L146), and `Rp0` 2024 DPS (`fund record` L3253-3262) falsify `dividend_income_anchor`:\n   - Switch `archetype` to `derated_compounder_rerating` (`p_up` `0.60->0.40`, `3y`; `Bear 4`).\n   - Cut `net_div_yield_pct_pa` `8.8%->4.6%` (`Bear 4`: 30% policy `~Rp736` DPS = `Rp663` net at `Rp14,250`).\n   - Cut `entry_plan.level` `17,575->14,250` (`Bear 4` stop-objecting test; `up_pct` `24.3%->29.8%` at `Rp18,500`).\n   - Cut `kill_criteria[0]` `15,089->11,200` (`Bear 4`: `down_pct` `-14.1%->-21.4%`; `1x20% ARB` = `Rp8,960`, `-37.1%`).\n5. **Concede (pre-mortem):** 2027 CHT layer + restocking + `SSAT` capex risk another `Rp0` DPS.\n\n**Net:** At `Rp14,250`, `expected_pct` drops `-82.9%` relative (`21.1%->3.6%`, `+1.2%/yr`, sub-cash `5.5%`), turning **`-5.8%`** (`0%` Kelly) at `1xARB` (`Rp8,960`); clearing cash post-ARB needs `<=Rp10,300` (<52w low `Rp12,825`). **Concede `KILL_RECOMMENDED`.**"
+    },
+    {
+      "heading": "Revision",
+      "detail": "Re-attack (revision round 1)",
+      "markdown": "Every Bear point (1\u20135) is transparently conceded without unattributed drift (`ev_math.expected_pct` `-82.9%` relative, `21.1%\u21923.6%`), `fund record` \u00a73 contamination is journaled and re-sourced to `fund record` L66\u201367 / `fund record` L35 (`fund record`), and `Bear attack log` / `estimates_committed_at` (`13:07:21`) remain verbatim (`model.lines` retains stale `2,322` DPS vs 30% policy).\n\nArithmetic reconciles: `0.40\u00d7(29.8+4.6\u00d73)+0.60\u00d7(-21.4)-1.0 = +3.6%` (`+1.2%/yr`), paying less than a quarter of `5.50%` IDR cash. Applying a `1\u00d720%` ARB gap below `Rp11,200` (`Rp8,960`, `-37.1%`) flips EV to **`-5.8%`** (`0%` Kelly). Even `Rp14,250` fails; clearing `5.5%` cash post-ARB requires `\u2264Rp10,300` (20% below `Rp12,825` 52w low, `fund record` L72), while structural share erosion (`27.1%\u219215.2%`), `SDhI`/`SSAT` capital diversion (`Rp590.4bn` liability, Aug-26 top-up), and `Rp0` 2024 DPS governance risk remain unpriced above `Rp10,300`.\n\n**Stop objecting at:** No sensible entry `\u2265Rp10,300` clears cash/hurdle; revisit post-cooldown only if 2027 CHT layer details, `SSAT` capex completion, and `\u226540%` DPS normalize.\n\nDrew (re-attack): KILL_RECOMMENDED \u2014 At Rp14,250 conceded margins, 30% payout, and 0.40 prior yield +1.2%/yr pre-ARB and -5.8% post-ARB, leaving no coherent entry above Rp10,300."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**Calibration correction:** On `the kill ledger` (`n=55`, 27/27 split, `+0.5%` avg missed; recent INDO kills missed `+10%..+39%`) and INDO at `19.6%` deployed (`4/8` names, `80.4%` cash), I refuse marginal price-objection or `\"other\"` kills and pass at lower limit entries whenever business value works.\n\n**Aldrich: KILL (`reason_tag: valuation`).** `stage_log` is monotonic (`13:07:21` commit 15.2%`, `fund record` L62). 9M26 `14.64%` GM relied on `-27.9%` leaf drawdown (`fund record` Note 5/`fund record`) and `9,434` job cuts (`fund record` L27-28); management admits Customs' crackdown brought \"no significant positive impact\" (`fund record` L10), illicit prices cap hikes (`fund record` L23), and refuses to prioritize margin over volume (`fund record` L20-24) before 2027's undefined CHT layer (`fund record` L216-226).\n2. **Payout & capital diversion vs house `90%`:** Stated policy is `20-40%` (`fund record` L146) with `Rp0` 2024 AGM DPS (`fund record` Note 25), while `76.22%` insiders funded `-Rp442.9bn` infra losses (`fund record` Note 27), `SDhI` (`Rp590.4bn` liability, Aug-26 top-up `fund record` L215), and pre-COD `SSAT` (`Rp2.67tn`, `fund record` Note 1).\n3. **No sensible entry clears cash/ARB:** On reverted `10.4%` GM/`6.9%` opex (`Rp18,500` target) and `30%` payout (`4.6%` net), `Rp14,250` yields `+1.2%/yr` pre-ARB and `-5.8%` post-1x20% ARB (`Rp8,960`). Even 52w-low `Rp12,825-13,000` yields `+0.9%-1.4%/yr` post-ARB; clearing `5.5%` cash needs `<=Rp10,300` (20% below 52w low).\n\n**Session close:** 1 chain judged (`0 PASS`, `0 PASS_REDUCED`, `0 REVISE`, `1 KILL`); GGRM.JK was not passable at any sensible entry above `Rp10,300`."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute, judgment note above it.)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block above records the sizing engine output; deviation only downward, reason mandatory.)"
+    }
+  ]
+}

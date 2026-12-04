@@ -12,6 +12,17 @@
   },
   {
     "meta": {
+      "date": "2026-12-04T13:19:08.971338+07:00",
+      "book": "INDO",
+      "title": "CONTAMINATION \u2014 fund record cited in T-INDO-GGRM-001",
+      "thesis": "T-INDO-GGRM-001",
+      "kind": "other"
+    },
+    "body": "Per fund record section 3 (consensus quarantine): coverage/companies/GGRM.JK/sources/S9.txt (L10-32) carries CGS International Sekuritas spec-buy rating, short-term target 17,475-17,800, and Rp22,000 fair value, previously flagged in coverage/companies/GGRM.JK/review.yaml C8. The Phase-1/2 draft of T-INDO-GGRM-001 cited fund record L43 for ~85% SKM HT mix at lines 54 and 81. Disposition: fund record is discarded in Revision; SKM mix is re-sourced to uncontaminated primary sources fund record L66-67 (85.4% FY25 SKM stick share) and fund record L35 (91.1% H1-26 SKM cigarette revenue), with zero dependency on any broker rating or target.",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-04T08:45:20.931009+07:00",
       "book": "INDO",
       "title": "auto-staged entry LSIP.JK",
@@ -24,6 +35,11 @@
   {
     "meta": {},
     "body": "# IDEATION \u2014 2026-12-04 (launched 11:00:41 WIB, journal 2026-12-04T11:03:14+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (9 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending orders (`CPIN.JK`, `GJTL.JK`, `SMSM.JK`, `LSIP.JK`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-11-28`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 2 `NEGLECTED` (`LPPF.JK`, `TAPG.JK`) and 12 `MOMENTUM` rows (0 `WASHOUT`), 2.0% fetch failures (`BBCA.JK`, `BBRI.JK`), live prices, flows `STALE`.\n- **Step 4 & 4b:**\n  - **GLOBAL `BAC` (kill revisit `T-GLOBAL-BAC-001`, `$47.49`, `-11.6%`\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {},
+    "body": "# CONSTRUCT Session Journal \u2014 2026-12-04 (Fri)\n\nSession launched `2026-12-04T13:00:45+07:00` WIB; journal written `2026-12-04T13:24:46+07:00` WIB. **Queue worked strictly in runbook order: queues `(a)`, `(b)`, and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (`status: attacked`, `verdict: REVISE`, cured by judged `T-INDO-AMRT-002` per `2026-11-30` / `2026-12-02` precedent, left untouched); queue `(e)` built the two newest universe-eligible INDO `ADVANCE` cards (`fund record` -> `T-INDO-GGRM-001`, `fund record` -> `T-INDO-DMAS-002`) through isolated Phase 1/2 construction, Bear attack, Analyst revision, bounded re-attack, and Judge `KILL` (`valuation`).** Session stopped at the ` `PROMOTED`) | Phase 1 -> Phase 2 (1,180w) -> Bear `KILL_REC` (382w) -> Rev (283w) -> Re-attack `KILL_REC` (162w) -> Judge (277w) | **KILL** (`valuation`) | none |\n| T-INDO-DMAS-002 | (e) ADVANCE (`fund record` -> `PROMOTED`, supersedes `T-INDO-DMAS-001`) | Phase 1 -> Phase 2 (1,123w) -> Bear `KILL_REC` (387w) -> Rev (279w) -> Re-attack `KILL_REC` (160w) -> Judge (260w) | **KILL** (`valuation`) | none |\n\n## Step 1 \u2014 Queue Inventory & Triage\n\n- **Queues (a), (b), (d):** Empty\u2026",
     "persona": ""
   },
   {
@@ -901,28 +917,6 @@
       "kind": "pass"
     },
     "body": "IDX-hours trigger review at 16:00 WIB (step 6), on the brief and thesis files only. (1) Fired unconditional kills: kill_actions_due [], kill_monitoring_suspended [], fund record {} \u2014 nothing fired, so nothing to confirm. (2) review_condition triggers: none due. ERAA (T-INDO-ERAA-001) date-kill 2027-03-31 not reached; price 490 vs kill 420 (16.7% above, live mark, stale=false). MEDC (T-INDO-MEDC-001) date-kill 2027-09-30 not reached; price 1,240 vs kill 920 (34.8% above); reserve-replacement KPI confirmed >1.0 on the FY25 AR2025 2P table (564 vs 493 mmboe). (3) Open review item: ERAA catalyst_unresolved 2026-10-31@2026-Q4 \u2014 the Q3-2026 LK (CFO-conversion/GM gate) is still not reachable: the IDX disclosure feed is unconfigured and marks ERAA.JK and MEDC.JK unchecked (fail-soft, no web crawl improvised); the KPI cash_conversion CFO/NI LTM remains untestable and is NOT inferred. No exit/trim: no kill has fired and the item is a review, not a conditional exit; the 2026-10-31 escalation stands and it resolves on the first session with the official LK. (4) Staging: waiting entries T-INDO-AADI-001, AKRA-001, JPFA-001, TINS-001 remain price-gated (gaps 62.3%, 24.8%, 12.6%, 346.9% to max\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-04T13:04:48.385544+07:00",
-      "book": "INDO",
-      "title": "CONSTRUCT 2026-11-04: QC CRITICAL (price-source prelude race) - diagnostics only, zero actions, PTBA sizing blocked",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "Queue inventory at 13:00 then diagnostics only. QC level CRITICAL (PRICE_SOURCES_DEAD, cache 2.1d old at qc_state time 13:00:02) restricts the session to diagnostics and reports per failure law; qc_state was not retried. Diagnosis: the cache was stale only because the host was powered off from 2026-11-02 11:32 to 2026-11-04 13:00; fund record refreshed it at 13:00:08, six seconds after qc_state, with all 44 symbols stale=false and implausible=false (IDX/IDR asof 2026-11-04, US asof 2026-11-03), so both sources are alive and this is the prelude-ordering race already documented 2026-10-19. Dispositions: (a) awaiting_pm_sizing T-INDO-PTBA-001 PASS_REDUCED - NOT sized, blocked by QC CRITICAL, carried to the next CONSTRUCT; (b) judged_missing_levels - empty; (c) revise_queue - empty, and a scan of fund record shows no draft or attacked thesis without a verdict; (d) buy_verdict_sized_zero - empty; (e) ADVANCE idea cards - none (all fund record cards are WATCH or PASS), so no chain was started and no quota was consumed. Live theses untouched: ERAA 486 vs kill 420, MEDC 1,200 vs kill 920, both marks stale=false. Escalation with the exact run_session reorder fix written to fund record No\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-04T20:02:35.196359+07:00",
-      "book": "GLOBAL",
-      "title": "2026-11-04 US_PREOPEN: judgment pass \u2014 nothing staged, nothing blocked, no kills, no FX theses",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "Stage timestamps as written: 2026-11-04T20:02:20+07:00 (session launched 2026-11-04T20:00:16+07:00).\n\nQC = WARN (1 flag): published cash-rate policy fx_carry_rates.CNH value 1.40 asof 2026-08-22, age > 60d. Not CRITICAL, so trading steps proceed. This is the known long-standing MARKET_PARAM_STALE item: the 1.40 is a PBOC 7-day reverse-repo proxy, legitimately flat since the May-2025 cut, already escalated on 2026-10-22 and re-affirmed 2026-10-31 / 2026-11-04T13:03 as owned by MONTHLY_IC 2026-11-07. No new escalation filed (would duplicate an open item); no number changed from this session.\n\nStep 3a \u2014 kill exits: GLOBAL holds 0 names, 100% cash; brief kill_actions_due = [] and kill_monitoring_suspended = []. No kill fired, therefore no ticket/fill to verify. No fail-closed breach.\n\nStep 3b \u2014 governor de-gross: governor = NONE, gross 0.0%, n_names 0. Nothing to de-gross, no buys possible.\n\nStep 3c \u2014 entries staged by prelude (V4): entry_staging.GLOBAL = staged [] , blocked []. Nothing to confirm and no blocked entry to escalate. waiting = T-GLOBAL-NVO-002 (PASS_REDUCED 0.25, pm_pct 2.50% NAV): last 40.19 vs max fill 24.72, gap +62.6% \u2014 the market is far above the value ticket; per\u2026",
     "persona": ""
   }
 ]
