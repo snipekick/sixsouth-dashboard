@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-05T06:31:23+07:00",
+  "asof": "2026-12-05T10:28:27+07:00",
   "counts": {
-    "theses": 74,
+    "theses": 78,
     "ideas": 79,
     "stocks": 92,
     "dossiers": 97,
@@ -13,13 +13,13 @@
   },
   "pipeline": {
     "by_verdict": {
-      "KILL": 57,
+      "KILL": 61,
       "PASS_REDUCED": 16,
       "REVISE": 1
     },
     "by_book": {
-      "GLOBAL": 26,
-      "INDO": 48
+      "GLOBAL": 28,
+      "INDO": 50
     }
   },
   "kill_scorecard": {
@@ -662,8 +662,8 @@
     "doc": "research_doc_macro_regime",
     "regime": "balance_of_payments_pressure",
     "risk_appetite": "CAUTIOUS",
-    "asof": "2026-11-28",
-    "next_full_rebuild": "2026-12-05",
+    "asof": "2026-12-05",
+    "next_full_rebuild": "2027-01-02",
     "authors": [
       "Severin (global macro)",
       "Ferrand (FX & transmission)"
@@ -672,31 +672,135 @@
       {
         "scope": "nickel / ID supply-discipline names",
         "stance": "FAVOR",
-        "why": "ID supply discipline intact and never China-demand or funding dependent; cheaper energy helps smelters"
+        "why": "ID supply discipline intact and never China-demand or funding dependent; cheaper oil (Brent 89.45) aids smelters"
       },
       {
         "scope": "thermal coal",
         "stance": "NEUTRAL",
-        "why": "energy-complex bid weakening with Brent \u221213% w/w, but NEWC 150.35 (15-Oct, S19) predates the break and the 2027 export-tailwind fade is unchanged"
+        "why": "NEWC 150.35 (15-Oct, S19) and ICI-4 65.06 (01-Sep, S47) predate oil's break to 89.45; 2027 export-tailwind fade (FY2027E 118.0) unchanged"
       },
       {
         "scope": "oil-import beneficiaries (ID current account)",
         "stance": "NEUTRAL",
-        "why": "Brent 97.76 sits at the oil deck's FY2026E 96.0 \u2014 the import-bill penalty has normalized, not reversed; +44% over FY2025A 68.10 caps the benefit"
+        "why": "Brent 89.45 sits -6.8% below oil deck FY2026E 96.0 (+6.5% over FY2027E 84.0), but +31% over FY2025A 68.10 and USD 105.1 strength offset current-account relief"
       },
       {
         "scope": "INDO rate-sensitive (banks NIM, property, consumer discretionary)",
         "stance": "AVOID",
-        "why": "IDR 18,003.5 moved only \u22120.37% w/w through a 13% oil fall \u2014 pressure now runs through the funding leg; DXY 103.4 (13-Nov) above its 12-Oct high and the Fed tail unverified"
+        "why": "funding-leg pressure intensified \u2014 DXY 105.097 (03-Dec, +2.75% vs Nov ref, above Oct high), 10y UST 5.076% (+22bp vs 06-Nov), and Fed tail unverified"
       },
       {
         "scope": "commodity bloc as one beta",
         "stance": "NEUTRAL",
-        "why": "dispersion, no beta \u2014 Brent and gold falling while copper holds +25% over its 11,000 anchor; underwrite name-by-name"
+        "why": "dispersion, no beta \u2014 Brent 89.45, gold 3,712.7 (-13.7% vs 4,300 anchor), and silver 44.705 (-31.2% vs 65.0) falling while copper 12,302.9 holds +11.8% over 11,000; underwrite name-by-name"
       }
     ]
   },
   "theses": [
+    {
+      "id": "T-GLOBAL-BAC-002",
+      "book": "GLOBAL",
+      "ticker": "BAC",
+      "name": "Bank of America",
+      "sector": "FINANCIALS",
+      "archetype": "quality_bank_rerating",
+      "status": "judged",
+      "verdict": "KILL",
+      "size_multiplier": null,
+      "horizon": "long",
+      "drafted": "2026-12-05T10:17:40+07:00",
+      "judged": "2026-12-05T10:25:25+07:00",
+      "entry": 39.25,
+      "target": 54.3,
+      "kill": 31.4,
+      "price": 46.79999923706055,
+      "expected_pct": 11.4,
+      "p_up": 0.48,
+      "kelly_full_pct": 120.9,
+      "pm_pct": null,
+      "has_model": true,
+      "kill_move_pct": null,
+      "entry_state": null,
+      "doc": "research_doc_thesis_t-global-bac-002"
+    },
+    {
+      "id": "T-INDO-TKIM-001",
+      "book": "INDO",
+      "ticker": "TKIM.JK",
+      "name": "Pabrik Kertas Tjiwi Kimia",
+      "sector": "MATERIALS",
+      "archetype": "holdco_discount_narrowing",
+      "status": "judged",
+      "verdict": "KILL",
+      "size_multiplier": null,
+      "horizon": "long",
+      "drafted": "2026-12-05T10:14:57+07:00",
+      "judged": "2026-12-05T10:24:39+07:00",
+      "entry": 4100.0,
+      "target": 6650.0,
+      "kill": 2980.0,
+      "price": null,
+      "expected_pct": 1.73,
+      "p_up": 0.33,
+      "kelly_full_pct": 9.7,
+      "pm_pct": null,
+      "has_model": true,
+      "kill_move_pct": null,
+      "entry_state": null,
+      "doc": "research_doc_thesis_t-indo-tkim-001"
+    },
+    {
+      "id": "T-GLOBAL-MSFT-002",
+      "book": "GLOBAL",
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "sector": "TECH",
+      "archetype": "derated_compounder_rerating",
+      "status": "judged",
+      "verdict": "KILL",
+      "size_multiplier": null,
+      "horizon": "long",
+      "drafted": "2026-12-05T10:14:53+07:00",
+      "judged": "2026-12-05T10:21:30+07:00",
+      "entry": 230.0,
+      "target": 361.87,
+      "kill": 193.41,
+      "price": 450.0,
+      "expected_pct": 14.85,
+      "p_up": 0.4,
+      "kelly_full_pct": 149.9,
+      "pm_pct": null,
+      "has_model": true,
+      "kill_move_pct": null,
+      "entry_state": null,
+      "doc": "research_doc_thesis_t-global-msft-002"
+    },
+    {
+      "id": "T-INDO-MAPA-001",
+      "book": "INDO",
+      "ticker": "MAPA.JK",
+      "name": "MAP Aktif Adiperkasa",
+      "sector": "CONSUMER",
+      "archetype": "derated_compounder_rerating",
+      "status": "judged",
+      "verdict": "KILL",
+      "size_multiplier": null,
+      "horizon": "long",
+      "drafted": "2026-12-05T10:12:53+07:00",
+      "judged": "2026-12-05T10:23:31+07:00",
+      "entry": 500.0,
+      "target": 640.0,
+      "kill": 355.0,
+      "price": null,
+      "expected_pct": -6.4,
+      "p_up": 0.4,
+      "kelly_full_pct": -73.9,
+      "pm_pct": null,
+      "has_model": true,
+      "kill_move_pct": null,
+      "entry_state": null,
+      "doc": "research_doc_thesis_t-indo-mapa-001"
+    },
     {
       "id": "T-INDO-DMAS-002",
       "book": "INDO",
@@ -2627,7 +2731,7 @@
       "book": "GLOBAL",
       "ticker": "BAC",
       "name": "Bank of America",
-      "verdict": "WATCH",
+      "verdict": "PROMOTED",
       "regime": "NEUTRAL",
       "sleeve": "UNSCREENED",
       "asof": "2026-12-04",
@@ -2767,7 +2871,7 @@
       "book": "GLOBAL",
       "ticker": "MSFT",
       "name": "Microsoft",
-      "verdict": "WATCH",
+      "verdict": "PROMOTED",
       "regime": "NEUTRAL",
       "sleeve": "MOMENTUM",
       "asof": "2026-11-19",
@@ -2867,7 +2971,7 @@
       "book": "INDO",
       "ticker": "MAPA.JK",
       "name": "MAP Aktif Adiperkasa",
-      "verdict": "ADVANCE",
+      "verdict": "PROMOTED",
       "regime": "UNASSESSED",
       "sleeve": "COVERAGE",
       "asof": "2026-11-15",
@@ -2897,7 +3001,7 @@
       "book": "INDO",
       "ticker": "TKIM.JK",
       "name": "Pabrik Kertas Tjiwi Kimia",
-      "verdict": "ADVANCE",
+      "verdict": "PROMOTED",
       "regime": "UNASSESSED",
       "sleeve": "COVERAGE",
       "asof": "2026-11-14",
@@ -3580,6 +3684,14 @@
       "sector": "FINANCIALS",
       "theses": [
         {
+          "id": "T-GLOBAL-BAC-002",
+          "verdict": "KILL",
+          "status": "judged",
+          "judged": "2026-12-05T10:25:25+07:00",
+          "drafted": "2026-12-05T10:17:40+07:00",
+          "doc": "research_doc_thesis_t-global-bac-002"
+        },
+        {
           "id": "T-GLOBAL-BAC-001",
           "verdict": "KILL",
           "status": "judged",
@@ -3590,7 +3702,7 @@
       ],
       "ideas": [
         {
-          "verdict": "WATCH",
+          "verdict": "PROMOTED",
           "asof": "2026-12-04",
           "doc": "research_doc_idea_global-bac"
         }
@@ -3886,6 +3998,14 @@
       "sector": "TECH",
       "theses": [
         {
+          "id": "T-GLOBAL-MSFT-002",
+          "verdict": "KILL",
+          "status": "judged",
+          "judged": "2026-12-05T10:21:30+07:00",
+          "drafted": "2026-12-05T10:14:53+07:00",
+          "doc": "research_doc_thesis_t-global-msft-002"
+        },
+        {
           "id": "T-GLOBAL-MSFT-001",
           "verdict": "KILL",
           "status": "judged",
@@ -3896,7 +4016,7 @@
       ],
       "ideas": [
         {
-          "verdict": "WATCH",
+          "verdict": "PROMOTED",
           "asof": "2026-11-19",
           "doc": "research_doc_idea_global-msft"
         }
@@ -5909,10 +6029,19 @@
       "book": "INDO",
       "name": "MAP Aktif Adiperkasa",
       "sector": "CONSUMER",
-      "theses": [],
+      "theses": [
+        {
+          "id": "T-INDO-MAPA-001",
+          "verdict": "KILL",
+          "status": "judged",
+          "judged": "2026-12-05T10:23:31+07:00",
+          "drafted": "2026-12-05T10:12:53+07:00",
+          "doc": "research_doc_thesis_t-indo-mapa-001"
+        }
+      ],
       "ideas": [
         {
-          "verdict": "ADVANCE",
+          "verdict": "PROMOTED",
           "asof": "2026-11-15",
           "doc": "research_doc_idea_indo-mapa"
         }
@@ -5924,7 +6053,7 @@
       },
       "price": null,
       "price_asof": null,
-      "latest_verdict": null,
+      "latest_verdict": "KILL",
       "kill": null
     },
     {
@@ -6341,10 +6470,19 @@
       "book": "INDO",
       "name": "Pabrik Kertas Tjiwi Kimia",
       "sector": "MATERIALS",
-      "theses": [],
+      "theses": [
+        {
+          "id": "T-INDO-TKIM-001",
+          "verdict": "KILL",
+          "status": "judged",
+          "judged": "2026-12-05T10:24:39+07:00",
+          "drafted": "2026-12-05T10:14:57+07:00",
+          "doc": "research_doc_thesis_t-indo-tkim-001"
+        }
+      ],
       "ideas": [
         {
-          "verdict": "ADVANCE",
+          "verdict": "PROMOTED",
           "asof": "2026-11-14",
           "doc": "research_doc_idea_indo-tkim"
         }
@@ -6356,7 +6494,7 @@
       },
       "price": null,
       "price_asof": null,
-      "latest_verdict": null,
+      "latest_verdict": "KILL",
       "kill": null
     },
     {

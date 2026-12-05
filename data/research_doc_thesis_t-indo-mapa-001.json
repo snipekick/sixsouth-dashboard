@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-MAPA-001",
+  "title": "MAP Aktif Adiperkasa (MAPA.JK)",
+  "meta": {
+    "id": "T-INDO-MAPA-001",
+    "book": "INDO",
+    "ticker": "MAPA.JK",
+    "name": "MAP Aktif Adiperkasa",
+    "sector": "CONSUMER",
+    "factors": [
+      "domestic_cycle",
+      "idr_defensive"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "derated_compounder_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-05T10:12:53+07:00",
+    "drafted": "2026-12-05T10:12:53+07:00",
+    "judged": "2026-12-05T10:23:31+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 500.0,
+    "target": 640.0,
+    "kill": 355.0,
+    "max_chase_pct": 0.0,
+    "entry_mode": "limit",
+    "target_rationale": "Revision (Bear 2/3): -150bps GM sensitivity Rp641/sh (rounded to Rp5 tick) under 185-day IDR 18,431 lag & Note 37 Rp1,120.5bn FX exposure vs committed Phase-1 DCF Rp767",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 28.0,
+    "p_down": 0.6,
+    "down_pct": -29.0,
+    "net_div_yield_pct_pa": 0.65,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": -6.4,
+    "horizon_years": 3.0,
+    "carry_pct": 1.95,
+    "kelly_full_pct": -73.9
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.4,
+    "source": "derated_compounder_rerating (the base-rate library): rate 0.40, +50%/-30%, 3.0y, n=15",
+    "library": {
+      "rate": 0.4,
+      "base_up_pct": 50.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 470.0,
+      "action": "review",
+      "note": "Bear DCF Rp471 falsification (IDR >19k / GM 45.0% / rev +5%); triggers ARB-risk review"
+    },
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 355.0,
+      "action": "exit_full",
+      "note": "Bear 5 ARB-25% gap exit below Rp470 (Rp352.5 rounded to Rp5 tick = Rp355, -29.0% from Rp500)"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-02-27",
+      "action": "review",
+      "condition": "FY26 audited LK must show CFO/NI >= 1.2x, GM >= 46.5%, and zero new MAPI RPT extraction"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 45.5,
+      "action": "review",
+      "name": "gross_margin_pct",
+      "source": "IDX quarterly LK"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        17184.4,
+        19279.9,
+        22846.7,
+        25405.5,
+        27565.0
+      ],
+      "ebit": [
+        2154.9,
+        2535.2,
+        2901.5,
+        3124.9,
+        3473.2
+      ],
+      "net_income": [
+        1354.0,
+        1720.9,
+        1947.4,
+        2036.2,
+        2338.6
+      ],
+      "eps": [
+        47.5,
+        60.4,
+        68.3,
+        71.4,
+        82.0
+      ],
+      "dps": [
+        5.0,
+        4.0,
+        4.0,
+        5.0,
+        5.0
+      ]
+    },
+    "valuation": {
+      "method": "10y Post-Lease Owner-Earnings DCF (WACC 12.0%, g 4.5%, terminal ROIC 15.0%; cash rent in capex, lease liability excluded from net debt, SDM payable bridged)",
+      "bear": {
+        "value": 471.0,
+        "basis": "BOP/consumer squeeze: FY27E rev +5.0%, GM 45.0% (-170bps on IDR >19k lag + markdowns), opex 35.5%, WACC 13.0%, g 3.5%, term ROIC 13.0%; 6.4x FY27E EV/EBIT"
+      },
+      "base": {
+        "value": 767.0,
+        "basis": "10y DCF at WACC 12.0%, FY26-28E rev +18.5%/+11.2%/+8.5%, GM 47.0%/46.7%/46.8%, EBIT 12.7%/12.3%/12.6% fading to 11.8%, g 4.5%, term ROIC 15.0%; 7.3x exit EV/EBIT"
+      },
+      "bull": {
+        "value": 1192.0,
+        "basis": "IDR stabilizes & SDM scales: FY27E rev +14.5%, GM 47.6%, EBIT 14.0%, WACC 11.0%, g 5.0%, term ROIC 17.0%; 9.4x FY27E EV/EBIT"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-05T10:12:53+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "draft",
+      "at": "2026-12-05T10:15:03+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-05T10:18:55+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-05T10:21:35+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-05T10:22:34+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-05T10:23:31+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: `MAPA.JK` is MAPI's sports/leisure/kids retail arm compounding on exclusive athletic brands across Indonesia/ASEAN, though pressured by discretionary softness, IDR weakness on imported inventory, and lease obligations."
+    },
+    {
+      "heading": "Earnings quality & governance",
+      "detail": null,
+      "markdown": "- **Accruals 3y `(NI-CFO)/AvgAssets`:** `+1.12%` FY23 (`fund record` p.24,30), `-12.99%` FY24, `-11.20%` FY25 (`fund record` p.11,13,15). Clean.\n- **Cash conversion:** `CFO/NI` `92.6%` FY23 -> `214.7%` FY24 -> `188.9%` FY25 -> `135.2%` 9M26 (`fund record` p.6,8). Lease-adjusted Owner FCF (`CFO - lease pmts - PP&E capex`) was `Rp719.9bn` (`53.2%` NPATMI) FY24, `Rp1,182.3bn` (`68.7%`) FY25, `Rp255.3bn` (`17.7%`, Q3 build) 9M26.\n- **Divergence:** FY25 Trade AR `-3.7%` vs `+12.2%` rev (`fund record` p.11); Other AR doubled to `Rp220.7bn` in FY25 before normalizing to `Rp96.8bn` at 9M26 (`fund record` p.4). FY25 inventory `+9.0%` vs COGS `+10.0%`; aging `>6m` improved `29% -> 24%` (`185` days) at 1H26 (`fund record` p.12; `fund record` p.14), rising to `Rp7,265.3bn` at 9M26 on Sports Direct Malaysia (SDM) consolidation.\n- **IDX & audit:** Continuous main board (`28,504m` shares), no special notation; Deloitte unqualified FY25 audit (`fund record` p.6); 9M26 unaudited (`fund record`).\n- **RPT & structure (4 optics flags, 0 manipulation):** Trade RPT sales (`0.25%` rev) and purchases (`0.10%` COGS) are minimal (`fund record` Note 32). However, MAPA pays `68.83%`-parent MAPI a **management fee** of `Rp175.3bn` FY24, `Rp192.9bn` FY25 (`1.00%` rev / `8.5%` PBT), and `Rp159.3bn` 9M26 (`8.2%` PBT; `fund record` Note 26/34d, `fund record` Note 28/36d), shares MAPI bank covenants (`fund record` Note 34e-w), and MAPI exits FTSE Russell under HSC rules eff. 21 Dec 2026 (`fund record`). PSAK 73 leases (`Rp2,316.4bn` liability 9M26) inflate EBITDA (`fund record` Note 18). SDM (1 Jul 2026) adds an **unhedged USD 148.9m payable** (`Rp1,908.9bn` carrying), `Rp41.5bn/qtr` discount unwind, `Rp134bn/yr` amort, and `Rp569.6bn` bank debt (`fund record` Note 13,19,31)."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "- **Drivers (`fund record`, `fund record`, `fund record`, `fund record`):** Indonesia stores grew `1,843 -> 1,925` in 1H26 (`+4.4%` 6M; consolidated `2,331`, `497,546 sqm`; note `fund record` `p.15/19` scope mismatch). `1H26` organic rev `+15.1%` (`fund record` p.12); `9M26` rev `Rp16,433.5bn` (`+17.8%`, Q3 `+22.5%` incl. SDM; `fund record` p.6, `fund record`). FY26E `Rp22,846.7bn` (`+18.5%`) adds `Rp6,413bn` Q4; FY27E `Rp25,405.5bn` (`+11.2%`) blends SDM annualization (`+3.3%`) + `+7.9%` organic under BI-Rate `5.75%`/`CAUTIOUS` macro; FY28E `Rp27,565.0bn` (`+8.5%`) fades to `4.5%` by FY35E.\n- **Margins & Owner Earnings:** GM trims `47.0%` (FY26E) -> `46.7%` (FY27E) on IDR `18,350` 185-day lag (`fund record`), stabilizing `46.8%` FY28E. EBIT (*Laba Usaha*) `12.7%/12.3%/12.6%` (`FY26-28E`, incl. `Rp134bn/yr` SDM amort) fades to `11.8%` by FY35E. FY27E bridge: NPATMI `Rp2,036.2bn` -> NOPAT `Rp2,343.7bn` + D&A `Rp1,956.2bn` (`7.7%`) - PP&E capex & cash rent `Rp2,667.6bn` (`10.5%`, gliding `10.6% -> 9.3%`) - dNWC `Rp511.8bn` (`20%` rev) = **FCFF `Rp1,120.5bn`**.\n- **DCF (`fund record`):** IDR WACC **`12.0%`** (band `11\u201313%`; `rf_idr 7.45%`, `erp_mature 4.23%`, `crp_id 2.46%`). 5y avg reinvestment rate **`48.2%`**, 5y ROIIC **`16.4%`**, fading at Year 10 (`FY35E`) to `15.0%` ROIC and `g = 4.5%` (`30.0%` RR). Exit `EV/EBIT = 7.3x` vs `7.3x` FY27E. Bridge (30 Sep 2026): EV `Rp22,727.7bn` (TV `53.9%`) - net debt `Rp875.2bn` (`Rp569.6bn` bank + `Rp8.7bn` veh + `Rp1,908.9bn` SDM payable - `Rp1,611.9bn` cash; leases excluded) = **`Rp767/sh`** (`Bear Rp471`, `Bull Rp1,192`). **Sensitivity:** WACC (`11/12/13%`) `Rp891/767/672`; GM (`\u00b1150bps`) `Rp641/767/892`; Rev growth (`\u00b1200bps`) `Rp688/767/856`."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "- **Edge claim:** Accounting separation of lease cash rent + SDM unhedged USD debt vs transient consumer pessimism.\n- **Market believes:** At `IDR 625`, `INDO rate-sensitive: AVOID` (BI-Rate `5.75%`, DXY `105.097`) and MAPI's FTSE HSC exit mean imported discretionary retail faces margin compression and negative growth.\n- **Why wrong:** 9M26 rev `+17.8%` (`fund record`), easing >6m inventory (`29% -> 24%`, `fund record`), and exclusive-brand pricing (`47.1%` GM) show resilient volume. However, at `Rp625` against our `Rp765` Base and `Rp470` Bear, `up/|down| = 0.90 19,000` squeezing GM `<45.5%`, FY27E organic growth `<5%`, or MAPI management-fee hikes."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "My Base DCF (`Rp767/sh`) sits ~`8%` below coverage's `Rp834` DCF (`v0 Rp782`; 12m rolled `tp_final Rp866` / `Rp863` on `fund record`, `fund record`). I reject three coverage v1 defects (`fund record`): (1) the unverified \"600 new outlets\" claim absent from `S2\u2013S9` (also noting `fund record` `p.15/p.19` scope mismatch), (2) \u00a74's text-vs-model FY25A/FY26E multiple confusion (`40%` trailing-multiple weight), and (3) `78.5%` 5y TV concentration with flat margins forever. My 10y fade model deducts `-30bps` FY27E GM for IDR `18,350` lag, charges full-year SDM amortization (`Rp134bn/yr`), fades EBIT (`12.7% -> 11.8%`) to `15%` terminal ROIC (`53.9%` TV share), and avoids rolling `v0` forward at COE."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. Macro `AVOID` tilt & FX debt: `the macro regime memo` (`asof 2026-12-05`) flags `INDO rate-sensitive: AVOID` with DXY `105.097` and 10y UST `5.076%`, directly pressuring MAPA's `Rp1,908.9bn` unhedged USD SDM payable (`fund record` Note 19) and `185`-day imported inventory (`fund record` p.14).\n2. Parent governance extraction: `fund record` Note 26/34d & `fund record` Note 28/36d show MAPI management fees of `Rp192.9bn` FY25 (`8.5%` PBT) and `Rp159.3bn` 9M26 (`8.2%` PBT) alongside shared MAPI bank covenants.\n3. Parent HSC supply & leverage rise: MAPI exits FTSE Russell on 21 Dec 2026 under HSC rules (`fund record`), while MAPA bank debt rose from nil to `Rp569.6bn` at 9M26 (`fund record` Note 13) and 9M26 inventory jumped `+28.5%` to `Rp7,265.3bn`."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and this position lost 35%. The most likely reason is IDR breaching `19,000` under `balance_of_payments_pressure`, compressing GM below `45%` while SDM integration stalls and fixed mall rents crush EBIT margin below `10%`. On IDX (`25%` ARA/ARB band), a gap below `Rp470` (`Rp471` Bear) risks a 1-day ARB lock filling near `Rp355` (`-35.5%` realized vs `Rp550` entry)."
+    },
+    {
+      "heading": "Flow & ownership checklist",
+      "detail": null,
+      "markdown": "- **Flows:** Flows stale (`market-data snapshot` empty, `n=0`).\n- **Ownership & float (`fund record` Note 21, `fund record`):** MAPI `68.83%`, BoD/BoC `0.47%` (`69.30%` insider), Public `<5%` `30.70%` (`30.38%` free float; inst `17.44%`), no pledges disclosed. MAPI's 21 Dec FTSE HSC exit (`fund record`) is a group supply overhang."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "Conviction `3/5` (conditional on `Rp550` limit; zero EV at `Rp625`). **Kelly:** own-Kelly `+108.3%` (`the sizing engine` clamps `100%`, quarter-Kelly `25.0%`) vs `derated_compounder_rerating` library-Kelly `+13.3%` raw (`+6.6%` net of 1% drag); gap stems from `-12%` below-spot limit entry (`550` vs `625`), not probability/target optimism (`p_up` `0.40`). **Liquidity & overlap:** `adv_book IDR 14.02bn/day` (`fund record`; `the liquidity feed` lacks MAPA \u2014 flag Monday `refresh-adv`, currently `0%` fail-closed) supports `10%` NAV (`0.55` days at 20% ADV), with `9%` live `domestic_cycle`/`idr_defensive` load (`ERAA.JK` in `CONSUMER`, `14.9%` haircut). Expect `PASS_REDUCED` starter/half (`2.5\u20135.0%` NAV) on ARB-adjusted `-35.5%` tail."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "(Drew appends verbatim; survives the Judge verdict \u2014 never edited by a later stage)\n\n1. **Fact-check (`fund record`, `fund record`, `fund record`):** FY25 rev `Rp19,279.9bn`, EBIT `Rp2,535.2bn` (ex-`48.7bn` inv provision; `fund record` `2,486.4bn`), `9M26` rev `Rp16,433.5bn`, GP `Rp7,737.2bn` (`47.1%`), NPATMI `Rp1,442.5bn`, Owner FCF `Rp255.3bn`, cash `Rp1,611.9bn`, debt `Rp569.6bn` (`fund record` Note 13), SDM `USD 148.9m` / `Rp1,908.9bn` (Note 19), MAPI fee `Rp192.9bn` FY25 / `Rp159.3bn` `9M26` (`8.5%`/`8.2%` PBT; Note 26/34d, 28/36d) verify; Note 19 carries `Rp2,304.5bn` nominal USD debt (`Rp395.6bn` discount) post-`Rp531.8bn` Q3 paydown. `[MINOR]`\n2. **Fragile \u2014 single-assumption GM (`fund record`, `the macro regime memo`):** On thesis sensitivity (`\u00b1150bps` GM=`\u00b1Rp126/sh`), `-200bps` GM (`~44.7\u201345.0%` vs `46.7%`) under `INDO rate-sensitive: AVOID`, `185`-day inventory lag (`fund record` p.14), IDR `18,431\u201319,000` (DXY `105.097`), and `9M26` inventory `+28.5%` vs COGS `+17.0%` cuts Base `Rp767->Rp599` (`+8.9%` vs `Rp550`), flipping `EV = -4.2%` (Bear `+5%` rev/`13%` WACC `Rp471`). `[FATAL]`\n3. **Variant & FX (`fund record` Note 37\u201338B, `fund record`):** `Rp550\u2013625` prices real risk: `8.2\u20138.5%` PBT MAPI fee leakage, shared MAPI covenants (`Note 36e-bb`), MAPI 21-Dec FTSE HSC exit (`fund record`), `ERAA.JK` overlap (`14.9%` haircut), plus `Rp1,120.5bn` net FX liabilities (`USD 31.3m` + `SGD 39.0m` loan, `Note 37`, `+53%` YTD) with zero FX sensitivity (`Note 38B`). `[MATERIAL]`\n4. **Base rate & peers (`the base-rate library`, `the kill ledger`):** `derated_compounder_rerating` (`0.40`, `n=15`) demands intact economics; `T-INDO-ACES-001` was `KILL`ed `2026-11-27`, `MAPA.JK` is off-screen (`fund record`), `fund record` STALE (`n=0`), `7.3x` exit vs `7.3x` FY27E EV/EBIT leaves no cushion. `[MATERIAL]`\n5. **Sizing & ARB-gap EV (`the sizing engine`, `the liquidity feed`):** `ev_math` uses `down_pct: -14.5%` (`Rp470`) while admitting IDX `-25%` ARB fills near `Rp355` (`-35.5%`), flipping `EV` from `+6.7%` to `-4.7%` (Quarter-Kelly `0%`). `the liquidity feed` lacks `MAPA.JK` (`recommended_pct: 0.0%` fail-closed). `[FATAL]`\n6. **Omitted disconfirming facts (`fund record` Note 8, 36a, 37, p.8):** `9M26` Owner FCF fell `-31.2%` YoY (`Rp255.3bn` vs `Rp371.2bn`) as inventory jumped `+28.5%` vs CFO `+3.6%`; `1H26` `24%` aging excludes SDM (`Rp132.0bn` allowance, `Note 8`); `Note 36a` (p.79) terminates licensor contracts on competing products; `Note 37` (p.91) adds `Rp1,120.5bn` net FX debt. `[MATERIAL]`\n7. **Pre-mortem:** IDR `>19,000` hits unhedged USD/SGD debt + COGS while SDM markdowns/rents cut EBIT `= 46.5%` & `CFO/NI >= 1.2x`, and disclosed SDM revenue/FX hedge.\n**Verdict:** `KILL_RECOMMENDED` \u2014 **Strongest sentence:** Both `-35.5%` ARB-gap risk (`EV -4.7%`) and a `-200bps` GM slip (`EV -4.2%`) break EV at `Rp550` against unhedged `USD/SGD` liabilities, `8.5%`-PBT parent fees, and `AVOID` macro.\n\n### Bounded Re-attack (2026-12-05) \u2014 BEAR\nAll 8 Bear points are answered and every cut is explicitly attributed with zero unattributed drift or unflagged `new evidence:` raises (`entry_plan.level` `550->500` via Pts 2/5; `exit_plan.target` `765->640`, `up_pct` `39.1%->28.0%` via Pts 2/3 `-150bps` GM; `kill_criteria[0]` `-29.0%` via Pt 5 `-25%` ARB). Note Pt 4's multiple reply still leaves `Rp640` (~`6.2x` FY27E EV/EBIT) expanding to `7.3x` exit in `FY35E`.\n\n**EV survivability check:** At `Rp500`, `EV = -6.4%` (`up/|down| = 0.97 = 46.5%`, `CFO/NI >= 1.2x`), disclosed SDM P&L/FX hedge, and populated `the liquidity feed`."
+    },
+    {
+      "heading": "Revision",
+      "detail": "analyst answers each numbered Bear point; may only lower estimates or widen down_pct without new evidence \u2014 raising p_up/up_pct/target requires a flagged \"new evidence\" citation",
+      "markdown": "1. **CONCEDE (fact-check):** FY25/`9M26` figures and `fund record` Note 19 (`Rp2,304.5bn` nominal USD debt post-`Rp531.8bn` paydown less `Rp395.6bn` discount = `Rp1,908.9bn` PV) verify.\n2. **CONCEDE GM fragility (nuance inventory):** `9M26` inventory `+28.5%` includes 1-Jul SDM (`Note 8` `Rp132.0bn` allowance; `Note 31` `Rp2,527.6bn` assets). Still, `3Q26` GM slipped (`46.8%` vs `1H26` `47.3%`), and `-150/-200bps` GM under `185`-day IDR `18,431\u201319,000` lag cuts Base `Rp767->Rp641/Rp599`.\n3. **CONCEDE (FX & governance):** `Note 37` adds `Rp1,120.5bn` net FX liabilities (`USD 31.3m` + `SGD 39.0m` HSBC-S loan in `Rp569.6bn` debt, `+52.8%` YTD) with zero `Note 38B` sensitivity (`Rp26.0bn` FX loss), plus `8.2\u20138.5%` PBT MAPI fees, `Note 36f` covenants, and `fund record` HSC exit.\n4. **PARTIAL REFUTE / CONCEDE (base rate):** Refute off-screen (`COVERAGE` card `fund record`) and multiple critique (`7.3x` at `Rp767` expands from `5.3x` FY27E EV/EBIT at `Rp550`); concede `0.40` prior leaves no margin cushion vs `T-INDO-ACES-001` macro headwinds.\n5. **CONCEDE (ARB & sizing):** `the fund rules` L184 `25%` ARB band gives `Rp355` exit (`-35.5%` at `Rp550`, `EV -5.9%` / `0%` Kelly; `-4.7%` legacy); `the liquidity feed` lacks `MAPA.JK` (`0%` fail-closed).\n6. **CONCEDE (omitted facts):** `9M26` Owner FCF `-31.2%` YoY (`Rp255.3bn` vs `Rp371.2bn`), CFO `+3.6%`, `1H26` `24%` aging pre-SDM, `Note 36a` competing-brand termination, and `Note 37` FX debt verify in `fund record`.\n7. **CONCEDE (pre-mortem):** Add `SGD 39.0m`/`Note 37` FX shock and SDM markdowns.\n8. **CONCEDE (hygiene):** Note duplicate `draft` stamp (untouched) and `the liquidity feed`/`fund record`/`fund record` gaps.\n\n**Cuts:**\n- `exit_plan.target` `765->640` (`up_pct` `39.1%->28.0%`) 500` -29.0%`) 20%` relative (triggers bounded Bear re-attack). **Concede `KILL_RECOMMENDED`.**"
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**KILL** \u2014 `reason_tag: valuation`. ALDRICH (JUDGE), `2026-12-05T10:23:31+07:00`. Calibration correction applied (`35 KILL / 5 PASS_REDUCED / 0 fills`, `12/28` kills left gains; `57` kills in `the kill ledger`, `fund record` absent `n=0`; INDO `19.6%` deployed, `4/8` names, `80.4%` cash): I never kill reflexively, as `other`, or for spot price alone, only for a dispositive flaw. Chain verified: `the thesis linter` PASS; `stage_log` monotonic (`10:12:53->10:15:03->10:18:55->10:21:35->10:22:34->10:23:31`), role-isolated (duplicate `draft` kept quarantine); verbatim Bear logs; all revisions are cuts (`entry 550->500`, `target 765->640`, `kill 640` vs house `Rp863`.\n\n1. **Dispositive valuation flaw:** Under `INDO rate-sensitive: AVOID` (DXY `105.097`, 10y UST `5.076%`), `185`-day IDR `18,431` lag, `9M26` Owner FCF `-31.2%` (`Rp255.3bn`), `Rp1,908.9bn` USD SDM payable + `Rp1,120.5bn` net FX liabilities (`fund record` Note 37), and `8.2\u20138.5%` PBT MAPI fees (`Note 26/28/34d/36d`), Dani's `-150bps` GM cut (`Rp640`) and IDX `-25%` ARB exit (`Rp355`) leave `Rp500` at `EV -6.4%` (`up/|down| 0.96 = 46.5%`, `CFO/NI >= 1.2x`), SDM P&L/FX hedge disclosure, and `the liquidity feed` populated.\n\n*Session close: 1 chain judged (0 PASS / 0 PASS_REDUCED / 0 REVISE / 1 KILL); not passable if rebuilt \u2014 negative EV above Rp470 falsification.*"
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute, judgment note above it.)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block above records the sizing engine output; deviation only downward, reason mandatory.)"
+    }
+  ]
+}

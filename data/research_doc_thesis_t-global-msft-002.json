@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-GLOBAL-MSFT-002",
+  "title": "Microsoft (MSFT)",
+  "meta": {
+    "id": "T-GLOBAL-MSFT-002",
+    "book": "GLOBAL",
+    "ticker": "MSFT",
+    "name": "Microsoft",
+    "sector": "TECH",
+    "factors": [
+      "us_tech",
+      "semis_ai"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "derated_compounder_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-GLOBAL-MSFT-001",
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-05T10:12:26+07:00",
+    "drafted": "2026-12-05T10:14:53+07:00",
+    "judged": "2026-12-05T10:21:30+07:00",
+    "analyst": "Sloane"
+  },
+  "levels": {
+    "entry": 230.0,
+    "target": 361.87,
+    "kill": 193.41,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Committed Phase-1 Base FCFF DCF ($361.87/sh; 18.2x FY27E / 14.1x FY29E EPS; 11.6x Y10 EV/EBIT). Compression from $450 spot (22.7x FY27E EPS); PASS at a price only.",
+    "price": 450.0,
+    "price_asof": "2026-12-04"
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 57.3,
+    "p_down": 0.6,
+    "down_pct": -15.9,
+    "net_div_yield_pct_pa": 1.43,
+    "fee_tax_drag_pct": 0.25,
+    "expected_pct": 14.85,
+    "horizon_years": 3.0,
+    "carry_pct": 4.29,
+    "kelly_full_pct": 149.9
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.4,
+    "source": "the base-rate library derated_compounder_rerating (rate 0.40, +50%/-30%, 3y, n=15); un-shaded",
+    "library": {
+      "rate": 0.4,
+      "base_up_pct": 50.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 193.41,
+      "action": "exit_full",
+      "note": "Bear DCF falsification level ($193.41/sh: 11.7% 10y ROIIC, EBIT margin 39%), NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-02-05",
+      "action": "review",
+      "condition": "Post-Q2 FY27 review: verify capex =$65bn TTM; exit if capex >$140bn with rev <12% YoY"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 43.0,
+      "action": "review",
+      "name": "ttm_ebit_margin_pct",
+      "source": "MSFT quarterly/annual statements (data/dossiers/MSFT.md)"
+    }
+  ],
+  "model": {
+    "currency": "USD",
+    "unit": "bn",
+    "years": [
+      "2025A",
+      "2026A",
+      "2027E",
+      "2028E",
+      "2029E"
+    ],
+    "lines": {
+      "revenue": [
+        281.7,
+        331.8,
+        386.5,
+        440.7,
+        493.5
+      ],
+      "ebit": [
+        128.5,
+        155.2,
+        184.8,
+        211.5,
+        237.9
+      ],
+      "net_income": [
+        101.8,
+        133.7,
+        147.5,
+        169.1,
+        190.3
+      ],
+      "eps": [
+        13.64,
+        17.95,
+        19.85,
+        22.79,
+        25.7
+      ],
+      "dps": [
+        3.24,
+        3.55,
+        3.87,
+        4.22,
+        4.6
+      ]
+    },
+    "valuation": {
+      "method": "10-year FCFF DCF (WACC 9.10%, terminal g 3.50%, terminal ROIC 18.0%; Damodaran / VAL_COMPOUNDER_QUALITY)",
+      "bear": {
+        "value": 193.41,
+        "basis": "10y FCFF DCF: FY27-29E rev +12.0%/+9.5%/+8.0%, EBIT margin compresses 46.8%->42.5%->39.0% on AI D&A drag, capex stays sticky 35%->30.5%->23%, 10y ROIIC 11.7%, WACC 9.75%, term g 3.0% / ROIC 11.5% (8.8x term EV/EBIT)"
+      },
+      "base": {
+        "value": 361.87,
+        "basis": "10y FCFF DCF: FY27-29E rev +16.5%/+14.0%/+12.0%, EBIT margin 47.8%->48.2%->45.0% Y10, capex moderates 34%->29%->21%, 10y ROIIC 25.4%, WACC 9.10% (Rf 5.076%), term g 3.5% / ROIC 18.0% (11.6x term EV/EBIT)"
+      },
+      "bull": {
+        "value": 551.65,
+        "basis": "10y FCFF DCF: FY27-29E rev +19.0%/+17.0%/+15.0%, EBIT margin expands 49.5%->50.5%->47.5% Y10, capex normalizes 32.5%->26.5%->20.5%, 10y ROIIC 37.1%, WACC 8.50%, term g 3.8% / ROIC 22.0% (14.3x term EV/EBIT)"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-05T10:14:53+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-05T10:18:00+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-05T10:19:12+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-05T10:21:30+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: Microsoft is the premier enterprise software and cloud-AI platform compounder whose Azure AI workloads and Copilot seat expansion sustain double-digit revenue and operating-income growth, though elevated AI data-center capex and depreciation weigh on near-term free-cash-flow conversion and raise questions over incremental AI ROIIC."
+    },
+    {
+      "heading": "New evidence",
+      "detail": "since T-GLOBAL-MSFT-001 killed 2026-09-28 at $516.17",
+      "markdown": "1. Fresh FY26 dossier (`data/dossiers/MSFT.md`, `2026-11-20`) plus Q1 FY27 (`2026-09`) actuals (`L53-55`): `$92.3bn` rev (`+18.9%` YoY vs implied Q1 FY26 `$77.6bn`), `$45.9bn` EBIT (`49.7%` margin), `$36.6bn` NI (`79.7%` of EBIT).\n2. Spot fell `-12.8%` from `$516.17` to `$450.00` (`the price snapshot`, `2026-12-04`, `-3.66%` d/d) as `5 superinvestors cut MSFT` (`2026-11-17`).\n3. Macro discount rate tightened: `^TNX 5.076%` (`2026-12-03`) and `DXY 105.097` (`the macro regime memo`, `CAUTIOUS`), lifting WACC to `9.10%`."
+    },
+    {
+      "heading": "Earnings quality & governance",
+      "detail": null,
+      "markdown": "Gate (`agents/methods/EARNINGS_QUALITY_FLAGS.md`, `data/dossiers/MSFT.md`): **PASS** (0 manipulation flags; 2 optics flags adjusted).\n- **Accruals 3y `(NI-CFO)/avg_assets`:** `-6.58%` FY24, `-6.08%` FY25, `-7.14%` FY26 (`CFO/NI 1.34x-1.37x`, `L25,L31,L40`).\n- **Optics Flag #1 (Capex/FCF divergence):** D&A (`EBITDA-EBIT`, `L23-24`) doubled to `$52.3bn` (`15.8%` rev) in FY26; Capex surged to `$115.9bn` (`34.9%` rev, `2.22x` D&A, `L41`). FCF fell `$74.1bn` FY24 -> `$71.6bn` FY25 -> `$67.0bn` FY26 (`FCF/NI 84.1%->50.1%`, `L42`); gross margin compressed `69.8%->67.9%` (`L46-48`).\n- **Optics Flag #2 (Q2 FY26 NI spike):** FY26 `NI/EBIT 86.1%` reflected `2025-12` NI `$38.5bn` > EBIT `$38.3bn` (`L54-55`); Q1 FY27 normalized to `79.7%`. Forecasts normalize NI/EBIT `~79.8%`.\n- **Balance sheet/Governance:** Debt `$56.8bn`, cash `$20.9bn`, net debt `$35.9bn` (`0.17x` EBITDA, `L32-33,L46`), equity `$442.4bn` (`ROE 30.2%`, `L34,L46`), shares `7,428.4m` (flat-shrinking, `L35`; SBC subtracted in GAAP EBIT/NI). Receivables/capitalized-cost splits unavailable in auto-dossier. No IDX/VIE/related-party structure flags."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "- **Historical ROIC/ROIIC (`L23,L32-34,L41`):** Invested capital rose `$231.5bn` FY23 -> `$478.3bn` FY26; `NOPAT (19% tax)` `$71.7bn` -> `$125.7bn` (`FY26 ROIC 26.3%`, 3y realized `ROIIC = 21.9%`).\n- **Load-bearing assumptions:**\n  1. *Growth & margins (`L21,L23,L53-54`):* FY27-29E rev `+16.5%/+14.0%/+12.0%` (`$386.5bn/$440.7bn/$493.5bn`, moderating from Q1 FY27 `+18.9%`), fading to `+3.8%` Y10 (`$778.8bn`); EBIT margin `47.8%/48.0%/48.2%` -> `45.0%` Y10.\n  2. *Reinvestment & ROIIC (`L24,L31,L41`, `[LESSON-0003]`):* Capex/rev moderates `34.0%->31.5%->29.0%` FY27-29E -> `21.0%` Y10 (`D&A 17.5%->18.5%->14.0%`), plus `4.0%->0.1%` rev non-PP&E/WC reinvestment (`L31-34` `\u0394IC` gap). Total net reinvestment `53.3%->42.7%->34.8%` -> `19.6%` Y10; 10y cumulative `ROIIC = 25.4%`, fading to `18.0%` terminal ROIC (M365/Azure switching-cost moat).\n  3. *WACC & TV (`the macro regime memo:L15`):* `WACC 9.10%` (`^TNX 5.076% + 0.92\u00d74.50%` ERP = `9.22%` COE, `2.5%` debt at `4.4%` after-tax; inside USD `8-10%` band); `term_g 3.5%`, `term_ROIC 18.0%` -> `11.6x` terminal EV/EBIT.\n- **Model (`USD bn`; FY25A/26A/27E/28E/29E):** Rev `281.7/331.8/386.5/440.7/493.5`; EBIT `128.5/155.2/184.8/211.5/237.9`; NI `101.8/133.7/147.5/169.1/190.3`; EPS `$13.64/$17.95/$19.85/$22.79/$25.70`; DPS `$3.24/$3.55/$3.87/$4.22/$4.60`; FCFF `71.6/67.0/69.5/97.6/124.9` (FY27E bridge: `NI $147.5 + $1.2 int - $131.4 Capex + $67.6 D&A - $15.5 WC/lease = $69.5bn`).\n- **DCF & sensitivity (`7.448bn` diluted sh, `$35.9bn` net debt):** Base **`$361.87/sh`** (PV 1-10y `$973.0bn` `35.6%`, PV TV `$1,758.1bn` `64.4%`; `18.2x` FY27E P/E). Bear **`$193.41/sh`**; Bull **`$551.65/sh`**. Sensitivity: WACC `8.50%-9.75%` (`$409.40-$320.76`); term `g/ROIC` `3.0%/15%-3.8%/22%` at `9.1%` WACC (`$339.99-$382.70`); rev growth `\u00b12pp/yr` (`$309.10-$423.31`); capex `\u00b12pp/yr` (`$352.07-$371.67`)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At `$450.00` (`22.7x` FY27E EPS, `2.0%` trailing FCF yield), MSFT already corrected `-12.8%` from `$516.17` (`T-GLOBAL-MSFT-001` kill) and Q1 FY27 (`+18.9%` rev, `49.7%` margin) justifies paying `~23x` forward earnings for AI compounding.\n**Why wrong:** `$450.00` still sits **`+24.4%` above our `$361.87` Base DCF** (nearly identical to `T-GLOBAL-MSFT-001`'s `~$363` COE DCF before it anchored to `$700`). Even under `[LESSON-0003]`, MSFT is the *spender* absorbing `$115.9bn` capex and doubled D&A (`$52.3bn`), pushing `FCF/NI` to `50.1%`, while `^TNX 5.076%` (`CAUTIOUS`) raises WACC to `9.10%`. That explains why **5 superinvestors cut MSFT (`2026-11-17`)**: at `$450\u2013508`, spot already prices Bull-tier `~32%` ROIIC against a `2%` FCF yield. Conversely, Q1 FY27 proves the core moat is intact (`$193.41` Bear floor). Rather than buying at `$450` (where Base target yields `-19.6%` and Bull `$551.65` / Base kill `$361.87` yields `-2.1%` EV), we issue a **PASS at a price** limit at **`$230.00`** (`11.6x` FY27E EPS, `36%` discount to Base DCF). Multiple-survival test: `$361.87` target implies `18.2x` FY27E P/E / `14.1x` FY29E P/E / `11.6x` Y10 EV/EBIT \u2014 compression from `$450` (`22.7x`), zero expansion. Edge: `(a)` analytical (DCF discipline vs multiple inflation) + `(c)` time-arbitrage (patient washout bid).\n**What proves us wrong:** EBIT margin ` $140bn` with rev ` 5.75%`."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. **FCF contracting vs NI:** FCF fell `-9.6%` over two years (`$74.1bn` FY24 -> `$71.6bn` FY25 -> `$67.0bn` FY26, `data/dossiers/MSFT.md:L42`) as Capex hit `$115.9bn` (`L41`), dropping `FCF/NI` from `84.1%` to `50.1%`.\n2. **Gross margin down & D&A doubled:** Gross margin fell `69.8%` -> `68.8%` -> `67.9%` (`L46-48`) while D&A jumped `+94%` to `$52.3bn` (`L23-24`), with Capex `2.22x` D&A.\n3. **Cash down & non-op Q2 NI spike:** Cash dropped `-30.8%` to `$20.9bn` (`L33`, net debt `$35.9bn`); `2025-12` NI `$38.5bn` > EBIT `$38.3bn` (`L54-55`) distorted FY26 `NI/EBIT` (`86.1%` vs `79.7%` Q1 FY27)."
+    },
+    {
+      "heading": "Ownership & activity checklist",
+      "detail": null,
+      "markdown": "- **13F crowding:** High institutional ownership; `5 superinvestors cut MSFT` (`2026-11-17` cross-division note) confirms active de-crowding supply on valuation/rates. Specific 13F share counts: unavailable.\n- **Insider Form 4:** Unavailable in repo packet.\n- **Index/passive:** S&P 500 / Nasdaq-100 core mega-cap; no pending index event.\n- **Short interest:** Unavailable in repo packet; `$14.53bn/day` ADV (`the liquidity feed`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December-2029 and a filled position at `$230` lost `>15%` to the `$193.41` Bear kill. The most likely reason is structural AI-cloud commoditization: enterprise Copilot seat adoption plateaued while hyperscaler capex remained stuck at `33-35%` of revenue (`>$130bn/yr`), driving AI depreciation to `20-21%` of sales, compressing EBIT margin below `43%` (`11.7%` 10y ROIIC), and forcing a structural de-rating below `10x` FY29E EPS."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "- **Own vs Library Kelly (`fund record`):** Library (`derated_compounder_rerating`: `0.40`, `+50%/-30%`, `3y`): Full **`+13.33%`**, Quarter **`+3.33%`** (`ratio 1.67`). Own (`entry $230`, `target $361.87`, `kill $193.41`, `p_up 0.40` un-shaded, `up +57.3%`, `down -15.9%`, `net_div 1.43%/yr` after `15%` WHT, `drag 0.25%`): `ratio 3.80`, `EV +14.85%` (`> ~12.1%` 3y USD H.15 cash), **Own Full Kelly `+149.9%`**, **Quarter-Kelly `+37.47%`** (capped at `10.0%` constitution max / `5.0%` single-trade cap). At `$450.00` spot, Own Kelly is **`0%`** (uninvestable; `-48.9%` washout limit `$230` is unlikely to fill in a 3-day staging cycle unless macro/tech sells off sharply, so Judge may alternatively rule valuation `KILL` rather than hold a deep-limit slot).\n- **Conviction & book:** `2/5` at spot (`4/5` at `$230`); `10%` NAV (`$101,567` on `$1,015,670`) = `0.000035 days` exit at 20% ADV; GLOBAL is `100%` cash (`0` holdings, `us_tech` stress `-6.0%`)."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "(Drew appends verbatim; survives the Judge verdict \u2014 never edited by a later stage)\n\n0. **Fact-check:** `data/dossiers/MSFT.md` verifies: FY26 rev `$331.8bn`, EBIT `$155.2bn`, capex `-$115.9bn`, FCF `$67.0bn` (`L21,L23,L41-42`); Q1 FY27 rev `$92.3bn`, EBIT `$45.9bn` (`L53-54`); 3y ROIIC `21.9%` (`L23,L32-34`); spot `$450.00`, ADV `$14.53bn/d`. No fabrication. `[MINOR]`\n1. **Widest assumption:** Capex jumped `+79%` to `$115.9bn` (`2.22x` D&A `$52.3bn`, `L24,L41`), cutting gross margin `190bp` and FCF/NI `84%->50%`. Base DCF (`64.4%` in TV) assumes immediate capex fade (`34%->21%`) and `25.4%` ROIIC (vs `21.9%` realized); Bear (`$132bn+` capex, `39%` EBIT margin, `11.7%` ROIIC) cuts DCF `-46.6%` to `$193.41` \u2014 fragile, single-assumption dependency (`[LESSON-0003]` aids AI suppliers, not spenders). `[MATERIAL]`\n2. **Variant perception / phantom bid:** `$230` sits `-48.9%` below `$450` spot (`+90%` above `$236.90` max fill), blocked by `stage_within_pct: 10%` (`the fund rules`) and wasting 1/5 weekly GLOBAL slots on a `0%`-Kelly-at-spot name (`+18.9%` Q1 rev lacks any catalyst to halve spot). At `p_up=0.40`, entries `>=$238` yield `=$265` negative). Dropping `-49%` to `$230` requires `^TNX >5.75%`/recession (breaking Base `$361.87` DCF) or AI-ROIIC collapse (`$193.41` kill). `[FATAL]`\n3. **Base rate & prior kill:** `derated_compounder_rerating` (`0.40`, `+50/-30`, `3y`, `n=15`) fails at `$450` (`22.7x` FY27E EPS, `2.0%` FCF yield, `-12.8%` off `T-GLOBAL-MSFT-001` `$516.17` kill): no de-rating occurred, and Base exit (`18.2x->11.6x`) models compression, not rerating. `[MATERIAL]`\n4. **Sizing math & symmetry:** `3.60x` payoff (`+57.3%/-15.9%`, `37.5%` q-Kelly) manufactures asymmetry from an unreachable `-48.9%` bid and halves the archetype's `-30%` base loss. At `-30%` downside (`$161`), 3y EV drops to `+6.4%` ($20.9bn`, `L33`); assets rose `+84.1%` FY23-26 (`$412.0bn->$758.4bn`, `L31`, turnover `0.51x->0.44x`), and Q4 FY26 EBIT margin printed `45.1%` (`L53-54`). `[MATERIAL]`\n6. **Steelman pre-mortem:** Unmentioned failures: (a) mechanical D&A catch-up (`capex 2.22x D&A`) erodes EBIT margin `=46%`, and `^TNX <=5.25%`.\n\n**Verdict:** `KILL_RECOMMENDED` \u2014 A `-48.9%` wish-bid at `$230` is unstageable under `stage_within_pct`, burns a weekly GLOBAL slot on a `0%`-Kelly-at-spot name, and fills only in a macro or AI-ROIIC shock breaking the `$361.87` Base DCF."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "**Conclusion \u2014 CONCEDE `KILL`:** Under committed Phase-1 valuations (`$361.87` Base, `$193.41` Bear) and un-shaded `p_up = 0.40` (no `new evidence:` justifies raising either), **no positive-EV, staging-consistent configuration exists** at `$450.00` spot (`+24.4%` above Base). Holding `ev_math` and `$230` unchanged (`0%` field move); recommending Judge `KILL` with re-entry only under Drew's stop-objecting condition (`= 46%`, `^TNX 21%`) backed by Q1 FY27 `+18.9%` rev and `49.7%` EBIT margin (`L53-54`), not an overnight drop; concede `$193.41` Bear (`-46.6%`) confirms high capex/TV sensitivity.\n- **2 (Phantom bid `[FATAL]`):** `CONCEDE` \u2014 `$230` (`-48.9%` vs spot) breaches `stage_within_pct: 10%` (`the fund rules`), burns a GLOBAL slot on `0%`-Kelly-at-spot, drops `=$238` (negative `>=$265`), and embeds adverse selection against `$361.87` Base if macro/AI-ROIIC halves spot.\n- **3 (Base rate `[MATERIAL]`):** `CONCEDE` \u2014 `$450` (`22.7x` FY27E EPS) is not de-rated off `T-GLOBAL-MSFT-001` (`$516.17`), and Base models multiple compression (`18.2x->11.6x`), not rerating.\n- **4 (Sizing math `[FATAL]`):** `CONCEDE` \u2014 `$193.41` is Bear DCF (not a stop), but `3.80x` payoff asymmetry (`+57.3%/-15.9%`) is manufactured by the `-48.9%` bid; at `-30%` base loss (`$161`), 3y EV falls to `+6.4%` (0.44x`, `L31`), and Q4 FY26 `45.1%` EBIT margin (`L53-54`) reinforce capex cash drain.\n- **6 (Steelman pre-mortem `[MATERIAL]`):** `CONCEDE` \u2014 mechanical D&A catch-up (`capex 2.22x D&A`) can breach `43%` margin without commoditization, and `$230` fills face adverse selection.\n- **7 (Anti-gaming `[MINOR]`):** `CONCEDE` \u2014 `estimates_committed_at` (`10:12:26`) preceded `draft` (`10:14:53`)."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**Verdict: KILL (`reason_tag: valuation`)**\n\n**Calibration correction:** `the kill ledger` shows `57` kills (`fund record` absent, `n=0`); GLOBAL holds `0.0%` deployed (`0` live vs `8` min). Applying the standing correction against cash bias and loose `other` kills\u2014reserving `KILL` strictly for a dispositive valuation flaw, not a sub-hurdle price objection.\n\n1. **Process & citations:** `stage_log` is monotonic (`estimates_committed_at` `10:12:26` 50.1%`, GM `-190bp` to `67.9%`, cash `-30.8%` to `$20.9bn` (dividends `39.4%` of FCF), and no viable `PASS at a price` exists.\n3. **Drew's strongest sentence (`PASS at a price` / `REVISE` rejected):** A `-48.9%` `$230` bid is unstageable (`stage_within_pct: 10%`), manufactures `3.80x` asymmetry by halving the `-30%` archetype loss (`-15.9%`), and only fills in a `^TNX >5.75%` or AI-ROIIC (`=$238` yield `=$265`), and Rule 6a `REVISE` cannot rescue committed `$361.87/$193.41` DCFs. Re-entry only under Drew's stop-objecting condition (`= 46%`, `^TNX <= 5.25%`).\n\n**Session close:** 1 chain judged (`T-GLOBAL-MSFT-002`); mix `0 PASS / 1 KILL`; MSFT would not pass if rebuilt differently under current DCF and macro parameters."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(Pending)"
+    }
+  ]
+}

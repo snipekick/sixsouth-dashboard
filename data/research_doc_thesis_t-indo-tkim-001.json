@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-TKIM-001",
+  "title": "Pabrik Kertas Tjiwi Kimia (TKIM.JK)",
+  "meta": {
+    "id": "T-INDO-TKIM-001",
+    "book": "INDO",
+    "ticker": "TKIM.JK",
+    "name": "Pabrik Kertas Tjiwi Kimia",
+    "sector": "MATERIALS",
+    "factors": [
+      "domestic_cycle",
+      "china_growth"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "holdco_discount_narrowing",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": "2026-12-21",
+    "estimates_committed_at": "2026-12-05T10:12:40+07:00",
+    "drafted": "2026-12-05T10:14:57+07:00",
+    "judged": "2026-12-05T10:24:39+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 4100.0,
+    "target": 6650.0,
+    "kill": 2980.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Revision (Bear Pts 0 & 1): 0.50x zero-payout OKI FY26E book (USD 1,350m) + 3Q26 core net debt ex-VC USD 588.6m + 0.85x VC (USD 122.7m) + standalone EV USD 571.7m = IDR 8,581/sh pre-lens x 0.7743 konglo kept at Rp5,450 spot = IDR 6,644 -> Rp6,650/sh",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.33,
+    "up_pct": 62.2,
+    "p_down": 0.67,
+    "down_pct": -27.3,
+    "net_div_yield_pct_pa": 0.5,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 1.73,
+    "horizon_years": 3.0,
+    "carry_pct": 1.5,
+    "kelly_full_pct": 9.7
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.33,
+    "source": "the base-rate library#holdco_discount_narrowing (n=25, 3y; Bear Pt 4 replaces washout_rebound)",
+    "library": {
+      "rate": 0.33,
+      "base_up_pct": 28.0,
+      "base_down_pct": -18.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 3975.0,
+      "action": "review",
+      "note": "0.45x Bear fundamental (IDR 8,850); Bear Pt 5 review trigger"
+    },
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 2980.0,
+      "action": "exit_full",
+      "note": "Bear Pt 5 ARB-adjusted exit (-25% the fund rules L184 band below Rp3,975 = -27.3% vs Rp4,100)"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-06-30",
+      "action": "review",
+      "condition": "MSCI Standalone decision & FY26 dividend review without >15% discount narrowing"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 2150.0,
+      "action": "review",
+      "name": "oki_carrying_value_usd_m",
+      "source": "LK quarterly Note 13"
+    }
+  ],
+  "model": {
+    "currency": "USD",
+    "unit": "m",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        985.1,
+        984.7,
+        1033.2,
+        1059.0,
+        1085.5
+      ],
+      "ebit": [
+        69.3,
+        66.2,
+        76.5,
+        75.2,
+        73.8
+      ],
+      "net_income": [
+        297.1,
+        275.8,
+        411.5,
+        249.6,
+        261.6
+      ],
+      "eps": [
+        0.0954,
+        0.0886,
+        0.1322,
+        0.0802,
+        0.084
+      ],
+      "dps": [
+        0.0015,
+        0.0017,
+        0.0018,
+        0.0019,
+        0.002
+      ]
+    },
+    "valuation": {
+      "method": "SOTP: Standalone Paper DCF (WACC 10.3%, g 2.0%) + 49.08% OKI Pulp & Paper Warranted P/BV (pre-konglo-lens fundamental value at FY2027E IDR 18,350/USD; konglo/HSC compression applied in Phase 2)",
+      "bear": {
+        "value": 8850.0,
+        "basis": "Standalone EV USD 412m (-3pp rev, -1.5pp GM) less USD 555m core net debt + 0.50x VC fund (USD 72m) = -USD 71m, plus 0.60x OKI FY26E book (USD 1,572m) = USD 1,501m / 3,113.2m sh * 18,350 = IDR 8,849/sh"
+      },
+      "base": {
+        "value": 14450.0,
+        "basis": "Standalone EV USD 572m (4.4x FY27E EBITDA) less USD 540m core net debt + 0.85x VC fund (USD 123m) = USD 154m, plus 0.85x OKI FY26E book (USD 2,295m; ~9.5% ROE vs 11.8% Ke, zero payout) = USD 2,449m / 3,113.2m sh * 18,350 = IDR 14,437/sh"
+      },
+      "bull": {
+        "value": 19175.0,
+        "basis": "Standalone EV USD 769m (+3pp rev, +1.5pp GM) less USD 525m core net debt + 1.00x VC fund (USD 144m) = USD 388m, plus 1.05x OKI FY26E book (USD 2,867m; ~12% ROE + payout initiation) = USD 3,255m / 3,113.2m sh * 18,350 = IDR 19,183/sh"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-05T10:14:57+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-05T10:18:35+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-05T10:22:26+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-05T10:23:35+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-05T10:24:39+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "TKIM (`USD`-functional, `1.2 Mt/yr` Sidoarjo mill; `fund record`, `F15`) combines standalone cultural/industrial paper (`fund record` Note 41) with `49.08%` of OKI Pulp & Paper Mills (`fund record` Note 13), which supplies `81.5%` of FY25 profit (`USD 224.7m` of `275.8m`) at `USD 0` cash payout.\n- **Standalone paper:** FY24A rev `985.1m`, EBIT `69.3m` (`7.0%`); FY25A rev `984.7m`, GM `15.3%`, EBIT `66.2m` (`6.7%`, D&A `50.8m` Note 16; `57.3%` export, Note 41). 9M26 rev `787.2m` (`+6.5%` YoY), EBIT `56.8m` (`+8.0%` YoY, GM `16.2%`; `data/dossiers/TKIM.fund record`). FY26E rev `1,033.2m` (`+4.9%`), GM `16.0%`, EBIT `76.5m`; FY27E-28E rev `+2.5%/yr`, GM normalising to `15.6%`/`15.3%` on China NBHK `USD 572/t` (`fund record`), `40%` USD-imported recovered fibre (`fund record`), and `73.5%` national utilisation (`fund record`). Standalone tax `19%` (public-co 3pp cut, `fund record` Note 38g); net finance `36.8m` (FY25) falls to `23.5m` (FY28E) via debt paydown (`715.9m` FY25 \u2192 `714.9m` 3Q26), giving core standalone NI `36.5m`/`38.6m`/`40.7m`.\n- **OKI & consolidated:** 9M26 NI `343.5m` (`+61%` YoY) lifts FY26E NI to `411.5m` (Q4 `68m`; Nov cooling-tower fire insured/immaterial, `fund record`), normalising to `249.6m`/`261.6m` in FY27E-28E (OKI ~`430-450m`, `~8.5%` ROE). DPS `0.0015`/`0.0017` (`Rp30/sh`, `fund record`) \u2192 `0.0018-0.0020` USD/sh (~15% standalone payout).\n- **Pre-lens 12m SOTP (`IDR 18,350/USD`, `fund record`):** Standalone DCF (`WACC 10.3%`, `g 2.0%`) EV `571.7m` (`4.4x` FY27E EBITDA) less `540m` net debt + `0.85x` VC fund (`122.7m`, Note 11) = `154.4m`; plus `0.85x` OKI FY26E book (`2,700m \u00d7 0.85 = 2,295.0m`, warranted by `~9.5%` ROE vs `11.8%` `Ke` and zero payout) = **`IDR 14,450/sh`** Base (`8,850` Bear / `19,175` Bull).\n- **Konglo compression (`VAL_KONGLO_REGIME`):** At `Rp5,450` spot (`v_fund_today Rp12,928`), `fund record` + `adj_hsc 0.05` (`0.25*0.3547 + 0.50*0.5232 + 0.25*0.7391 = 0.5350` kept) yields **`IDR 7,725/sh`** 12m target."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: TKIM.JK is a Sinar Mas/APP converter whose earnings are dominated by its ~49% OKI associate stake and typically trades at a konglo/HSC discount."
+    },
+    {
+      "heading": "Earnings quality & governance",
+      "detail": null,
+      "markdown": "Main Board; no special-monitoring notation (`B/E/L/M/S`) or OJK enforcement (`fund record show`). Placed on BEI's 383-name HSC list (`11 Nov 2026`), removed from IHSG (`13 Nov`), and **deleted from FTSE Russell global small-cap indices effective `21 Dec 2026`** (`fund record`, `fund record`). Controlling stake `59.67%` Purinusa (UBO Jackson Wijaya Limantara, `13 Jan 2025`, `fund record`, `fund record` Note 1a); public `40.33%` (free float `28.7%` > `15%` rule). 3y accruals `(NI-CFO)/avg assets` = `2.01%` (FY23), `5.54%` (FY24), `4.12%` (FY25). `CFO/NI` = `58%`/`30%`/`42%` due to non-cash OKI profit, while standalone `CFO/EBITDA` = `98.6%` (`115.4m/117.0m`); 9M26 NWC rose to `199.4m` (`19.3%` sales). Related-party concentration (`fund record` Note 42): `43.22%` sales (`425.6m`) and `43.88%` COGS (`365.9m`) via `PT Cakrawala Mega Indah`, `6.43m` APP fee, `61.4%` of assets (`2,409.6m`) in OKI, and `144.4m` undisclosed VC fund (Note 11). `USD 576m` net non-USD liabilities (Note 40) create FX gains on IDR weakness; downstream paper is outside raw SDA DHE scope. APP Co Ltd's Singapore karhutla summons excluded TKIM (`fund record`). **Verdict:** optics-class captive-governance flags, zero manipulation-class flags."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** Post-May MSCI purge, November IHSG HSC exclusion (`fund record`), and upcoming `21 Dec 2026` FTSE deletion (`fund record`), TKIM is an uninvestable konglo value-trap at `Rp5,450` (`~0.35x` book) whose OKI associate cash is permanently trapped and whose standalone mill earns thin margins.\n**Why wrong:** At `Rp5,450` (`mcap IDR 16.97tn`), even after deducting `USD 540m` net debt and discounting the VC fund `15%`, the market prices OKI at `~0.49x` FY25 carrying value with zero mill value, ignoring `9M26` operational improvement (`+6.5%` rev, `+8.0%` EBIT, `+61%` NI) and `USD 161m` FY25 debt reduction (`fund record` Note 43). Edge: slow incorporation of LK balance-sheet deleveraging + patient limit entry (`Rp5,200`) into dated `21 Dec` FTSE forced selling (`VAL_KONGLO_REGIME`).\n**What proves us wrong:** An OKI impairment/write-down (`<USD 2,150m` carry), hostile related-party transfer-pricing drain, or post-MSCI Standalone (`2027-06-30`) permanent multiple freeze."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Aligned on standalone mill EV (`USD 571.7m` vs house `575.7m`, `INKP.JK` `4.29x` peer anchor vs dropped `TIRT`, answering idea-card Q2) and standalone payout (`~21%` of paper core NI, answering Q3). Diverge on fundamental TP (`IDR 14,450` vs house `20,988`) because we value non-dividend-paying OKI at `0.85x` warranted P/BV (`9.5%` ROE vs `11.8%` `Ke`) and VC fund at `0.85x`, use `19%` public-co tax (`fund record` Note 38g vs `22%`), and convert at FY27E `18,350` (`fund record`). Applying v4's updated HSC + `21 Dec` FTSE profile (`0.5350` kept, answering Q1) at `Rp5,450` sets our target at **`IDR 7,725`** (vs house `Rp9,804` at `Rp6,350`)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. **Zero cash upstreaming & captive trade:** OKI paid `USD 0` dividends in FY24-25 while `42.06%` of sales and `42.15%` of COGS transited `PT Cakrawala Mega Indah` (`fund record` Note 13 p. 53, Note 42 p. 94).\n2. **9M26 working-capital & liquidity drag:** 9M26 NWC jumped to `USD 199.4m` (`19.3%` of annualised sales vs `13.8%` FY25, `fund record` line 122), suppressing near-term FCF alongside `USD 144.4m` parked in an opaque VC fund (`fund record` Note 11 p. 51).\n3. **Forced passive outflow & macro regime:** Removed from IHSG (`13 Nov`) and deleted from FTSE Russell (`21 Dec 2026`, `fund record` line 249), under `balance_of_payments_pressure` / `CAUTIOUS` (`the macro regime memo`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is mid-2028 and TKIM lost `30%+`. FTSE `21 Dec` outflows and MSCI Standalone (`2027-06-30`) freeze domestic/foreign institutional bids; pulp spreads collapse on South American capacity (`fund record`), cutting OKI ROE `<6%`; and an IDX ARB gap (`20%` below `Rp3,975` = `Rp3,180`, `-38.8%` from `Rp5,200`) forces an illiquid exit before fundamental value realises."
+    },
+    {
+      "heading": "Flow & ownership checklist",
+      "detail": null,
+      "markdown": "- **Foreign flows:** **Flows stale** (`market-data snapshot` `n=0`); however, `21 Dec 2026` FTSE small-cap deletion creates known passive supply (`fund record`).\n- **Ownership & float:** `59.67%` Purinusa, `40.33%` public (`fund record`), `88.68%` insider / `1.87%` institutional in data pack, `28.7%` IDX free float (`fund record`, compliant above `15%`; no pledged shares disclosed).\n- **Disclosures:** `Rp30/sh` dividend (`fund record`), insured OKI cooling-tower fire (`fund record`), `Rp375m/yr` related lease (`fund record`), Singapore karhutla clarification (`fund record`)."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "Conviction `3/5` (off `MOMENTUM` screen `2026-12-05`; sector Basic Materials, zero overlap vs live INDO book `ERAA/PTBA/JPFA/MEDC`). `washout_rebound` (`rate 0.45`, `hz 1.5y`): `up +48.6%`, `down -23.6%`, `expected_pct +8.23%`, `up/|down| 1.97` (vs library `2.00`). **Own-Kelly `+69.2%` (`1/4 = 17.3%`) vs library-Kelly `+70.0%` (`1/4 = 17.5%`)**; ARB-adjusted (`Rp3,180`, `-38.8%`) Kelly drops to `-0.8%`, warranting conservative PM haircut (`<=5%` NAV). `adv_book IDR 9.95bn/day` (`fund record`) clears `Rp2bn` floor (`~91%` theoretical 7d-20% cap vs `Rp15.30bn` NAV), **but `the liquidity feed` currently lacks `TKIM.JK` \u2014 run Monday `refresh-adv` before staging**."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "(Drew appends verbatim; survives the Judge verdict \u2014 never edited by a later stage)\n\n0. **Fact-check:** OKI carry `$2,409.6m` (`81.5%` FY25 NI, `$0` div; `fund record` N13 p.53), `9M26` rev `$787.2m`/NI `$343.5m` (`fund record`), `$161m` debt cut (`fund record` N43 p.87) verify. However, L64 assigns all related-party `43.22%` sales/`43.88%` COGS to Cakrawala Mega Indah vs `42.06%`/`42.15%` (`fund record` N42 p.94, contradicting L75); `3Q26` core net debt ex-VC rose to `$588.6m` (`fund record`, `$48.6m` above `$540m` modeled). `[MINOR]`\n1. **Widest assumption:** OKI is `93.7%` of Base SOTP (`0.85x` book) despite `$0` payout and ROE falling `11.0%->9.3%` (`fund record` N13). At `0.50x` zero-payout book + `3Q26` debt (`$588.6m`), pre-lens SOTP drops to `Rp8,581` and post-lens target to `Rp6,644` (`+27.8%` vs `Rp5,200`); at `0.45x` (`Rp6,476`) EV dies\u2014fragile, single-assumption dependency. `[MATERIAL]`\n2. **Variant perception:** Calling `~0.49x` OKI mispricing confuses governance-risk compensation with edge. Priors-disclosure matches the body, relying on `0.85x` book and `fund record` without a catalyst forcing cash upstreaming from `42%` captive trade. `[MATERIAL]`\n3. **Catalyst (`21 Dec` FTSE):** Passive funds sell into a market stripped of domestic index bids (`13 Nov` HSC) under MSCI Standalone risk (`2027-06-30`). Catching `Rp5,200` assumes domestic buyers absorb forced selling conveniently. `[MATERIAL]`\n4. **Archetype:** Mislabeled `washout_rebound` (`0.45`, `1.5y`): off-screen (`MOMENTUM` only), `fund record` stale (`n=0`), `94%` SOTP in a zero-dividend associate. Under `holdco_discount_narrowing` (`0.33`, `+28/-18`, `3y`), it fails the dividend-upstream test (`the base-rate library`), yielding `-10.0%` price EV ARB-adjusted (`-6.6%` at `0.50x` OKI). `[FATAL]`\n5. **Sizing & liquidity:** `up/|down|` is `2.06`, not `1.97`. IDX ARB gap below `Rp3,975` (`Rp3,180`, `-38.8%`) drops quarter-Kelly to `-0.8%` (`+0.28%` EV at `0.45` prior); missing `the liquidity feed` triggers a `\u00a77` fail-closed block. `[MATERIAL]`\n6. **New disconfirming facts:** (a) HSC means `=92.5%` (`fund record` L255; `88.68%` insider `fund record`), undercutting `28.7%` float comfort; (b) `fund record` N12 L4447 `$32.5m` interest-free cash at `APP IF (BVI)` (`$2.5m` impairment), N38e L7755 `Rp21.6bn` FY24 DGT tax assessment, `fund record` L435 `-$76.7m` LTM OCF; (c) `fund record` L119-120 forestry-permit revocations and APP delays. `[MATERIAL]`\n7. **Pre-mortem:** Captive pricing drain or APP/Purinusa dilution traps minorities while `PMK-136` GMT (`fund record` N38g L7813) raises tax. `[MINOR]`\n8. **Anti-gaming:** `estimates_committed_at` (`10:12:40`) precedes `stage_log` (`10:14:57`), but L58 embeds `Rp5,450` spot via `VAL_KONGLO_REGIME` in Phase-1 `## Bottom-up estimates` (`\u00a72` blur). `[MINOR]`\n9. **Stop-objecting:** Entry `0.33` Pt 4; `target` `7,725->6,650` Pts 0\u20131; `entry` `5,200->4,100` Pts 3/9; `exit_full` `3,975->2,980` Pt 5). `up_pct` (`48.6->62.2`) rises mathematically from lower `entry`, while `target` was cut.\n2. **Pt 6b-1 accepted:** `fund record` N12 L4446\u20134474 confirms the `$32.5m` `APP IF` receivable was `2024` and repaid to nil in `2025`\u2014refutation accepted; remaining `6a/6b-2,3/6c` facts stand.\n3. **Dispositive gaps remain (`[FATAL]`):** At `4,100 / 6,650 / 2,980` (`0.33` `holdco_discount_narrowing`), `3y EV` is **`+1.73%` (`+0.57%/yr`)**\u2014far below cash/FR hurdles and **`-10.5%` ARB-adjusted** (`-45.5%` at `Rp2,235`)\u2014while failing the dividend-upstream/catalyst test (`$0` OKI div, `0.5%` yield) and missing `the liquidity feed` (`\u00a77` fail-closed).\n4. **Verdict for Aldrich (`JUDGE`):** **`KILL_RECOMMENDED`** \u2014 Even at `Rp4,100`, `+0.57%/yr` (`-10.5%` ARB-adjusted) on a zero-dividend Sinar Mas associate with no upstreaming catalyst and missing `the liquidity feed` is capital-destroying."
+    },
+    {
+      "heading": "Revision",
+      "detail": "analyst answers each numbered Bear point; may only lower estimates or widen down_pct without new evidence \u2014 raising p_up/up_pct/target requires a flagged \"new evidence\" citation",
+      "markdown": "**Cuts:** `archetype`/`p_up` `0.45->0.33` (Pt 4); `target` `7,725->6,650` (Pts 0, 1); `entry` `5,200->4,100` (Pts 3, 9); `kill`/`down_pct` `3,975 (-23.6%)->2,980 (-27.3%)` (Pt 5). `up_pct` (`48.6->62.2`) rises mathematically from lower `entry`; `target` was cut (`BBRI-001`).\n\n0. **CONCEDE:** Total related-party trade is `43.22%/43.88%`, CMI `42.06%/42.15%` (`fund record` N42 p.94); `3Q26` core net debt ex-VC `$588.6m` (`fund record`, `+$48.6m` vs `$540m`).\n1. **CONCEDE:** Zero-payout `9.3%`-ROE OKI (`93.7%` SOTP) at `0.50x` book + `$588.6m` debt cuts pre-lens SOTP to `Rp8,581` and post-lens target to `Rp6,650` (`6,644` exact).\n2. **CONCEDE:** Absent an upstreaming catalyst, `~0.49x` OKI reflects `42%` captive-trade governance risk.\n3. **CONCEDE:** `21 Dec` FTSE deletion + `13 Nov` IHSG HSC removal + `2027-06-30` MSCI overhang undercut `Rp5,200`; entry cut to `Rp4,100`.\n4. **CONCEDE (`[FATAL]`):** `washout_rebound` (`0.45`) fails (`MOMENTUM`-only, `flows` stale `n=0`, `94%` zero-div associate). `holdco_discount_narrowing` (`0.33`, `3y`) fails the dividend-upstream test (`$0` OKI div, `0.5%` yield) and named-catalyst rule (`fund record` L130: zero corporate actions).\n5. **CONCEDE:** `1.97` was carry/drag-adjusted (`2.06` price-only). `Rp200\u20135,000` ARB is `25%` (`the fund rules` L184), widening `exit_full` to `Rp2,980` (`-27.3%` vs `4,100`; `3,975` \u2192 `review`). Missing `the liquidity feed` caps `the sizing engine` at `0.0%` (`\u00a77`).\n6. **REFUTE 6b-1; CONCEDE 6a/6b-2,3/6c:** **REFUTE** `$32.5m` `APP IF` (`$2.5m` impairment): `fund record` N12 L4446\u20134474 was `2024`; `2025` is nil (`-`). **CONCEDE** `>=92.5%` `20% relative** (`p_up -26.7%`, `p_down +21.8%`, `up_pct +28.0%`, `expected_pct -79.0%`) \u2192 bounded Bear re-attack."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**VERDICT: KILL (`reason_tag: base_rate`).** Applying the standing calibration correction (`the kill ledger`: 57 kills, 0 prior `TKIM.JK`; `fund record` absent, `n=0`; INDO `19.6%` deployed, `4/8` names, `80.4%` cash at `5.50%`), I refuse price-level or `\"other\"` kills and return construction defects via `REVISE`, killing only for a dispositive flaw: re-keyed to `holdco_discount_narrowing` (`0.33`), this thesis fails the archetype's dividend-upstream and named-catalyst rules while missing `the liquidity feed` (`\u00a77` fail-closed), leaving `+0.57%/yr` (`-10.5%` ARB-adjusted) even at `Rp4,100`.\n\n1. **Process & coverage (`V5`):** `stage_log` is monotonic and role-isolated (`estimates_committed_at` `10:12:40` -> `draft` `10:14:57` -> `attacked` `10:18:35` -> `revision` `10:22:26` -> `re_attacked` `10:23:35`); Drew's `[MINOR]` L62 spot-lens note left `model:` untouched. `## House coverage reconciliation` aligns on mill EV (`$571.7m` vs `$575.7m`) and explains the SOTP/konglo divergence vs `coverage/companies/TKIM.JK/report.md` (`BUY`, `Rp9,764`).\n2. **Base rate & EV:** Rebuilt honestly (`entry 5,200->4,100`, `target 7,725->6,650`, `exit_full 3,975->2,980`, `up/|down| 2.28`), `expected_pct` is `+1.73%/3y` (`+0.57%/yr` vs `5.50%` cash / `7.45%` FR, `-10.5%` ARB-adjusted). Not a Rule 6a defect or price-only objection (`LESSON-0004`): `93.7%` of SOTP sits in OKI with `$0` dividends (`0.5%` parent yield) and zero sourced corporate actions (`fund record` L130).\n3. **Citations & liquidity:** Load-bearing facts cite `fund record`/`fund record`/`fund record`/`fund record` (Dani's `$32.5m` `APP IF` refutation accepted; `Rp21.6bn` SKPKB and `-$76.7m` LTM OCF stand), but missing `the liquidity feed` forces a `0%` `\u00a77` block.\n4. **Drew's strongest case:** Ahead of `21 Dec` FTSE deletion (`13 Nov` HSC removal, `>=92.5%` top-10 concentration, `42%` captive CMI trade), paying `Rp4,100` for an un-catalyzed zero-dividend Sinar Mas associate destroys capital vs `5.50%` cash.\n\nSession close: 1 chain judged (`1 KILL`, `0 PASS`/`PASS_REDUCED`/`REVISE`); unpassable as built (`holdco_discount_narrowing` upstreaming/catalyst failure + missing `the liquidity feed`)."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute, judgment note above it.)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block above records the sizing engine output; deviation only downward, reason mandatory.)"
+    }
+  ]
+}

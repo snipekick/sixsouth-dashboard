@@ -61,6 +61,26 @@
   },
   {
     "meta": {
+      "id": "T-GLOBAL-BAC-002",
+      "book": "GLOBAL",
+      "ticker": "BAC",
+      "horizon": "long",
+      "status": "judged",
+      "verdict": "KILL",
+      "archetype": "quality_bank_rerating",
+      "catalyst_date": null,
+      "last_reviewed": null
+    },
+    "analyst": "Sloane",
+    "attacked_by": "Drew",
+    "judged_by": "Aldrich",
+    "excerpt": {
+      "variant_perception": "**Market believes:** At `$46.80` (`1.61x` TBV / `1.19x` BV), the `10.9%` CET1 squeeze ahead of Jan-27's `10.5%` minimum, `-$103.9B` HTM overhang under `5.076%` UST, and the `$1.2B` BSA/AML fine cap sustainable ROTCE below `15%` and freeze capital return.\n\n**Why wrong:** (a) *Analytical edge*: NII expanded 4 consecutive quarters (`+8.0%` y/y) through rate volatility on sticky `26.5%` NIB deposits (`2.03%` IB rate), while `$496B` of `1.91%` HTM mechanically reprices into `4.5-5.0%` rates (+`$4.0B` NII in 2027E even with `+17bps` deposit-beta lag and halved buybacks). (b) Q3-26 `12.6%` ROTCE was masked by the one-off `$1.2B` fine (`9M-26` was `15.20%`, `15.94%` ex-fine). (c) *Time-arbitrage edge*: while `$46.80` under-compensates for 2027 CET1 rebuild risk, resting a `limit` at `$39.25` (`1.00x` BV, `1.35x` TBV) prices in the G-SIB pause and captures `15.5-16.5%` ROTCE compounding to `$54.30`. (Not claiming momentum/washout/informational.)\n\n**What proves us wrong:** Two quarters `4.2%` or 10y UST `>=5.8%` lifting COE `>=10.8%`.",
+      "kill_criteria": "1. **Q3-26 10-Q (`2026-10-30`) reset:** Proved NII momentum (`$16.45B`, `2.16%` NIM) but revealed `10.9%` CET1 ahead of the `10.5%` Jan-27 floor, the `$1.2B` OCC/FinCEN fine, and `-$103.9B` HTM loss \u2014 resetting our Base RI target down `$63.10 -> $54.30` (sustainable ROTCE `18% -> 15.5%`).\n2. **Patient entry vs. spot:** Spot `$46.80` (`-12.9%` below `$53.75`) still fails (`+16.0%` to `$54.30`, `EV -3.3%`, negative Kelly). Setting `entry_plan: limit $39.25` (`1.00x` BV, `-16.1%` below spot; per `fund record` \u00a72) transforms EV from `+1.2%/yr` (sub-cash) to `+5.0%/yr` (`+1.15pp/yr` over `3.88%` cash)."
+    }
+  },
+  {
+    "meta": {
       "id": "T-GLOBAL-COST-001",
       "book": "GLOBAL",
       "ticker": "COST",
@@ -157,6 +177,26 @@
     "excerpt": {
       "variant_perception": "**Market believes:** (a) the +41% six-month run already repriced the re-acceleration \u2014 buy-the-dip is consensus (55 analysts, Strong Buy, average target ~+11% over spot), \"everyone already owns it\"; (b) MSFT is expensive at 28.8x trailing / ~26x forward with FCF actually DOWN year-over-year, so the multiple must compress.\n\n**Why wrong:** The run is only six months old and the de-rating frame is stale: on trailing earnings the multiple FELL from ~38x a year ago to ~29x today because EPS grew 32% while price was flat (mom12 \u22121.9%) \u2014 the 12m window IS the compression; the re-rating leg (mom6 +41.6%) has only reclaimed part of it, and forward PE ~26x sits at the low end of MSFT's decade (28-40x). Meanwhile the re-acceleration is contract-booked, not hoped-for: RPO +84% to $678B and Azure +43% cc are in the quarterly binders \u2014 the strongest order book in company history \u2014 and the compounding math is real (g \u2248 0.61\u00d70.27 \u2248 17%, matching the print). Variant: the market prices the FCF-conversion TIMING (capex doubled, FCF flat) at a below-history multiple while the contract book grew 84%. Our target needs the multiple to FALL, not expand.\n\n**What proves us wrong:** Observable, each this half: Azure cc  ~$130B with FCF still flat (spiral, no conversion lift); or EPS missing ~$24 FY27E while ~26x forward holds (the \"low multiple\" was fair because growth was lower quality than the RPO suggests). Any one falsifies.\n\n**Edge taxonomy:** (a) analytical \u2014 multiple-survival discipline on a\u2026",
       "kill_criteria": ""
+    }
+  },
+  {
+    "meta": {
+      "id": "T-GLOBAL-MSFT-002",
+      "book": "GLOBAL",
+      "ticker": "MSFT",
+      "horizon": "long",
+      "status": "judged",
+      "verdict": "KILL",
+      "archetype": "derated_compounder_rerating",
+      "catalyst_date": null,
+      "last_reviewed": null
+    },
+    "analyst": "Sloane",
+    "attacked_by": "Drew",
+    "judged_by": "Aldrich",
+    "excerpt": {
+      "variant_perception": "**Market believes:** At `$450.00` (`22.7x` FY27E EPS, `2.0%` trailing FCF yield), MSFT already corrected `-12.8%` from `$516.17` (`T-GLOBAL-MSFT-001` kill) and Q1 FY27 (`+18.9%` rev, `49.7%` margin) justifies paying `~23x` forward earnings for AI compounding.\n**Why wrong:** `$450.00` still sits **`+24.4%` above our `$361.87` Base DCF** (nearly identical to `T-GLOBAL-MSFT-001`'s `~$363` COE DCF before it anchored to `$700`). Even under `[LESSON-0003]`, MSFT is the *spender* absorbing `$115.9bn` capex and doubled D&A (`$52.3bn`), pushing `FCF/NI` to `50.1%`, while `^TNX 5.076%` (`CAUTIOUS`) raises WACC to `9.10%`. That explains why **5 superinvestors cut MSFT (`2026-11-17`)**: at `$450\u2013508`, spot already prices Bull-tier `~32%` ROIIC against a `2%` FCF yield. Conversely, Q1 FY27 proves the core moat is intact (`$193.41` Bear floor). Rather than buying at `$450` (where Base target yields `-19.6%` and Bull `$551.65` / Base kill `$361.87` yields `-2.1%` EV), we issue a **PASS at a price** limit at **`$230.00`** (`11.6x` FY27E EPS, `36%` discount to Base DCF). Multiple-survival test: `$361.87` target implies `18.2x` FY27E P/E / `14.1x` FY29E P/E / `11.6x` Y10 EV/EBIT \u2014 compression from `$450` (`22.7x`), zero expansion. Edge: `(a)` analytical (DCF discipline vs multiple inflation) + `(c)` time-arbitrage (patient washout bid).\n**What proves us wrong:** EBIT margin ` $140bn` with rev ` 5.75%`.",
+      "kill_criteria": "1. Fresh FY26 dossier (`data/dossiers/MSFT.md`, `2026-11-20`) plus Q1 FY27 (`2026-09`) actuals (`L53-55`): `$92.3bn` rev (`+18.9%` YoY vs implied Q1 FY26 `$77.6bn`), `$45.9bn` EBIT (`49.7%` margin), `$36.6bn` NI (`79.7%` of EBIT).\n2. Spot fell `-12.8%` from `$516.17` to `$450.00` (`market-data snapshot`, `2026-12-04`, `-3.66%` d/d) as `5 superinvestors cut MSFT` (`2026-11-17`).\n3. Macro discount rate tightened: `^TNX 5.076%` (`2026-12-03`) and `DXY 105.097` (`fund record`, `CAUTIOUS`), lifting WACC to `9.10%`."
     }
   },
   {
@@ -829,7 +869,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "neglected_midcap_discovery",
       "catalyst_date": "2026-10-31",
-      "last_reviewed": "2026-11-28"
+      "last_reviewed": "2026-12-05"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -989,7 +1029,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "neglected_midcap_discovery",
       "catalyst_date": null,
-      "last_reviewed": "2026-11-28"
+      "last_reviewed": "2026-12-05"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -1161,6 +1201,26 @@
   },
   {
     "meta": {
+      "id": "T-INDO-MAPA-001",
+      "book": "INDO",
+      "ticker": "MAPA.JK",
+      "horizon": "long",
+      "status": "judged",
+      "verdict": "KILL",
+      "archetype": "derated_compounder_rerating",
+      "catalyst_date": null,
+      "last_reviewed": null
+    },
+    "analyst": "Dani",
+    "attacked_by": "Drew",
+    "judged_by": "Aldrich",
+    "excerpt": {
+      "variant_perception": "- **Edge claim:** Accounting separation of lease cash rent + SDM unhedged USD debt vs transient consumer pessimism.\n- **Market believes:** At `IDR 625`, `INDO rate-sensitive: AVOID` (BI-Rate `5.75%`, DXY `105.097`) and MAPI's FTSE HSC exit mean imported discretionary retail faces margin compression and negative growth.\n- **Why wrong:** 9M26 rev `+17.8%` (`fund record`), easing >6m inventory (`29% -> 24%`, `fund record`), and exclusive-brand pricing (`47.1%` GM) show resilient volume. However, at `Rp625` against our `Rp765` Base and `Rp470` Bear, `up/|down| = 0.90 19,000` squeezing GM ` 11.8%`) to `15%` terminal ROIC (`53.9%` TV share), and avoids rolling `v0` forward at COE.",
+      "kill_criteria": ""
+    }
+  },
+  {
+    "meta": {
       "id": "T-INDO-MEDC-001",
       "book": "INDO",
       "ticker": "MEDC.JK",
@@ -1169,7 +1229,7 @@
       "verdict": "PASS_REDUCED 0.60",
       "archetype": "commodity_capex_turnaround",
       "catalyst_date": null,
-      "last_reviewed": "2026-11-28"
+      "last_reviewed": "2026-12-05"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -1229,7 +1289,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "commodity_capex_turnaround",
       "catalyst_date": null,
-      "last_reviewed": "2026-11-28"
+      "last_reviewed": "2026-12-05"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -1336,6 +1396,26 @@
     "judged_by": "Aldrich",
     "excerpt": {
       "variant_perception": "**Market believes:** TINS is an over-extended spot-tin momentum name \u2014 the re-rate (+285.64% 12m as screened) already prices the Indonesian supply-discipline and AI-solder story, leaving a hot, crowded SOE trade with no through-cycle margin of safety.\n**Why wrong:** The market prices spot continuation where durable value is through-cycle NAV. Indonesia controls a dominant share of global tin supply via RKAB quotas and export licensing, and the 2024-26 record (export pullbacks, unlicensed-mine seizure, permit tightening) is genuine supply discipline, not demand speculation \u2014 the same structure as the macro desk's favored nickel tilt, transferred to tin. Tin's AI/data-center/electrification solder demand is structural and the through-cycle incentive price has re-rated up on it plus disciplined supply; at ~$25-26k/MT through-cycle vs ~$54k spot, the house method values the name on the former and treats the latter as timing. The screen-factor mismatch (nickel_ev on a tin name) may leave TINS under-owned by fundamentals-aware buyers.\n**What proves us wrong:** (a) Indonesian supply discipline reverses (RKAB loosened, exports normalize) \u2192 cycle mean-reverts below the anchor; (b) through-cycle LME tin settles sustainably =3, observable, current, each citing a dossier/filing line)\n1. Spot LME tin ~$54,344/MT (TradingEconomics 2026-09-10) is ~2.1x my $26k through-cycle anchor \u2014 if Indonesian supply discipline proves more elastic than the RKAB/export record implies, the mean-reversion I\u2026",
+      "kill_criteria": ""
+    }
+  },
+  {
+    "meta": {
+      "id": "T-INDO-TKIM-001",
+      "book": "INDO",
+      "ticker": "TKIM.JK",
+      "horizon": "long",
+      "status": "judged",
+      "verdict": "KILL",
+      "archetype": "holdco_discount_narrowing",
+      "catalyst_date": "2026-12-21",
+      "last_reviewed": null
+    },
+    "analyst": "Dani",
+    "attacked_by": "Drew",
+    "judged_by": "Aldrich",
+    "excerpt": {
+      "variant_perception": "**Market believes:** Post-May MSCI purge, November IHSG HSC exclusion (`fund record`), and upcoming `21 Dec 2026` FTSE deletion (`fund record`), TKIM is an uninvestable konglo value-trap at `Rp5,450` (`~0.35x` book) whose OKI associate cash is permanently trapped and whose standalone mill earns thin margins.\n**Why wrong:** At `Rp5,450` (`mcap IDR 16.97tn`), even after deducting `USD 540m` net debt and discounting the VC fund `15%`, the market prices OKI at `~0.49x` FY25 carrying value with zero mill value, ignoring `9M26` operational improvement (`+6.5%` rev, `+8.0%` EBIT, `+61%` NI) and `USD 161m` FY25 debt reduction (`fund record` Note 43). Edge: slow incorporation of LK balance-sheet deleveraging + patient limit entry (`Rp5,200`) into dated `21 Dec` FTSE forced selling (`VAL_KONGLO_REGIME`).\n**What proves us wrong:** An OKI impairment/write-down (`=3, observable, current, each citing a dossier/filing line)\n1. **Zero cash upstreaming & captive trade:** OKI paid `USD 0` dividends in FY24-25 while `42.06%` of sales and `42.15%` of COGS transited `PT Cakrawala Mega Indah` (`fund record` Note 13 p. 53, Note 42 p. 94).\n2. **9M26 working-capital & liquidity drag:** 9M26 NWC jumped to `USD 199.4m` (`19.3%` of annualised sales vs `13.8%` FY25, `fund record` line 122), suppressing near-term FCF alongside `USD 144.4m` parked in an opaque VC fund (`fund record` Note 11 p. 51).\n3. **Forced passive outflow & macro regime:** Removed from IHSG (`13 Nov`) and deleted from FTSE Russell (`21 Dec 2026`\u2026",
       "kill_criteria": ""
     }
   },

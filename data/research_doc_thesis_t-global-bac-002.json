@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-GLOBAL-BAC-002",
+  "title": "Bank of America (BAC)",
+  "meta": {
+    "id": "T-GLOBAL-BAC-002",
+    "book": "GLOBAL",
+    "ticker": "BAC",
+    "name": "Bank of America",
+    "sector": "FINANCIALS",
+    "factors": [
+      "us_rates",
+      "em_flows"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "quality_bank_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-GLOBAL-BAC-001",
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-05T10:14:51+07:00",
+    "drafted": "2026-12-05T10:17:40+07:00",
+    "judged": "2026-12-05T10:25:25+07:00",
+    "analyst": "Sloane"
+  },
+  "levels": {
+    "entry": 39.25,
+    "target": 54.3,
+    "kill": 31.4,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Committed Phase-1 Base 5y RI / warranted P/TBV ($54.30 = 1.86x Q3-26 TBVPS $29.14; 15.5% sustainable ROTCE, COE 10.08%, g=3.5%).",
+    "price": 46.79999923706055,
+    "price_asof": "2026-12-04"
+  },
+  "ev": {
+    "p_up": 0.48,
+    "up_pct": 38.3,
+    "p_down": 0.52,
+    "down_pct": -20.0,
+    "net_div_yield_pct_pa": 2.7,
+    "fee_tax_drag_pct": 0.5,
+    "expected_pct": 11.4,
+    "horizon_years": 3.0,
+    "carry_pct": 8.1,
+    "kelly_full_pct": 120.9
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.48,
+    "source": "the base-rate library archetypes.quality_bank_rerating (n=20, 3y, base_up +42%, base_down -20%); held at 0.48 prior \u2014 structural HTM NII runoff offsets Jan-2027 CET1/G-SIB constraint and 5.076% UST.",
+    "library": {
+      "rate": 0.48,
+      "base_up_pct": 42.0,
+      "base_down_pct": -20.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 31.4,
+      "action": "exit_full",
+      "note": "Restored -20.0% quality_bank_rerating down-leg bought by Bear-4 (1.08x TBV, 0.80x BV; prior 34.23 Bear RI clip removed)"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 13.5,
+      "action": "review",
+      "name": "quarterly_ROTCE",
+      "source": "BAC 10-Q/8-K reported ROTCE",
+      "note": "2 consecutive quarters <13.5% ex-one-off fines = NII/efficiency engine stalled"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 10.5,
+      "action": "review",
+      "name": "standardized_CET1_pct",
+      "source": "BAC 10-Q Regulatory Capital Table 8",
+      "note": "breaches Jan 1, 2027 10.5% regulatory minimum (Method 2 G-SIB 3.5%), halting buybacks"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2029-12-05",
+      "action": "review",
+      "condition": "review if >=15.5% sustainable ROTCE and >=1.8x TBV re-rating have not materialized over 3y horizon"
+    }
+  ],
+  "model": {
+    "currency": "USD",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        105.86,
+        113.1,
+        122.19,
+        128.0,
+        134.1
+      ],
+      "nii": [
+        56.06,
+        60.1,
+        64.84,
+        68.8,
+        72.3
+      ],
+      "ppnr": [
+        39.04,
+        43.37,
+        46.91,
+        51.7,
+        55.65
+      ],
+      "net_income": [
+        25.34,
+        29.06,
+        31.55,
+        34.99,
+        37.97
+      ],
+      "eps": [
+        3.19,
+        3.81,
+        4.38,
+        5.07,
+        5.67
+      ],
+      "dps": [
+        1.0,
+        1.08,
+        1.2,
+        1.32,
+        1.44
+      ]
+    },
+    "valuation": {
+      "method": "Residual income / warranted P/TBV (5y explicit RI on Q3-26 TBVPS $29.14 + terminal warranted P/TBV; COE = 10y UST 5.076% + USD ERP)",
+      "bear": {
+        "value": 34.23,
+        "basis": "COE 10.58% (5.5% ERP), ROTCE 11.5-12.5% (12.0% terminal) on deposit beta spike + 70bps NCOs, g=2.5% (1.17x Q3-26 TBV, 0.87x BV)"
+      },
+      "base": {
+        "value": 54.3,
+        "basis": "COE 10.08% (5.0% ERP), ROTCE 16.4%->15.5% sustainable on HTM repricing + 48bps credit cost, g=3.5% (1.86x Q3-26 TBV, 1.38x BV)"
+      },
+      "bull": {
+        "value": 69.17,
+        "basis": "COE 9.58% (4.5% ERP), ROTCE 17.2-17.8% (17.0% terminal) on faster HTM runoff + 40bps credit cost, g=4.0% (2.37x Q3-26 TBV, 1.76x BV)"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-05T10:17:40+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-05T10:21:08+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-05T10:23:08+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-05T10:23:56+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-05T10:25:25+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed 2026-12-05T10:14:51+07:00, before market data",
+      "markdown": "Verified `data/dossiers/BAC.md` (asof `2026-12-04`) against SEC Q3-26 Form 10-Q (`2026-09-30`) and FY25 10-K (`2025-12-31`). `net_income` is common-applicable (`fund record#L24`); FY24 diluted EPS `$3.19` reflects FY25 10-K restatement (pre-restatement `$3.21` in `fund record#L25`).\n\n|Line ($B exc/sh)|2024A|2025A|2026E|2027E|2028E|Citation / Driver|\n|---|---:|---:|---:|---:|---:|---|\n|NII|56.06|60.10|64.84|68.80|72.30|9M-26A $48.19B+Q4 $16.65B; HTM runoff (Q3 10-Q T1,N4)|\n|Noninterest Inc.|49.80|53.00|57.35|59.20|61.80|9M-26A $43.60B+Q4 $13.75B; GWIM AUM fees (T2)|\n|Total Revenue|105.86|113.10|122.19|128.00|134.10|`fund record#L23,L51`; Q3 10-Q T1|\n|Noninterest Exp.|66.81|69.73|75.28|76.30|78.45|2026E incl. $1.20B fine; +3.0%/+2.8% ex-fine (T3)|\n|PPNR|39.04|43.37|46.91|51.70|55.65|Eff. 63.1%->61.7%->61.6% (60.6% ex-fine)->59.6%->58.5%|\n|Credit Provision|5.82|5.68|5.42|6.15|6.40|Normalized 48bps avg loans 2027E-28E (T37)|\n|Net Income (Com.)|25.34|29.06|31.55|34.99|37.97|`fund record#L24,L52`; pref div $1.68B 2027E+ incl. Ser. WW|\n|Diluted EPS ($)|3.19|3.81|4.38|5.07|5.67|`fund record#L25`; end sh 7.61->7.21->6.87->6.70->6.46B|\n|DPS ($)|1.00|1.08|1.20|1.32|1.44|Q3-26 raised to $0.32/qtr (Q3 10-Q T5); ~26-28% payout|\n|BVPS / TBVPS ($)|35.58/26.37|38.44/28.73|39.99/29.80|43.30/32.86|47.19/36.38|`fund record#L33-34`; Q3-26 actual $39.26/$29.14 (T5)|\n|ROE / ROTCE (%)|9.5/12.9|10.6/14.2|11.4/15.3|12.4/16.5|12.8/16.7|`fund record#L44-45`; 9M-26A 11.35%/15.20% (15.94% ex-fine)|\n\n**Load-bearing drivers:** (1) *Fixed-asset repricing*: NII grew 4 straight quarters to `$16.45B` (`2.16%` FTE NIM, `+15bps` y/y; `fund record#L51`, Q3 10-Q T5-6). `$496.4B` HTM book yields `1.91%` (`$370.1B` MBS `2.12%` paying down `~$34B/yr`; `$117.2B` 1-5y UST `1.22%`, Note 4) and reinvests into `~4.5-5.0%` yields (`the macro regime memo`: 10y UST `5.076%`). (2) *Deposit franchise*: `$2.04T` deposits with `26.5%` NIB (`$536.7B`, `+4.7%` y/y; T6), IB deposit cost `-37bps` y/y to `2.03%` (Consumer `51bps`). We model `+17bps` deposit cost catch-up in 2027E after Sept-16 Fed hike (`3.75-4.00%`). (3) *CET1 constraint*: `fund record#L34` share shrink (`-4.0%` YTD to `6.92B`) slows as Standardized CET1 fell to `10.9%` (`10-Q T8`) ahead of Jan 1, 2027 `+50bps` Method 2 G-SIB hike (`10.0%->10.5%` min, `10-Q p.19`), forcing 2027E buybacks down to `~$11.5B` to rebuild CET1 to `~11.3%`.\n\n**Valuation (`VAL_BANKS`):** COE = `5.076%` 10y UST + USD ERP `4.5-5.5%` = `10.08%` Base (`10.58%` Bear, `9.58%` Bull). Starting from Q3-26 TBVPS `$29.14` (avoiding phantom growth on `$69.0B` fixed Goodwill; `-$103.9B` HTM loss is already captured via `~380bps` ROTCE drag): **Bear `$34.23`** (`1.17x` TBV / `0.87x` BV `$39.26`; `12.0%` terminal ROTCE, `70bps` NCOs, `g=2.5%`); **Base `$54.30`** (`1.86x` TBV / `1.38x` BV; `16.4%->15.5%` sustainable ROTCE, `48bps` NCOs, `g=3.5%`; 1-stage check `1.82x` TBV = `$53.15`); **Bull `$69.17`** (`2.37x` TBV / `1.76x` BV; `17.0%` terminal ROTCE, `40bps` NCOs, `g=4.0%`)."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "What I believe the market narrative is: Bank of America (BAC) is viewed as a high-quality, rate-sensitive US money-center bank whose earnings recovery from fixed-asset repricing of low-yielding HTM securities and NII troughing is weighed against elevated unrealized HTM/AOCI bond losses, deposit beta normalization, and consumer/CRE credit normalization."
+    },
+    {
+      "heading": "Earnings quality & governance",
+      "detail": null,
+      "markdown": "1. *Provisioning vs. NCOs (minor optics):* `fund record#L44-L45` `CFO/NI` (`0.43x`/`-0.35x`) reflects Global Markets working-capital swings; 9M-26 provision `$3.97B` trailed NCOs `$4.17B` (`0.95x`, `-$198M` release; Q3 10-Q T37) as card (`6.79%->6.53%`) and CRE (`1.46%->1.14%`) reserves released. ALLL/NPL stays `235%`; we normalize to `48bps` credit cost.\n2. *HTM/AOCI:* Unrecognized HTM losses widened to `-$103.9B` (from `-$80.3B` FY25) and AOCI to `-$15.27B` (Note 4, `fund record#L33`); AFS AOCI hits CET1, HTM pulls to par.\n3. *CET1 cliff:* Standardized CET1 `10.9%` sits only `40bps` above Jan 1, 2027 `10.5%` min (`10-Q p.19`).\n4. *Governance flag (optics, non-manipulation):* Oct 13, 2026 OCC/FinCEN/OFAC BSA/AML consent orders/settlement added a `$1.2B` non-tax-deductible Q3 charge (`22.7%` ETR; `10-Q p.3`). US-domiciled Big-4 audited; no manipulation-class flags."
+    },
+    {
+      "heading": "New evidence",
+      "detail": "vs. `T-GLOBAL-BAC-001`, killed 2026-10-03 on valuation",
+      "markdown": "1. **Q3-26 10-Q (`2026-10-30`) reset:** Proved NII momentum (`$16.45B`, `2.16%` NIM) but revealed `10.9%` CET1 ahead of the `10.5%` Jan-27 floor, the `$1.2B` OCC/FinCEN fine, and `-$103.9B` HTM loss \u2014 resetting our Base RI target down `$63.10 -> $54.30` (sustainable ROTCE `18% -> 15.5%`).\n2. **Patient entry vs. spot:** Spot `$46.80` (`-12.9%` below `$53.75`) still fails (`+16.0%` to `$54.30`, `EV -3.3%`, negative Kelly). Setting `entry_plan: limit $39.25` (`1.00x` BV, `-16.1%` below spot; per `fund record` \u00a72) transforms EV from `+1.2%/yr` (sub-cash) to `+5.0%/yr` (`+1.15pp/yr` over `3.88%` cash)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At `$46.80` (`1.61x` TBV / `1.19x` BV), the `10.9%` CET1 squeeze ahead of Jan-27's `10.5%` minimum, `-$103.9B` HTM overhang under `5.076%` UST, and the `$1.2B` BSA/AML fine cap sustainable ROTCE below `15%` and freeze capital return.\n\n**Why wrong:** (a) *Analytical edge*: NII expanded 4 consecutive quarters (`+8.0%` y/y) through rate volatility on sticky `26.5%` NIB deposits (`2.03%` IB rate), while `$496B` of `1.91%` HTM mechanically reprices into `4.5-5.0%` rates (+`$4.0B` NII in 2027E even with `+17bps` deposit-beta lag and halved buybacks). (b) Q3-26 `12.6%` ROTCE was masked by the one-off `$1.2B` fine (`9M-26` was `15.20%`, `15.94%` ex-fine). (c) *Time-arbitrage edge*: while `$46.80` under-compensates for 2027 CET1 rebuild risk, resting a `limit` at `$39.25` (`1.00x` BV, `1.35x` TBV) prices in the G-SIB pause and captures `15.5-16.5%` ROTCE compounding to `$54.30`. (Not claiming momentum/washout/informational.)\n\n**What proves us wrong:** Two quarters `4.2%` or 10y UST `>=5.8%` lifting COE `>=10.8%`."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **CET1 buffer compression:** Standardized CET1 fell `-50bps` YTD to `10.9%` (`Q3 10-Q T8`), leaving `40bps` over the Jan-27 `10.5%` min (`p.19`) and halving 2027E buybacks vs `fund record#L34`.\n2. **HTM/AOCI rate sensitivity:** `^TNX 5.076%` (`the macro regime memo`) drove HTM losses to `-$103.9B` (Note 4) and AOCI to `-$15.27B` (`fund record#L33`); higher long yields keep COE `>=10.1%`.\n3. **Repeat BSA/AML enforcement:** Oct-26 `$1.2B` OCC/FinCEN/OFAC penalty (`10-Q p.3`) follows Dec-24 OCC orders \u2014 regulatory remediation failure risk.\n4. **Reserve release & kill history:** 9M-26 provision trailed NCOs (`0.95x`, `10-Q T37`) as ALLL/loans fell `1.12%->1.04%`; GLOBAL `quality_bank_rerating` is 5-for-5 KILL (`the kill ledger`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is Dec 2029 and this position lost 30% from `$39.25` (`~$27.50`, `=6.0%`, extra Fed hikes) pushed IB deposit betas >`60%`, wiping out HTM repricing NII, while U.S. unemployment drove card NCOs >`4.5%` and commercial defaults forced reserve builds. With CET1 pinned at `10.5%`, buybacks halted, ROTCE sank `<11%`, and BAC broke `$34.23` before exit completed."
+    },
+    {
+      "heading": "Ownership & activity checklist",
+      "detail": null,
+      "markdown": "13F crowding: UNAVAILABLE (no feed). Form 4 (SEC EDGAR Oct\u2013Dec 2026): zero discretionary executive open-market trades (routine RSU vests/withholdings by CAO/CEO + Vice Chair gift). Index/passive: core S&P 500/Dow, neutral. Short interest: UNAVAILABLE."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "- **Own-Kelly vs. Library-Kelly (`SIZING_EV_BASE_RATES`):** Library `quality_bank_rerating` (`rate 0.48`, `+42%/-20%`, 3y) gives **`+116.2%` full / `+29.0%` quarter-Kelly** (`up/|down| = 2.10`). At `$39.25` limit (`+38.3%` to `$54.30`, `-12.8%` to `$34.23`, `2.7%` net div, `0.5%` drag), V5.4 `up_leg = +45.9pp`, `down_leg = 13.3pp` (`symmetry = 3.45`, price-only `2.99`), giving **own-Kelly `+247.6%` full / `+61.9%` quarter-Kelly** (reflecting the `-16.1%` patient entry discount below spot `$46.80`; even at library `-20%` down, `EV = +11.4%` and `Kelly = +126.7%`). At spot `$46.80`, own-Kelly `3% above `$39.25`.\n- **Liquidity & book fit:** ADV `$1.76B/day` (`the liquidity feed`) \u2192 sub-1-day exit at 20% ADV (`10%` constitution cap binds). GLOBAL is `100%` cash (`$1,015,670` NAV) \u2192 zero factor overlap; **Conviction 3/5** (limit order only)."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "(Drew appends verbatim; survives the Judge verdict \u2014 never edited by a later stage)\n\n0. **Fact-check:** `fund record` verifies FY25 rev `$113.1B` (`#L23`), NI `$29.1B` (`#L24`), EPS `$3.81` (`#L25`), shares `7,610.9m->7,212.5m` (`#L34`), `CFO/NI` `0.43x`/`-0.35x` (`#L44-45`). Gap: Q3-26 CET1 (`10.9%`), HTM (`$496.4B` at `1.91%`, `-$103.9B` loss), and `$1.2B` fine come from Q3 10-Q, absent from `fund record` (`2026-06` `\u2014`, `#L50`). `[MINOR]`\n1. **Widest assumption (fragile \u2014 single-assumption dependency):** Modeled `16.5-16.7%` ROTCE (`15.5%` terminal) + `$11.5B` buybacks assume `10.9%` CET1 (`40bp` over Jan-27 `10.5%` min) clears BSA/AML remediation despite `-$103.9B` HTM losses. At FY25-like `14.0%` ROTCE (`g=3.0%`, `COE 10.08%`), warranted P/TBV falls `1.82x->1.55x` (`$45.27`), cutting 3y EV to `+0.4%` (`+0.1%/yr` at `-20%` down) vs `3.88%` cash. `[FATAL]`\n2. **Variant & entry paradox:** Spot `$46.80` (`1.61x` TBV) already prices `14.1%` ROTCE \u2014 fair risk compensation. Limit `$39.25` (`-16.1%` vs spot; `max_fill $40.43`) fails `stage_within_pct: 10%` (`waiting`), and any shock dropping BAC `-16%` triggers `60-70bp` NCOs or `10.9%`), `$1.2B` fine, HTM loss `-$80.3B->-$103.9B`. `[MATERIAL]`\n4. **Sizing math:** `down_pct: -12.8%` (`$34.23`) clips the registry `-20.0%` down-leg by `7.2pp`, which is load-bearing: restoring `-20.0%` (`$31.40`) cuts `$39.25` EV from `+15.1%/3y` (`+5.0%/yr`) to `+11.4%/3y` (`+3.80%/yr =11.0%`, halting buybacks while `-$103.9B` HTM bleeds at `5.08%` UST \u2014 trapping `$39.25` in `12%` ROTCE dead money. `[MATERIAL]`\n7. **Anti-gaming:** Clean \u2014 `estimates_committed_at` (`10:14:51`) =11.3%` without BSA/AML curbs (`EV +19.5%/3y`, `+6.5%/yr` at `-20%` down).\n9. **VERDICT: `KILL_RECOMMENDED`.** Strongest sentence: at the `quality_bank_rerating` `-20%` down-leg (`+3.80%/yr  -20.0%`, `kill: $34.23 -> $31.40`, `expected_pct: 15.1 -> 11.4%`). Zero unflagged `new evidence:` raises (`p_up 0.48`, `up_pct 38.3%`, `target $54.30`, `entry $39.25` held). Re-derivation confirms `0.48*(38.3+8.1)+0.52*(-20.0)-0.5 = +11.4%/3y` (`+3.80%/yr < 3.88%` USD cash).\n1. **Unarchived inputs flag for Aldrich (Point 0):** Analyst concedes Q3-26 CET1 (`10.9%`), HTM (`$496.4B`/`-$103.9B`), Oct-13 `$1.2B` BSA/AML fine, and TBVPS (`$29.14`) are absent from `data/dossiers/BAC.md` and `market-data snapshot`. Under `fund record` \u00a72/\u00a77 and `fund record` Pt 3, unarchived load-bearing inputs are a dispositive defect (`fragile_estimates` / `process`), independent of valuation.\n2. **VERDICT: `KILL_RECOMMENDED` \u2014 confirmed, judge-ready.** Even granting every unarchived Q3-26 input, restoring registry `-20%` down fails `3.88%` cash (`+3.80%/yr`), `14.0%` ROTCE drops EV to `+0.1%/yr`, Q3-26 printed fresh impairment under `LESSON-0004`, and `fund record` shows ROE averaging `8.9%` with Q3 NI down `-20.7%` vs Q1. Send to Aldrich (`valuation`, noting Point 0 `fragile_estimates`/`process`).\n\nstage_log: {stage: re_attacked, at: \"2026-12-05T10:23:56+07:00\", actor: BEAR}"
+    },
+    {
+      "heading": "Revision",
+      "detail": "analyst answers each numbered Bear point; may only lower estimates or widen down_pct without new evidence \u2014 raising p_up/up_pct/target requires a flagged \"new evidence\" citation",
+      "markdown": "0. **CONCEDE (`fund record` \u00a72/\u00a77):** Checked `data/dossiers/BAC.md` and `data/` \u2014 Q3-26 CET1 `10.9%`, HTM `$496.4B`/`-$103.9B`, Oct-13 `$1.2B` BSA/AML fine, and TBVPS `$29.14` are absent from `fund record` and all archived repo filings (`market-data snapshot` holds only `fund record`). Unarchived load-bearing inputs cannot support a `PASS`.\n1. **CONCEDE (`[FATAL]`):** Single-assumption fragility stands. With only `40bp` CET1 buffer (`10.9%` vs Jan-27 `10.5%` floor) amid repeat BSA/AML orders and `-$103.9B` HTM losses, `15.5%` terminal ROTCE is unsecured; at FY25-like `14.0%` ROTCE (`$45.27`), 3y EV collapses to `+0.4%` (`+0.1%/yr` at `-20%` down) vs `3.88%` cash, killing `$39.25`.\n2. **CONCEDE (`[MATERIAL]`):** Spot `$46.80` sits `+15.8%` above `$40.43` `max_fill`, failing `stage_within_pct: 10%` (`the fund rules`). While a broad rate/beta selloff could reach `$39.25` without credit breaking, the `-16.1%` drawdown likely reflects credit/CET1 impairment breaking `$54.30`.\n3. **CONCEDE (`[MATERIAL]`):** GLOBAL `quality_bank_rerating` is 5-for-5 killed (`the kill ledger`), and under `LESSON-0004` Q3-26 shows fresh deterioration vs `BAC-001` (CET1 `11.2%->10.9%`, `$1.2B` fine, HTM `-$80.3B->-$103.9B`).\n4. **CONCEDE (`[FATAL]`):** Bought by Pt 4, widen `down_pct: -12.8 -> -20.0%` (`kill $34.23 -> $31.40`), cutting `expected_pct: 15.1 -> 11.4%` (`+3.80%/yr 10%` staging breach. **Concede `KILL`.**\n5. **CONCEDE (`[MATERIAL]`):** `fund record#L44-46,L51-52` confirms FY23-25 ROE averaged `8.9%` and Q3-26 rev `$30.0B` / NI `$6.5B` fell vs Q1-26 (`$30.3B` / `$8.2B`); even adding back the unarchived `$1.2B` fine (`$7.7B`) trails Q1.\n6. **CONCEDE (`[MATERIAL]`):** Repeat Dec-24/Oct-26 BSA/AML enforcement risks a 2027 CCAR SCB add-on pinning CET1 `>=11.0%` and halting buybacks without stagflation.\n7. **CONCEDE (`[MINOR]`):** Phase-1 commitment order clean; `fund record` Q3 gap (Pt 0) and `-12.8%` clip (fixed Pt 4) conceded. Recommend **`KILL`**."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "Calibration: `the kill ledger` holds 57 kills (`20` tagged `other`, `n=0` in `fund record`); applying `fund record`'s standing anti-overkill correction (GLOBAL `0.0%` deployed, `0/8` names), `LESSON-0002` (re-test prior kill `T-GLOBAL-BAC-001`), and `LESSON-0004` (lower-price re-kill requires fired KPI or printed impairment, not a price objection).\n\nVERDICT: KILL \u2014 `reason_tag: fragile_estimates`, `size_multiplier: null`.\n\n1. **Protocol & chain:** `the thesis linter` passed (`problems: []`). `estimates_committed_at` (`10:14:51`) precedes `draft` (`10:17:40`) -> `attacked` (`10:21:08`) -> `revision` (`10:23:08`) -> `re_attacked` (`10:23:56`), monotonic and role-isolated. All 8 Bear points were answered cleanly without unflagged raises; Bear-4's `-20.0%` down-leg reset properly triggered bounded re-attack.\n2. **Dispositive auto-kill \u2014 unarchived load-bearing inputs (Pt 0):** Sloane conceded Q3-26 CET1 (`10.9%`), HTM (`$496.4B` / `-$103.9B`), Oct-13 `$1.2B` BSA/AML fine, and TBVPS (`$29.14`) are absent from `data/dossiers/BAC.md` and `market-data snapshot`. Under `fund record` \u00a72/\u00a77 and `fund record` Pt 3, unarchived load-bearing inputs cannot support a `PASS` or `PASS_REDUCED`.\n3. **Merits & `LESSON-0004` (Pts 1 & 4):** Even granting Q3-26 inputs, Q3-26 prints fresh impairment vs `BAC-001` (`11.2%->10.9%` CET1, `-$103.9B` HTM, `$1.2B` fine) alongside archived `fund record` `8.9%` 3y avg ROE and `-20.7%` Q3 vs Q1 NI drop. Restoring `quality_bank_rerating` `-20.0%` down-leg (`$31.40`) cuts `$39.25` EV to `+11.4%/3y` (`+3.80%/yr < 3.88%` USD cash); at `14.0%` ROTCE, EV collapses to `+0.1%/yr`. Lowering entry to `$35` lacks `new evidence:` and worsens the `stage_within_pct` (`10%`) breach vs `$46.80` spot.\n4. **Session close:** 1 chain judged (`1 KILL`); `BAC-002` is unpassable until Q3-26 filings are archived and CET1/ROTCE impairment clears."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute, judgment note above it.)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block above records the sizing engine output; deviation only downward, reason mandatory.)"
+    }
+  ]
+}

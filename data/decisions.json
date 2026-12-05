@@ -1,5 +1,32 @@
 [
   {
+    "meta": {},
+    "body": "# WEEKLY_DEEP Session Journal \u2014 2026-12-05 (Sat)\n\nSession launched `2026-12-05T10:00:38+07:00` WIB; journal written `2026-12-05T10:27:25+07:00` WIB. **Macro FULL calendar rebuild completed and co-signed (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`, `next_full_rebuild: 2027-01-02`) alongside `fund record` alignment (`0` validation errors). Four isolated deep-dives built and all four judged `KILL`: INDO `T-INDO-TKIM-001` (`base_rate`, filling `8/8` W49 quota) and `T-INDO-MAPA-001` (`valuation`); GLOBAL `T-GLOBAL-MSFT-002` (`valuation`, `supersedes: T-GLOBAL-MSFT-001`) and `T-GLOBAL-BAC-002` (`fragile_estimates`, `supersedes: T-GLOBAL-BAC-001`). Zero new `PASS`es, so Step 8 was skipped; Step 9 portfolio reviews completed for both books (`4` live INDO theses stamped `last_reviewed: 2026-12-05`; GLOBAL `0.0%` deployed, `+4.35pp` vs benchmark since inception).**\n\n## State at entry\n- **QC:** `WARN`, 9 flags (including `published cash-rate policy` `cash_yield_proxy_annual_pct.GLOBAL` `2026-10-02` >60d and `fx_carry_rates` `USD`, `EUR`, `JPY`, `GBP` >60d). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0 open\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-05T10:26:59.490289+07:00",
+      "book": "INDO",
+      "title": "INDO Step 9 weekly portfolio review: 4 live names re-affirmed",
+      "thesis": "",
+      "kind": "review"
+    },
+    "body": "2026-12-05 WEEKLY_DEEP Step 9 (PM_INDO / Gunawan). Book NAV IDR 15,296,407,870.94 (80.4% cash, 19.6% gross across 4 live holdings, dd_pct -0.95%, governor NONE, week_trades 0/10, flow_regime: STALE (n=0)). Macro regime: balance_of_payments_pressure / CAUTIOUS (DXY 105.097, 10y UST 5.076%, INDO rate-sensitive AVOID; INDO cash proxy 5.50%). Deployment 19.6% sits below the 60-95% target band: today's 2 INDO chains (T-INDO-TKIM-001, T-INDO-MAPA-001) both ended KILL (0 new PASSed theses for Step 8), while 3 pending orders (GJTL.JK 403,500 @ 1,100; SMSM.JK 447,700 @ 1,630; LSIP.JK 26,700 @ 1,430) and 6 waiting entries (AKRA, ANTM, AUTO, BBRI, ICBP, TINS) await fills or limit triggers. No live holding within 10% of kill (+20.2% to +39.1%) or target (+53.2% to +90.1%, all far above 5.50% INDO cash proxy), none >15% NAV, no target hit, all stale: false; full thesis bodies not opened. KPI kill-criteria and dossier age (vs 45d warn / 60d freeze) checked: (1) T-INDO-ERAA-001 (ERAA.JK): px 505.0, target 960.0 (+90.1%), kill 420.0 (+20.2%), pnl_pct -3.81%; dossier data/dossiers/ERAA.fund record asof 2026-11-25 (10d old, fresh), Q3-26 rev Rp21,077.0bn / EBIT Rp480.4bn / NI Rp303.7bn (no\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-05T10:26:41.710750+07:00",
+      "book": "GLOBAL",
+      "title": "WEEKLY_DEEP 2026-12-05 GLOBAL portfolio review & zero-deployment opportunity cost",
+      "thesis": "",
+      "kind": "review"
+    },
+    "body": "Portfolio review (Harrison, PM_GLOBAL \u2014 Step 9 of desk procedure macro fund record asof 2026-12-05: balance_of_payments_pressure / CAUTIOUS, DXY 105.097, 10y ^TNX 5.076%, fed_path UNVERIFIED):\n\n1. Book state & nil holdings review: GLOBAL NAV USD 1,015,669.55 (+1.57% vs USD 1,000,000 initial capital), cash_pct 100.0%, n_names 0, gross_pct 0.0%, dd_pct 0.0%, governor NONE, week_trades 0/10, 0 tickets staged, 0 new PASSes sized today. With 0 live holdings, no per-holding distance-to-kill/target re-affirmations, >15% NAV market-value concentration triggers, target-hit re-underwrites, or KPI kill-criteria checks apply.\n\n2. Mandatory zero-deployment cash opportunity cost (agents/PM_GLOBAL.md; fund rules \u00a79a): GLOBAL closes at 0.0% deployed (below the 60-95% deployment.target_band_pct band) with 0 tickets staged. Benchmark (80% ACWI / 20% AGG in fund record 2026-12-05): 100.0 inception -> 97.2157 (-2.78%). Realised cash opportunity cost since inception = +4.35pp outperformance (+1.57% book vs -2.78% benchmark). Cash outperforming the benchmark reflects tape softness rather than a licence to sit uninvested.\n\n3. Waiting triggers & today's construction state:\n- Entry staging waiting (2)\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-04T08:46:00.450445+07:00",
       "book": "INDO",
@@ -896,27 +923,6 @@
   {
     "meta": {},
     "body": "# IDEATION Session Journal \u2014 2026-11-05 (second launch)\n\nSession 2026-11-05T11:38:05+07:00 \u2192 2026-11-05T11:43:02+07:00. **No new candidates \u2014 screens unchanged vs the card stack. Zero cards written; early exit per runbook step 4.**\n\nThis is a second launch of the same session-day: the first IDEATION run completed 11:00:28 \u2192 11:09:22 and was committed at 11:10:41 (`7efbd550`). I re-ran the full step-1\u21923 sweep rather than assuming, and every row is identical (same prices, same ranks, 0 fetch failures, prices live).\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, OPS/MONTHLY_IC owns it, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**.\n- **`reviews_open`: T-INDO-ERAA-001** (`catalyst_unresolved 2026-10-31@2026-Q4`, review, created 2026-11-02T08:45) \u2014 **for the next trading session; not IDEATION's to execute.**\n- GLOBAL 100% cash, 0 names (NAV $1,012,436.03); INDO 90.2% cash, 2 names (NAV IDR 15,181,602,705, gross 9.8%, DD \u22121.69%). Both below the 60\u201395% deployment band \u2014 IC/WEEKLY_DEEP matter, not re-escalated.\n- Ingestion sweep: `data/fundamentals_inbox/` holds README + two helper\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T20:01:21.326065+07:00",
-      "book": "GLOBAL",
-      "title": "US_PREOPEN pass \u2014 no GLOBAL actions: 100% cash, no staged/blocked entries, NVO price trigger, QC WARN only",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "Session 2026-11-05T20:01 WIB (North Book). QC=WARN, one flag: published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d \u2014 known and already assigned to OPS/MONTHLY_IC 2026-11-07 (HUMAN_ATTENTION 2026-10-22T06:35; no FX positions anywhere, so no carry accrues on it). Not CRITICAL, no trading restriction. Governor GLOBAL=NONE (dd 0.0, nav 1,012,436.03) \u2014 no de-gross. Kill exits: none fired today in GLOBAL (last GLOBAL kill MRK 2026-10-28); book holds 0 names, so no kill ticket can be missing. Entry staging GLOBAL (asof 20:00:16): staged=[] (nothing to confirm), blocked=[] (nothing to escalate), waiting=[T-GLOBAL-NVO-002 last 42.18 vs max fill 24.72, gap 70.6%] \u2014 a price trigger outside entries.stage_within_pct, correctly waiting, no action. FX sleeve: no judged Macro-FX theses exist, so no FX ticket written. Pending orders: only INDO ORD-20261105084520-JPFA.JK-603d (limit 1500, 4.899% NAV), staged by the IDX prelude at 08:45 and not this session's to touch. No ticket created, so no risk_check run. Pass: GLOBAL remains 100% cash (deployment band 60-95% not met; the binding gate remains valuation \u2014 no GLOBAL candidate at a fillable level).",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# CONSTRUCT Session Journal \u2014 2026-11-05 (Wed)\n\nSession 2026-11-05T11:44:57+07:00 \u2192 2026-11-05T12:31:36+07:00. **Queue worked: 1 sizing (blocked deterministically, re-escalated); 1 repair chain advanced to restamp and closed; 0 new theses; 0 tickets typed by this session.** Five role spawns, all INDO: Dani (2 revisions), Drew (2 re-attacks), Aldrich (restamp), Voss (restamp), Gunawan (PM decisions). GLOBAL had no queue item and no spawn.\n\n## Queue as found (session_brief, step 1)\n- (a) `awaiting_pm_sizing`: **T-INDO-PTBA-001** (PASS_REDUCED 0.5, judged 2026-10-28) \u2192 step 3.\n- (b) `judged_missing_levels`: **empty**. (c) `revise_queue` and any no-verdict `draft`/`attacked` thesis: **empty** (51 theses on disk: 2 live, 44 judged, 5 killed; no draft/attacked). (d) `buy_verdict_sized_zero`: **empty**.\n- (e) ADVANCE idea cards: **INDO-PTBA only** (asof 2026-11-04, sleeve COVERAGE, house BUY v4 tp Rp4,894). It maps to the existing judged thesis T-INDO-PTBA-001 (house TP vs thesis target 1.1% apart, house base Rp4,758.6 vs thesis Rp4,842 \u2014 no material change), so no second thesis was built and the quota was not invoked. Card stamped **PROMOTED \u2192 T-INDO-PTBA-001** so the scouting desk sees\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# CONSTRUCT Session Journal \u2014 2026-11-05 (Wed, second launch)\n\nSession 2026-11-05T16:05:39+07:00 \u2192 2026-11-05T18:06:00+07:00. **Queue worked: 3 theses under V5.4 \u2014 2 sized and 1 killed; 0 new theses built; 0 tickets typed by this session.** Ten role spawns, all INDO: Voss \u00d72, Gunawan \u00d72, Aldrich \u00d72, Dani \u00d72, Drew \u00d72. GLOBAL had no queue item and no spawn.\n\nThis is a second launch of the same session-day: the first CONSTRUCT ran 11:44:57 \u2192 12:31:36 (catch-up journal `fund record`), and the V5.4 data-fix (`1479212d`, owner ruling) was committed at 16:05:14 as this session's prelude. The 16:05 launch was fired to run the V5.4 re-size queue that ruling created.\n\n## Queue as found (session_brief, step 1)\n- (a) `awaiting_pm_sizing`: **T-INDO-AADI-001, T-INDO-PTBA-001, T-INDO-TINS-001** (all judged PASS_REDUCED; AADI and TINS sizing cleared by the owner's V5.4 ruling, PTBA never sized) \u2192 step 3.\n- (b) `judged_missing_levels`: **empty**. (c) `revise_queue` / any no-verdict `draft`/`attacked`: **empty** at entry. (d) `buy_verdict_sized_zero`: **empty at entry** \u2014 AADI became one when the anchor returned 0.0 (below).\n- (e) ADVANCE idea cards: **none**. All cards are PROMOTED (AADI, AKRA\u2026",
     "persona": ""
   }
 ]
