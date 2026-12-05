@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "lesson",
+  "id": "lesson-lesson-0005",
+  "title": "LESSON 0005",
+  "meta": {
+    "id": "LESSON-0005"
+  },
+  "sections": [
+    {
+      "heading": "Overview",
+      "detail": null,
+      "markdown": "# LESSON-0005\nstamp: CONSOLIDATION-JUDGE-2026-12\nsource_lessons: [LESSON-0002 (merged), LESSON-0004 (merged), LESSON-0005 (new)]"
+    },
+    {
+      "heading": "context",
+      "detail": null,
+      "markdown": "MONTHLY_IC 2026-12-05 (Step 4). `the calibration report report` remains `{\"n\": 0}` (zero closed positions). Kill ledger ITD (n=61): avg `-0.0%`, 29 avoided loss, 27 missed gain, 5 flat. Month window (2026-11-07..2026-12-05, n=18): avg `+2.38%`, 2 avoided loss, 11 missed gain, 5 flat; `\"other\"` parser noise dropped to 1 of 18 (`MIDI.JK`). Audit of all 27 Nov/Dec theses (9 `PASS_REDUCED`, 18 `KILL`) found no lazy Bear/Judge pattern (`AVIA.JK` `+14.3%` and `ESSA.JK` `+9.8%` were legitimate `SIZING \u00a73(c)` payoff kills after two full revisions). Two `agents/JUDGE.md` defects required action: (1) `fund record` sat at 1,499/1,500 words carrying redundant `[LESSON-0002]` and `[LESSON-0004]` lines, where `LESSON-0002` still cited `DSNG-002` despite a ~30x ADV unit error in `T-INDO-DSNG-002`; (2) `fund record` lacked the V5.4 up-leg-only carry rule and duration-matched sovereign hurdle pointer (`fund record owner's attention queue` `avia_judge_hurdle_convention`, 2026-11-09)."
+    },
+    {
+      "heading": "belief",
+      "detail": null,
+      "markdown": "1. That `fund record` needed separate `LESSON-0002` and `LESSON-0004` lines when `LESSON-0004` already supersedes/incorporates `LESSON-0002`.\n2. That `JUDGE` could price `PASS_REDUCED` hurdles on stated thesis EV or gross FR rates without explicitly enforcing V5.4 up-leg-only dividend carry (`SIZING_EV_BASE_RATES` \u00a71) and the duration-matched net sovereign hurdle (`BOND_FR_MATH` \u00a74)."
+    },
+    {
+      "heading": "outcome",
+      "detail": null,
+      "markdown": "- `T-INDO-AVIA-001` (2026-11-09): Judge priced `PASS_REDUCED 0.25` at ` 2026-11-05): `PASS_REDUCED 0.25` (`+11.3%` carry-in-kill-state EV) collapsed to `-5.3% -> -33.0%` (`0.0%` Kelly) under V5.4, forcing `REVISE` then `KILL`.\n- `T-INDO-TINS-001` (2026-10-16 -> 2026-11-05): `PASS_REDUCED 0.50` (`+3.6%` pre-V5.4 EV) dropped to `+0.1%` EV and `3.45% -> 0.09%` script size.\n- `T-INDO-ESSA-001` (2026-11-09): Carry-convention ambiguity (`+28.6%` both-leg vs `+12.2%` V5.4) and cumulative-vs-annualized hurdle confusion (`15%` vs `34.7%/3y` = `10.44%/yr`) forced a `REVISE` re-ruling.\n- `T-INDO-INDF-001` (2026-12-02): Verdict cited `~11.2%/yr` (gross 10y FR + 4%) rather than the `2026-11` IC Hurdle Ruling (`5-10y FR net of 10% tax + 4%` = `10.44%/yr`)."
+    },
+    {
+      "heading": "cause",
+      "detail": null,
+      "markdown": "`process_violation` / specification gap in `agents/JUDGE.md` \u2014 `SIZING_EV_BASE_RATES` \u00a71 and `BOND_FR_MATH` \u00a74 carried the rules, while `fund record` had no Learned Rule pointer enforcing them at the verdict gate."
+    },
+    {
+      "heading": "rule",
+      "detail": null,
+      "markdown": "Price dividend carry on the up leg only (`SIZING \u00a71`, never both legs) and test EV against the duration-matched sovereign hurdle (`BOND_FR_MATH \u00a74`), never gross FR."
+    },
+    {
+      "heading": "affected_agent",
+      "detail": null,
+      "markdown": "JUDGE (sole target: `ANALYST_*` and `BEAR` already consume `SIZING_EV_BASE_RATES` \u00a71 and `BOND_FR_MATH` \u00a74 directly; keeping the verdict-gate pointer in `agents/JUDGE.md` gives the rule one home without bloating sibling files)."
+    },
+    {
+      "heading": "evidence",
+      "detail": null,
+      "markdown": "- `fund record` (2026-11-09, lines 190-200) and `fund record owner's attention queue` (`avia_judge_hurdle_convention`)\n- `fund record` and `fund record`\n- `fund record` (lines 201-213)\n- `fund record` (lines 169-200)\n- `fund record` (lines 121-122, 131) and `fund report` (Hurdle ruling)\n- Consolidation note on `LESSON-0002` + `LESSON-0004`: merged into one line in `agents/JUDGE.md` (`CONSOLIDATION-JUDGE-2026-12, sources LESSON-0002 + LESSON-0004`), preserving both rules while removing the `DSNG-002` reference (`fund record`: `Rp6.415bn/day` was divided by 30 in error; `SMFG-002`/`ELSA-002` vs `TXN-002` remain the valid `LESSON-0002` anchors)."
+    }
+  ]
+}

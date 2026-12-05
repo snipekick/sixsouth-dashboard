@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-05T10:28:27+07:00",
+  "asof": "2026-12-05T10:38:06+07:00",
   "counts": {
     "theses": 78,
     "ideas": 79,
     "stocks": 92,
     "dossiers": 97,
-    "ic": 3,
+    "ic": 4,
     "daily": 71,
-    "lessons": 4,
+    "lessons": 5,
     "postmortems": 0
   },
   "pipeline": {
@@ -23,11 +23,11 @@
     }
   },
   "kill_scorecard": {
-    "n": 57,
-    "scored": 57,
+    "n": 61,
+    "scored": 61,
     "avoided": 29,
-    "missed": 28,
-    "avg_move_pct": -0.1,
+    "missed": 32,
+    "avg_move_pct": -0.0,
     "rows": [
       {
         "thesis_id": "T-GLOBAL-NVO-001",
@@ -655,6 +655,50 @@
         "px_now": 17775.0,
         "px_asof": "2026-12-04",
         "move_pct": -0.1
+      },
+      {
+        "thesis_id": "T-GLOBAL-BAC-002",
+        "ticker": "BAC",
+        "book": "GLOBAL",
+        "killed": "2026-12-05",
+        "px_at_kill": 46.79999923706055,
+        "reason": "fragile_estimates",
+        "px_now": 46.79999923706055,
+        "px_asof": "2026-12-04",
+        "move_pct": 0.0
+      },
+      {
+        "thesis_id": "T-GLOBAL-MSFT-002",
+        "ticker": "MSFT",
+        "book": "GLOBAL",
+        "killed": "2026-12-05",
+        "px_at_kill": 450.0,
+        "reason": "valuation",
+        "px_now": 450.0,
+        "px_asof": "2026-12-04",
+        "move_pct": 0.0
+      },
+      {
+        "thesis_id": "T-INDO-MAPA-001",
+        "ticker": "MAPA.JK",
+        "book": "INDO",
+        "killed": "2026-12-05",
+        "px_at_kill": 625.0,
+        "reason": "valuation",
+        "px_now": 625.0,
+        "px_asof": "2026-12-04",
+        "move_pct": 0.0
+      },
+      {
+        "thesis_id": "T-INDO-TKIM-001",
+        "ticker": "TKIM.JK",
+        "book": "INDO",
+        "killed": "2026-12-05",
+        "px_at_kill": 5450.0,
+        "reason": "base_rate",
+        "px_now": 5450.0,
+        "px_asof": "2026-12-04",
+        "move_pct": 0.0
       }
     ]
   },
@@ -719,7 +763,7 @@
       "kelly_full_pct": 120.9,
       "pm_pct": null,
       "has_model": true,
-      "kill_move_pct": null,
+      "kill_move_pct": 0.0,
       "entry_state": null,
       "doc": "research_doc_thesis_t-global-bac-002"
     },
@@ -739,13 +783,13 @@
       "entry": 4100.0,
       "target": 6650.0,
       "kill": 2980.0,
-      "price": null,
+      "price": 5450.0,
       "expected_pct": 1.73,
       "p_up": 0.33,
       "kelly_full_pct": 9.7,
       "pm_pct": null,
       "has_model": true,
-      "kill_move_pct": null,
+      "kill_move_pct": 0.0,
       "entry_state": null,
       "doc": "research_doc_thesis_t-indo-tkim-001"
     },
@@ -771,7 +815,7 @@
       "kelly_full_pct": 149.9,
       "pm_pct": null,
       "has_model": true,
-      "kill_move_pct": null,
+      "kill_move_pct": 0.0,
       "entry_state": null,
       "doc": "research_doc_thesis_t-global-msft-002"
     },
@@ -791,13 +835,13 @@
       "entry": 500.0,
       "target": 640.0,
       "kill": 355.0,
-      "price": null,
+      "price": 625.0,
       "expected_pct": -6.4,
       "p_up": 0.4,
       "kelly_full_pct": -73.9,
       "pm_pct": null,
       "has_model": true,
-      "kill_move_pct": null,
+      "kill_move_pct": 0.0,
       "entry_state": null,
       "doc": "research_doc_thesis_t-indo-mapa-001"
     },
@@ -6051,10 +6095,20 @@
         "kind": "auto",
         "doc": "research_doc_dossier_mapa-jk"
       },
-      "price": null,
-      "price_asof": null,
+      "price": 625.0,
+      "price_asof": "2026-12-04",
       "latest_verdict": "KILL",
-      "kill": null
+      "kill": {
+        "thesis_id": "T-INDO-MAPA-001",
+        "ticker": "MAPA.JK",
+        "book": "INDO",
+        "killed": "2026-12-05",
+        "px_at_kill": 625.0,
+        "reason": "valuation",
+        "px_now": 625.0,
+        "px_asof": "2026-12-04",
+        "move_pct": 0.0
+      }
     },
     {
       "ticker": "MARK.JK",
@@ -6492,10 +6546,20 @@
         "kind": "auto",
         "doc": "research_doc_dossier_tkim-jk"
       },
-      "price": null,
-      "price_asof": null,
+      "price": 5450.0,
+      "price_asof": "2026-12-04",
       "latest_verdict": "KILL",
-      "kill": null
+      "kill": {
+        "thesis_id": "T-INDO-TKIM-001",
+        "ticker": "TKIM.JK",
+        "book": "INDO",
+        "killed": "2026-12-05",
+        "px_at_kill": 5450.0,
+        "reason": "base_rate",
+        "px_now": 5450.0,
+        "px_asof": "2026-12-04",
+        "move_pct": 0.0
+      }
     },
     {
       "ticker": "TOWR.JK",
@@ -7372,6 +7436,11 @@
   ],
   "ic": [
     {
+      "month": "2026-12",
+      "title": "Investment committee memo \u2014 2026-12",
+      "doc": "research_doc_ic_2026-12"
+    },
+    {
       "month": "2026-11",
       "title": "Investment committee memo \u2014 2026-11",
       "doc": "research_doc_ic_2026-11"
@@ -7388,6 +7457,11 @@
     }
   ],
   "lessons": [
+    {
+      "id": "LESSON-0005",
+      "title": "LESSON 0005",
+      "doc": "research_doc_lesson_lesson-0005"
+    },
     {
       "id": "LESSON-0004",
       "title": "LESSON 0004",
