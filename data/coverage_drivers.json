@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "asof": "2026-12-04T11:41:23+07:00",
+  "asof": "2026-12-06T04:58:20+07:00",
   "decks": {
     "agri": {
       "title": "Agricultural & soft-commodity deck",
       "owner": "SECTOR_LEAD_CONSUMER_NON_CYCLICALS",
-      "asof": "2026-12-04",
+      "asof": "2026-12-06",
       "variables": {
         "cpo": {
           "label": "Crude palm oil (benchmark)",
@@ -44,8 +44,8 @@
           },
           "lt": 1093.67,
           "spot": {
-            "value": 1315.7188,
-            "asof": "2026-12-03",
+            "value": 1307.1208,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance ZL=F"
           },
           "status": "reviewed",
@@ -67,8 +67,8 @@
           },
           "lt": 284.13,
           "spot": {
-            "value": 216.4204,
-            "asof": "2026-12-03",
+            "value": 204.8461,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance ZW=F"
           },
           "status": "reviewed",
@@ -90,8 +90,8 @@
           },
           "lt": 215.5,
           "spot": {
-            "value": 182.6689,
-            "asof": "2026-12-03",
+            "value": 174.9921,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance ZC=F"
           },
           "status": "reviewed",
@@ -113,8 +113,8 @@
           },
           "lt": 449.67,
           "spot": {
-            "value": 387.3517,
-            "asof": "2026-12-03",
+            "value": 392.2019,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance ZM=F"
           },
           "status": "reviewed",
@@ -974,7 +974,7 @@
     "macro": {
       "title": "House macro deck",
       "owner": "MACRO_FX",
-      "asof": "2026-12-04",
+      "asof": "2026-12-06",
       "variables": {
         "usd_idr": {
           "label": "IDR per USD",
@@ -992,12 +992,12 @@
           },
           "lt": 19000.0,
           "spot": {
-            "value": 18431.0,
-            "asof": "2026-12-04",
+            "value": 18400.0,
+            "asof": "2026-12-05",
             "source": "Yahoo Finance IDR=X"
           },
           "status": "reviewed",
-          "basis": "Desk review 2026-11-07 (MACRO_FX): FY2021A\u2013FY2025A are Yahoo IDR=X daily-close fiscal-year averages (history_source); FY2026E 17,570 keeps the deterministic convention (year-to-date average blended with the reviewed onshore close 18,080, rounded \u2014 the seeded 17,546.8045 used the Yahoo placeholder spot 17,956). Spot is the last desk-reviewed ONSHORE close, Rp18,080/USD on 23-Oct-2026 (S7, corroborated S10; S9 printed 18,074) \u2014 that is the basis of record for WACC and USD\u2192IDR conversion. The 6-Nov-2026 Yahoo IDR=X pack print (Rp18,003.5) is NOT adopted as the spot: it is the same non-onshore/indicative pack print this basis rejects as non-citable (no S# quote, no onshore trade), and it sits 0.42% BELOW the onshore close \u2014 the same sign as the 25-Oct placeholder's ~0.7% gap, just smaller. It is recorded only as the memo's 2026-11-07 weekly-direction reference (USD/IDR \u22120.37% w/w vs 18,070.4) and is adopted as spot only once an onshore print is archived. FY2027E 18,350 (+1.5% vs the 18,080 spot), FY2028E 18,600, FY2029E 18,850, lt 19,000 (~+2.4%/yr trend) are desk judgment on the held balance_of_payments_pressure / CAUTIOUS regime: IDR weakens on a persistent current-account deficit and a narrowed but still-positive +162bp carry gap (BI-Rate 5.75% held at the 21-Oct-2026 RDG per S4 vs USD effective 3.88% after the Sep-2026 Fed +25bp hike; the ~28\u201329 Oct FOMC outcome is UNVERIFIED \u2014 no hold inferred), with MSCI standalone-review risk keeping foreign portfolio flows a headwind (S11, IHSG \u221211.6% on the MSCI proposal) and BI intervention capping the pace. REVISED 2026-11-07 to match the memo's AVOID\u2192NEUTRAL tilt on oil-import beneficiaries: Brent 97.76 (6-Nov, \u221213.3% w/w) now sits at the oil deck's FY2026E 96.0, so the import-bill penalty has normalized, not reversed (+44% over FY2025A 68.10). The weak-IDR path therefore no longer rests on an elevated oil import bill; it rests on the funding leg (IDR barely moved \u22120.37% w/w through that 13% oil fall) plus the MSCI/flow headwind. The futures-broker projection inside S7 remains quarantined and unused. lt_escalation: ppp \u2014 IDR/USD is quoted rupiah-per-dollar, so after FY2029E the path drifts with the inflation gap (engine: (1+i_idr)/(1+i_usd)\u22121 \u2248 +0.49%/yr on BI 2.5% vs Fed 2.0%), not `none`, which would imply perpetual real IDR appreciation against a held BoP-pressure regime; the explicit path runs faster (~+2.4%/yr) because the real depreciation from the current-account deficit is placed in the transition years and ppp is the long-run steady state."
+          "basis": "Desk review 2026-12-05 (MACRO_FX): FY2021A\u2013FY2025A are Yahoo IDR=X daily-close fiscal-year averages (history_source); FY2026E 17,570 keeps the deterministic convention (year-to-date average blended with the reviewed onshore close 18,080, rounded). Archived onshore spot reference remains the last desk-reviewed close, Rp18,080/USD on 23-Oct-2026 (S7, corroborated S10; S9 printed 18,074). Yahoo IDR=X prints remain noisy/non-onshore: cov_drivers refresh recorded 18,431.0 (asof 2026-12-04) while market-data snapshot recorded 18,020.30 on the same date (2026-12-04, prev_close 18,396.0 on 2026-12-03 \u2014 a 2.3% same-day snapshot divergence without a new archived onshore print). Rather than revaluing coverage models off unconfirmed Yahoo feed dispersion, the weak-IDR path FY2027E 18,350 (+1.5% vs 18,080 onshore / +1.8% vs 18,020.30 fund record), FY2028E 18,600, FY2029E 18,850, lt 19,000 (~+2.4%/yr transition) is HELD under the unanimous 2026-12-05 balance_of_payments_pressure / CAUTIOUS call: DXY accelerating to 105.097 (12-03), 10y UST backing up +22bp to 5.076% (12-03), ~28-29 Oct FOMC UNVERIFIED, flows STALE (n=0), and +162bp stamped carry (INDO 5.50% asof 2026-10-21 vs USD 3.88% asof 2026-10-02, >60d stale) mean Brent's -8.5% fall to 89.45 (12-03) does not relieve funding-leg BoP pressure. Quarantined futures-broker projection inside S7 unused. lt_escalation: ppp ((1+i_idr)/(1+i_usd)-1 \u2248 +0.49%/yr on BI 2.5% vs Fed 2.0%), with explicit transition depreciation placed in FY2027E\u2013FY2029E."
         },
         "dxy": {
           "label": "US dollar index",
@@ -1009,18 +1009,18 @@
             "FY2024A": 104.1984,
             "FY2025A": 100.7849,
             "FY2026E": 99.9535,
-            "FY2027E": 102.25,
-            "FY2028E": 102.0,
-            "FY2029E": 102.0
+            "FY2027E": 105.0,
+            "FY2028E": 104.0,
+            "FY2029E": 103.0
           },
           "lt": 102.0,
           "spot": {
-            "value": 105.097,
-            "asof": "2026-12-03",
+            "value": 104.9,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance DX-Y.NYB"
           },
           "status": "reviewed",
-          "basis": "Desk review 2026-11-07 (MACRO_FX): FY2021A\u2013FY2025A are Yahoo DX-Y.NYB daily-close fiscal-year averages (history_source); FY2026E 99.9535 keeps the deterministic convention (year-to-date average blended with the 23-Oct spot 101.81 and rounded \u2014 re-blending on the 6-Nov spot moves it by cents, so it is left to `refresh`). Spot is the Yahoo DX-Y.NYB close 102.279 asof 6-Nov-2026, matching the memo's 2026-11-07 marker reference 102.3; it is 0.3% below the 102.58 18-month high of 12-Oct-2026 (S8) and inside the marker band (~99.2\u2013105.4), so no marker tripped and no re-anchor was needed. Corroborating archived press: DXY closed 102 on 19-Oct-2026 (S11). Both press prints were left out of `sources` because their `published` fields are unset (the engine accepts reviewed variables without an evidence quote when history_source is present). FY2027E 102.25, FY2028E 102.0, lt 102.0 are desk judgment on the held balance_of_payments_pressure / CAUTIOUS regime: the USD stays firm at/near its highs \u2014 a Fed that hiked +25bp in Sep-2026 with the ~28\u201329 Oct outcome UNVERIFIED, a war-premium oil bid compressing (Brent 97.76, \u221213.3% w/w) and safe-haven demand \u2014 easing only gradually to ~102.0 long run as US real rates and the war premium fade. Quarantined: the S8/S11 press carry analyst/broker FX projections (e.g. DXY to 104); none were used."
+          "basis": "Desk review 2026-12-05 (MACRO_FX): FY2021A\u2013FY2025A are Yahoo DX-Y.NYB daily-close fiscal-year averages (history_source); FY2026E 99.9535 keeps the deterministic convention (left to `refresh`). Spot is Yahoo DX-Y.NYB close 105.097 asof 2026-12-03, matching the memo's 2026-12-05 re-anchored marker reference 105.1 (band ~101.9\u2013108.3, untripped; +2.75% vs 102.279 on 06-Nov and +2.45% above the 102.58 18-month high of 12-Oct-2026 in S8; S11 printed 102 on 19-Oct \u2014 both press prints lack published dates and stay out of `sources`, valid with history_source). Forward path realigned from 102.25/102.0 to FY2027E 105.0, FY2028E 104.0, FY2029E 103.0, lt 102.0 to match the 2026-12-05 memo's accelerating-USD view under balance_of_payments_pressure / CAUTIOUS: 10y UST 5.076% (+22bp vs 06-Nov), post-Sep FOMC path UNVERIFIED, and funding-leg demand keep DXY firm near 105 through FY2027E before gradually moderating toward 102.0 long run as US real-rate pressure normalizes. Quarantined: S8/S11 broker FX projections unused."
         },
         "bi_rate": {
           "label": "BI-Rate (year average)",
@@ -1037,7 +1037,7 @@
             "source": "Bank Indonesia RDG decision via liputan6 (deck source S4)"
           },
           "status": "reviewed",
-          "basis": "Spot is the BI-Rate held at 5.75% at the 21-Oct-2026 RDG (S4; Deposit Facility raised to 5%, Lending Facility held 6.5%). FY2027E+ held flat at that level pending the owning desk; FY2026E and prior-year averages are omitted \u2014 no citable year-average on record this session. Deck review 2026-11-07 (MACRO_FX) \u2014 unchanged. Note that `published cash-rate policy` fx_carry_rates.INDO 5.50% (asof 2026-10-02, built as Deposit Facility 4.75% + retail spread) predates the 21-Oct DF +25bp to 5.0%; the BI-Rate itself is unchanged at 5.75%, so the +162bp carry gap the memo quotes is unaffected in level \u2014 flagged to the next MONTHLY_IC, not patched here."
+          "basis": "Desk review 2026-12-05 (MACRO_FX): spot remains BI-Rate 5.75% held at the 21-Oct-2026 RDG (S4; Deposit Facility raised to 5.0%, Lending Facility held 6.5%; 45d old with no newer archived RDG decision in sources/macro). FY2027E+ held flat at 5.75% pending a fresh RDG print; FY2026E and prior averages omitted (no citable year-average on record). Note: published cash-rate policy cash_yield_proxy_annual_pct.INDO was re-stamped asof 2026-10-21 at 5.50% (BI-Rate 5.75% less 25bp haircut) at 2026-11-07 MONTHLY_IC, keeping the stamped +162bp carry gap vs USD 3.88% (2026-10-02, >60d stale) unchanged."
         },
         "cpi_id": {
           "label": "Indonesia CPI inflation",
@@ -1054,7 +1054,7 @@
             "source": "BPS September-2026 release via ANTARA (deck source S5)"
           },
           "status": "reviewed",
-          "basis": "Spot is BPS September-2026 yoy inflation of 3.28% (S5; ytd 2.17%, mtm 0.30%; August yoy was 3.19%). FY2027E+ held flat at the September print pending the owning desk; FY averages are omitted \u2014 no citable FY average on record this session."
+          "basis": "Desk review 2026-12-05 (MACRO_FX): spot remains BPS September-2026 yoy inflation of 3.28% (S5; ytd 2.17%, mtm 0.30%; August yoy 3.19%; >60d old with no Oct/Nov BPS release archived in sources/macro). FY2027E+ held flat at 3.28% pending fresh onshore cov_fetch; FY averages omitted."
         },
         "gdp_real_id": {
           "label": "Indonesia real GDP growth",
@@ -1071,7 +1071,7 @@
             "source": "BPS Q2-2026 release via beritasatu (deck source S6)"
           },
           "status": "reviewed",
-          "basis": "Spot is BPS Q2-2026 real GDP growth of 5.29% yoy (S6; Q1 2026 was 5.61%, Q2 2025 was 5.12%). BI expects full-2026 growth in the 4.9\u20135.7% range (S4) \u2014 a range, so no FY2026E point is set. FY2027E+ held flat at the Q2 print pending the owning desk."
+          "basis": "Desk review 2026-12-05 (MACRO_FX): spot remains BPS Q2-2026 real GDP growth of 5.29% yoy (S6; Q1 2026 5.61%, Q2 2025 5.12%; no Q3 release archived in sources/macro). BI expects full-2026 growth in the 4.9\u20135.7% range (S4) \u2014 a range, so no FY2026E point is set. FY2027E+ held flat pending fresh onshore cov_fetch."
         }
       },
       "scalars": {
@@ -1086,8 +1086,8 @@
         "rf_usd": {
           "label": "10-year US Treasury yield",
           "unit": "rate",
-          "value": 0.05076,
-          "asof": "2026-12-03",
+          "value": 0.05022,
+          "asof": "2026-12-04",
           "source": "Yahoo Finance ^TNX (US 10-year Treasury yield)",
           "status": "reviewed"
         },
@@ -1095,24 +1095,24 @@
           "label": "Mature-market equity risk premium (Damodaran)",
           "unit": "rate",
           "value": 0.0423,
-          "asof": "2026-12-04",
-          "source": "Damodaran country risk premiums (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html), page dated January 5, 2026, read 2026-12-04",
+          "asof": "2026-12-06",
+          "source": "Damodaran country risk premiums (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html), page dated January 5, 2026, read 2026-12-06",
           "status": "reviewed"
         },
         "crp_id": {
           "label": "Indonesia country risk premium (Damodaran)",
           "unit": "rate",
           "value": 0.0246,
-          "asof": "2026-12-04",
-          "source": "Damodaran country risk premiums (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html), page dated January 5, 2026, read 2026-12-04",
+          "asof": "2026-12-06",
+          "source": "Damodaran country risk premiums (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html), page dated January 5, 2026, read 2026-12-06",
           "status": "reviewed"
         },
         "default_spread_id": {
           "label": "Indonesia sovereign default spread (Damodaran)",
           "unit": "rate",
           "value": 0.0162,
-          "asof": "2026-12-04",
-          "source": "Damodaran country risk premiums (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html), page dated January 5, 2026, read 2026-12-04",
+          "asof": "2026-12-06",
+          "source": "Damodaran country risk premiums (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html), page dated January 5, 2026, read 2026-12-06",
           "status": "reviewed"
         },
         "debt_spread_corp": {
@@ -1257,7 +1257,7 @@
     "metals": {
       "title": "Metals deck",
       "owner": "SECTOR_LEAD_BASIC_MATERIALS",
-      "asof": "2026-12-04",
+      "asof": "2026-12-06",
       "variables": {
         "gold": {
           "label": "Gold",
@@ -1275,8 +1275,8 @@
           },
           "lt": 4300,
           "spot": {
-            "value": 3712.7,
-            "asof": "2026-12-03",
+            "value": 3783.3,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance GC=F"
           },
           "status": "reviewed",
@@ -1298,8 +1298,8 @@
           },
           "lt": 65.0,
           "spot": {
-            "value": 44.705,
-            "asof": "2026-12-03",
+            "value": 45.683,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance SI=F"
           },
           "status": "reviewed",
@@ -1321,8 +1321,8 @@
           },
           "lt": 11000,
           "spot": {
-            "value": 12302.8968,
-            "asof": "2026-12-03",
+            "value": 12297.3851,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance HG=F"
           },
           "status": "reviewed",
@@ -1344,8 +1344,8 @@
           },
           "lt": 3000,
           "spot": {
-            "value": 2862.0,
-            "asof": "2026-12-03",
+            "value": 2929.25,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance ALI=F"
           },
           "status": "reviewed",
@@ -1367,8 +1367,8 @@
           },
           "lt": 95.0,
           "spot": {
-            "value": 92.58,
-            "asof": "2026-12-03",
+            "value": 92.2,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance TIO=F"
           },
           "status": "reviewed",
@@ -1449,7 +1449,7 @@
     "oil": {
       "title": "Oil & gas deck",
       "owner": "SECTOR_LEAD_ENERGY",
-      "asof": "2026-12-04",
+      "asof": "2026-12-06",
       "variables": {
         "brent": {
           "label": "Brent crude",
@@ -1467,8 +1467,8 @@
           },
           "lt": 75.0,
           "spot": {
-            "value": 89.45,
-            "asof": "2026-12-03",
+            "value": 91.63,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance BZ=F"
           },
           "status": "reviewed",
@@ -1490,8 +1490,8 @@
           },
           "lt": 69.0,
           "spot": {
-            "value": 83.66,
-            "asof": "2026-12-03",
+            "value": 83.15,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance CL=F"
           },
           "status": "reviewed",
@@ -1513,8 +1513,8 @@
           },
           "lt": 3.1,
           "spot": {
-            "value": 3.709,
-            "asof": "2026-12-03",
+            "value": 3.584,
+            "asof": "2026-12-04",
             "source": "Yahoo Finance NG=F"
           },
           "status": "reviewed",
