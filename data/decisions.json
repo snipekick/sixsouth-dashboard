@@ -23,6 +23,11 @@
   },
   {
     "meta": {},
+    "body": "# IDEATION \u2014 2026-12-07 (launched 11:00:39 WIB, journal 2026-12-07T11:02:05+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (11 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending orders (`GJTL.JK`, `SMSM.JK`, `LSIP.JK`, `CPIN.JK`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 5 `NEGLECTED` (`PRDA.JK`, `DSNG.JK`, `SSMS.JK`, `LPPF.JK`, `AALI.JK`) and 12 `MOMENTUM` rows (0 `WASHOUT`), 20.2% fetch failures (`20/99`, `data feed suspect` warning), live prices, flows `STALE`.\n- **Step 4 & 4b:**\n  - **GLOBAL:** no new\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {},
     "body": "# WEEKLY_DEEP Session Journal \u2014 2026-12-05 (Sat)\n\nSession launched `2026-12-05T10:00:38+07:00` WIB; journal written `2026-12-05T10:27:25+07:00` WIB. **Macro FULL calendar rebuild completed and co-signed (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`, `next_full_rebuild: 2027-01-02`) alongside `fund record` alignment (`0` validation errors). Four isolated deep-dives built and all four judged `KILL`: INDO `T-INDO-TKIM-001` (`base_rate`, filling `8/8` W49 quota) and `T-INDO-MAPA-001` (`valuation`); GLOBAL `T-GLOBAL-MSFT-002` (`valuation`, `supersedes: T-GLOBAL-MSFT-001`) and `T-GLOBAL-BAC-002` (`fragile_estimates`, `supersedes: T-GLOBAL-BAC-001`). Zero new `PASS`es, so Step 8 was skipped; Step 9 portfolio reviews completed for both books (`4` live INDO theses stamped `last_reviewed: 2026-12-05`; GLOBAL `0.0%` deployed, `+4.35pp` vs benchmark since inception).**\n\n## State at entry\n- **QC:** `WARN`, 9 flags (including `published cash-rate policy` `cash_yield_proxy_annual_pct.GLOBAL` `2026-10-02` >60d and `fx_carry_rates` `USD`, `EUR`, `JPY`, `GBP` >60d). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0 open\u2026",
     "persona": ""
   },
@@ -918,17 +923,6 @@
       "kind": "sizing"
     },
     "body": "Re-affirmed 5.0% NAV against the script anchor. fund record size returned recommended_pct 10.0, hard_max 10.0, binding constitution_cap, liquidity_cap 241.89%, book_heat 0.68 -> 1.18. Judge PASS_REDUCED 0.5 applies: 10.0 x 0.5 = 5.0, exactly the recorded sizing {script_pct 10.0, pm_pct 5.0}; no re-derivation, no downward deviation. Item 7 closed (DPS kill re-based, body reconciled): Judge restamp 12:16 PASS_REDUCED 0.5 Item 7 MET; Risk restamp 12:23 CLEAR_WITH_NOTES (post-trade heat 0.9252% NAV, dd -2.86%, 5.14pp to REVIEW, liquidity 0.14 days). Ticket staged 2026-11-05 pre-open: buy 481,700 @ limit 1,500, max fill 1,545 = IDR744,226,500 = 4.903% NAV, risk PASS; ticket() today returns qty 0 'top-up below the 0.5% NAV minimum tranche' (pending 4.903, remaining 0.097) so the tranche is complete, not duplicated. Price at decision: last 1,670 vs limit 1,500; rests to 2027-03-31. Flows stale (n=0, not estimated). Deployment context: INDO 9.78% gross vs the 60-95% band.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T16:04:22.750889+07:00",
-      "book": "INDO",
-      "title": "ERAA catalyst review: no exit, KPI untestable",
-      "thesis": "T-INDO-ERAA-001",
-      "kind": "review"
-    },
-    "body": "IDX-hours review, T-INDO-ERAA-001. Fired unconditional kills: none; no kill ticket is due. The open catalyst_unresolved review (Q3-2026 LK due 2026-10-31) still cannot be judged on evidence: the KPI cash_conversion CFO/NI LTM < 0.4 needs the quarterly cash-flow statement, the dossier carries no Q3-26 statement, and the IDX disclosure feed is unconfigured (sources_up.idx false, ERAA unchecked today). The condition is therefore untested, not met, and is not inferred. Price 490 sits 16.7% above the 420 kill, so no mechanical action. Review stays open; no exit ticket raised; JPFA.JK's staged buy is unaffected. Same disposition as the 2026-10-31 filing, no new fact.",
     "persona": ""
   }
 ]
