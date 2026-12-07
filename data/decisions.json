@@ -38,6 +38,17 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-12-07T20:00:59.568019+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-07 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-07T20:00:59+07:00] QC=WARN (11 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,015,669.55, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-07T20:00:20+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 41.23 vs max_fill 24.72, gap 66.8%) and T-GLOBAL-TSM-002 (last 358.41 vs max_fill 247.20, gap 45.0%) \u2014 price triggers, no action. Pending INDO orders (GJTL.JK, SMSM.JK, LSIP.JK, CPIN.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-07 (Mon)\n\nSession launched `2026-12-07T13:00:35+07:00` WIB; journal written `2026-12-07T13:31:23+07:00` WIB. **Queue worked strictly in runbook order: queues `(a)`, `(b)`, and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (`status: attacked`, `verdict: REVISE`, cured by judged `T-INDO-AMRT-002` per `2026-11-27`/`11-30`/`12-02`/`12-04` precedent, left untouched); queue `(e)` built the sole universe- and feed-eligible `ADVANCE` card (`fund record` -> `fund record`) through isolated Phase 1/2 construction, Bear `MAJOR_REVISION`, Revision, Judge `REVISE` (`LESSON-0005` hurdle), round-2 `REVISE` cure, Judge `PASS_REDUCED 0.5x`, Voss `CLEAR_WITH_NOTES`, and Gunawan `PM_INDO` sizing (`pm_pct: 5.0%` NAV, `entry_plan: 2,700`, `0` shares ticketed while live `T-INDO-PTBA-001` holds `4.619%` cost).** No manual orders typed or staged.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-PTBA-002 | (e) ADVANCE (`fund record` -> `PROMOTED`) | Phase 1 -> Phase 2 (1,100w) -> Bear `MAJOR_REV` (391w) -> Rev (284w) -> Judge `REVISE` (277w) -> Rev-2 cure (116w) -> Judge\u2026",
     "persona": ""
@@ -906,17 +917,6 @@
       "kind": "sizing"
     },
     "body": "Suggested script 10.0% NAV (binding constraint: constitution cap); Judge PASS_REDUCED 0.5 -> chosen 5.0% NAV, no further deviation. Ticket 240,500 sh (2,405 board lots), limit Rp3,000, max fill Rp3,090, est Rp743mn = 4.90% NAV. Price at decision Rp2,950 (below entry, so fund record stages the ticket at the next pre-open). Why now: V5.4 carry ruling prices the +34.8pp dividend carry on the up leg only and no dividends on the kill leg, removing the sizing refusal; price snapshot refreshed. Flows stale. Book cash 90.3%, deployment 9.7% vs 60-95% band; drawdown -1.76%, governor NONE.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T08:47:28.447233+07:00",
-      "book": "INDO",
-      "title": "Preopen: triggers reviewed, no action (pass)",
-      "thesis": "",
-      "kind": "pass"
-    },
-    "body": "[2026-11-05T08:47:28+07:00] Pass. (a) Kills: kill_actions_due empty, so no fired kill is missing a ticket or fill; the kill_revisits (ELSA -20.1%, PNBN -18.9%, QCOM -14.2%) are informational only - no new evidence, and Gunawan may not open a thesis intraday. (b) Governor: NONE on both books (INDO dd -1.63% vs -8% review), so no de-gross mix to choose. (c) Entries: no blocked entries; the one INDO stage (JPFA) is confirmed in the entry journal above. ERAA/MEDC top-ups were skipped as below the 0.5% NAV minimum tranche; AADI (+50.3%), AKRA (+18.0%) and TINS (+310.3%) are waiting on price, a trigger rather than a fault. (d) Holds: ERAA 490 vs kill 420 and MEDC 1,240 vs kill 920, no kill level breached; ERAA's catalyst_unresolved review (opened 2026-11-02) stays open and is not a trading action today. (e) QC: level WARN, single stale market param (fx_carry_rates.CNH, GLOBAL-only, no GLOBAL exposure) - not CRITICAL, so the runbook proceeds. No ticket created by this session; the wrapper's JPFA ticket was already risk-stamped PASS, so fund record --orders was not re-run.",
     "persona": ""
   }
 ]
