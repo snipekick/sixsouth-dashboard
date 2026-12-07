@@ -1,5 +1,27 @@
 [
   {
+    "meta": {
+      "date": "2026-12-07T08:46:10.116615+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-07: triggers reviewed; CPIN staged entry confirmed, GJTL/SMSM/LSIP pending, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-07T08:46:03+07:00] QC WARN (qc_flags_total 12; price cache 46h old, stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates USD/EUR/JPY; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -0.95%, gross_pct 19.6%, cash_pct 80.4%, n_names 4), no de-gross tickets. Entry staging INDO: staged 1, blocked 0. Confirmed staged entry ORD-20261207084525-CPIN.JK-b641 (buy 135,000 CPIN.JK limit 2200.0, max_chase_pct 3.0%, 2.0% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.25, pm_pct 2.0%, entry_plan level 2200 max_chase_pct 3 mode limit, kill price<1800 exit_full, target 3480). Existing pending orders ORD-20261203084524-GJTL.JK-2612 (buy 403,500 GJTL.JK limit 1100.0, risk PASS), ORD-20261203084524-SMSM.JK-09b1 (buy 447,700 SMSM.JK limit 1630.0, risk PASS), and ORD-20261204084520-LSIP.JK-144c (buy 26,700 LSIP.JK limit 1430.0, risk PASS) remain pending. Waiting for price (no fault, no action): T-INDO-AKRA-001 (last 1280.0 vs max_fill 1102.1, gap 16.1%), T-INDO-ANTM-001\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-07T08:45:25.731509+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry CPIN.JK",
+      "thesis": "T-INDO-CPIN-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-CPIN-001: buy 135,000 CPIN.JK limit 2200 (max chase 3%, max fill 2266) = 2.00% NAV at most. Target 2.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261207084525-CPIN.JK-b641 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# WEEKLY_DEEP Session Journal \u2014 2026-12-05 (Sat)\n\nSession launched `2026-12-05T10:00:38+07:00` WIB; journal written `2026-12-05T10:27:25+07:00` WIB. **Macro FULL calendar rebuild completed and co-signed (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`, `next_full_rebuild: 2027-01-02`) alongside `fund record` alignment (`0` validation errors). Four isolated deep-dives built and all four judged `KILL`: INDO `T-INDO-TKIM-001` (`base_rate`, filling `8/8` W49 quota) and `T-INDO-MAPA-001` (`valuation`); GLOBAL `T-GLOBAL-MSFT-002` (`valuation`, `supersedes: T-GLOBAL-MSFT-001`) and `T-GLOBAL-BAC-002` (`fragile_estimates`, `supersedes: T-GLOBAL-BAC-001`). Zero new `PASS`es, so Step 8 was skipped; Step 9 portfolio reviews completed for both books (`4` live INDO theses stamped `last_reviewed: 2026-12-05`; GLOBAL `0.0%` deployed, `+4.35pp` vs benchmark since inception).**\n\n## State at entry\n- **QC:** `WARN`, 9 flags (including `published cash-rate policy` `cash_yield_proxy_annual_pct.GLOBAL` `2026-10-02` >60d and `fx_carry_rates` `USD`, `EUR`, `JPY`, `GBP` >60d). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0 open\u2026",
     "persona": ""
@@ -907,22 +929,6 @@
       "kind": "review"
     },
     "body": "IDX-hours review, T-INDO-ERAA-001. Fired unconditional kills: none; no kill ticket is due. The open catalyst_unresolved review (Q3-2026 LK due 2026-10-31) still cannot be judged on evidence: the KPI cash_conversion CFO/NI LTM < 0.4 needs the quarterly cash-flow statement, the dossier carries no Q3-26 statement, and the IDX disclosure feed is unconfigured (sources_up.idx false, ERAA unchecked today). The condition is therefore untested, not met, and is not inferred. Price 490 sits 16.7% above the 420 kill, so no mechanical action. Review stays open; no exit ticket raised; JPFA.JK's staged buy is unaffected. Same disposition as the 2026-10-31 filing, no new fact.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T08:45:20.112480+07:00",
-      "book": "INDO",
-      "title": "auto-staged entry JPFA.JK",
-      "thesis": "T-INDO-JPFA-001",
-      "kind": "entry"
-    },
-    "body": "Auto-staged entry tranche (limit) for T-INDO-JPFA-001: buy 481,700 JPFA.JK limit 1500 (max chase 3%, max fill 1545) = 4.90% NAV at most. Target 5.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261105084520-JPFA.JK-603d is stamped by risk_check and fills at the next open only within the limit.",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION Session Journal \u2014 2026-11-05 (Wed)\n\nSession 2026-11-05T11:00:28+07:00 \u2192 2026-11-05T11:09:22+07:00. **Cards: GLOBAL 1 (KO DISCARD), INDO 2 (INDF WATCH, CMRY WATCH). 0 ADVANCE written. No escalations filed; one open review and one passed gate noted for the next trading session.**\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, owner OPS/MONTHLY_IC, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**.\n- **`reviews_open`: T-INDO-ERAA-001** \u2014 `catalyst_unresolved 2026-10-31@2026-Q4`, action review, created 2026-11-02T08:45. **Noted for the next trading session; not IDEATION's to execute.**\n- GLOBAL 100% cash / 0 names (NAV $1,012,436.03, DD 0.0%, week_trades 0/10). INDO 90.1% cash / 2 names (NAV IDR 15,193,733,905, gross 9.87%, DD \u22121.61%, week_trades 0/10; MEDC \u22125.03%, ERAA \u22124.76% since entry). Deployment GLOBAL 0.0% / INDO 9.9% vs the 60\u201395% band \u2014 both below; standing IC/WEEKLY_DEEP matter, not re-escalated.\n- `pending_orders`: **JPFA ORD-20261105084520-JPFA.JK-603d** (buy 481,700 @ 1,500) \u2014 already risk-PASS and already carries the 08:47 HUMAN_ATTENTION\u2026",
     "persona": ""
   }
 ]
