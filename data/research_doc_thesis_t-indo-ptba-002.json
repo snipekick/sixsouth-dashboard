@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-PTBA-002",
+  "title": "Bukit Asam (PTBA.JK)",
+  "meta": {
+    "id": "T-INDO-PTBA-002",
+    "book": "INDO",
+    "ticker": "PTBA.JK",
+    "name": "Bukit Asam",
+    "sector": "COAL",
+    "factors": [
+      "coal_china",
+      "energy"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "commodity_capex_turnaround",
+    "status": "judged",
+    "verdict": "PASS_REDUCED",
+    "size_multiplier": 0.5,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-07T13:06:23+07:00",
+    "drafted": "2026-12-07T13:08:31+07:00",
+    "judged": "2026-12-07T13:24:04+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 2700.0,
+    "target": 5150.0,
+    "kill": 2090.0,
+    "max_chase_pct": 2.0,
+    "entry_mode": "limit",
+    "target_rationale": "Risk-adjusted Life-of-Reserve DCF NAV (Rp5,866/sh base less Pt 1 46 Mt -Rp241, Pt 5a HBAP 30% pledge -Rp201, Pt 5c IUP risk -Rp159, Pt 5b DMO 0.45-0.54 -Rp66, Pt 6 DSI 1% fee -Rp45 = Rp5,154 rounded to Rp25 tick)",
+    "price": 3120.0,
+    "price_asof": "2026-12-07"
+  },
+  "ev": {
+    "p_up": 0.42,
+    "up_pct": 90.7,
+    "p_down": 0.58,
+    "down_pct": -22.6,
+    "net_div_yield_pct_pa": 9.4,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 35.8,
+    "horizon_years": 3.0,
+    "carry_pct": 28.2,
+    "kelly_full_pct": 128.8
+  },
+  "sizing": {
+    "script_pct": 10.0,
+    "pm_pct": 5.0,
+    "deviation_reason": "Judge PASS_REDUCED 0.5x applied to script 10.0% = 5.0% NAV ceiling; no further cut below 5.0% (Voss CLEAR_WITH_NOTES, 1.72% stress << 12% budget, 19.42% book gross vs 60-95% band); live PTBA-001 holds 4.619% cost leaving 0.381% < 0.5% min_topup_pct_nav so ticket() yields 0 sh while PTBA-001 remains live"
+  },
+  "base_rate": {
+    "rate": 0.42,
+    "source": "the base-rate library commodity_capex_turnaround",
+    "library": {
+      "rate": 0.42,
+      "base_up_pct": 75.0,
+      "base_down_pct": -35.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 2090.0,
+      "action": "exit_full",
+      "note": "Bear NAV Rp2,092/sh (44.5 Mt, -15% realisation, 45% payout); thesis falsified, NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-04-30",
+      "action": "review",
+      "condition": "Banko Barat IUP (exp 2027-04-09) renewal or 2027 RKAB (<45 Mt) / Q1-2027 PT DSI export clearance unresolved"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2029-08-31",
+      "action": "review",
+      "condition": "Muara Tiga Besar (exp 2029-08-29) or Air Laya (exp 2030-12-31) IUP renewal unfiled/unresolved (S7 p.103)"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 0.75,
+      "action": "review",
+      "name": "fy2026_cfo_to_np_ratio",
+      "source": "LK FY2026 audited cash flow / net profit (PLN receivables unwind test)"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 2.0,
+      "action": "review",
+      "name": "pt_dsi_export_fee_pct",
+      "source": "LK FY2027/Q1-27 export revenue & PT DSI service-fee disclosure (S16)"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 45.0,
+      "action": "review",
+      "name": "pln_capped_revenue_share_pct",
+      "source": "LK FY2027 PLN-group revenue share (S5/S21/S24 DMO medium-CV test)"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "FY2024A",
+      "FY2025A",
+      "FY2026E",
+      "FY2027E",
+      "FY2028E"
+    ],
+    "lines": {
+      "revenue": [
+        42765.0,
+        42651.7,
+        53179.9,
+        54012.3,
+        53153.5
+      ],
+      "ebit": [
+        5652.4,
+        3208.1,
+        9124.9,
+        8716.5,
+        8247.1
+      ],
+      "net_income": [
+        5103.7,
+        2930.0,
+        7567.2,
+        7248.6,
+        6882.5
+      ],
+      "eps": [
+        444.0,
+        254.0,
+        657.2,
+        629.5,
+        597.7
+      ],
+      "dps": [
+        332.4,
+        114.5,
+        394.3,
+        377.7,
+        358.6
+      ]
+    },
+    "valuation": {
+      "method": "Through-cycle Life-of-Reserve DCF NAV (WACC 13.26%), cross-checked on dividend-capacity yield",
+      "bear": {
+        "value": 2092.0,
+        "basis": "Life-of-reserve DCF at -15% realisation, 44.5 Mt/yr (RKAB/Banko cut), US$56 DMO cap, 45% payout (FY2043E life-end; mine PV Rp10.9tn + net cash/JVs)"
+      },
+      "base": {
+        "value": 5866.0,
+        "basis": "Life-of-reserve DCF at fund record NEWC US$105/t lt (0.5175x FY25A realisation), 49.5 Mt/yr, WACC 13.26%, FY2062E life-end; div-capacity anchor ~Rp3,120/sh"
+      },
+      "bull": {
+        "value": 10965.0,
+        "basis": "Life-of-reserve DCF at +20% realisation, 49.5 Mt/yr, US$84 DMO cap, 75% payout (FY2080E life-end); spot US$150.35/t flat-real NAV = Rp15,200/sh"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-07T13:08:31+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-07T13:14:12+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-07T13:19:29+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-07T13:24:04+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-07T13:25:45+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-07T13:26:57+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    },
+    {
+      "stage": "risk_checked",
+      "at": "2026-12-07T13:28:41+07:00",
+      "actor": "Voss",
+      "role": "RISK_OFFICER"
+    },
+    {
+      "stage": "sized",
+      "at": "2026-12-07T13:30:35+07:00",
+      "actor": "Gunawan",
+      "role": "PM_INDO"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: PTBA is a state-owned South Sumatra thermal coal producer with multi-decade low-to-mid CV reserves, rail-haulage bottlenecks, heavy domestic PLN exposure, and high payout capacity alongside Tanjung Enim\u2013Kramasan logistics capex."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "**Earnings Quality Gate (PASS \u2014 optics-class only, zero manipulation flags):**\n- **3y accruals `(NI\u2212CFO)/AvgAssets`:** FY23A `+7.58%` (`49.3%` CFO/NI), FY24A `+0.22%` (`98.2%`), FY25A `-7.70%` (`211.6%`, `S5` p.17\u201320). 9M-26 CFO `Rp4,440bn` covers parent NP `Rp4,410bn` (`100.7%`, `S11`); Q3 CFO `-Rp189.3bn` reflects receivables `+47.9%` (`Rp5,821.4bn` vs `+12.4%` rev, `3.9x` divergence), led by PLN `+119%` to `Rp2,680bn`, with `>90d` past-due `Rp269.5bn` (`4.6%`, `S21`) \u2014 SOE timing optics.\n- **IDX, audit & related parties:** Main Board, clean flags; unmodified FY25 EY opinion (`S5` p.1\u20138); PPE at cost (`S5` Note 2m); 9M-26 unaudited (`S6`/`S11`). FY25 related-party sales `50.0%` (`Rp21,326.7bn`, PLN `33.8%`, `S5` Note 26) and PT KAI rail `Rp7,555.2bn` (`S5` Note 27a) reflect PSAK 224 SOE links; consolidated contractor PT SBS awaits ESDM Kepmen 365/2026 sign-off (`S19`). MIND ID holds `65.93%` + Dwiwarna (`S7` p.82); no pledges/rights issues; `Rp3.50trn` DHE deposits secure back-to-back loans (`S11`).\n\n**Operating Model & Through-Cycle NAV (`fund record`, `fund record`, `fund record`):**\n- **Volumes & capex:** FY26E `47.0 Mt` blends 9M sales `32.23 Mt` (`S11`, `-4.4%` YoY; rail `27.08 Mt` vs `41 Mt`) plus Q3 production `14.96 Mt`, carrying `2.18 Mt` inventory. FY27E+ holds `49.5 Mt` (`S3`/`S11`) as TE\u2013Kramasan CHF/TLS 6 & 7 completes (`S7` p.235\u2013236); ESDM's `650\u2013700 Mt` 2027 RKAB cap (`S24`/`S25`, vs `817.48 Mt` FY25, `S26`) insulates BUMN supply as PLN/IPP demand rises `152\u2192173 Mt` (`S23`). FY26E capex `Rp3,640bn` (`S11`) = `Rp28,722/t` sustaining (`Rp1,350bn`, FY24A calibration `S5`/`S7`) + `Rp2,290bn` non-sustaining TE\u2013Kramasan; FY27E+ `Rp1,422bn/yr` sustaining (`0` expansion).\n- **Realisation, costs & policy:** Realisation calibrated on actuals: FY25A `0.5175x` NEWC (`Rp922,498/t` at `US$108.4/t`, `S5`/`S7`), 9M-26 `0.4635x` (`Rp1,075,000/t` at `US$131.9/t`, `S11`), `0.497x` FY27E (`US$118/t`), `0.5175x` FY28E\u2013lt (`US$105/t` NEWC, Pink Sheet `S23`); `35%` volume under nominal `US$70/t` DMO cap (`S6`, `S5` Note 26). FY26E cash cost `Rp690,838/t` (`US$39.3/t`, **1st quartile** vs WoodMac 75th-pct marginal cost near NEWC, `S7` p.69) = `5.63x` strip (`S11`) \u00d7 `Rp50k/bcm` + `Rp34.6k/t` fuel (`30%` share, `S5` Note 27a, Brent `96\u219275/bbl`) + `Rp374.7k/t` haul/port (`S5`/`S6`). Royalty flat `10.31%` (`S5`/`S6`; PP 19/2025 `11.5%` test `-6.1%` NAV); D&A `Rp44,334/t` (`S5` Note 34 `Rp2,014.1bn`); cash SG&A `6.445%` (`S5` p.17/159). Post-2030 costs escalate `2.5%` IDR, prices `2.0%` USD (`FX 18,350\u219219,000`). Policy gates: Banko Barat IUP expiry `2027-04-09` (`7.62 Mt/yr`, `16.5%` TE, `S7` p.26/103; loss `-12.1%` NAV to `Rp5,155/sh`); PT DSI single exporter `2027-01-01` (`48.5%` exports, `S11`/`S12`/`S16`); `46 Mt` RKAB `-5.6%` NAV (`Rp5,539/sh`).\n- **Valuation & cross-checks (WACC `13.26%` from `fund record`: `rf 7.45%`, `beta_L 1.02`, `ERP+CRP 6.69%`, `Kd_at 7.37%`):**\n  - **Through-cycle NAV:** **Rp5,866/sh** (`PV Rp54,354bn` + net cash `Rp2,422bn` + JVs `Rp10,897bn` \u2212 minority `Rp127bn` = `Rp67,546bn`; `58.2y` life on `2,883 Mt` reserves `S7` p.104, stopping `FY2062E` from nominal `$70` cap drag; Ombilin `102 Mt` resources/`0` reserves excluded `S22`). **Spot NAV (`US$150.35/t` NEWC, `S19`):** **Rp15,200/sh** (war premium vs `US$105/t` lt under `CAUTIOUS` / coal `NEUTRAL`).\n  - **Cross-checks:** FY27\u201328E DPS `Rp359\u2013378/sh` (`60%` payout, `1.77x` FCFF cover) at `11.78%` (`Ke - g_idr`) implies **Rp3,044\u20133,200/sh** (`EV/reserves` `Rp18,853/t` = `US$1.03/t`); Bear `net-debt/trough-EBITDA` **-0.96x** (`-Rp2,422bn / Rp2,529bn`). Market anchors on dividend yield; we underwrite through-cycle NAV."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At `Rp3,120` (on our `Rp3,044\u20133,200/sh` dividend-capacity anchor), PTBA is a flat-volume `~11%` net-yield proxy constrained by 9M volume/rail misses (`S11`), Q3 PLN receivables build (`S21`), and 2027 `DSI`/`Banko Barat` overhangs (`S7`/`S12`).\n**Why wrong:** `Rp3,120` ignores `Rp2,746/sh` of excess Life-of-Reserve NAV (`Rp5,866/sh`, `1st-quartile` cost, net cash `Rp2,422bn`, JVs `Rp10,897bn`) as `TE\u2013Kramasan` capex drops `Rp3,640bn\u2192Rp1,422bn/yr` (`FY27E+` FCFF `Rp7.3\u20137.7trn/yr`, `1.77x` div cover) and ESDM's `650\u2013700 Mt` 2027 RKAB cap (`S24`/`S25`) protects BUMN domestic share (`173 Mt` PLN/IPP demand, `S23`). Edge: slow pricing of capex roll-off and `9M` DHE/JV balance-sheet value; `fund record` is `STALE (n=0)` (do not infer foreign flow).\n**What proves us wrong:** Banko Barat non-renewal past `2027-04-09` (`-12.1%` NAV), 2027 RKAB/rail stall `<45 Mt`, uncollected PLN receivables, or `NEWC <US$90/t` (`Bear Rp2,092/sh`)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. **Receivables divergence:** 9M-26 net trade receivables jumped `+47.9%` to `Rp5,821.4bn` vs `+12.4%` revenue (`PLN +119%` to `Rp2,680bn`), pulling Q3 CFO to `-Rp189.3bn` (`S21`, `fund record`).\n2. **Volume & rail shortfall:** 9M-26 sales fell `-4.4%` YoY to `32.23 Mt` and rail transport `-9.8%` to `27.08 Mt` vs `49.51 Mt` / `41.0 Mt` plans (`S11`).\n3. **Permit & export overhangs:** Banko Barat IUP (`7.62 Mt/yr`, `16.5%` TE) expires `2027-04-09` with no disclosed renewal (`S7` p.26/103); 2027 RKAB (`S19`) and `2027-01-01` PT DSI handover (`S12`) remain pending."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and this position lost 30%+. The most likely reason is Banko Barat's IUP (`7.62 Mt/yr`) stalling past April 2027 alongside Q1-2027 PT DSI export friction, cutting volume to `44.5 Mt/yr` just as Chinese supply restarts push Newcastle below `US$90/t` and PLN receivables stay uncollected \u2014 compressing trough EBITDA to `Rp2.5trn`, cutting payout to `45%`, and forcing an ARB-gapped (`\u00b125%` tier) exit below `Rp2,090`."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Coverage `v9` (`2026-12-06`, `BUY`, rendered target **Rp6,078/sh**; `Bear 1,803 / Base 5,934 / Bull 10,640`) blends `0.60 \u00d7 dcf_life (Rp7,139)` + `0.25 \u00d7 EV/EBITDA (Rp3,407)` + `0.15 \u00d7 div_yield (Rp3,518)`. Operating forecasts match (`FY26E NP Rp7,567bn`, `DPS Rp394.3`). Our Base DCF (`Rp5,866/sh`) sits `-17.8%` below `v9` `dcf_life` (`Rp7,139`) solely from higher WACC (**13.26%** on `fund record` `6.69%` ERP+CRP and `beta_u 0.90` vs `v9` **11.23%** at `beta_u 0.80`) and Sep-2026 valuation date vs 12m roll-forward (`v0 Rp5,663`). Bear (`2,092` at `-15%` real. vs `1,803` at `-20%`) and Bull (`10,965` vs `10,640`) align."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "Conviction `4/5`. Archetype `commodity_capex_turnaround` (`p_up 0.42`, `hz 3y`, `drag 1.0%`, `net_div_yield 10.9%/yr`): `up/|down|` = `3.51` (`2.65` price-only) vs library `2.14`; **own-Kelly `+74.9%`** (`1/4` `18.7%`; price-only `+56.4%`) vs **library-Kelly `+42.7%`**. Liquidity: `30d ADV Rp87.85bn/day`, free float `32.75%`, `Rp10` tick, `\u00b125%` ARA/ARB (`0.04` days to exit `5%` NAV at `20%` ADV); `dossier 40d` ( `~5.38%` headroom) plus `MEDC.JK` `5.61%` = `10.53%` live `ENERGY/COAL` exposure. Governance clean (`50.0%` SOE related-party sales, `S5`)."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "**0. Fact-check.** `2,883 Mt` reserves (`F5`/`S7` p.104), `9M-26` `32.23 Mt` / `Rp35.20tn` / `Rp4.41tn` NP (`S11`) / `Rp5.82tn` AR (`S21`), `FY25A` EBIT `Rp3,208.1bn` (`S5` p.17 vs dossier `2,947.3`), DPS `114.50` (`S8`), net cash `Rp2,422bn`, JVs `Rp10,897bn` (`fund record`) tie. FY27-28E NP `7,248.6/6,882.5` trails `fund record` `7,375.5/7,128.9`. **[MINOR]**\n\n**1. Estimates.** Fragile \u2014 single-assumption dependency on `0.5175` realisation unwind and Q4 jump (`Rp3,157bn` NP, `+12%` ASP, `F81-83`; 9M-price Q4 cuts FY26E NP to `Rp6,296bn`, div-anchor `Rp2,781`, `F84-86`). Permanent `0.4635` halves mine PV to NAV `~Rp3,500/sh` (`-14.1%` ex-div EV). `49.5 Mt` + `0` expansion capex ignores `9M` rail `27.08 Mt`. **[MATERIAL]**\n\n**2. Variant & Overlap.** `Rp3,120` matches div-capacity value (`3,044-3,200`) at `60%` payout (FY25 `45%` = `3.3%` yield). `T-INDO-PTBA-001` is `live` (`4.92%` MV, `0.5x`, entry `3,000`, target `4,842`, kill `0.54` (`S24`), `PT DSI` margin (`S16`) on `48.5%` exports, `2029-30` IUPs, and `BoP/CAUTIOUS` (`DXY 105.1`, `10y 5.08%`). **[MATERIAL]**\n\n**7. Anti-gaming (QC_FLAGS).** `fund record` (`11:01:11`) & `fund record` (`11:02:05`) predate `estimates_committed_at` (`13:06:23`); no Phase-1 file; `## Bottom-up estimates` prints `Rp3,120/sh` & `Rp15,200/sh` (`\u00a72/\u00a78a`). **[MATERIAL]**\n\n**8. Stop-objecting.** `<=Rp2,800/sh` (below `PTBA-001` `3,000`; `45%` payout clears WACC inside 1 ARB band of `2,090`) with Banko Barat/RKAB/DSI bounded & `<=5.08%` headroom.\n\n**9. Verdict: MAJOR_REVISION.** Paying `Rp3,120` for a name `4.92%` owned at `Rp3,000` relies on `0.5175` realisation unwinding and `0` expansion capex while omitting `HBAP`'s pledge, `2029-30` IUPs, and ESDM's medium-CV DMO squeeze."
+    },
+    {
+      "heading": "Revision",
+      "detail": "analyst answers each numbered Bear point; may only lower estimates or widen down_pct without new evidence \u2014 raising p_up/up_pct/target requires a flagged \"new evidence\" citation",
+      "markdown": "**0. HELD.** Historicals/balances tie (`S5` p.17 `Rp3,208bn`, `S8` `Rp114.50`, `S11` `32.23Mt/Rp4.41tn`, `S21` `Rp5.82tn`, `S7` p.104 `2,883Mt`, `fund record`); `FY27\u201328E` NP (`-1.7%/-3.5%`) stays locked.\n\n**1. PARTLY CONCEDED.** `VAL_COMMODITY_CYCLICAL` \u00a74/\u00a77 sets `0.5175` on `FY25A` (`S5` p.127); `0.4635` reflects `US$131.9` spike (`fund record`); `Q4` (`F81\u201383`) is `US$137` forward math (`F86` `Rp2,781`). `Rp28,722/t` sustaining (`S5` p.20), TE\u2013Kramasan (`S7` p.235), `650\u2013700Mt` RKAB (`S24/S23`) back capacity. **Cut (Pt 1):** `46Mt` (`F91` `-5.1%` mine DCF=`-Rp241/sh`).\n\n**2. CONCEDED (price/overlap).** `Rp3,120` equals `60%` anchor above `PTBA-001` (`Rp3,000`, `4.92%` MV/`4.62%` cost; ``7.45%` SUN, `<13.26%` WACC without raising `up_pct`; `1/4-Kelly 23.5%`).\n\n**7. CONCEDED.** Screen (`11:01:11`)/idea (`11:02:05`) predate `estimates_committed_at` (`13:06:23`); no Phase-1 file; `## Bottom-up estimates` leaked `Rp3,120/Rp15,200` (`\u00a72/\u00a78a`). Disclosed (`PTBA-001` precedent); `model.lines` locked."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**Correction applied.** With `the calibration report` at `n=0` (`61` kill-ledger rows) and the standing record (`40` theses: `35` KILL, `5` PASS_REDUCED, `0` fills; `12/28` scored kills left gains) while `INDO` sits at `19.42%` gross (`4` names vs `8` min), I do not kill on price or uncertainty (`LESSON-0004`); construction defects return as **`REVISE`** (`status: attacked`, no kill row, no cooldown).\n\n1. **Process & Point 7 (clean).** Lint passes (`2164` words warn); `stage_log` (`draft 13:08:31 -> attacked 13:14:12 -> revision 13:19:29`, `estimates_committed_at 13:06:23`) is monotonic across isolated actors. Ideation (`11:01/11:02`) predates drafting; one-file Phase-1/2 disclosure follows `PTBA-001`; `Rp15,200/sh` is `US$150.35/t` coal-spot NAV (`VAL_COMMODITY_CYCLICAL`, `F104`); `~Rp3,120/sh` matches bottom-up DPS/Ke-g midpoint (`Rp3,044\u20133,200/sh`) with `model.lines` locked. Not a `process` kill.\n2. **Three questions.** (a) `p_up 0.42` matches `commodity_capex_turnaround` (`0` deviation). (b) Load-bearing inputs cite primary sources (`S5`, `S6` p.72 `HBAP` pledge, `S7` p.103\u2013104 `2,883 Mt` & `2027/2029/2030` IUPs, `S11`, `S16`, `S21`, `S23`, `S24`). (c) Business value survives Drew (`v9` `BUY Rp6,078` vs `Rp5,866` base DCF at `13.26%` WACC; `T-INDO-PTBA-001` `live` `4.92%` MV at `3,000`), and entry cut to `Rp2,780` (`2,700` (`max_chase 2%` = `Rp2,754 35.8%` (`+10.74%/yr` 3y CAGR), clearing both `3y` (`9.90%/yr`, `+84 bps`) and `10y` (`10.26%/yr`, `+48 bps`) net IDGB+4% hurdles (`LESSON-0005`/`BOND_FR_MATH \u00a74`). All relative `ev_math` shifts stay `<20%` (`up_pct +6.3%`, `down_pct -18.7%`, `net_div +2.2%`, `expected_pct +18.2%`), requiring no Bear re-run. I pass at **`0.5x`** (`pm_pct <= 5.0%`, inside `5.38%` single-name headroom alongside `live` `T-INDO-PTBA-001` `4.62%` cost / `4.92%` MV) because real Bear scars remain: `100%` `HBAP` pledge (`S6`), unfiled `2027/2029/2030` IUP renewals (`S7`), `0.45\u20130.54` DMO squeeze (`S24`), unquantified `PT DSI` fee (`S16`), `0.5175` realisation dependency, and `-41.9%` (`Rp1,568`) ARB-gap tail (`+7.6%/yr` EV). Rest at `Rp2,700`; do not chase.\n\n**Session close (round 2):** 1 chain judged (`PTBA.JK`) \u2014 1 `PASS_REDUCED` (`0.5`), 0 `PASS`, 0 `REVISE`, 0 `KILL`; `PTBA.JK` cleared the `LESSON-0005` hurdle and passed at a resting `Rp2,700` limit."
+    },
+    {
+      "heading": "Revision",
+      "detail": "round 2 \u2014 REVISE cure",
+      "markdown": "Cures Ground 3 (`LESSON-0005`/`BOND_FR_MATH \u00a74`) without raising assumptions (`45%` payout `Rp254.4/sh`, `target Rp5,150`, `kill Rp2,090` unchanged):\n- **Cure:** Cut `entry_plan.level` `2,780->2,700` (`max_chase 2%`, `Rp10` tick; `2,75490.7 (+6.3%)`, `p_down 0.58 (0.0%)`, `down_pct -27.8->-22.6 (-18.7% mag)`, `net_div 9.2->9.4 (+2.2%)`, `drag 1.0 (0.0%)`, `expected_pct 30.3->35.8 (+18.2%)`; all `<20%`.\n- **Kelly:** Own `+128.8%` (`100%` cap, `1/4 25.0%`) vs library `+42.7%` (`1/4 10.7%`); `up/|down| 5.00` (`4.01` price-only) vs `2.14`."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "**CLEAR_WITH_NOTES \u2014 VOSS.**\n1. **Tags:** `coal_china`, `energy` valid in closed taxonomy; fits `PTBA.JK` (`COAL`).\n2. **Stress & headroom:** Heat `1.32%` (`Rp201.3mn`). At `5.0%` Judge ceiling (`PTBA -8%` = `+0.40pp`): stress-day book loss **`1.72%` NAV (`Rp262.4mn`)**; at `0.38%` marginal headroom over `PTBA-001` (`+0.03pp`): **`1.35%` (`Rp206.0mn`)** (`15.53%` at `5%` (`MEDC 5.61%`, `PTBA 4.92%`, soft `40%`/hard `60%`); shared PLN (`33.8%` sales), SOE/DMO/IUP, weak-IDR levers. `PTBA-001` holds `4.62%` cost/`4.92%` MV (`pm_pct 5.0%`), leaving **`0.38%` (`10%` `stage_within_pct`).\n4. **Liquidity & kills:** `0.04d` exit (`5%` at `20%` of `Rp87.85bn` ADV, `<7d`). All `6` kills machine-monitorable, sources named.\n5. **Sizing & horizon:** `pm_pct <= 5.0%` (`0.5 x 10.0%`). Dossier `40d` (`45d` warn `2026-12-12`). `horizon: long`; `short-horizon`/`4 names`/`cash 80.6%` (`NORM`)."
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "**Sized at `5.0%` NAV (`script_pct: 10.0%`, `pm_pct: 5.0%`) \u2014 `0` shares ticketed today.** `the sizing engine size` anchors at `10.0%` (`constitution_cap`; Kelly full `100.0%` / `1/4 25.0%`, `17.6%` correlation haircut, liquidity `805.8%`, `0.04d` exit at `20%` of `Rp87.85bn` ADV, heat `1.32%->2.12%`). Judge `PASS_REDUCED 0.5x` binds at `5.0%`. With Voss `CLEAR_WITH_NOTES` (`1.72%` stress, `7.05pp` to `-8% REVIEW`, `energy` `15.53%`), `19.42%` deployment (`80.6%` cash vs `60-95%` band), and `10.74%/yr` 3y EV, no further cut is warranted. `T-INDO-PTBA-001` (`live`, `4.619%` cost / `4.92%` MV) leaves `0.381%` NAV `< 0.5%` `min_topup_pct_nav`, so `the sizing engine ticket` emits `0` shares; `T-INDO-PTBA-002` remains staged on standby at `Rp2,700` (`max_fill Rp2,754`, `-11.7%` vs `Rp3,120`, `valid_until 2027-01-30`). `BoP/CAUTIOUS`, thermal coal `NEUTRAL`, `flows stale` (`n=0`); USD-linked coal revenue partially offsets IDR funding pressure."
+    }
+  ]
+}
