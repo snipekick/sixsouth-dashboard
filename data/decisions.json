@@ -33,6 +33,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-08 (launched 11:00:39 WIB, journal 2026-12-08T11:01:55+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (10 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending orders (`LSIP.JK`, `CPIN.JK`, `GJTL.JK`, `SMSM.JK`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 5 `NEGLECTED` (`DSNG.JK`, `DMAS.JK`, `SSMS.JK`, `AUTO.JK`, `ELSA.JK`) and 12 `MOMENTUM` rows (0 `WASHOUT`), 14.1% fetch failures (`14/99`), live prices, flows `STALE`.\n- **Step 4 & 4b:**\n  - **GLOBAL:** no new cards written. 8 of 12\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-07T13:31:01.454118+07:00",
       "book": "INDO",
@@ -906,17 +911,6 @@
       "kind": "sizing"
     },
     "body": "Owner ruling 2026-11-05 (REVISION_LOG V5.4): dividend carry is earned on the up leg only; the kill leg exits at the kill level without it, and drag is paid on both legs. At T-INDO-TINS-001's recorded legs (p_up 0.42, +60.0% / -45.0%, 2.0%/yr x 3y, drag 1.5) the anchor now reads kelly_full 0.4%, recommended 0.09%; it was script_pct 3.45 under the pre-V5.4 rule, which credited the full horizon of dividends to the kill leg. The recorded sizing (script 3.45 / pm 1.725) is cleared, so the thesis sits in awaiting_pm_sizing and the next CONSTRUCT re-sizes it with fund record. A buy that sizes to zero takes the runbook's sized-zero path: the analyst re-derives the levels or the Judge re-rules. The verdict is unchanged. No order was pending and nothing was placed. Filed by owner-directed ops.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T16:05:14.471071+07:00",
-      "book": "INDO",
-      "title": "T-INDO-AADI-001 sizing re-queued under the V5.4 carry rule",
-      "thesis": "T-INDO-AADI-001",
-      "kind": "sizing"
-    },
-    "body": "Owner ruling 2026-11-05 (REVISION_LOG V5.4): dividend carry is earned on the up leg only; the kill leg exits at the kill level without it, and drag is paid on both legs. At T-INDO-AADI-001's recorded legs (p_up 0.35, +22.6% / -31.7%, 8.5%/yr x 3y, drag 1.5) the anchor now reads kelly_full 0.0, recommended 0.0% (Kelly -0.34); it was script_pct 10.0 under the pre-V5.4 rule, which credited the full horizon of dividends to the kill leg. The recorded sizing (script 10.0 / pm 2.5) is cleared, so the thesis sits in awaiting_pm_sizing and the next CONSTRUCT re-sizes it with fund record. A buy that sizes to zero takes the runbook's sized-zero path: the analyst re-derives the levels or the Judge re-rules. The verdict is unchanged. No order was pending and nothing was placed. Filed by owner-directed ops.",
     "persona": ""
   }
 ]
