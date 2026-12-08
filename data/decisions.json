@@ -39,6 +39,17 @@
   },
   {
     "meta": {
+      "date": "2026-12-08T20:01:01.151460+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-08 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-08T20:01:00+07:00] QC=WARN (11 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,015,993.45, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-08T20:00:19+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 40.91 vs max_fill 24.72, gap 65.5%) and T-GLOBAL-TSM-002 (last 340.80 vs max_fill 247.20, gap 37.9%) \u2014 price triggers, no action. Pending INDO orders (LSIP.JK, CPIN.JK, GJTL.JK, SMSM.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-07T13:31:01.454118+07:00",
       "book": "INDO",
       "title": "INDO sizing T-INDO-PTBA-002 (PTBA.JK): pm_pct 5.0% NAV, 0 sh ticketed (<0.5% min_topup over PTBA-001)",
@@ -900,17 +911,6 @@
       "kind": "sizing"
     },
     "body": "Suggested: script anchor 0.09% NAV (quarter-Kelly after 9% correlation haircut; binding constraint). Chosen: 0.045% NAV, the Judge PASS_REDUCED 0.50 applied unsoftened (0.09 x 0.50), no further deviation. Price at decision: TINS.JK 3,510 (prev close 3,360), ADV 187.28bn/day; flows stale. Why: V5.4 re-sizes the carry to the up leg only (net div 2.0%/yr x 3y, +6.0pp), cutting the anchor from 3.45% to 0.09%; at 0.045% NAV (~IDR 6.8m) the position is economically trivial and the Judge-endorsed limit 780 (max fill 819) rests ~77.8% below the tape as a waiting price trigger, not an executable path at spot. Ticket per script: 8,300 sh (83 lots), limit 780, max fill 819. Not typed by PM; fund record stages in range.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T16:05:14.552849+07:00",
-      "book": "INDO",
-      "title": "T-INDO-TINS-001 sizing re-queued under the V5.4 carry rule",
-      "thesis": "T-INDO-TINS-001",
-      "kind": "sizing"
-    },
-    "body": "Owner ruling 2026-11-05 (REVISION_LOG V5.4): dividend carry is earned on the up leg only; the kill leg exits at the kill level without it, and drag is paid on both legs. At T-INDO-TINS-001's recorded legs (p_up 0.42, +60.0% / -45.0%, 2.0%/yr x 3y, drag 1.5) the anchor now reads kelly_full 0.4%, recommended 0.09%; it was script_pct 3.45 under the pre-V5.4 rule, which credited the full horizon of dividends to the kill leg. The recorded sizing (script 3.45 / pm 1.725) is cleared, so the thesis sits in awaiting_pm_sizing and the next CONSTRUCT re-sizes it with fund record. A buy that sizes to zero takes the runbook's sized-zero path: the analyst re-derives the levels or the Judge re-rules. The verdict is unchanged. No order was pending and nothing was placed. Filed by owner-directed ops.",
     "persona": ""
   }
 ]
