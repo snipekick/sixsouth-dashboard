@@ -1,6 +1,39 @@
 [
   {
     "meta": {
+      "date": "2026-12-08T08:46:02.515796+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-08: triggers reviewed; GJTL/SMSM staged entries confirmed, LSIP/CPIN pending, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-08T08:45:56+07:00] QC WARN (qc_flags_total 11; stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates USD/EUR/JPY/GBP; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -1.01%, gross_pct 19.51%, cash_pct 80.5%, n_names 4), no de-gross tickets. Entry staging INDO: staged 2, blocked 0. Confirmed staged entries: (1) ORD-20261208084522-GJTL.JK-5a12 (buy 402,000 GJTL.JK limit 1100.0, max_chase_pct 3.0%, 2.979% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 2.98%, entry_plan level 1100 max_chase_pct 3 mode limit valid_until 2026-12-28, kill price<800 exit_full / price<605 exit_full, target 2300); (2) ORD-20261208084522-SMSM.JK-860d (buy 446,100 SMSM.JK limit 1630.0, max_chase_pct 3.0%, 4.899% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 5.0%, entry_plan level 1630 max_chase_pct 3 mode limit valid_until 2026-12-28, kill price<1600 review / price<1200 exit_full, target 2300). Existing pending orders\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-08T08:45:22.372084+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry SMSM.JK",
+      "thesis": "T-INDO-SMSM-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-SMSM-001: buy 446,100 SMSM.JK limit 1630 (max chase 3%, max fill 1678.9) = 4.90% NAV at most. Target 5.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261208084522-SMSM.JK-860d is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-08T08:45:22.044813+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry GJTL.JK",
+      "thesis": "T-INDO-GJTL-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-GJTL-001: buy 402,000 GJTL.JK limit 1100 (max chase 3%, max fill 1133) = 2.98% NAV at most. Target 2.98% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261208084522-GJTL.JK-5a12 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-07T13:31:01.454118+07:00",
       "book": "INDO",
       "title": "INDO sizing T-INDO-PTBA-002 (PTBA.JK): pm_pct 5.0% NAV, 0 sh ticketed (<0.5% min_topup over PTBA-001)",
@@ -884,39 +917,6 @@
       "kind": "sizing"
     },
     "body": "Owner ruling 2026-11-05 (REVISION_LOG V5.4): dividend carry is earned on the up leg only; the kill leg exits at the kill level without it, and drag is paid on both legs. At T-INDO-AADI-001's recorded legs (p_up 0.35, +22.6% / -31.7%, 8.5%/yr x 3y, drag 1.5) the anchor now reads kelly_full 0.0, recommended 0.0% (Kelly -0.34); it was script_pct 10.0 under the pre-V5.4 rule, which credited the full horizon of dividends to the kill leg. The recorded sizing (script 10.0 / pm 2.5) is cleared, so the thesis sits in awaiting_pm_sizing and the next CONSTRUCT re-sizes it with fund record. A buy that sizes to zero takes the runbook's sized-zero path: the analyst re-derives the levels or the Judge re-rules. The verdict is unchanged. No order was pending and nothing was placed. Filed by owner-directed ops.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T18:05:59.803589+07:00",
-      "book": "INDO",
-      "title": "T-INDO-AADI-001 KILLED \u2014 no fillable price has positive EV under V5.4",
-      "thesis": "T-INDO-AADI-001",
-      "kind": "other"
-    },
-    "body": "Re-ruled under the V5.4 carry rule after the thesis's buy verdict sized to 0.0% NAV (script Kelly -0.34, expected_pct -5.3 at the old levels). Chain: Aldrich REVISE 16:37 (house-coverage reconciliation and target re-derivation owed) -> Dani Revision 4 (target 11,885, house primary DCF) -> Drew Re-attack 4 MAJOR_REVISION (3 FATAL: entry did not reproduce, two decks spliced, 21.4% of target an un-granted IUPK licence) -> Dani Revision 5 (conceded; target 9,344 = house DCF truncated at the 1-Oct-2032 IUPK expiry, entry 7,475 = that DCF less 20%, kill 3,320, exit 1,868 at two ARB bands) -> Drew Re-attack 5 SURVIVES_WITH_SCARS, agrees no trade -> Aldrich KILL, reason valuation, 17:59. EV -33.0% at the honest entry; zero-EV entry Rp4,822 is 30.9% below the 52-week low, so fill and target are mutually exclusive. No position was ever opened; no ticket existed. Price at decision Rp10,250 (2026-11-05), above the honest target Rp9,344. Lint PASS at every gate. The kill ledger row is emitted by fund record at the next prelude.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T12:27:49.916901+07:00",
-      "book": "INDO",
-      "title": "PTBA declined again: sizing anchor refuses on carry convention",
-      "thesis": "T-INDO-PTBA-001",
-      "kind": "sizing"
-    },
-    "body": "Declined to size. fund record size --thesis fund record --book INDO refuses verbatim: {\"error\": \"carry +33.8pp swamps a payoff leg \u2014 a data error, not a riskless trade\"} (exit 1). Cause unchanged: the open carry_convention_kill_state convention (PENDING_PATCHES Proposal E) folds net dividend 11.59%/yr x 3y into both payoff legs, +33.8pp against a -17.1pp down leg. Judge PASS_REDUCED 0.5 (2026-10-28; entry 3,000, max fill 3,090, target 4,842, kill 2,488) and Voss CLEAR_WITH_NOTES stand, but no deterministic anchor exists, so no size and no ticket. Price at decision: last 2,980 vs entry 3,000 / max fill 3,090 (-3.6%) / target 4,842 / kill 2,488 \u2014 the price is now INSIDE the entry band, so the trade is fillable today and blocked solely by the ruler. No hand-sizing, ev_math untouched, thesis file not edited. Flows stale (n=0, not estimated). Deployment context: INDO 9.78% gross vs the 60-95% band.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T16:24:41.434601+07:00",
-      "book": "INDO",
-      "title": "PTBA-001 sized 5.0% NAV under V5.4 carry rule",
-      "thesis": "T-INDO-PTBA-001",
-      "kind": "sizing"
-    },
-    "body": "Suggested script 10.0% NAV (binding constraint: constitution cap); Judge PASS_REDUCED 0.5 -> chosen 5.0% NAV, no further deviation. Ticket 240,500 sh (2,405 board lots), limit Rp3,000, max fill Rp3,090, est Rp743mn = 4.90% NAV. Price at decision Rp2,950 (below entry, so fund record stages the ticket at the next pre-open). Why now: V5.4 carry ruling prices the +34.8pp dividend carry on the up leg only and no dividends on the kill leg, removing the sizing refusal; price snapshot refreshed. Flows stale. Book cash 90.3%, deployment 9.7% vs 60-95% band; drawdown -1.76%, governor NONE.",
     "persona": ""
   }
 ]
