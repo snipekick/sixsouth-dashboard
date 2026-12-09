@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-UNTR-001",
+  "title": "United Tractors (UNTR.JK)",
+  "meta": {
+    "id": "T-INDO-UNTR-001",
+    "book": "INDO",
+    "ticker": "UNTR.JK",
+    "name": "United Tractors",
+    "sector": "MINING_SERVICES",
+    "factors": [
+      "coal_china",
+      "domestic_cycle"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "commodity_capex_turnaround",
+    "status": "judged",
+    "verdict": "PASS_REDUCED",
+    "size_multiplier": 0.5,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-09T13:05:05+07:00",
+    "drafted": "2026-12-09T13:07:08+07:00",
+    "judged": "2026-12-09T13:15:34+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 21500.0,
+    "target": 43000.0,
+    "kill": 17000.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Haircutted through-cycle SOTP/NAV (Rp 43,000/sh after -Rp 6.64tn 40% non-producing minerals haircut, -Rp 7.58tn USD-debt/WC friction, -Rp 2.00tn Q4 buyback, +Rp 1.29tn NCI fix); exits into intrinsic recovery",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.42,
+    "up_pct": 100.0,
+    "p_down": 0.58,
+    "down_pct": -20.9,
+    "net_div_yield_pct_pa": 5.7,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 36.1,
+    "horizon_years": 3.0,
+    "carry_pct": 17.1,
+    "kelly_full_pct": 141.8
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.42,
+    "source": "the base-rate library#commodity_capex_turnaround",
+    "library": {
+      "rate": 0.42,
+      "base_up_pct": 75.0,
+      "base_down_pct": -35.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 17000.0,
+      "action": "exit_full",
+      "note": "Falsification NAV on 1 ARB band); confirm 2 sessions/2nd source per the fund rules"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2029-12-09",
+      "action": "review",
+      "condition": "3y commodity_capex_turnaround horizon expired without reaching target or re-underwrite"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 620.0,
+      "action": "review",
+      "name": "2027_RKAB_coal_quota_Mt",
+      "source": "ESDM / IDX disclosures"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 3200.0,
+      "action": "review",
+      "name": "FY2027_Komatsu_units_annualized",
+      "source": "UNTR operational / LK"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "FY2024A",
+      "FY2025A",
+      "FY2026E",
+      "FY2027E",
+      "FY2028E"
+    ],
+    "lines": {
+      "revenue": [
+        134427.0,
+        131300.8,
+        120100.0,
+        130800.0,
+        136500.0
+      ],
+      "ebit": [
+        27181.5,
+        22065.3,
+        15300.0,
+        20405.0,
+        22110.0
+      ],
+      "net_income": [
+        19531.2,
+        14810.4,
+        8000.0,
+        14150.0,
+        15580.0
+      ],
+      "eps": [
+        5378.0,
+        4082.0,
+        2302.0,
+        4199.0,
+        4623.0
+      ],
+      "dps": [
+        2151.0,
+        1663.0,
+        1150.0,
+        1890.0,
+        2080.0
+      ]
+    },
+    "valuation": {
+      "method": "Through-cycle SOTP / life-of-asset NAV (12.0% nominal IDR WACC; LT NEWC USD 105/t, gold USD 3,500/oz, IDR/USD 18,350-19,000)",
+      "bear": {
+        "value": 28500.0,
+        "basis": "13.0% IDR WACC; NEWC USD 90-95/t, 2027 RKAB cut to ~650Mt squeezing Pama & Komatsu (4,000 units), gold USD 2,800/oz + Martabe/Doup delays"
+      },
+      "base": {
+        "value": 47350.0,
+        "basis": "12.0% IDR WACC; SOTP EV Rp 175.1tn less adj. net debt Rp 6.1tn & NCI Rp 6.4tn across 3,433.5m shares at LT NEWC USD 105/t & gold USD 3,500/oz"
+      },
+      "bull": {
+        "value": 68100.0,
+        "basis": "11.0% IDR WACC; NEWC USD 115-120/t, Komatsu >4,800 units on RKAB normalization, gold USD 4,000-4,300/oz + smooth Doup/SJR/SPR ramp"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-09T13:07:08+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-09T13:11:25+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-09T13:14:21+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-09T13:15:34+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    },
+    {
+      "stage": "risk_checked",
+      "at": "2026-12-09T13:17:14+07:00",
+      "actor": "Voss",
+      "role": "RISK_OFFICER"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "Market narrative (from memory): Astra's heavy-equipment, Pama contracting, coal, and Martabe gold arm is priced as coal-beta on its 2026 RKAB/operational trough rather than a cash-generative multi-commodity franchise."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": null,
+      "markdown": "**EARNINGS_QUALITY_FLAGS gate \u2014 PASS (0 manipulation-class; 3 optics/operational watch items).**\n- **Accruals & cash**: `(NI-CFO)/Avg Assets`: FY23 `-2.9%` (`S3:L738/705`, `data/dossiers/UNTR.fund record:L40-41`), FY24 `-6.1%` (`S3:L26822/27112`), FY25 `-6.9%`, 9M26 `-3.0%` (`S5:L79/223/428`); CFO/NI `149.3%\u2192178.8%\u2192229.5%`. *Watch #1*: Sep-26 trade receivables `+5.4%` vs Dec-25 despite `-10.1%` 9M26 revenue; 9M26 bad-debt provision `Rp864.4bn` vs `Rp59.6bn` 9M25 (`S5:L9508`).\n- **Governance & RP**: Main Board, no notations, PwC unqualified FY24\u201325 (`S3:L14656-14679`), PSAK 16 rev. `Rp19.4bn` (`0.02%` equity, `S5:L176`). Astra owns `59.50%` (`S5:L8948`); RP revenue `7.3\u20137.8%` (`S3:L46442`, `S5:L12468`), RP opex `0.6\u20131.0%`, RP assets `1.9%` (`S5:L12530`); buybacks shrank shares (`Rp1,711bn` FY25, `Rp3,643bn` 9M26 `F29`, `Rp2,000bn` Q4-26 `S5:N41`). *Watch #2*: `Rp2,752.8bn` non-cash SERD JV+loan impairment (`S5:L215/6511/12009`) lifted 9M26 tax rate to `38.0%`. *Watch #3*: PTAR Jan-26 license notice, **resumed 30-Jun-2026** (`S5:N34l`).\n\n**Segment & macro build (`fund record`, `fund record`):**\n- **Macro/complex**: `balance_of_payments_pressure` / `CAUTIOUS`; thermal coal `NEUTRAL`. Weak `usd_idr` (`16,448` FY25A\u2192`17,570` FY26E\u2192`18,350` FY27E\u2192`18,600` FY28E) cushions USD-linked revenue. `newc` fades `137.0` FY26E (spot `150.35`)\u2192`118.0` FY27E\u2192`110.0` FY28E\u2192`105.0` lt; DMO cap `USD70/t`.\n- **Komatsu & Pama**: 8M26 Komatsu `-21%` YoY (`2,689` units, big machines `-49%`, `S6`, `F8`) on delayed 2026 RKAB (`~700Mt` Oct-29 `S8`); Pama 9M26 rev `+8.8%` to `Rp52,692bn` (`S5:L12156`) despite `-8%` OB (`S6`). Model: Machinery rev `Rp27.8tn\u219232.0tn\u219234.5tn`; Pama `Rp57.5tn\u219260.0tn\u219261.8tn` (assuming 2027 RKAB `~680\u2013720Mt`, `S9`).\n- **Coal & Gold**: Turangga (`ABB/SMM` PKP2B `2042/2044`, `TOP` IUP `2037`, `S5:L1404-1537`) rev `Rp23.5tn\u219222.0tn\u219221.5tn`. Gold/Minerals (`PTAR` `3.5Moz` `F19`, `16%` royalty `S3:L12883`; `SJR`; `SPR` RKEF `2027`; `ASA` Doup `Rp9,102bn` `S5:N40`, `2029` start) `Rp9.2tn\u219214.5tn\u219216.2tn`. EBIT: `Rp15.3tn\u219220.4tn\u219222.1tn`.\n\n**Through-cycle SOTP NAV (`12.0%` IDR WACC, `3,433.5m` shares `S5:L8957`):**\nEV `Rp175.1tn` = Machinery `Rp28.6tn` (`g 3.0%`) + Pama `Rp68.6tn` (`g 1.5%`, `3.5x` EBITDA) + Coal `Rp15.1tn` (14y at lt `newc USD105/t`; spot `150.35` >`Rp26tn`) + Gold/Minerals `Rp45.4tn` (Martabe `Rp28.8tn` at `USD3,500/oz` vs spot `3,713`, SJR `Rp4.0tn`, ASA `Rp9.1tn` cost, SPR `Rp3.5tn`) + Assoc/LT inv `Rp17.4tn` (`0.85x` `Rp20.5tn` book `F35-36`). Less Sep-26 net debt `Rp4.60tn` (`S5:L35/117-133`) + Nov-26 ex-div `Rp1.48tn` (`S7`, `F31`) = adj. net debt `Rp6.08tn`, less NCI `Rp6.43tn` = **Rp162.6tn = Rp47,350/sh** (Bear `Rp28,500`, Bull `Rp68,100`). Dividend-capacity yield at NAV: `4.0\u20134.4%` (`8.7\u20139.8%` FCF yield)."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Phase-1 base NAV (`Rp47,350`) sits within `+0.1%` of house coverage (`Rp47,305`, `BUY`, `2026-11-08`). House blends `75%` DCF (`11\u201312%` WACC, `3%` g) + `25%` trough P/E; we use 5-segment through-cycle SOTP (`1.5%` Pama g, `14y` coal at `USD105/t`). P&L gaps: (1) our FY26E rev (`Rp120.1tn` vs `122.8tn`) and NI (`Rp8.0tn` vs `9.9tn`) book the full `Rp2,752.8bn` SERD impairment (`S5:L215`), whereas `fund record:L143` omitted the `Rp1,276.9bn` loan write-down; (2) FY27\u201328E EBIT rebounds slightly faster (`Rp20.4\u201322.1tn` vs `19.6\u201321.2tn`) on full-year Martabe output; (3) we use primary FY25A declared DPS `Rp1,663` (`S5:N24`) vs `Rp1,526` (`S0`); (4) our bridge deducts the `Rp1,478bn` Nov-26 interim (`S7`)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At `Rp24,725` (`~6x` FY27E EPS, `0.52x` NAV), 9M26's `-61%` profit drop (`S4`) signals structural coal-cycle decay.\n**Why wrong:** Two-thirds of 9M26's drop was non-recurring: `Rp2.75tn` SERD impairment (`S5:L215`), 1H26 Martabe stoppage (resumed 30-Jun, Q3 EBIT `Rp4.82tn`, `data/dossiers/UNTR.fund record:L53`), and delayed RKAB (`700Mt` Oct `S8`). Pama+Komatsu (`~70%` EV) are volume-fee franchises aided by `IDR18,350\u201319,000` FX and `~10%` buybacks (`S5:N21/41`).\n**What proves us wrong:** 2027 RKAB `<=620Mt`, Komatsu `<3,200` units, NEWC `<USD85/t`, or Martabe/Doup impairment."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **8M26 Komatsu sales fell -21% YoY (big machines -49%)** on RKAB delays (`coverage/companies/UNTR.JK/sources/S6.txt:L21-23`), risking delayed 2027 fleet capex.\n2. **Sep-26 trade receivables rose +5.4% vs Dec-25 on -10.1% revenue**, with 9M26 bad-debt provision jumping `14.5x` YoY to `Rp864.4bn` (`coverage/companies/UNTR.JK/sources/S5.txt:L9508`).\n3. **ESDM is reviewing 2027 RKAB quotas alongside PT DSI single-door export rules** (`coverage/companies/UNTR.JK/sources/S9.txt:L18-35`), threatening Pama OB if capped `~650Mt`.\n4. **Total debt rose to Rp27.6tn (vs Rp18.9tn Dec-25) plus a USD745m Oct-26 revolver draw** (`fund record:N41`) after `Rp9.1tn` ASA M&A (`fund record:N40`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and this position lost 26\u201335% to the falsification kill (`Rp18,350`, or `Rp16,075` on a 1-ARB `-20%` gap). ESDM cut 2027\u201328 RKAB quotas to `<=600Mt` while NEWC fell `<USD85/t`, stranding Pama fleet capacity and keeping Komatsu `<3,200` units; simultaneously, renewed forestry/licensing sanctions hit Martabe or delayed Doup, breaking the equity floor and gapping through `Rp18,350`."
+    },
+    {
+      "heading": "IDX microstructure & flow checklist",
+      "detail": null,
+      "markdown": "- **Foreign flows**: `fund record` `{}` (`n=0`) \u2014 **flows stale**.\n- **Ownership & float**: Astra `59.50%`, public `<5%` `32.52%` (`S5:L8956`; `fund record` compliant float `32.17%`), treasury `7.95%` + `Rp2.0tn` Q4 buyback (`S5:N41`). `konglo: false`. Disclosures `idx: false`.\n- **Liquidity & bands**: Mcap `Rp82.15tn` (`the market-cap feed`), 30d ADV `Rp60.33bn` (`fund record`), lot `100`, tick `Rp25`, ARA/ARB `\u00b120%` (`the fund rules`)."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "- **Conviction**: `4/5`.\n- **EV, hurdle & Kelly (`fund record`, `LESSON-0005`)**: Anchored to `commodity_capex_turnaround` (`rate 0.42`, `up +75%`, `down -35%`, `3y`). `p_up` raised `+0.05` to `0.47` (`p_down 0.53`) on: `0.2x` net debt/EBITDA (no trough-mortality), `~70%` service EV, Martabe resumed + 2026 RKAB issued, and `~10%` buybacks. Falsification kill `Rp18,350` (`-25.8%`, `EV Rp73tn` double-hit) sits below `24,725` (`model.valuation.bear` `Rp28,500` > spot). `up_pct` `+91.5%`, `net_div_yield_pct_pa` `5.7%` (ex-Nov-interim `720`+`1,890`+`2,080` net `10%` WHT), `drag` `1.0%` \u2192 **3y `expected_pct` `+36.4%` (`10.9%/yr` CAGR, `12.1%/yr` simple)**, clearing 3y/10y IDGB+4% (`~9.90\u201310.26%/yr`). `up/|down| = 4.01x` vs library `2.14x`. **Library-Kelly** `42.7%` (`10.7%` quarter); **Own-Kelly** `100.0%` capped (`126.1%` uncapped, `25.0%` quarter; at 1-ARB `-35.3%` gap: `80.2%` / `20.1%` quarter).\n- **Portfolio fit**: `the liquidity feed` `None` pending prelude (`the sizing engine` yields `0`); at `Rp60.33bn` ADV, a `10%` NAV (`Rp1.52bn`) stake exits in `0.13` days at `20%` ADV. Overlaps `coal_china`/`energy` (`PTBA.JK`, `MEDC.JK`); apply correlation haircut toward `book_heat_budget_pct` (`12%`)."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "**0. Fact-check:** Verified: FY25 rev Rp131,300.8bn/NI Rp14,810.4bn (`dossier:L21,25`), 8M26 Komatsu -21%/-49% big machines (`S6:L21-23`), Sep-26 net debt Rp4.60tn/Pama Rp52,692bn (`S5:L35,117-133,12156`). Errors: Machinery+Pama EV (Rp97.2tn) is **55.5%** of Rp175.1tn EV, not ~70% (`L73,92`); `S5:L180` NCI is Rp5.14tn (vs Rp6.43tn); bridge omits Rp2.0tn Q4 buyback (`S5:L13050`), and 0.2x leverage ignores Oct USD745m (Rp13.4tn) SOFR draw (`S5:L13038`). `[MATERIAL]`\n\n**1. Estimates:** Fragile RKAB (680-720Mt)/Komatsu dependency. Under `fund record:L1479` (-6pp rev, -2.5pp GM, +1pp WACC), Bear TP falls -53% to Rp24,394 (vs Rp28,500). SOTP assigns 1.0x to Rp16.6tn non-producing SJR/ASA/SPR (Doup 2029); spot gold (`USD3,763.5/oz`, `fund record:L22`) sits -13.7% below deck. `[MATERIAL]`\n\n**2. Variant perception:** Base NAV (Rp47,350) sits +0.1% above coverage (Rp47,305). The 0.52x discount prices policy risk (RKAB, `PT DSI`, PTAR revocation `S5:L11950`) and capital misallocation (Rp9.1tn ASA M&A, Rp1.48tn SERD write-off, -47% 9M CFO Rp9.68tn `S5:L428`). `[MATERIAL]`\n\n**3. Catalyst:** Miners/buyers delay 2027 contracts over RKAB/`PT DSI` rules (`S9:L34-50`); `CAUTIOUS` macro (DXY 105.1, 10y 5.08%) slows big-machine orders. `[MINOR]`\n\n**4. Base rate & sleeve:** `p_up 0.47` (+0.05 over 0.42 `commodity_capex_turnaround`; `calibration n=0`) rests on overstated 70% service EV/0.2x debt\u2014revert to 0.42. `#12 MOMENTUM` (12-08, dropped 12-09; -9.67% 12m) mismatches a 3y turnaround. `[MATERIAL]`\n\n**5. Sizing:** At `p_up 0.42`/1-ARB gap (-40.6% at Rp14,680), Kelly falls; `the liquidity feed None` yields 0% (`the sizing engine`), `PTBA.JK`/`MEDC.JK` overlap cuts 14.7%. Both-directions defect: Rp10,150/sh Bear-to-kill gap; Rp47,350 omits execution haircuts. `[MATERIAL]`\n\n**6. New disconfirming facts:** (a) Gold/Minerals posted **-Rp617.8bn 9M26 PBT loss** (vs +Rp2,584bn 9M25) despite Q3 Martabe resumption (`fund record:L12160`), as license/admin fines jumped +145% to Rp1,577.7bn (`fund record:L9498`). (b) UNTR flipped to **`-USD619.7m` (-Rp11.01tn) net USD liabilities** (`fund record:L12829`) before USD745m SOFR debt, making weak IDR a drag. `[MATERIAL]`\n\n**7. Pre-mortem:** Non-core M&A plus USD1.36bn floating USD debt turns UNTR into a levered trap as 650Mt RKAB/`PT DSI` strand Pama fleet, forcing a payout cut. `[MINOR]`\n\n**8. Anti-gaming:** `estimates_committed_at` (13:05:05) precedes `draft` (13:07:08); clean stamps, though +0.1% coverage convergence warrants scrutiny. `[MINOR]`\n\n**9. Grades:** 0 FATAL, 6 MATERIAL (0,1,2,4,5,6), 3 MINOR (3,7,8).\n\n**10. Stop-objecting price:** Rp21,500 (Jun-26 trough) or revised `p_up 0.42`, target haircutted for ASA/USD debt, and 55.5% service share fixed.\n\n**11. Verdict:** **MAJOR_REVISION** \u2014 Optically cheap is not risk-free: overstated service-EV share, -Rp617.8bn 9M gold losses, and -USD619.7m net USD debt before a USD745m draw require fixing before Judge submission."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "**0. Fact-check:** Conceded. Machinery+Pama is `55.5%` of EV (not `~70%`), `S5:L180` NCI is `Rp5.14tn` (`+Rp1.29tn` bridge), `S5:L13050` adds `-Rp2.00tn` Q4 buyback, and Oct `USD745m` SOFR draw (`S5:L13038`, partly refinancing `Rp16.18tn` current loans `S5:L120`) invalidates `0.2x` leverage.\n\n**1. Estimates:** `model:` stays immutable. Note Martabe uses `USD3,500/oz` (below `USD3,763.5/oz` spot, `fund record:L22`). Buying **Pt 1/5**, we cut `exit_plan.target` `47,350->43,000` (`-9.2%`) via `40%` haircut (`-Rp6.64tn`) on `Rp16.6tn` non-producing SJR/ASA/SPR (Doup 2029) and `-Rp7.58tn` USD-debt/WC friction (`+Rp1.29tn` NCI, `-Rp2.00tn` buyback).\n\n**2. Variant perception:** Conceded (`PT DSI`/RKAB, M&A, `-47%` 9M CFO `S5:L428`), priced via `43,000` target (`0.50x` at `21,500`).\n\n**3. Catalyst:** Conceded (`S9:L34-50` delays, `CAUTIOUS` macro). Buying **Pt 3/10**, `entry_plan.level` drops `24,725->21,500` (`max_chase 3%`, `Rp22,145` cap).\n\n**4. Base rate & sleeve:** Buying **Pt 4** (`55.5%` service EV, USD debt), `p_up` reverts `0.47->0.42` (`-10.6%` rel). Non-momentum 3y turnaround justifies resting at `Rp21,500`.\n\n**5. Sizing:** Buying **Pt 0/5/6b**, `kill` drops `18,350->17,000` (`-Rp4.64tn` net buyback/USD-debt stress; `1-ARB -36.7%`). At `p_up 0.42`, `up_pct 100.0%` (`+9.3%` rel), `down_pct -20.9%` (`-19.0%` rel), `net_div 5.7%` (`0.0%` rel; buffer vs `6.5%` at `21,500`), `expected_pct` is `36.1%` (`-0.8%` rel; `10.82%/yr` CAGR), clearing `LESSON-0005` `3y/10y` net IDGB+4% (`9.90\u201310.26%/yr`). Own-Kelly `100%` cap (`25%` qtr; `61.4%/15.4%` `1-ARB`). `the liquidity feed` `None` awaits prelude.\n\n**6. New disconfirming facts:** (a) `-Rp617.8bn` 9M26 Gold PBT (`S5:L12160`) + `Rp1,577.7bn` fines (`S5:L9498`) bought **Pt 1**'s `40%` minerals haircut; (b) `-USD619.7m` net USD liabilities (`S5:L12829`) + SOFR draw bought **Pt 1/5**'s `-Rp7.58tn` target and `-Rp3.93tn` kill cuts.\n\n**7. Pre-mortem:** Floating USD debt + M&A risk mitigated via `Rp21,500` entry and `5.7%` div buffer.\n\n**8. Anti-gaming:** `43,000` target diverges `-9.1%` below coverage (`47,305`).\n\n**9\u201311. Verdict:** `6` MATERIAL/`3` MINOR points answered; `Rp21,500` entry, `p_up 0.42`, `Rp43,000` target, and `55.5%` service EV meet **Pt 10** with all `ev_math` shifts `<20%` rel (no re-attack)."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**Verdict: `PASS_REDUCED` (`size_multiplier: 0.5`) \u2014 resting limit at `Rp21,500` (`max_chase_pct: 3%`, cap `Rp22,145`).**\n\n**Calibration correction:** Inception-to-Oct-15 logged 40 theses (35 KILL, 5 PASS_REDUCED, 0% deployed; 12/28 scored kills left gains, often tagged `other`), and `the calibration report` remains `n=0`. Because cash is an active position and a kill imposes a cooldown lockout, I rule on honest EV at valuation-derived levels rather than treating KILL as the safe default.\n\n1. **Process & anti-gaming:** Pre-read `the thesis linter` passed (`problems: []`). `estimates_committed_at` (`13:05:05`) precedes `draft` (`13:07:08`) -> `attacked` (`13:11:25`) -> `revision` (`13:14:21`), monotonically. Drew's 11-point log is intact; Dani answered points `0-8`/`9-11`, cut `p_up` (`0.47->0.42`, Pt 4), `target` (`47,350->43,000`, Pt 1/5/6), `entry` (`24,725->21,500`, Pt 3/10), and `kill` (`18,350->17,000`, Pt 0/5/6b) with zero unflagged raises.\n2. **Base rate, EV & lessons:** `p_up 0.42` matches `commodity_capex_turnaround` (`0.42`). Under `LESSON-0005`, `5.7%/yr` net dividend carry sits on the up leg only, yielding `36.1%` 3y EV (`10.82%/yr` CAGR) above the `9.90%/yr` 3y and `10.26%/yr` 10y net IDGB+4% hurdles. `LESSON-0004` checked: no prior UNTR kill in `the kill ledger`.\n3. **Citations, Bear's strongest point & size:** Load-bearing `S5`/`S6`/`S8`/`S9` figures verify (`55.5%` service EV, `-Rp617.8bn` 9M26 Gold PBT, `Rp864.4bn` bad-debt provision, `-USD619.7m` net USD liabilities, `USD745m` SOFR draw). Drew's strongest point \u2014 floating USD debt and 9M gold/fine drag into undecided 2027 RKAB/`PT DSI` rules \u2014 is real, but survives via `Rp43,000` haircuts (`-Rp6.64tn` non-producing minerals, `-Rp7.58tn` debt/WC) and resting at `Rp21,500`; unresolved RKAB/balance-sheet scars warrant `0.5x` size. Reconciles transparently with house coverage (`Rp47,305` BUY) and fits INDO's `19.1%` (`4/8` names) deployment alongside `PTBA.JK`/`MEDC.JK` correlation haircuts.\n\n**Session close:** 1 chain judged (`1 PASS_REDUCED`); name passed at `0.5x` and resting `Rp21,500` entry."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "**`CLEAR_WITH_NOTES` \u2014 VOSS (2026-12-09T13:17:14+07:00).**\n\n- **Layer 1 (deterministic):** `governor: NONE` (official `dd -1.12%`, indicative `-1.44%`), `mcap Rp82.15tn` (`the market-cap feed`, `2026-11-27` >= `Rp1tn`), `dossier` `data/dossiers/UNTR.fund record` (`asof 2026-11-09`, `30d  9.81%` (with `PTBA.JK` `4.81%`; `coal_china` + `MEDC.JK` `5.52%` = **`15.32%`** commodity/energy), and `domestic_cycle` rises `8.82% -> 13.82%` (`ERAA` `4.47%` + `JPFA` `4.35%`), **`20.75%`** including pending `CPIN.JK` (`2.01%`) + `SMSM.JK` (`4.92%`), or **`23.25%`** with waiting `AUTO.JK` (`2.50%`) \u2014 all ` 10%` `stage_within_pct`), so it waits un-staged unless spot drops to ` 2029-12-09`, `2027_RKAB_coal_quota_Mt < 620`, `FY2027_Komatsu_units_annualized < 3200`) are machine-monitorable with named sources (`ESDM / IDX disclosures`, `UNTR operational / LK`; `NEWC < USD85/t` and `PTAR/Doup` sit inside the price kill). `sizing:` is `null`; post-refresh `10.0%` `constitution_cap` binds (`kelly_quarter` `25.0%` x `0.853` = `21.32%`), capping `pm_pct <= 5.0%` (`0.5x`, matching `max_single_trade_pct_nav`). `horizon: long`; `4/8` names, `cash 80.9%`, `short-horizon < 2` remain `NORM` (journal, never force)."
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "**HOLD \u2014 fail-closed feed plumbing (`2026-12-09`, Gunawan / `PM_INDO`); re-size Friday `2026-12-11` CONSTRUCT after prelude `refresh-adv`.**\n\n- **`the sizing engine` & binding gate:** `recommended_pct: 0.0%` (`kelly_full 100.0%`, `kelly_quarter 25.0%`, `correlation_haircut 14.7%` on `9%` existing `coal_china`/`domestic_cycle` load, `constitution_cap 10.0%`, `book_heat 1.3% -> 1.3%` vs `12.0%` budget, `liquidity_cap 0.0%` \u2014 `ADV unknown for UNTR.JK` in `the liquidity feed`). Under the `2026-11-28` `T-INDO-ICBP-001` plumbing-hold precedent, `sizing:` stays `null` and `{stage: sized}` is withheld so `T-INDO-UNTR-001` remains in `theses.awaiting_pm_sizing` once tomorrow's IDX_PREOPEN `refresh-adv` populates `the liquidity feed` (never record `pm_pct: 0.0` on a feed-plumbing hold).\n- **Verdict, risk & post-refresh plan:** Judge `PASS_REDUCED 0.5x` sets a `5.0%` NAV post-refresh ceiling (`0.5 x 10.0%`); Voss `CLEAR_WITH_NOTES` (`0.063d` exit at `20%` of `Rp60.33bn` ADV, `+0.40pp` book heat to `1.70%` at `5.0%`). `flows stale (n=0)` \u2014 no flow number estimated.\n- **Currency / USD-debt stance:** Own UNTR's `-USD619.7m` net USD liabilities (`S5:L12829`) + `USD745m` SOFR draw (`S5:L13038`, partial refi of `Rp16.18tn` current loans) under `balance_of_payments_pressure / CAUTIOUS` (`2026-12-05`); this blunts the weak-IDR revenue hedge and is already priced in the `Rp43,000` target haircut, `Rp17,000` kill, and `5.0%` cap.\n- **Entry staging:** `entry_plan: {level: 21500, max_chase_pct: 3, mode: limit, valid_until: \"2027-02-09\"}` (`Rp25` tick valid; `Rp22,145` max fill sits `-10.4%` below `Rp24,725` screen close, `>10%` `stage_within_pct`, so even post-refresh it rests as a waiting trigger unless spot moves inside `10%`). Book `80.9%` cash (`19.14%` gross, `4/8` names, `governor: NONE`); no order staged."
+    }
+  ]
+}
