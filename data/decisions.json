@@ -1,6 +1,28 @@
 [
   {
     "meta": {
+      "date": "2026-12-09T08:45:58.304517+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-09: triggers reviewed; LSIP staged entry confirmed, CPIN/GJTL/SMSM pending, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-09T08:45:57+07:00] QC WARN (qc_flags_total 11; stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates USD/EUR/JPY/GBP; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -1.12%, gross_pct 19.4%, cash_pct 80.6%, n_names 4), no de-gross tickets. Entry staging INDO: staged 1, blocked 0. Confirmed staged entry: ORD-20261209084523-LSIP.JK-8237 (buy 26,600 LSIP.JK limit 1430.0, max_chase_pct 0.0%, 0.249% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.25, pm_pct 0.25%, entry_plan level 1434 max_chase_pct 0 mode limit valid_until null, kill price<1145 exit_full, target 4883). Existing pending orders remain pending: ORD-20261207084525-CPIN.JK-b641 (buy 135,000 CPIN.JK limit 2200.0, risk PASS), ORD-20261208084522-GJTL.JK-5a12 (buy 402,000 GJTL.JK limit 1100.0, risk PASS), ORD-20261208084522-SMSM.JK-860d (buy 446,100 SMSM.JK limit 1630.0, risk PASS). Waiting for price (no fault, no action): T-INDO-AKRA-001 (last 1245.0 vs max_fill 1102.1, gap 13.0%), T-INDO-ANTM-001 (2760.0 vs 2214.5, gap\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-09T08:45:23.638379+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry LSIP.JK",
+      "thesis": "T-INDO-LSIP-002",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-LSIP-002: buy 26,600 LSIP.JK limit 1430 (max chase 0%, max fill 1430) = 0.25% NAV at most. Target 0.25% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261209084523-LSIP.JK-8237 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-08T08:46:02.515796+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-08: triggers reviewed; GJTL/SMSM staged entries confirmed, LSIP/CPIN pending, no other action",
@@ -889,28 +911,6 @@
       "kind": "pass"
     },
     "body": "Session 2026-11-06T20:02 WIB (North Book). QC=WARN, one flag: published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d (MARKET_PARAM_STALE, first_seen 2026-10-22T06:30) \u2014 already tracked in HUMAN_ATTENTION (2026-10-22T06:35) and assigned to OPS/MONTHLY_IC 2026-11-07; no FX positions anywhere, so no carry accrues on it. Not CRITICAL, no trading restriction. Governor GLOBAL=NONE (dd 0.0, nav 1,012,543.65, gross 0.0%, week_trades 0/10) \u2014 no de-gross. Kill exits: none fired in GLOBAL today (last GLOBAL kill T-GLOBAL-MRK-001 on 2026-10-28); the book holds 0 names and kill_actions_due=[], so no kill ticket can be missing. Entry staging GLOBAL (asof 2026-11-06T20:00:18): staged=[] (nothing to confirm), blocked=[] (nothing to escalate), waiting=[T-GLOBAL-NVO-002 last 40.30 vs max fill 24.72, gap 63.0%] \u2014 a price trigger outside entries.stage_within_pct, correctly waiting, no action and no journal line required. FX sleeve: no judged Macro-FX theses exist (grep for instrument/archetype fx across fund record returns none), so no FX ticket written. Pending orders: only INDO ORD-20261105084520-JPFA.JK-603d (buy 481,700 @ limit 1,500, 4.899% NAV), staged by the IDX prelude on\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T06:32:19.773486+07:00",
-      "book": "INDO",
-      "title": "US_CLOSE 2026-11-05: ERAA review_condition judged \u2014 Q3 LK unresolved, condition does not hold; no kills, no trades",
-      "thesis": "T-INDO-ERAA-001",
-      "kind": "review"
-    },
-    "body": "US_CLOSE 06:30 WIB trigger review on the session brief and thesis/dossier files. (1) Fired unconditional kills: kill_actions_due [], kill_monitoring_suspended [] \u2014 none, so no exit ticket exists to confirm. (2) review_condition T-INDO-ERAA-001, trigger catalyst_unresolved 2026-10-31@2026-Q4, from the date kill-criterion (> 2027-03-31) whose condition is 'if Q3-2026 LK (2026-10-31) fails the CFO-conversion or GM test, review before this date'. Condition judged on available facts: the brief marks the catalyst unresolved; data/dossiers/ERAA.fund record (asof 2026-10-10) carries no Q3-2026 row (quarterly table ends Q2-2026); the 2026-10-31 WEEKLY_DEEP and 2026-11-04 IDX_CLOSE journals both record the Q3 LK as not reachable in the fund's data (IDX disclosure feed unconfigured \u2014 idx_disclosures_unconfigured_and_unreported, escalated 2026-10-31). The CFO-conversion/GM test therefore cannot be shown to fail; fail-closed, failure is NOT inferred. Condition does not hold, so no exit ticket. The price kill (60d, assigned MONTHLY_IC 2026-11-07); governor NONE in both books; no fills; orders_pending empty. No trading action taken or implied. The 2026-10-31 HUMAN_ATTENTION item stands unchanged\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-05T16:32:02.534106+07:00",
-      "book": "INDO",
-      "title": "TINS sized 0.045% NAV under V5.4 carry rule",
-      "thesis": "T-INDO-TINS-001",
-      "kind": "sizing"
-    },
-    "body": "Suggested: script anchor 0.09% NAV (quarter-Kelly after 9% correlation haircut; binding constraint). Chosen: 0.045% NAV, the Judge PASS_REDUCED 0.50 applied unsoftened (0.09 x 0.50), no further deviation. Price at decision: TINS.JK 3,510 (prev close 3,360), ADV 187.28bn/day; flows stale. Why: V5.4 re-sizes the carry to the up leg only (net div 2.0%/yr x 3y, +6.0pp), cutting the anchor from 3.45% to 0.09%; at 0.045% NAV (~IDR 6.8m) the position is economically trivial and the Judge-endorsed limit 780 (max fill 819) rests ~77.8% below the tape as a waiting price trigger, not an executable path at spot. Ticket per script: 8,300 sh (83 lots), limit 780, max fill 819. Not typed by PM; fund record stages in range.",
     "persona": ""
   }
 ]
