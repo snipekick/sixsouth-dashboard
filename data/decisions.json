@@ -38,6 +38,17 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-12-09T20:00:57.524116+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-09 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-09T20:00:57+07:00] QC=WARN (11 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,016,101.45, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-09T20:00:22+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 40.74 vs max_fill 24.72, gap 64.8%) and T-GLOBAL-TSM-002 (last 337.64 vs max_fill 247.20, gap 36.6%) \u2014 price triggers, no action. Pending INDO orders (CPIN.JK, SMSM.JK, LSIP.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-09 (Wed)\n\nSession launched `2026-12-09T13:00:34+07:00` WIB; journal written `2026-12-09T13:18:44+07:00` WIB. **Queue worked strictly in runbook order: queues `(a)`, `(b)`, and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (`status: attacked`, `verdict: REVISE`, cured by judged `T-INDO-AMRT-002` per standing precedent, left untouched); queue `(e)` skipped duplicate `fund record` (`T-INDO-PTBA-001` live + `T-INDO-PTBA-002` judged `2026-12-07`, stamped `PROMOTED`) and un-buyable `fund record`, and built `fund record` -> `fund record` through isolated Phase 1/2 construction, Bear `MAJOR_REVISION`, Revision, Judge `PASS_REDUCED 0.5x` (`Rp21,500` limit), Voss `CLEAR_WITH_NOTES`, and Gunawan `PM_INDO` fail-closed `HOLD` awaiting next-prelude `refresh-adv`.** No manual orders typed or staged.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-UNTR-001 | (e) ADVANCE (`fund record` -> `PROMOTED`) | Phase 1 -> Phase 2 (910w) -> Bear `MAJOR_REV` (368w) -> Rev (284w) -> Judge (266w) -> Voss `CLEAR_WITH_NOTES` -> PM `HOLD` (awaiting `fund record`) |\u2026",
     "persona": ""
@@ -894,17 +905,6 @@
       "kind": "other"
     },
     "body": "Session 2026-11-06T08:47 WIB (South Book). QC=WARN, one flag: published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d \u2014 known since 2026-10-22, owned by OPS/MONTHLY_IC 2026-11-07, no FX positions so no carry accrues; not CRITICAL, so trading is permitted. Governor INDO=NONE (dd -1.71, gross 9.76, nav 15,177,600,635) \u2014 no de-gross, no sells. Kill exits: kill_actions_due=[] and kill_monitoring_suspended=[] \u2014 no fired kill needs a ticket; live theses ERAA 494 vs kill 420 (17.6% away) and MEDC 1,210 vs kill 920 (31.5% away) are clear. Entry staging INDO (asof 08:45:14): staged T-INDO-PTBA-001 confirms against the thesis \u2014 ticket ORD-20261106084516-PTBA.JK-3d9e buys 240,600 at limit 3,000 with max fill 3,090 (3% chase), 4.898% NAV vs PM sizing 5.0% (script 10.0, Judge 0.5 applied); matches entry_plan level 3,000 / max_chase 3 / limit / valid_until 2027-02-05, target 4,842, kill 2,488; last 2,950 (2026-11-05) is below the limit; created 08:45:16, before the 09:00 clock; prelude risk_check PASS, warnings []. blocked: none \u2014 nothing to escalate. waiting: AKRA (last 1,310 vs max fill 1,102.1, +18.9%) and TINS (last 3,480 vs 819, +324.9%) \u2014 price triggers outside\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-06T16:03:55.164159+07:00",
-      "book": "INDO",
-      "title": "IDX_CLOSE 2026-11-06: no fired kills; ERAA review_condition still does not hold on unchanged facts \u2014 no exit ticket",
-      "thesis": "T-INDO-ERAA-001",
-      "kind": "review"
-    },
-    "body": "IDX_CLOSE 16:00 WIB (South Book). (1) Fired unconditional kills: kill_actions_due [] and kill_monitoring_suspended [] \u2014 no ticketed kill exists to confirm, so no confirmation and no exit is written. (2) review_condition T-INDO-ERAA-001, trigger catalyst_unresolved 2026-10-31@2026-Q4, still open in the brief. Judged on brief/dossier facts only: the brief surfaces no Q3-2026 LK data, and data/dossiers/ERAA.fund record (asof 2026-10-10) still ends at Q2-2026, so neither the CFO-conversion nor the gross-margin test can be shown to fail \u2014 fail-closed, failure is NOT inferred. Condition does not hold, so no exit ticket. The price kill (<420) is not reached: brief price 494, 17.6% above it, stale=false. This repeats the 06:31 US_CLOSE judgment on unchanged facts; the review row stays open until data arrives. (3) Context: QC WARN (fx_carry_rates.CNH stale, owned by MONTHLY_IC 2026-11-07); governor NONE in both books; the 240,600 PTBA.JK fill at 2,930 was the day's only trade; resting order ORD-20261105084520-JPFA.JK-603d untouched. No trading action taken or implied.",
     "persona": ""
   }
 ]
