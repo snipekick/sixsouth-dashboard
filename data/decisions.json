@@ -33,6 +33,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-10 (launched 11:00:40 WIB, journal 2026-12-10T11:01:47+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (11 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending orders (`LSIP.JK`, `CPIN.JK`), `awaiting_pm_sizing` (`T-INDO-UNTR-001`), and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 15.2% fetch failures (12 tickers, transient curl/DNS errors), live prices.\n  - `fund record --book INDO`: 99 names, 3 `NEGLECTED` rows + 12 `MOMENTUM` rows (0 `WASHOUT`), 9.1% fetch failures (9 tickers, transient curl/DNS errors), live prices, flows `STALE`.\n- **Step 4 & 4b:**\n\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-09T13:18:29.805427+07:00",
       "book": "INDO",
@@ -900,11 +905,6 @@
   {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-11-09 (Mon)\n\nSession launched 2026-11-09T13:00:23+07:00 WIB. **Queue worked in runbook order: three judged buy verdicts awaiting sizing, three revise items, and one ADVANCE card.** Outcome: **one thesis sized (AUTO, 2.5% NAV, waits as a deep trigger), two killed (IATA liquidity, MIDI valuation), two re-ruled REVISE (ESSA, AVIA), and two left unsized by a fail-closed universe VETO (GJTL, SMSM).** Nothing staged here \u2014 the next pre-open prelude stages the AUTO ticket. GLOBAL: no ADVANCE cards, no chain, 0 names / 100% cash. Journal written 2026-11-09T15:08 WIB.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-AUTO-001 | (c) attacked since 11-07 | rebuilt at Drew's stop-objecting 1,930 \u2192 Voss \u2192 PM | **PASS_REDUCED 0.25** | sized 2.5% NAV; staged by pre-open |\n| T-INDO-AVIA-001 | (a) awaiting PM sizing | PM sized \u2192 lint rebase \u2192 V5.4 hurdle check \u2192 Judge re-rule | **REVISE** (PASS_REDUCED withdrawn) | none \u2014 sizing void |\n| T-INDO-GJTL-001 | (a) awaiting PM sizing | Voss only | PASS_REDUCED 0.50 (unchanged) | none \u2014 universe VETO |\n| T-INDO-SMSM-001 | (a) awaiting PM\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# WEEKLY_DEEP Session Journal \u2014 2026-11-07 (Sat)\n\nSession launched 2026-11-07T10:00:32+07:00. **Three INDO deep-dives opened from the COVERAGE ADVANCE backlog; two survived to PASS_REDUCED 0.5 (SMSM, GJTL) and one (AUTO) is left mid-chain after two re-attacks.** Macro = FULL calendar rebuild (regime held, one tilt moved, FX co-signed, deck updated and validated). Post-mortem queue drained (one case, no lesson, closed). No ingestion (empty inbox). GLOBAL 0 deep-dives. Sizing and final journal written under time pressure \u2014 the two judged theses are **judged/unsized** (see Carried forward).\n\n## State at entry\n- QC **WARN, 1 flag** \u2014 `published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d` (standing). Governor **NONE** both books; `kill_actions_due` []; `pending_orders` one JPFA.JK buy ticket (untouched); `postmortem_queue` one ERAA review case.\n- GLOBAL: NAV **$1,012,651.28**, 100% cash, 0 holdings. INDO: NAV **IDR 15,181,068,662**, 85.6% cash, 3 holdings, gross **14.42%**, dd \u22121.69%. Both books below the 60\u201395% band (standing IC matter).\n- Live: ERAA (4.21% NAV, \u22126.97%), PTBA (+1.71%), MEDC (\u22126.29%). Judged-unticketed: AVIA (awaiting PM sizing), AKRA, NVO-002, TINS\u2026",
     "persona": ""
   }
 ]
