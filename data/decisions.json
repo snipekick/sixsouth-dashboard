@@ -39,6 +39,17 @@
   },
   {
     "meta": {
+      "date": "2026-12-10T20:00:45.794376+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-10 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-10T20:00:45+07:00] QC=WARN (10 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,016,209.46, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-10T20:00:16+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 41.51 vs max_fill 24.72, gap 67.9%) and T-GLOBAL-TSM-002 (last 341.43 vs max_fill 247.20, gap 38.1%) \u2014 price triggers, no action. Pending INDO orders (LSIP.JK, CPIN.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-09T13:18:29.805427+07:00",
       "book": "INDO",
       "title": "UNTR.JK sizing hold: script 0.00% (ADV unknown) awaiting refresh-adv; pro-forma 5.0% (0.5x)",
@@ -900,11 +911,6 @@
   {
     "meta": {},
     "body": "# IDEATION Session Journal \u2014 2026-11-09 (Mon)\n\nSession 2026-11-09T11:00:37+07:00 \u2192 2026-11-09T11:16:14+07:00. **A short, honest session: 2 new cards, both DISCARD, 0 ADVANCE, 0 WATCH. GLOBAL ABBV DISCARD; INDO LPPF DISCARD. Three existing cards re-stamped (LLY WATCH, QCOM WATCH, ELSA DISCARD). Nothing clears the fast-disqualify sniff test in either book today.**\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, owner OPS/MONTHLY_IC, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**; `reviews_open` **[]**; `kill_monitoring_suspended` **[]**. Nothing carried to the next trading session on the review/kill front.\n- GLOBAL 100% cash / 0 names (NAV $1,012,651.28, DD 0.0%, week_trades 0/10). INDO 80.7% cash / 4 names (NAV IDR 15,170,998,422; gross 19.27%, DD \u22121.76%, week_trades 1/10; MEDC \u22127.75%, ERAA \u22125.90%, PTBA +2.05% since entry).\n- Ingestion sweep: `data/fundamentals_inbox/` holds README + two helper scripts, **no ticker exports** \u2192 step 2 skipped.\n\n## Screen sweep\n- **GLOBAL:** 79 names, 12 MOMENTUM, 0 WASHOUT, 0 NEGLECTED, prices live, `fetch_failures` []. Rows **ABBV LLY SAP SONY\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# CONSTRUCT Session Journal \u2014 2026-11-09 (Mon)\n\nSession launched 2026-11-09T13:00:23+07:00 WIB. **Queue worked in runbook order: three judged buy verdicts awaiting sizing, three revise items, and one ADVANCE card.** Outcome: **one thesis sized (AUTO, 2.5% NAV, waits as a deep trigger), two killed (IATA liquidity, MIDI valuation), two re-ruled REVISE (ESSA, AVIA), and two left unsized by a fail-closed universe VETO (GJTL, SMSM).** Nothing staged here \u2014 the next pre-open prelude stages the AUTO ticket. GLOBAL: no ADVANCE cards, no chain, 0 names / 100% cash. Journal written 2026-11-09T15:08 WIB.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-AUTO-001 | (c) attacked since 11-07 | rebuilt at Drew's stop-objecting 1,930 \u2192 Voss \u2192 PM | **PASS_REDUCED 0.25** | sized 2.5% NAV; staged by pre-open |\n| T-INDO-AVIA-001 | (a) awaiting PM sizing | PM sized \u2192 lint rebase \u2192 V5.4 hurdle check \u2192 Judge re-rule | **REVISE** (PASS_REDUCED withdrawn) | none \u2014 sizing void |\n| T-INDO-GJTL-001 | (a) awaiting PM sizing | Voss only | PASS_REDUCED 0.50 (unchanged) | none \u2014 universe VETO |\n| T-INDO-SMSM-001 | (a) awaiting PM\u2026",
     "persona": ""
   }
 ]
