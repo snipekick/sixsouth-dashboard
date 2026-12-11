@@ -1,6 +1,39 @@
 [
   {
     "meta": {
+      "date": "2026-12-11T08:46:15.285433+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-11: triggers reviewed; GJTL and SMSM staged entries confirmed, LSIP/CPIN pending, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-11T08:46:14+07:00] QC WARN (qc_flags_total 10; stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates USD/EUR/JPY/GBP; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -1.39%, gross_pct 19.16%, cash_pct 80.8%, n_names 4), no de-gross tickets. Entry staging INDO: staged 2, blocked 0. Confirmed staged entries: (1) ORD-20261211084532-GJTL.JK-d527 (buy 400,500 GJTL.JK limit 1100.0, max_chase_pct 3.0%, 2.98% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 2.98%, entry_plan level 1100 max_chase_pct 3 mode limit valid_until 2026-12-28, kill price<800 exit_full / <605 exit_full, target 2300); (2) ORD-20261211084533-SMSM.JK-777a (buy 444,400 SMSM.JK limit 1630.0, max_chase_pct 3.0%, 4.9% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 5.0%, entry_plan level 1630 max_chase_pct 3 mode limit valid_until 2026-12-28, kill price<1200 exit_full, target 2300). Existing pending orders remain pending: ORD-20261209084523-LSIP.JK-8237 (buy 26,600 LSIP.JK\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-11T08:45:33.119900+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry SMSM.JK",
+      "thesis": "T-INDO-SMSM-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-SMSM-001: buy 444,400 SMSM.JK limit 1630 (max chase 3%, max fill 1678.9) = 4.90% NAV at most. Target 5.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261211084533-SMSM.JK-777a is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-11T08:45:32.778585+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry GJTL.JK",
+      "thesis": "T-INDO-GJTL-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-GJTL-001: buy 400,500 GJTL.JK limit 1100 (max chase 3%, max fill 1133) = 2.98% NAV at most. Target 2.98% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261211084532-GJTL.JK-d527 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-10T08:45:54.784572+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-10: triggers reviewed; CPIN and GJTL staged entries confirmed, LSIP/SMSM pending, no other action",
@@ -884,33 +917,6 @@
       "kind": "pass"
     },
     "body": "Session 2026-11-09 08:47 WIB (cheap tier). QC=WARN, 2 flags, neither CRITICAL and neither a trading restriction: (1) PRICE_CACHE_OLD 'price cache 44h old' \u2014 the documented weekend/prelude-ordering false positive (history 2026-10-19T09:43, 2026-11-04T13:03); fund record snapshot ran in the prelude and all three live marks are stale=false. (2) MARKET_PARAM_STALE fx_carry_rates.CNH 1.40 @ asof 2026-08-22 > 60d \u2014 already open in HUMAN_ATTENTION (2026-10-22T06:35, re-affirmed 2026-11-07T13:43) as unresolved-by-design with a fund record proposal in fund record GLOBAL is 100% cash with no FX legs, so zero accrual. No new escalation filed: both flags are already owner-assigned, and re-filing would be noise.\n\nGovernor: NONE both books (INDO dd -1.69% vs review -8.0 / degross -15.0; GLOBAL dd 0.0). No de-gross, no buys vetoed.\n\nKill exits: kill_actions_due=[] and kill_monitoring_suspended=[] \u2014 no fired kill exists, so there is no missing-ticket fail-closed breach to escalate. Live kills all far from trigger: ERAA 492 vs kill 420 (17.1%), MEDC 1,200 vs 920 (30.4%), PTBA 2,980 vs 2,488 (19.8%). Movers since entry (MEDC -6.97%, ERAA -6.29%, PTBA +1.71%) do not approach any kill level.\n\nEntry\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-09T13:19:07.777687+07:00",
-      "book": "INDO",
-      "title": "AVIA sized at Judge 0.25; limit 268 waits as price trigger",
-      "thesis": "T-INDO-AVIA-001",
-      "kind": "sizing"
-    },
-    "body": "2026-11-09T13:19:02+07:00. Judge PASS_REDUCED size_multiplier 0.25 at entry  max fill 269.34, inside the Judge hurdle with tick-legal margin; valid_until 2026-12-31 (next dated checkpoint before the March-2027 float/placement deadline). Last price 306, 13.3% above max fill, beyond entries.stage_within_pct 10% -> thesis waits as a price trigger, no fill today. Ticket: 1,406,900 sh, limit 268, est Rp378,934,446 = 2.50% NAV. Flows stale (fund record empty) - no flow estimate; float/placement residual is the reason for starter size. 306 is not a buy price; 270 is.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-09T14:46:51.832978+07:00",
-      "book": "INDO",
-      "title": "AUTO sized at Judge 0.25: 2.5% NAV, 1,930 limit waits as price trigger",
-      "thesis": "T-INDO-AUTO-001",
-      "kind": "sizing"
-    },
-    "body": "Judge PASS_REDUCED 0.25 applied to script anchor 10.0 (constitution cap binding; quarter-Kelly 17.96) gives pm_pct 2.5% NAV = IDR 378.9m, no further deviation. Entry plan level 1,930, max_chase 3, mode limit, max fill 1,987.90, valid_until 2027-02-23: re-underwrite on FY2026 audited if unfilled. Tape 3,280 (2026-11-09 print; prior close 3,220) is 39.4% above max fill, beyond stage_within_pct 10.0, so the thesis waits as a conditional price trigger; no next-open ticket and no risk taken until fill. Ticket 190,600 sh (1,906 lots) at limit 1,930. Flows stale (fund record {}), no flow number estimated or used. Rules applied: none. Voss CLEAR_WITH_NOTES: stress-day 1.42% NAV, 0.22 days to exit at 20% ADV, 6.31pp to -8% REVIEW; his non-dispositive 2027-12-31 time-stop flag (no re-rating metric/source, anchored to the 3,220 tape not the 1,930 entry) and the idr_defensive factor2 retag are carried to the analyst and MONTHLY_IC.",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION Session Journal \u2014 2026-11-09 (Mon)\n\nSession 2026-11-09T11:00:37+07:00 \u2192 2026-11-09T11:16:14+07:00. **A short, honest session: 2 new cards, both DISCARD, 0 ADVANCE, 0 WATCH. GLOBAL ABBV DISCARD; INDO LPPF DISCARD. Three existing cards re-stamped (LLY WATCH, QCOM WATCH, ELSA DISCARD). Nothing clears the fast-disqualify sniff test in either book today.**\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, owner OPS/MONTHLY_IC, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**; `reviews_open` **[]**; `kill_monitoring_suspended` **[]**. Nothing carried to the next trading session on the review/kill front.\n- GLOBAL 100% cash / 0 names (NAV $1,012,651.28, DD 0.0%, week_trades 0/10). INDO 80.7% cash / 4 names (NAV IDR 15,170,998,422; gross 19.27%, DD \u22121.76%, week_trades 1/10; MEDC \u22127.75%, ERAA \u22125.90%, PTBA +2.05% since entry).\n- Ingestion sweep: `data/fundamentals_inbox/` holds README + two helper scripts, **no ticker exports** \u2192 step 2 skipped.\n\n## Screen sweep\n- **GLOBAL:** 79 names, 12 MOMENTUM, 0 WASHOUT, 0 NEGLECTED, prices live, `fetch_failures` []. Rows **ABBV LLY SAP SONY\u2026",
     "persona": ""
   }
 ]
