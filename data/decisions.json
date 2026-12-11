@@ -33,6 +33,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-11 (launched 11:00:37 WIB, journal 2026-12-11T11:01:39+07:00)\n\nno new candidates \u2014 screens unchanged vs card stack.\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (10 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending order (`LSIP.JK`), `awaiting_pm_sizing` (`T-INDO-UNTR-001`), and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices, flows `STALE`.\n- **Step 4 & 4b:**\n  - **GLOBAL:** no new cards written. 10 of 12 `MOMENTUM`\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-10T08:45:54.784572+07:00",
       "book": "INDO",
@@ -906,17 +911,6 @@
   {
     "meta": {},
     "body": "# IDEATION Session Journal \u2014 2026-11-10 (Tue)\n\nSession 2026-11-10T11:00:32+07:00 \u2192 2026-11-10T11:23:13+07:00. **1 new ADVANCE (ARCI, house coverage), 2 DISCARD (JNJ new, CMRY displaced). Not an early exit: ARCI was the only un\u2011carded candidate in either book that clears the fast\u2011disqualify sniff test \u2014 the INDO screen rows are all carded or inside the kill cooldown, and every GLOBAL row fails the valuation\u2011anchor check.**\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, owner OPS/MONTHLY_IC, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**; `reviews_open` **[]**; `kill_monitoring_suspended` **[]**. Nothing carried to the next trading session on the review/kill front.\n- GLOBAL 100% cash / 0 names (NAV $1,012,974.22, DD 0.0%, week_trades 0/10). INDO 81% cash / 4 names (NAV IDR 15,124,965,161.69; gross 18.99%, DD \u22122.06%, week_trades 1/10; MEDC \u221210.85%, ERAA \u22126.67%, JPFA \u22122.91% since entry).\n- Ingestion sweep: `data/fundamentals_inbox/` holds README + two helper scripts, **no ticker exports** \u2192 step 2 skipped with no dossier\u2011writer spawn.\n\n## Screen sweep\n- **GLOBAL:** 79 names, 12\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-09T08:47:10.786735+07:00",
-      "book": "INDO",
-      "title": "IDX_PREOPEN pass \u2014 no INDO actions: no kills due, governor NONE, nothing staged/blocked, JPFA resting order confirmed, QC WARN only",
-      "thesis": "",
-      "kind": "pass"
-    },
-    "body": "Session 2026-11-09 08:47 WIB (cheap tier). QC=WARN, 2 flags, neither CRITICAL and neither a trading restriction: (1) PRICE_CACHE_OLD 'price cache 44h old' \u2014 the documented weekend/prelude-ordering false positive (history 2026-10-19T09:43, 2026-11-04T13:03); fund record snapshot ran in the prelude and all three live marks are stale=false. (2) MARKET_PARAM_STALE fx_carry_rates.CNH 1.40 @ asof 2026-08-22 > 60d \u2014 already open in HUMAN_ATTENTION (2026-10-22T06:35, re-affirmed 2026-11-07T13:43) as unresolved-by-design with a fund record proposal in fund record GLOBAL is 100% cash with no FX legs, so zero accrual. No new escalation filed: both flags are already owner-assigned, and re-filing would be noise.\n\nGovernor: NONE both books (INDO dd -1.69% vs review -8.0 / degross -15.0; GLOBAL dd 0.0). No de-gross, no buys vetoed.\n\nKill exits: kill_actions_due=[] and kill_monitoring_suspended=[] \u2014 no fired kill exists, so there is no missing-ticket fail-closed breach to escalate. Live kills all far from trigger: ERAA 492 vs kill 420 (17.1%), MEDC 1,200 vs 920 (30.4%), PTBA 2,980 vs 2,488 (19.8%). Movers since entry (MEDC -6.97%, ERAA -6.29%, PTBA +1.71%) do not approach any kill level.\n\nEntry\u2026",
     "persona": ""
   }
 ]
