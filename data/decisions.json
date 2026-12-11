@@ -49,6 +49,17 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-12-11T20:00:55.569346+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-11 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-11T20:00:51+07:00] QC=WARN (10 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,016,317.48, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0, week_trades 0/10), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-11T20:00:18+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 40.57 vs max_fill 24.72, gap 64.1%) and T-GLOBAL-TSM-002 (last 324.26 vs max_fill 247.20, gap 31.2%) \u2014 price triggers, no action. Pending INDO order (LSIP.JK) is INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-11 (Fri)\n\nSession launched `2026-12-11T13:00:37+07:00` WIB; journal written `2026-12-11T13:05:39+07:00` WIB. **Queue worked strictly in runbook order: queue `(a)` (`theses.awaiting_pm_sizing`) cleared `T-INDO-UNTR-001` (`UNTR.JK`, `PASS_REDUCED 0.5x`) after prelude refreshed `market-data snapshot` (`Rp58.85bn/d`) and `market-data snapshot` (`Rp25,500`), through refreshed Voss `RISK_OFFICER` `CLEAR_WITH_NOTES` (`1.78%` book heat, `0.064d` exit) and Gunawan `PM_INDO` sizing (`script_pct: 10.0`, `pm_pct: 5.0`, resting `Rp21,500` limit waits `+15.15%` below spot as a price trigger); queues `(b)` and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (untouched per standing precedent, superseded by judged `T-INDO-AMRT-002`); queue `(e)` stamped re-emitted duplicate `fund record` (`coverage_version: 7`) `PROMOTED` (`consumed_by: T-INDO-PTBA-002`) and skipped un-buyable `fund record`, leaving `0` constructible `ADVANCE` cards across both books.** No manual orders typed or staged.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-UNTR-001 | (a)\u2026",
     "persona": ""
@@ -912,11 +923,6 @@
   {
     "meta": {},
     "body": "# IDEATION Session Journal \u2014 2026-11-12 (Thu)\n\nSession 2026-11-12T11:00:28+07:00 \u2192 2026-11-12T11:08+07:00. **1 new GLOBAL card (AMD, DISCARD), 7 INDO coverage cards re-gated (all ADVANCE\u2192DISCARD), 0 new ADVANCE.** The stories are the coverage batch and the empty GLOBAL funnel, not the count.\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged 11-07, owner OPS/IC, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**; `reviews_open` **[]**; `kill_monitoring_suspended` **[]**. Nothing owed to the next trading session on the kill/review front.\n- GLOBAL 100% cash / 0 names (NAV $1,013,189.59, DD 0.0%, week_trades 0/10). INDO 80.5% cash / 4 names (NAV IDR 15,216,363,853; gross 19.45%, DD \u22121.46%, week_trades 1/10; PTBA +8.53%, ERAA \u22125.52%, MEDC \u22126.97% since entry).\n- Ingestion sweep: `data/fundamentals_inbox/` holds README + two helper scripts, **no ticker exports** \u2192 step 2 skipped.\n\n## Screen sweep\n- **GLOBAL:** 79 names, 12 MOMENTUM, 0 WASHOUT, 0 NEGLECTED, prices live, 0 fetch failures. Rows **SAP ABBV LLY MA V CRM MRK MSFT AMD KO JNJ BRK-B** \u2014 **AMD replaced SONY**, the only row change.\n\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION Session Journal \u2014 2026-11-11 (Wed)\n\nSession 2026-11-11T11:00:32+07:00 \u2192 2026-11-11T11:19:05+07:00. **1 new ADVANCE (DMAS, the revisit two prior sessions deferred to today), 2 new DISCARD (TAPG; BBYB downgraded from ADVANCE), 4 regime stamps. Not an early exit \u2014 but note the GLOBAL book again produced no card, and that remains a coverage defect, not a lack of candidates.**\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, owner OPS/MONTHLY_IC, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**; `reviews_open` **[]**; `kill_monitoring_suspended` **[]**. Nothing carried to the next trading session on the kill/review front.\n- GLOBAL 100% cash / 0 names (NAV $1,013,081.90, DD 0.0%, week_trades 0/10). INDO 81.1% cash / 4 names (NAV IDR 15,112,160,168; gross 18.91%, DD \u22122.14%, week_trades 1/10; MEDC \u22129.69%, ERAA \u22127.81%, JPFA \u22124.53% since entry).\n- Ingestion sweep: `data/fundamentals_inbox/` holds README + two helper scripts, **no ticker exports** \u2192 step 2 skipped, no dossier-writer spawned.\n\n## Screen sweep\n- **GLOBAL:** 79 names, 12 MOMENTUM, 0 WASHOUT, 0 NEGLECTED, prices\u2026",
     "persona": ""
   }
 ]
