@@ -1,6 +1,17 @@
 [
   {
     "meta": {
+      "date": "2026-12-11T13:05:13.640188+07:00",
+      "book": "INDO",
+      "title": "UNTR.JK sizing: script 10.00% vs Judge-reduced 5.00% vs PM 5.00% NAV",
+      "thesis": "T-INDO-UNTR-001",
+      "kind": "sizing"
+    },
+    "body": "2026-12-11T13:04:43+07:00 PM_INDO (Gunawan), resolving 2026-12-09 fund record None hold. Price at decision: Rp25,500.0 (fund record 2026-12-11, stale: false, prev_close Rp25,575.0); refreshed fund record Rp58,846,272,250/day (Rp58.85bn/d). fund record size: script_pct 10.00% NAV (binding: constitution_cap; kelly_full 100.0%, kelly_quarter 25.0%, correlation_haircut 17.7% on 11% coal_china/domestic_cycle load, liquidity_cap 543.09%, book_heat 1.38% -> 2.18% at 10% vs 12.0% budget). Judge PASS_REDUCED 0.5x sets 5.00% NAV PM ceiling (Rp758.48mn); Risk Officer Voss refreshed CLEAR_WITH_NOTES (+0.40pp heat to 1.78%, 0.064d exit at 20% ADV). Chosen pm_pct 5.00% NAV (no further PM cut beyond Judge 0.5x): matches max_single_trade_pct_nav 5.0%, MINING_SERVICES moves 0% -> 5.00% ( 9.77% (+ MEDC 5.47% = 15.24%), domestic_cycle moves 10.62% -> 15.62% (26.00% incl. staged GJTL 2.98%, SMSM 4.90%, waiting AUTO 2.50%; all 10.0% stage_within_pct, so fund record holds as waiting price trigger until last_close <= Rp24,359). Ticket dry-run (fund record ticket): 33,500 sh (335 lots), limit Rp21,500.0, max_fill Rp22,145.0, est Rp741,857,500 (4.89% NAV, 0.11% remaining). rules_applied: none (LESSON-0005\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-11T08:46:15.285433+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-11: triggers reviewed; GJTL and SMSM staged entries confirmed, LSIP/CPIN pending, no other action",
@@ -35,6 +46,11 @@
   {
     "meta": {},
     "body": "# IDEATION \u2014 2026-12-11 (launched 11:00:37 WIB, journal 2026-12-11T11:01:39+07:00)\n\nno new candidates \u2014 screens unchanged vs card stack.\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (10 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending order (`LSIP.JK`), `awaiting_pm_sizing` (`T-INDO-UNTR-001`), and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices, flows `STALE`.\n- **Step 4 & 4b:**\n  - **GLOBAL:** no new cards written. 10 of 12 `MOMENTUM`\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {},
+    "body": "# CONSTRUCT Session Journal \u2014 2026-12-11 (Fri)\n\nSession launched `2026-12-11T13:00:37+07:00` WIB; journal written `2026-12-11T13:05:39+07:00` WIB. **Queue worked strictly in runbook order: queue `(a)` (`theses.awaiting_pm_sizing`) cleared `T-INDO-UNTR-001` (`UNTR.JK`, `PASS_REDUCED 0.5x`) after prelude refreshed `market-data snapshot` (`Rp58.85bn/d`) and `market-data snapshot` (`Rp25,500`), through refreshed Voss `RISK_OFFICER` `CLEAR_WITH_NOTES` (`1.78%` book heat, `0.064d` exit) and Gunawan `PM_INDO` sizing (`script_pct: 10.0`, `pm_pct: 5.0`, resting `Rp21,500` limit waits `+15.15%` below spot as a price trigger); queues `(b)` and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (untouched per standing precedent, superseded by judged `T-INDO-AMRT-002`); queue `(e)` stamped re-emitted duplicate `fund record` (`coverage_version: 7`) `PROMOTED` (`consumed_by: T-INDO-PTBA-002`) and skipped un-buyable `fund record`, leaving `0` constructible `ADVANCE` cards across both books.** No manual orders typed or staged.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-UNTR-001 | (a)\u2026",
     "persona": ""
   },
   {
@@ -901,16 +917,6 @@
   {
     "meta": {},
     "body": "# IDEATION Session Journal \u2014 2026-11-11 (Wed)\n\nSession 2026-11-11T11:00:32+07:00 \u2192 2026-11-11T11:19:05+07:00. **1 new ADVANCE (DMAS, the revisit two prior sessions deferred to today), 2 new DISCARD (TAPG; BBYB downgraded from ADVANCE), 4 regime stamps. Not an early exit \u2014 but note the GLOBAL book again produced no card, and that remains a coverage defect, not a lack of candidates.**\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, owner OPS/MONTHLY_IC, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**; `reviews_open` **[]**; `kill_monitoring_suspended` **[]**. Nothing carried to the next trading session on the kill/review front.\n- GLOBAL 100% cash / 0 names (NAV $1,013,081.90, DD 0.0%, week_trades 0/10). INDO 81.1% cash / 4 names (NAV IDR 15,112,160,168; gross 18.91%, DD \u22122.14%, week_trades 1/10; MEDC \u22129.69%, ERAA \u22127.81%, JPFA \u22124.53% since entry).\n- Ingestion sweep: `data/fundamentals_inbox/` holds README + two helper scripts, **no ticker exports** \u2192 step 2 skipped, no dossier-writer spawned.\n\n## Screen sweep\n- **GLOBAL:** 79 names, 12 MOMENTUM, 0 WASHOUT, 0 NEGLECTED, prices\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# CONSTRUCT Session Journal \u2014 2026-11-11 (Wed)\n\nSession launched 2026-11-11T13:00:19+07:00 WIB. **Queue worked in runbook order: (a) two judged buy verdicts awaiting PM sizing (both still universe-VETOed), then (c) the revise queue (AVIA, ESSA).** Both revise-queue theses completed their chains and were **KILLED on valuation** by the Judge after two rebuilds each. Nothing sized, nothing staged, no order typed. (e) ADVANCE cards were not reached \u2014 the revise queue consumed the clock; 25 INDO ADVANCE cards remain unconsumed. Journal written 2026-11-11T15:15 WIB.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-GJTL-001 | (a) awaiting PM sizing | verified only \u2014 universe row still absent | PASS_REDUCED 0.50 (unchanged) | none \u2014 factor_taxonomy VETO |\n| T-INDO-SMSM-001 | (a) awaiting PM sizing | verified only \u2014 universe row still absent | PASS_REDUCED 0.50 (unchanged) | none \u2014 factor_taxonomy VETO |\n| T-INDO-ESSA-001 | (c) revise (oldest) | re-derivation \u2192 Drew MAJOR_REVISION \u2192 rebuild \u2192 Judge | **KILL** (valuation) | none |\n| T-INDO-AVIA-001 | (c) revise | re-derivation \u2192 Drew MAJOR_REVISION \u2192 rebuild \u2192\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION Session Journal \u2014 2026-11-10 (Tue)\n\nSession 2026-11-10T11:00:32+07:00 \u2192 2026-11-10T11:23:13+07:00. **1 new ADVANCE (ARCI, house coverage), 2 DISCARD (JNJ new, CMRY displaced). Not an early exit: ARCI was the only un\u2011carded candidate in either book that clears the fast\u2011disqualify sniff test \u2014 the INDO screen rows are all carded or inside the kill cooldown, and every GLOBAL row fails the valuation\u2011anchor check.**\n\n## State at entry\n- QC **WARN, 1 flag** (`published cash-rate policy fx_carry_rates.CNH asof 2026-08-22 > 60d`) \u2014 already logged, owner OPS/MONTHLY_IC, not re-filed. Governor **NONE** both books; `kill_actions_due` **[]**; `reviews_open` **[]**; `kill_monitoring_suspended` **[]**. Nothing carried to the next trading session on the review/kill front.\n- GLOBAL 100% cash / 0 names (NAV $1,012,974.22, DD 0.0%, week_trades 0/10). INDO 81% cash / 4 names (NAV IDR 15,124,965,161.69; gross 18.99%, DD \u22122.06%, week_trades 1/10; MEDC \u221210.85%, ERAA \u22126.67%, JPFA \u22122.91% since entry).\n- Ingestion sweep: `data/fundamentals_inbox/` holds README + two helper scripts, **no ticker exports** \u2192 step 2 skipped with no dossier\u2011writer spawn.\n\n## Screen sweep\n- **GLOBAL:** 79 names, 12\u2026",
     "persona": ""
   }
 ]
