@@ -49,6 +49,17 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-12-14T20:00:49.399254+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-14 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-14T20:00:49+07:00] QC=WARN (10 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,016,425.52, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0, week_trades 0/10), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-14T20:00:19+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 40.67 vs max_fill 24.72, gap 64.5%) and T-GLOBAL-TSM-002 (last 330.97 vs max_fill 247.20, gap 33.9%) \u2014 price triggers, no action. Pending INDO order (ORD-20261214084518-LSIP.JK-f7ad, LSIP.JK) is INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-14 (Mon)\n\nSession launched `2026-12-14T13:00:31+07:00` WIB; journal written `2026-12-14T13:17:22+07:00` WIB. **Queue worked strictly in runbook order: queues `(a)`, `(b)`, and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (untouched per standing precedent, superseded by judged `T-INDO-AMRT-002`); queue `(e)` skipped un-buyable `fund record` and built `fund record` -> `fund record` (`HMSP.JK`, `MOMENTUM` sleeve) through isolated Phase 1/2 construction, Drew `BEAR` `KILL_RECOMMENDED`, re-spawned Dani Revision (`ev_math` >20% relative move), Drew bounded re-attack (`KILL_RECOMMENDED`), and Aldrich `JUDGE` `KILL` (`reason_tag: valuation`).** Zero `PASS` / `PASS_REDUCED` verdicts, so Step 3 (`RISK_OFFICER` / `PM`) was skipped; zero manual orders typed or staged.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-HMSP-001 | (e) ADVANCE (`fund record` -> `PROMOTED`) | Phase 1 (`13:04:06`) -> Phase 2 (`13:06:28`, 1,162w) -> Bear `KILL_REC` (`13:10:49`, 386w) -> Revision (`13:14:16`, 274w) -> Bear Re-attack (`13:15:08`, 139w) -> Judge (`13:16:51`, 264w) |\u2026",
     "persona": ""
@@ -924,17 +935,6 @@
       "kind": "other"
     },
     "body": "QC WARN (4 fx_carry_rates asof >60d; not CRITICAL, no trading block). Governor NONE, no kill actions due, no kill-level breaches in live_theses (ERAA, PTBA, JPFA, MEDC all above kill). Entry staging: CPIN.JK staged by fund record, ORD-20261119084519-CPIN.JK-a5f1, 134,100 sh limit 2200, max chase 3%, 2.00% NAV, risk_check PASS with no warnings. Confirmed against T-INDO-CPIN-001 (verdict PASS_REDUCED, size 2.0% PM-trimmed, kill 1800 = falsification level, target 3480); thesis still matches, no re-size needed. Blocked: none. Waiting for price (price trigger, not a fault): T-INDO-AKRA-001 last 1255 vs max fill 1102 (gap 13.9%), T-INDO-AUTO-001 last 3170 vs 1988 (gap 59.5%), T-INDO-TINS-001 last 3220 vs 819 (gap 293%). No new tickets created by me; no cancels. Unsized judged theses GJTL-001 and SMSM-001 remain blocked on universe tagging per the 2026-11-18 HUMAN_ATTENTION entry, not on this session. Note: ORD was created 08:45:19, before the 09:00 clock law.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-19T08:45:19.793406+07:00",
-      "book": "INDO",
-      "title": "auto-staged entry CPIN.JK",
-      "thesis": "T-INDO-CPIN-001",
-      "kind": "entry"
-    },
-    "body": "Auto-staged entry tranche (limit) for T-INDO-CPIN-001: buy 134,100 CPIN.JK limit 2200 (max chase 3%, max fill 2266) = 2.00% NAV at most. Target 2.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261119084519-CPIN.JK-a5f1 is stamped by risk_check and fills at the next open only within the limit.",
     "persona": ""
   }
 ]
