@@ -44,6 +44,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-14 (launched 11:00:35 WIB, journal 2026-12-14T11:02:27+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (10 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending order (`ORD-20261214084518-LSIP.JK-f7ad`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-12`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 6 `NEGLECTED` and 12 `MOMENTUM` rows (0 `WASHOUT`), 6.1% fetch failures (`BBCA.JK`, `BBRI.JK`, `BMRI.JK`, `BBNI.JK`, `BBTN.JK`, `ARTO.JK` \u2014 sandboxed Yahoo download failures), flows `STALE`.\n- **Step 4 & 4b:**\n  - **GLOBAL:** no new cards written\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-11T13:05:13.640188+07:00",
       "book": "INDO",
@@ -930,17 +935,6 @@
   {
     "meta": {},
     "body": "# IDEATION \u2014 2026-11-19 (launched 11:00 WIB, journal 2026-11-19T11:02:04+07:00)\n\n## Session summary\n- Step 1 brief: QC WARN (4 fx_carry_rates asof >60d, unchanged). No kill actions due, no reviews open. Pending order ORD-20261119084519-CPIN.JK is a trading-session matter, not this session's.\n- Step 2 ingestion: `data/fundamentals_inbox/` holds no raw exports (README plus two .py files). Skipped. The .py files were not run.\n- Step 3 screens: GLOBAL 79 names, 12 MOMENTUM rows, 0 WASHOUT/NEGLECTED, prices live. INDO 97 names, 9 NEGLECTED plus 12 MOMENTUM, prices live. Macro frontmatter read (balance_of_payments_pressure / CAUTIOUS, asof 2026-11-14). Nothing re-reasoned, memo not edited.\n- Step 4: un-carded screen rows exist, so no early exit. GLOBAL: MSFT. INDO: AALI and DSNG. Those are the only uncarded rows among the 21 screen names.\n\n## Cards\n**GLOBAL**\n- `GLOBAL-MSFT` written, **WATCH** (regime NEUTRAL, sleeve MOMENTUM). Revisit candidate: killed T-GLOBAL-MSFT-001 on 2026-09-28 at $516.17 (valuation); now $508.29, about 1.5% below the kill. Valuation gate unresolved, not a \"no\". LESSON-0003 applies: the kill basis must be reproduced before re-advance.\n\n**INDO**\n- `INDO-AALI`\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-19T20:00:34.587517+07:00",
-      "book": "GLOBAL",
-      "title": "US_PREOPEN 2026-11-19T20:00:34+07:00: no new GLOBAL tickets; INDO CPIN entry confirmed",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "Runbook step-by-step at 2026-11-19T20:00:34+07:00. QC=WARN (not CRITICAL): 4 stale fx_carry_rates in published cash-rate policy (EUR 2026-09-16, GBP 2026-09-17, CNH 2026-08-22, BRL 2026-09-16, all >60d); no trading block, flagged for refresh. Kill exits: none due (kill_actions_due empty; kill_monitoring_suspended empty), no missing kill tickets. Governor: NONE on GLOBAL and INDO; no DEGROSS, so no de-gross sells or buys. Entry staging: GLOBAL staged=[], blocked=[]; waiting T-GLOBAL-NVO-002 (last 39.43 vs max_fill 24.72, gap 59.5%) is a price trigger, no action. INDO: CONFIRMED staged entry ORD-20261119084519-CPIN.JK-a5f1 (T-INDO-CPIN-001, buy 134100 @ limit 2200, 2.0% NAV, risk PASS, no blocks); INDO waiting AKRA/AUTO/TINS above max fill, no action. FX sleeve: no Macro-FX theses ticketed in the brief; no FX tickets written. Tickets created by this session: none, so risk_check not required. Judged-unticketed theses (INDO AKRA/GJTL/SMSM/AUTO/TINS, GLOBAL NVO) are not new-thesis entries here and were not ticketed intraday. Escalations: none beyond the existing QC stale-FX-rate flag.",
     "persona": ""
   }
 ]
