@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-HMSP-001",
+  "title": "HM Sampoerna (HMSP.JK)",
+  "meta": {
+    "id": "T-INDO-HMSP-001",
+    "book": "INDO",
+    "ticker": "HMSP.JK",
+    "name": "HM Sampoerna",
+    "sector": "CONSUMER",
+    "factors": [
+      "idr_defensive",
+      "domestic_cycle"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "momentum_continuation",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-14T13:04:06+07:00",
+    "drafted": "2026-12-14T13:06:28+07:00",
+    "judged": "2026-12-14T13:16:51+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 710.0,
+    "target": 740.0,
+    "kill": 485.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "scale",
+    "target_rationale": "Phase-1 12.0% WACC FCFF DCF Base (Rp742 rounded to Rp5 IDX tick); 9.9x justified ex-cash P/E + Rp76/sh net cash = Rp770; patient limit entry at Rp560 required because spot Rp710 prices 96% of base value.",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.45,
+    "up_pct": 4.2,
+    "p_down": 0.55,
+    "down_pct": -31.7,
+    "net_div_yield_pct_pa": 9.2,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": -13.4,
+    "horizon_years": 0.75,
+    "carry_pct": 6.9,
+    "kelly_full_pct": -406.9
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.5,
+    "source": "the base-rate library momentum_continuation (0.75y, n=200, +30/-22)",
+    "library": {
+      "rate": 0.5,
+      "base_up_pct": 30.0,
+      "base_down_pct": -22.0,
+      "horizon_y": 0.75
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 485.0,
+      "action": "exit_full",
+      "note": "Bear DCF falsification (Rp484 rounded to Rp5 tick); 1x20% ARB gap = Rp390; NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-03-31",
+      "action": "review",
+      "condition": "FY26 results (EPS < Rp69 or DPS cut <90% payout) OR 12.5% free-float non-compliance risk"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 16.8,
+      "action": "review",
+      "name": "gross_margin_ttm",
+      "source": "coverage/companies/HMSP.JK/model.json"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        117880.0,
+        112172.0,
+        116793.5,
+        120881.3,
+        123903.3
+      ],
+      "ebit": [
+        7697.2,
+        9284.4,
+        10161.0,
+        10516.7,
+        10531.8
+      ],
+      "net_income": [
+        6645.8,
+        6609.5,
+        8511.8,
+        8475.9,
+        8472.1
+      ],
+      "eps": [
+        57.13,
+        56.82,
+        73.18,
+        72.87,
+        72.84
+      ],
+      "dps": [
+        56.2,
+        56.3,
+        72.45,
+        72.14,
+        72.11
+      ]
+    },
+    "valuation": {
+      "method": "FCFF DCF (12.0% nominal IDR WACC, 2.0% g) cross-checked with justified P/E (9.9x ex-cash) & DDM",
+      "bear": {
+        "value": 484.0,
+        "basis": "2028E excise hike + >15% illicit share; 0%/-2%/-2% rev, 16.8% GM, 12.5% WACC, 0% g + Rp76/sh net cash"
+      },
+      "base": {
+        "value": 742.0,
+        "basis": "12.0% WACC FCFF DCF (+3.5%/+2.5% rev, 18.3%->18.1% GM, 2.0% g) + Sep-26 net cash Rp8,851bn; 9.9x justified P/E = 770"
+      },
+      "bull": {
+        "value": 1016.0,
+        "basis": "Customs illicit crackdown (<10% share) + flat CHT through 2028E; +6.0%/+5.5% rev, 19.2% GM, 11.5% WACC, 2.5% g"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-14T13:06:28+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-14T13:10:49+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-14T13:14:16+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-14T13:15:08+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-14T13:16:51+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "- **Operating anchor (2024A\u20132025A actuals, 2026E\u20132028E forecast):** Following a -4.8% FY2025 revenue dip (Rp112,172bn; 79.4bn sticks, 30.7% legal share [S3 p.11, p.20]) after 2023\u20132024 10% excise hikes, 9M2026 net revenues recovered +4.5% YoY to Rp87,511.5bn on SKM strength (+15.6% YoY to Rp52,509.2bn) offsetting SKT contraction (-10.5% to Rp25,823.5bn) and SFP growth (+10.4% to Rp1,975.4bn) [S2 p.5, p.62]. Adding +3.0% YoY 4Q2026E (consistent with Oct-2026 tobacco IKI expansion [S8]) yields FY2026E revenue of Rp116,793.5bn (+4.1%).\n- **Top-line path (2027E\u20132028E):** CHT excise tariffs remain frozen in 2027\u2014the third consecutive flat year\u2014while Customs stepped up illicit seizures (+95.5% YoY to 905m sticks in H1-2026 [S4]; 1.8bn YTD Dec-2026) and prepares a new administrative tier [S4]. Against ~13\u201313.9% illicit share [S5, S8] and CAUTIOUS domestic demand, legal volume drag (-1.5% to -2.5%) partially offsets price/mix, giving +3.5% revenue in 2027E (Rp120,881.3bn) and +2.5% in 2028E (Rp123,903.3bn) as fiscal pressure reintroduces 2028 excise risk (CHT receipts fell Rp219tn in 2022 to Rp211tn in 2025 [S5]).\n- **Margins & earnings:** 9M2026 gross margin held at 18.30% (vs 18.38% FY25A, 15.72% FY24A) [S2, S3], while selling/G&A discipline (A&P -12.4% YoY) lowered opex/rev to 9.51% [S2 p.5, p.65]. Modeling 18.30% GM and 9.60% opex/rev in 2026E\u20132027E (fading GM to 18.10% in 2028E) drives EBIT of Rp10,161.0bn (8.70%) in 2026E, Rp10,516.7bn (8.70%) in 2027E, and Rp10,531.8bn (8.50%) in 2028E. FY2025A ETR spiked to 29.9% on Rp644.8bn prior-period tax assessments [S3 Note 16c]; 9M2026 normalized to 22.0% [S2 p.5] (Rp6,514.9bn 9M NI), yielding FY2026E NI Rp8,511.8bn (EPS Rp73.18; core ex-9M other non-op ~Rp8,233bn) and FY2027E\u20132028E NI ~Rp8,476bn / Rp8,472bn at 22.5% ETR and ~Rp400\u2013420bn net interest (Sep-2026 net cash Rp8,850.7bn, zero bank debt [S2 p.2\u20133]). Capex normalized to 0.8%\u20131.2% of revenue (D&A 1.19%, Rp1,338.9bn FY25A [S3 Note 7]); 99% payout [S3 p.299, S2 p.7] supports DPS ~Rp72/sh.\n- **Intrinsic value (no market price viewed):** 10-year FCFF DCF (12.0% nominal IDR WACC, 2.0% terminal growth, 9.9% NWC/rev, Sep-2026 net cash Rp76/sh) yields **IDR 742/sh Base** (cross-checked by justified ex-cash P/E 9.9x = IDR 770/sh and DDM = IDR 721/sh); **IDR 484/sh Bear**; **IDR 1,016/sh Bull**."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: As Indonesia's largest listed cigarette producer and PMI subsidiary, HMSP faces structural SKM volume headwinds from tier-1 excise hikes and downtrading toward lower-tier/SKT rivals, while near-term earnings hinge on price pass-through, excise moderation, and cost control."
+    },
+    {
+      "heading": "Earnings quality & governance gate",
+      "detail": null,
+      "markdown": "- **Accruals & cash conversion:** `(NI - CFO)/avg assets` clean across 3+ years: +3.3% FY2023A (dossier FCF/capex), +2.7% FY2024A (NI Rp6,645.8bn vs CFO Rp5,164.1bn [S3 p.299]), -1.5% FY2025A (NI Rp6,609.5bn vs CFO Rp7,409.4bn [S3 p.299]), and -1.7% in 9M2026 (NI Rp6,514.9bn vs CFO Rp7,358.2bn [S2 p.5, p.8]). FCF/EBITDA rose 44.3% (FY23) -> 37.1% (FY24) -> 68.3% (FY25). Receivables (-12.8% FY25; +3.5% 9M26) and inventories (-7.3% FY25; -4.9% 9M26) tracked below revenue/COGS\u2014no channel stuffing [S2, S3].\n- **IDX board, audit & accounting:** Unqualified FY2025 audit by KAP Rintis, Jumadi, Rianto & Rekan (PwC network [S3 p.192]); 9M2026 unaudited. No special notation or *pemantauan khusus*. Fixed assets at historical cost (no PSAK 16 revaluation [S3 Note 2j]); PSAK 73 leases Rp274.0bn vs Rp9,124.7bn cash [S2 p.2\u20133]; shares unchanged at 116,318.1m.\n- **Optics-class flags (no manipulation-class flags):** (1) **Related-party & float:** PMI holds ~92.5% (7.5% float vs BEI 15% rule: 12.5% by Mar-2027, 15% by Mar-2028 [S10], creating placement/go-private overhang); FY2025 RP sales 2.5% of rev (Rp2,847.8bn), RP purchases + service/royalty charges 10.1% of rev (Rp11,374.1bn, audit-committee reviewed [S3 p.94]); PMF intercompany loan (Rp4,024.8bn end-2025) was fully repaid to Rp0 by Sep-2026 [S2 p.2, p.8]. (2) **Tax assessments:** FY2025 ETR included Rp644.8bn prior-period tax adjustments [S3 Note 16c]; end-2025 tax refund claims under objection/appeal totaled Rp5,757.1bn [S3 Note 16d] (Rp925.0bn collected 9M26 [S2 p.8])."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** After rallying +17.4% (6m) to Rp710, HMSP faces terminal volume erosion or forced Mar-2027 float placement dilution (`fund record`), capping multiples.\n**Why wrong:** Three flat CHT years (2025\u201327 [S4]), rising illicit seizures (+95.5% YoY H1-26 [S4]), and 9M26 SKM pricing (+15.6% [S2 Note 21]) stabilize FCF (~Rp7.7tn/yr) and 99% DPS (~Rp72/sh); a pullback to Rp560 buys 11.6% net yield and +32.1% upside to Rp740.\n**What proves us wrong:** 2028 CHT hikes >inflation, illicit share >15%, GM <16.8%, or placement/delisting below Rp485."
+    },
+    {
+      "heading": "Momentum, flow & ownership checklist",
+      "detail": null,
+      "markdown": "- **Momentum:** Driver is 9M26 earnings inflection (+4.5% rev, +44.4% NI on tax normalization and 18.3% GM [S2, 2026-10-27]) under 2027 CHT freeze [S4, 2026-07-24] and plain-packaging removal [S9]. Screen #12 `MOMENTUM` (`12m -14.54%`, `6m +17.36%`, `1m +8.4%` \u2014 passes 1m reversal filter); at Rp710 EV is -11.3%, so `limit Rp560` (`valid_until: 2027-04-30`) targets `Rp740` (`10.2x` FY27E EPS).\n- **Flows & ownership:** **Flows stale** (`fund record` `{}` `n=0`). PMI holds 92.5%; 7.5% float misses BEI's 12.5% `2027-03-31` rule (`gap 5.0%`, ~5.8bn sh [S10]). Unconfirmed go-private rumor (`fund record` 2026-12-14, no filing). ADV `Rp6.99bn/d` (~1.1d exit for 10% cap at 20% participation)."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Our `Rp742` base (`Rp740` target) is 15.6% below South Research `Rp874` (`Rp869` initiation TP [fund record, fund record]). We use 12.0% WACC (vs 11.51%), slower 2027\u201328E growth (+3.5%/+2.5% vs +4.0%/+3.0%), 18.1% 2028E+ GM (vs 18.3%), and omit 13.05x historical P/E and bull-case weighting. Unlike `T-INDO-GGRM-001` (`KILL: valuation`, 2026-12-04: -8.7% 9M26 rev, leaf-drawdown GM, 20\u201340% DPS policy, Rp15.7tn infra drag), HMSP grew 9M26 rev +4.5%, lifted legal share (30.7%), holds Rp8.85tn net cash, and pays ~99% of earnings."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. Illicit share hit ~13\u201313.9% in 2025 while CHT receipts fell Rp219tn (2022) to Rp211tn (2025) (`sources/S5.txt` L224, L235; `sources/S8.txt` L25).\n2. SKT net revenues fell -10.5% YoY in 9M26 to Rp25,823.5bn (`sources/S2.txt` L5541); FY25 volume dipped 80.8bn to 79.4bn sticks (`fund record` F3, F5).\n3. Float is 7.5% vs BEI's 12.5% `2027-03-31` rule (`fund record`; `sources/S10.txt` L24), creating ~5% placement supply; RP purchases/charges equaled 10.1% of FY25 rev (`sources/S3.txt` L6268\u20136269)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "Sep-2027: position lost 30% (1x20% ARB gap below Rp485 kill to Rp390) as PMI's 5% float placement cleared poorly pre-`2027-03-31`, an adverse 2028 CHT/layer rule leaked, and >15% illicit share compressed GM <16.8% into thin-float ARB locks."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "- **Base rate & EV:** `momentum_continuation` (`rate 0.50`, `+30/-22`, `0.75y`, `library up/|down| = 1.36`; **library full/quarter-Kelly `+60.6% / +15.2%`**). At `Rp560` (`target 740` `+32.1%`, `kill 485` `-13.4%`, `11.6%` net div up leg only, `1.0%` drag): `up/|down| = 2.77`, **`EV = +12.7%`** (`+17.0%/yr` vs 5.5% cash), **own full/quarter-Kelly `+100.0%` (uncapped `+221.9%`) / `+25.0%` (`+55.5%`)**. At 1x20% ARB (`Rp390`, `-30.4%`): `EV +4.2%` (`+5.7%/yr`), `qKelly +8.5%`.\n- **Book & overlap:** Conviction `3/5` at `Rp560` (`0/5` at `Rp710`). Overlaps `idr_defensive`/`domestic_cycle` (`CPIN.JK`, `JPFA.JK`, `ERAA.JK`; 11% factor load -> `17.6%` haircut; INDO 5/8 names, `20.41%` gross, `governor: NONE`, `heat 1.35%`). `the sizing engine` returns `recommended_pct: 0.0` (`the liquidity feed` pending prelude refresh; screen ADV `Rp6.99bn/d`)."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "1. **Fact-check & omitted erosion:** Core `S2`/`S3` figures verify (`Rp87,511.5bn` rev, `Rp6,514.9bn` NI, `Rp8,850.7bn` net cash, `Rp11.37tn` RP, `Rp5.76tn` tax claims, `Rp4.02tn` PMF loan repaid). **However**, L75 touts FY25 `\"30.7% legal share\"` while omitting `coverage/companies/HMSP.JK/sources/S7.txt` L22\u201323: H1-26 volume fell `-1.3%` (`38.8bn` sticks) and share shrank `30.5%\u219229%` while industry grew `+3.7%`. **Q3-26 GM fell `-174bp` QoQ to `17.42%`** (`fund record` L408\u2013410, vs Q2 `19.16%`), while 9M26 NI (`+44.4%`) leaned on a `+Rp685.8bn` non-op swing (`S2` L201\u2013204) vs `+3.9%` GP growth. **[MATERIAL]**\n2. **Estimates & fragility:** Flat `18.3%` GM and `+3.5%/+2.5%` rev ignore `17.42%` Q3 GM, Kemenperin tobacco GDP `-1.96%` + rising warehouse stocks (`sources/S8.txt` L15, L20), pending PP 28/2024 nicotine/tar caps (`S8` L32) + `50%` GHW (`S9` L23), weak-IDR (`18,350\u201319,000`) raising `Rp8.33tn` RP leaf imports (`S3` L6268), and 2028E CHT risk (`Rp219tn\u2192Rp211tn`, `S5` L224). **Fragile \u2014 single-assumption dependency:** Bear `16.8%` GM / `12.5%` WACC / `0%` g cuts DCF **-35% to `Rp484`** (`=18%`, ARB-safe EV `>5.5%/yr`).\n\nVerdict: KILL_RECOMMENDED \u2014 At Rp710 EV is -11.3%, while Rp560 (-5% below 52w low) breaks MOMENTUM_CONTINUATION to catch a 590-day ADV forced float overhang with negative (-2.9%) ARB-adjusted EV and omitted H1 share/Q3 margin erosion.\n\n### Re-attack (revision round 1)\nEvery Bear point (1\u20136) is answered without unattributed drift (`entry_plan` `560/limit\u2192710/scale`, `p_up` `0.50\u21920.45`, `expected_pct` `+12.7%\u2192-13.4%`), and points 1\u20136 stay verbatim (`estimates_committed_at` `13:04:06` =18%`, ARB-safe EV `>5.5%/yr`).\n\nDrew (re-attack): KILL_RECOMMENDED \u2014 At Rp710 scale, conceded EV is -13.4% (-20.8% post-ARB, 0% Kelly), leaving no viable entry >Rp520."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "1. **Pt 1 (rebut/concede):** Rebut non-op reliance: `S2` L192\u2013197 operating profit (`GP - opex`) grew `+10.4% YoY` (`Rp7,692.6bn` vs `Rp6,966.4bn`; EBIT Q1\u2013Q3 `Rp2.49tn\u21922.58tn\u21922.62tn`), and 9M25 `-Rp328bn` net other expense held tax charges (`ETR 34.4%\u219222.0%`). Concede H1-26 `-1.3%` volume/`30.5%\u219229%` share (`S7` L22\u201323) and Q3-26 `17.42%` GM (`-174bp` QoQ, `fund record` L408\u2013410).\n2. **Pt 2 (rebut/concede):** Rebut single-assumption claim (`Rp742\u2192484` shocks 4 inputs) and `S8` L15\u201319 stocks (pre-excise harvest build; tobacco IKI expanded, exports `+4.74%`, `S8` L12, L21). Concede Q3 `17.42%` GM and weak-IDR `Rp8.33tn` RP materials (`S3` L6268) risk `18.3%` GM.\n3. **Pt 3 (rebut/concede):** Rebut `AVOID` tilt (`the macro regime memo` L12 targets banks/property/discretionary; HMSP is net-cash `Rp8.85tn` Consumer Defensive) and tax staticness (`Rp4.79tn` appeals `-16.8%` vs end-2025, `S2` Note 16d; `Rp8.33tn` RP is audit-reviewed COGS, `S3` p.94). Concede `5.0%` (`~5.82bn` sh, `~Rp4.1tn`, `~358d` 3m ADTV/`~590d` screen ADV) forced float overhang pre-`2027-03-31` (`S10`, `fund record`) and delisting risk (`S11`).\n4. **Pt 4 (concede [FATAL]):** `MOMENTUM_CONTINUATION` (#3/#4) bars catching `-21.1%` at `Rp560` (`-5.1% =18%`)."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**VERDICT: KILL (`reason_tag: valuation`).** Applying the standing calibration correction (`the kill ledger`: 61 kills, 0 prior `HMSP.JK`; `the calibration report report`: `n=0`; INDO `20.41%` deployed, `5/8` names, `79.6%` cash at `5.5%`, `dd_pct -2.3%`, `governor: NONE`), I refuse cash-default, `\"other\"`, or price-only kills and return Rule 6a defects via `REVISE` \u2014 killing here because committed valuation (`Rp742` base / `Rp484` bear) leaves `-13.4%` EV (`-20.8%` post-1x20% ARB `Rp390`) at spot `Rp710`, while every cash-clearing entry (`710`, `p_up 0.50->0.45`) contain no unflagged raises. Reconciles explicitly with `coverage/companies/HMSP.JK/report.md` (`BUY`, `Rp869`/`874`) via `12.0%` WACC (vs `11.51%`), slower `2027\u201328E` growth, `18.1%` LT GM, and no historical P/E or bull weighting.\n2. **Base rate, citations & liquidity:** `p_up: 0.45` (`-5pp` vs `momentum_continuation` `0.50`) is argued from `S2`/`S3`/`S7`/`S10`/`fund record`: H1-26 share slipped `30.5%->29%` (`fund record` L22\u201323), Q3-26 GM fell `-174bp` QoQ to `17.42%` (`fund record` L408\u2013410), and BEI's `12.5%` rule (`2027-03-31`) creates `~5.82bn`-share (`~358d` 3m ADTV / `~590d` screen ADV) supply or delisting risk (`fund record`, `fund record`). `the liquidity feed` is missing (`0%` cap) and `fund record` stale.\n3. **Drew's strongest case (not `REVISE`):** Both `Rp710` `scale` (`-13.4%` EV) and `Rp560` under `dividend_income_anchor` (`2.5y`, `0.45` `p_up`: `+3.9%/yr < 5.5%` cash post-ARB) fail honestly (`LESSON-0004` satisfied); no Rule 6a defect exists.\n\n**Session close:** 1 chain judged (`0 PASS`, `0 PASS_REDUCED`, `0 REVISE`, `1 KILL`); `HMSP.JK` was unpassable above `<=Rp520` (`2027-03-31` float-compliance/post-AGM revisit only)."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Pending Voss)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(Pending)"
+    }
+  ]
+}
