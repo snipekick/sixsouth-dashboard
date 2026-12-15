@@ -44,6 +44,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-15 (launched 11:00:34 WIB, journal 2026-12-15T11:02:19+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (10 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending orders (`ORD-20261214084518-LSIP.JK-f7ad`, `ORD-20261215084518-AKRA.JK-c9d8`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-12`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 29.1% fetch failures (sandboxed Yahoo DNS/SQLite lock; data feed suspect), live prices where fetched.\n  - `fund record --book INDO`: 99 names, 3 `NEGLECTED` and 12 `MOMENTUM` rows (0 `WASHOUT`), 20.2% fetch failures (sandboxed Yahoo DNS/SQLite lock; data feed suspect), flows `STALE`.\n\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-14T08:45:54.640188+07:00",
       "book": "INDO",
@@ -930,17 +935,6 @@
       "kind": "sizing"
     },
     "body": "Suggested (script_pct) 10.0% NAV, constitution cap binds. Judge PASS_REDUCED 0.25 -> 2.50%. Chosen pm_pct 2.5%, no PM deviation. Price at decision 3080 (2026-11-20 close); entry limit 2190 (28.9% below tape), max_chase 3%, mode limit, valid_until null: resting trigger. Macro AVOID on INDO rate-sensitive and 18.8% NAV IDR-loser cluster considered: BBRI adds 0.13% NAV stress heat (1.30->1.43% of 12% budget); the 0.25 multiplier already carries the tilt; book 19.2% deployed vs 60-95% band so no further cut. Flows stale. CPIN buy pending at 2200 (separate ticket). Heat to be re-run at fill.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-21T10:25:06.805657+07:00",
-      "book": "GLOBAL",
-      "title": "WEEKLY_DEEP GLOBAL: TSM revisit PASS_REDUCED",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "Kill-revisit TSM (prior T-GLOBAL-TSM-001) rebuilt as TSM-002: phase1/phase2 analyst, Drew MAJOR_REVISION (terminal OM 51% vs 47.1% cycle mean; adverse selection of 250 limit), revision reset entry to 240, Aldrich PASS_REDUCED 0.25, Voss APPROVE, PM 2.5% NAV limit 240 (spot 318.7, resting trigger). GLOBAL still 100% cash / 0% deployed; NVO-002 (limit 24.00) also resting. QCOM, 0700.HK and other kill revisits not pursued this session (quota/rate-limit economy) \u2014 carried to CONSTRUCT. Process note: an analyst agent wrote an estimated stage_log stamp (10:30:00); orchestrator corrected it and Aldrich ruled hygiene defect not kill.",
     "persona": ""
   }
 ]
