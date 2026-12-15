@@ -1,6 +1,50 @@
 [
   {
     "meta": {
+      "date": "2026-12-15T08:45:54.959065+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-15: triggers reviewed; AKRA, GJTL, and SMSM staged entries confirmed, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-15T08:45:54+07:00] QC WARN (qc_flags_total 10; stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates USD/EUR/JPY/GBP; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -2.08%, gross_pct 20.55%, cash_pct 79.4%, n_names 5), no de-gross tickets. Entry staging INDO: staged 3, blocked 0. Confirmed staged entries: (1) ORD-20261215084518-AKRA.JK-c9d8 (buy 342,900 AKRA.JK limit 1070.0, max_chase_pct 3.0%, 2.499% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.25, pm_pct 2.5%, entry_plan level 1070 max_chase_pct 3 mode limit valid_until 2027-03-31, kill price<860 exit_full, target 1490); (2) ORD-20261215084518-GJTL.JK-7fea (buy 397,600 GJTL.JK limit 1100.0, max_chase_pct 3.0%, 2.979% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 2.98%, entry_plan level 1100 max_chase_pct 3 mode limit valid_until 2026-12-28, kill price<800 exit_full / <605 exit_full, target 2300); (3) ORD-20261215084519-SMSM.JK-79a7 (buy 441,300 SMSM.JK limit 1630.0, max_chase_pct\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-15T08:45:19.070113+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry SMSM.JK",
+      "thesis": "T-INDO-SMSM-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-SMSM-001: buy 441,300 SMSM.JK limit 1630 (max chase 3%, max fill 1678.9) = 4.90% NAV at most. Target 5.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261215084519-SMSM.JK-79a7 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-15T08:45:18.748700+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry GJTL.JK",
+      "thesis": "T-INDO-GJTL-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-GJTL-001: buy 397,600 GJTL.JK limit 1100 (max chase 3%, max fill 1133) = 2.98% NAV at most. Target 2.98% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261215084518-GJTL.JK-7fea is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-15T08:45:18.427547+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry AKRA.JK",
+      "thesis": "T-INDO-AKRA-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-AKRA-001: buy 342,900 AKRA.JK limit 1070 (max chase 3%, max fill 1102.1) = 2.50% NAV at most. Target 2.50% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261215084518-AKRA.JK-c9d8 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-14T08:45:54.640188+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-14: triggers reviewed; GJTL, LSIP, and SMSM staged entries confirmed, no other action",
@@ -897,44 +941,6 @@
       "kind": "other"
     },
     "body": "Kill-revisit TSM (prior T-GLOBAL-TSM-001) rebuilt as TSM-002: phase1/phase2 analyst, Drew MAJOR_REVISION (terminal OM 51% vs 47.1% cycle mean; adverse selection of 250 limit), revision reset entry to 240, Aldrich PASS_REDUCED 0.25, Voss APPROVE, PM 2.5% NAV limit 240 (spot 318.7, resting trigger). GLOBAL still 100% cash / 0% deployed; NVO-002 (limit 24.00) also resting. QCOM, 0700.HK and other kill revisits not pursued this session (quota/rate-limit economy) \u2014 carried to CONSTRUCT. Process note: an analyst agent wrote an estimated stage_log stamp (10:30:00); orchestrator corrected it and Aldrich ruled hygiene defect not kill.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-21T10:24:26.259894+07:00",
-      "book": "GLOBAL",
-      "title": "TSM-002 sizing suggested 10.0 vs chosen 2.50; GLOBAL zero deployment",
-      "thesis": "T-GLOBAL-TSM-002",
-      "kind": "sizing"
-    },
-    "body": "Suggested-vs-chosen: script recommended_pct 10.0% NAV (constitution cap binds), Judge PASS_REDUCED 0.25 -> 2.50%; pm_pct 2.50%, deviation none. Entry plan limit 240, max_chase 3% (max fill 247.20), valid to 2027-02-20; price at decision TSM 318.71 (2026-11-20), so the ticket waits as a price trigger. NVO-002 already sized 2.50% (script 10.0): left unchanged. ZERO-DEPLOYMENT LINE: GLOBAL cash 1,014,159.29 USD = 100% of NAV 1,014,159.29; deployment 0.0% vs 60-95% band; no ticket staged this session; both starters (TSM 2.50% + NVO 2.50%) resting at limits would reach only 5.0% if filled. Opportunity cost: benchmark level 92.83 on 2026-11-21 (base 100 at 2026-07-06, after the -3.49% ACWI day on 11-20; the Judge cited ~+11% at an earlier mark) vs book NAV 1,014,159 (cash only, about +1.4%). At the latest mark cash has outperformed the benchmark, so the realised cost of 0% is currently nil; it was positive at the earlier peak. Attribution of binding gate: entry-price EV shading (limits far below spot), not liquidity or construction. Not lowering the bar; honest 0% stays 0%. Week count toward 3-week HUMAN_ATTENTION escalation tracked by WEEKLY_DEEP. Rules applied: LESSON-0003 (do not\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-20T08:45:43.366962+07:00",
-      "book": "INDO",
-      "title": "IDX PREOPEN 08:45 - triggers reviewed, no action",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "QC WARN (not CRITICAL): 4 stale fx_carry_rates >60d; already escalated in HUMAN_ATTENTION 06:30 - no new escalation. Kill actions due: none. Kill monitoring suspended: none. Governor INDO: NONE (no de-gross). Entry staging today (fund record): staged 0, blocked 0; waiting for price (no journal line needed): T-INDO-AKRA-001 (last 1295 vs max fill 1102.1, gap 17.5%), T-INDO-AUTO-001 (3040 vs 1987.9, gap 52.9%), T-INDO-TINS-001 (3050 vs 819, gap 272.4%). Carried-over standing ticket ORD-20261119084519-CPIN.JK-a5f1 (buy 134100 @ limit 2200, max chase 3%, thesis T-INDO-CPIN-001, PASS risk check 08:45) still pending; thesis unchanged (kill 1800, target 3480); no current CPIN price in brief so no fill-or-cancel judgment made. No tickets created this session, so no risk_check run and no 09:00 slip. Flow regime STALE (n=0): not estimated. Passes: no buys, no sells, no cancels.",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION \u2014 2026-11-20 (launched 11:00 WIB, journal 2026-11-20T11:04:31+07:00)\n\n## Session summary\n- Step 1 brief: QC WARN (4 fx_carry_rates asof >60d, unchanged). No kill actions due, no reviews open. Pending order ORD-20261119084519-CPIN.JK is a trading-session matter, not this session's.\n- Step 2 ingestion: `data/fundamentals_inbox/` holds no raw exports (README plus two .py files). Skipped. The .py files were not run.\n- Step 3 screens: GLOBAL 79 names, 12 MOMENTUM rows, 0 WASHOUT/NEGLECTED, prices live. INDO 97 names, 9 NEGLECTED plus 12 MOMENTUM, prices live, flow regime STALE. Macro frontmatter read (balance_of_payments_pressure / CAUTIOUS, asof 2026-11-14). Nothing re-reasoned, memo not edited.\n- Step 4: uncarded screen rows exist in GLOBAL (AAPL, COP, SONY), so no early exit. INDO: every screen row already carded; kill-ledger revisit names all carded. Nothing new from INDO.\n\n## Cards\n**GLOBAL**\n- `GLOBAL-SMFG` written, **DISCARD** (regime NEUTRAL, sleeve UNSCREENED). Kill-ledger revisit: price $22.49 is below the 10-19 entry limit of $23.55, but the EV (about +10.8% against a 12.1% hurdle) and the valuation target (+16% against a +42% up-leg) both fail. Three killed\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-19T08:45:35.102811+07:00",
-      "book": "INDO",
-      "title": "IDX preopen 08:45: CPIN staged entry confirmed; AKRA/AUTO/TINS waiting for price; no other action",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "QC WARN (4 fx_carry_rates asof >60d; not CRITICAL, no trading block). Governor NONE, no kill actions due, no kill-level breaches in live_theses (ERAA, PTBA, JPFA, MEDC all above kill). Entry staging: CPIN.JK staged by fund record, ORD-20261119084519-CPIN.JK-a5f1, 134,100 sh limit 2200, max chase 3%, 2.00% NAV, risk_check PASS with no warnings. Confirmed against T-INDO-CPIN-001 (verdict PASS_REDUCED, size 2.0% PM-trimmed, kill 1800 = falsification level, target 3480); thesis still matches, no re-size needed. Blocked: none. Waiting for price (price trigger, not a fault): T-INDO-AKRA-001 last 1255 vs max fill 1102 (gap 13.9%), T-INDO-AUTO-001 last 3170 vs 1988 (gap 59.5%), T-INDO-TINS-001 last 3220 vs 819 (gap 293%). No new tickets created by me; no cancels. Unsized judged theses GJTL-001 and SMSM-001 remain blocked on universe tagging per the 2026-11-18 HUMAN_ATTENTION entry, not on this session. Note: ORD was created 08:45:19, before the 09:00 clock law.",
     "persona": ""
   }
 ]
