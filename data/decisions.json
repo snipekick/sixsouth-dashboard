@@ -50,6 +50,17 @@
   },
   {
     "meta": {
+      "date": "2026-12-15T20:00:53.061633+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-15 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-15T20:00:52+07:00] QC=WARN (10 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,016,749.66, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0, week_trades 0/10), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-15T20:00:16+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 39.51 vs max_fill 24.72, gap 59.8%) and T-GLOBAL-TSM-002 (last 323.20 vs max_fill 247.20, gap 30.7%) \u2014 price triggers, no action. Pending INDO orders (ORD-20261214084518-LSIP.JK-f7ad, ORD-20261215084518-AKRA.JK-c9d8) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-14T08:45:54.640188+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-14: triggers reviewed; GJTL, LSIP, and SMSM staged entries confirmed, no other action",
@@ -924,17 +935,6 @@
       "kind": "sizing"
     },
     "body": "2026-11-21T10:07+07:00. Price at decision Rp1,560 (last_price in ticket). size_position: recommended_pct 10.0 (constitution cap binding; kelly_quarter 22.0, liquidity cap 125.2); Judge PASS_REDUCED x0.25 gives 2.50%. PM chooses 0.25% NAV (downward only, 10x below the Judge-reduced figure): governance cap, 63.26% parent revenue and related-party deployment risk, unaudited Rp8,516bn net cash, ARB tail -40.1% = ~-0.10% NAV; reason recorded in sizing block. Minimum-tranche check: 0.25% 0); a first starter is not blocked (ticket dry-run: 26,500 sh at Rp1,430 limit, pct_nav 0.25, no min-tranche rejection). Recorded honestly: the starter is below the nominal 0.5 minimum and can never be added to; order-time risk_check governs. Entry plan: limit Rp1,434, max_chase 0, valid_until null (tick-rounded limit 1,430, max fill 1,430). Last Rp1,560 is 8.8% above level; staging per entry.stage_within_pct decides whether it tickets now or waits as a price trigger. Flows stale, no flow estimate. Macro BoP pressure/CAUTIOUS; rate-sensitive AVOID does not reach this USD-linked zero-debt planter. LSIP is USD-linked CPO: explicit currency stance. Deployment 19.2% gross, below band; starter adds exposure\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-21T10:06:46.136655+07:00",
-      "book": "INDO",
-      "title": "BBRI.JK sizing: suggested 10.0% vs chosen 2.5%",
-      "thesis": "T-INDO-BBRI-001",
-      "kind": "sizing"
-    },
-    "body": "Suggested (script_pct) 10.0% NAV, constitution cap binds. Judge PASS_REDUCED 0.25 -> 2.50%. Chosen pm_pct 2.5%, no PM deviation. Price at decision 3080 (2026-11-20 close); entry limit 2190 (28.9% below tape), max_chase 3%, mode limit, valid_until null: resting trigger. Macro AVOID on INDO rate-sensitive and 18.8% NAV IDR-loser cluster considered: BBRI adds 0.13% NAV stress heat (1.30->1.43% of 12% budget); the 0.25 multiplier already carries the tilt; book 19.2% deployed vs 60-95% band so no further cut. Flows stale. CPIN buy pending at 2200 (separate ticket). Heat to be re-run at fill.",
     "persona": ""
   }
 ]
