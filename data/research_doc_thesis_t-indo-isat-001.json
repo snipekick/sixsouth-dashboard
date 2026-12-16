@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-ISAT-001",
+  "title": "Indosat Ooredoo Hutchison (ISAT.JK)",
+  "meta": {
+    "id": "T-INDO-ISAT-001",
+    "book": "INDO",
+    "ticker": "ISAT.JK",
+    "name": "Indosat Ooredoo Hutchison",
+    "sector": "TELECOM",
+    "factors": [
+      "idr_defensive",
+      "infra_towers"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "derated_compounder_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-16T13:04:15+07:00",
+    "drafted": "2026-12-16T13:05:23+07:00",
+    "judged": "2026-12-16T13:15:48+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 1425.0,
+    "target": 1830.0,
+    "kill": 1120.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "scale",
+    "target_rationale": "Revised Base Rp1,830/sh (Bear Pt 1: 4.4x FY27E EBITDA Rp27.5tn at 43.0% post-IFT margin less Rp62.1tn net debt/MI; 7.7% AFFO yield vs 7.45% SUN)",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 28.4,
+    "p_down": 0.6,
+    "down_pct": -21.4,
+    "net_div_yield_pct_pa": 7.01,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 5.9,
+    "horizon_years": 3.0,
+    "carry_pct": 21.03,
+    "kelly_full_pct": 54.7
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.4,
+    "source": "the base-rate library#derated_compounder_rerating (3y prior, n=15, base_up +50%, base_down -30%; revised per Bear Pt 4)",
+    "library": {
+      "rate": 0.4,
+      "base_up_pct": 50.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 1120.0,
+      "action": "exit_full",
+      "note": "Phase-1 Bear falsification Rp1,120 (3.7x FY27E bear EBITDA); IDX 25% ARB gap fills ~Rp840"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-04-30",
+      "action": "review",
+      "condition": "FY26 audited LK confirms OCF/EBITDA >= 70%, clean PT IFT/related-party disclosures, and AGM >= Rp111 DPS"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 43.0,
+      "action": "review",
+      "name": "blended_arpu_idr_k",
+      "source": "quarterly_results_press_release"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        55887.0,
+        56518.0,
+        61800.0,
+        66440.0,
+        70760.0
+      ],
+      "ebit": [
+        10757.0,
+        11131.0,
+        11170.0,
+        12225.0,
+        13656.0
+      ],
+      "net_income": [
+        4911.0,
+        5510.0,
+        4910.0,
+        5192.0,
+        6494.0
+      ],
+      "eps": [
+        152.27,
+        170.84,
+        152.24,
+        160.99,
+        201.36
+      ],
+      "dps": [
+        83.8,
+        111.0,
+        111.0,
+        111.0,
+        130.88
+      ]
+    },
+    "valuation": {
+      "method": "EV/EBITDA on FY2027E cross-checked with AFFO yield vs 7.45% 10y FR",
+      "bear": {
+        "value": 1120.0,
+        "basis": "3.7x FY27E bear EBITDA Rp26.5tn less Rp62.1tn Sep-26 net debt/MI (price war + 42% margin)"
+      },
+      "base": {
+        "value": 2260.0,
+        "basis": "4.4x FY27E EBITDA Rp30.7tn less Rp62.1tn net debt/MI (~11% FY27-28E AFFO yield vs 7.45% SUN)"
+      },
+      "bull": {
+        "value": 3270.0,
+        "basis": "5.0x FY27E bull EBITDA Rp33.5tn less Rp62.1tn net debt/MI (market repair + AI Cloud >$150m)"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-16T13:05:23+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-16T13:09:14+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-16T13:12:22+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-16T13:13:34+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-16T13:15:48+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "Committed Phase-1 model (IDR bn, 32,250.81m shares, `data/dossiers/ISAT.fund record`, `coverage/companies/ISAT.JK/datapack.json`):\n- **Operating path:** 9M26 revenue Rp45,750bn (+11.1% YoY, `S2`), EBITDA Rp21,050bn (46.0% margin), recurring NP_parent strips Q2's ~Rp1.6tn pre-tax non-op credit (PT Infra Fiber Teknologi / Arsari fiber JV, `S6`). Q3'26 gross margin fell 3.4pp QoQ to 54.6% (EBITDA margin 42.7%) as fiber-lease COGS and higher net interest (Rp1,203bn/qtr on Rp70.2tn gross debt) landed, while ARPU stalled at Rp46,000 vs H1 (`S6`/`S2`). Most-likely path: FY26E revenue Rp61,800bn (+9.3%), EBITDA Rp28,300bn (45.8%), recurring NP Rp4,910bn; FY27E revenue +7.5% to Rp66,440bn on three-player ARPU repair (Telkomsel 51.8%, XLSmart 25.95%, ISAT 22.25%, `S18`) + AI Cloud ($50m 9M26 toward $100m FY26 target, `S2`), EBITDA margin 46.2% (Rp30,695bn), full-year ~8.0% debt cost (Rp5,240bn net interest) yielding Rp5,192bn NP.\n- **Capex, AFFO & leverage:** FY26E capex peaks (~33.5% sales, 9M26 Rp17.3tn incl. 700MHz/2.6GHz spectrum BHP IPFR, `S10`/`S11`), normalizing to 25.5% in FY27E (Rp16,942bn; 51%-pop 5G mandate) and 24.5% in FY28E. FY27E\u201328E AFFO reaches Rp7,046bn\u2013Rp9,024bn (Rp218\u2013Rp280/sh), covering Rp111/sh dividends (Rp3,580bn) and enabling ~Rp3.5\u20134.8tn/yr debt reduction from 2.16x Sep-26 net debt/LTM EBITDA (Rp62.0tn net debt).\n- **Valuation (Rp62.1tn net debt/MI deduct):** Base **Rp2,260/sh** (4.4x FY27E EBITDA; ~11.0% FY27-28E AFFO yield vs 7.45% 10y SUN, +355bp spread). Bear **Rp1,120/sh** (3.7x Rp26.5tn bear EBITDA). Bull **Rp3,270/sh** (5.0x Rp33.5tn EBITDA)."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: Indonesian mobile consolidation to three players has repaired pricing, but investors fear post-merger XLSmart competition, rising 5G/spectrum debt, and macro/IDR pressure will cap telco cash returns.\n\n**Earnings quality gate (`EARNINGS_QUALITY_FLAGS`):** 3y accruals `(NP-OCF)/avgTA` are clean negative (`-11.3%` FY23, `-12.1%` FY24, `-13.5%` FY25; `OCF/EBITDA` 72.6\u201380.5%). Watch flag: Q3'26 OCF fell to Rp2,429bn (37.7% of EBITDA; LTM OCF Rp20.0tn vs FY25 Rp21.6tn) alongside Q2's IFT non-op gain and debt rising from Rp54.8tn to Rp70.2tn (PSAK 73/spectrum payables; current liabilities Rp50.9tn). Receivables benign (Rp3.79tn, 6.4% sales). IDX board/notation unverified directly from exchange pages (none in `S16`); related-party % undisclosed in press archive (monitor Arsari IFT & Ooredoo/CK Hutchison in FY26 audit). Unaudited Q1\u2013Q3'26 + FY24 reported-vs-cash capex gap (`Rp9.9tn` vs `Rp12.7tn`). **Optics-class** (zero manipulation flags)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At `Rp1,425` (`-48%` off `Rp2,740` 52w high, `8.9x` FY27E P/E, `3.7x` EV/EBITDA, `7.8%` gross yield), ISAT is valued as if 3-player ARPU repair stalls immediately (`-0.4%` FY27E implied growth in `fund record` reverse-DCF), spectrum/5G obligations crush FCF permanently, and Q3's margin/OCF dip signals structural relapse.\n**Why wrong:** Market conflates FY26's dated spectrum payment (`Rp17.3tn` 9M capex, `S10`/`S11`) and Q2/Q3 IFT fiber-JV transition with permanent cash burn. Post-2026 capex normalization to `25.5%` releases `Rp7.0\u20139.0tn/yr` AFFO (`15\u201320%` levered yield on `Rp46tn` mcap), covering `7.0%` net dividends and deleveraging `~0.3x/yr`. Edge: slow incorporation of quarterly LK footnote mechanics (one-off spectrum/IFT reclassification vs recurring mobile cash engine) plus peer overhang (`TLKM` SEC probe `2026-12-14` aids challenger positioning).\n**What proves us wrong:** XLSmart (`30 MHz` 700MHz winner, `S11`) triggers a low-band price war compressing ARPU `< Rp43k`, Q3's `37.7%` OCF conversion persists in audited FY26 LK, or 5G capex exceeds `30%` of sales past FY27E."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Our Base (`Rp2,260`) sits `48\u201349%` below South Research (`Rp4,365` `coverage/companies/ISAT.JK/report.md`, `Rp4,407` refreshed `fund record` `tp_final`) for three reasons: (1) **Method & horizon** \u2014 coverage weights 50% on 10y DCF (`Rp4,668`, `54%` terminal value, FY35E capex < D&A) rolled 12m at `16.1%` CoE (`v0 Rp3,651`, weighted with Bull `Rp6,720`); we anchor V0 on `4.4x` FY27E EV/EBITDA and `~11%` AFFO yield vs `7.45%` SUN, matching coverage's `Rp2,303` EV/EBITDA leg; (2) **Q3 fiber/interest drag** \u2014 we incorporate Q3'26's `-3.4pp` GM dip (`54.6%`) post-IFT JV and `~Rp5.5tn` annualized debt cost (`Rp70.2tn` debt), trimming FY27E EBITDA (`Rp30.7tn` vs `Rp32.1tn`) and NP (`Rp5.19tn` vs `Rp6.28tn`); (3) **Versus `T-INDO-EXCL-001` kill** \u2014 `EXCL` (`turnaround_restructuring`, `0.32`, `-Rp4.4tn` FY25 loss, `0%` div, `~Rp58tn` leases, `Rp3.2tn` Link Net RPT) posted `-3.2%` EV even at `-45%` `Rp950` limit; `ISAT` is profitable, yields `7.0%` net, and offers `+33.2%` EV at spot."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. Q3'26 ARPU stalled sequentially at `Rp46,000` (unchanged vs H1'26, `S6`/`S2`), while gross margin dropped `3.4pp` QoQ to `54.6%` and EBIT fell `34.5%` QoQ to `Rp2,075bn` (`fund record` 2026Q3).\n2. Q3'26 OCF dropped to `Rp2,429bn` (`37.7%` of EBITDA; LTM OCF `Rp20.0tn` down vs FY25 `Rp21.6tn`), while gross debt jumped `28%` in 9M26 to `Rp70.2tn` and current liabilities rose `Rp20.4tn` to `Rp50.9tn` (`fund record` 2026Q3).\n3. XLSmart won `30 MHz` in `700 MHz` vs ISAT's `20 MHz` (`fund record` l.27\u201328), and Komdigi's licence mandates `51%` 5G population coverage within five years (`fund record` l.242), creating sustained capex and competitive pressure.\n4. Controlling bloc (`85.3%` insider registry vs `16.28%` float, `fund record`) leaves `~6%` residual retail float and zero governance protection against affiliate transactions with the Arsari/IFT JV (`fund record` l.30)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and this position lost 30%+. The most likely reason is XLSmart used its `30 MHz` 700MHz footprint to cut data prices after Smartfren integration, stalling ISAT ARPU below `Rp43k` while `51%` 5G coverage mandates and `5.75%` BI-Rate / `Rp18.35k+` USD/IDR pushed capex and debt-service costs higher; dividend was cut below `Rp111/sh`, compressing equity to Bear (`Rp1,120`), with a `25%` IDX ARB gap filling exits near `Rp840`."
+    },
+    {
+      "heading": "Flow & ownership checklist",
+      "detail": null,
+      "markdown": "- **Foreign flow:** **flows stale** (`market-data snapshot` is `{}`; zero readings).\n- **Ownership & float:** `fund record` confirms `konglo: false`, `hsc.listed: false`, `free_float_pct: 16.28%` (compliant `>=15%`). `fund record` shows `insider_pct: 85.31%` (Ooredoo/CK Hutchison), `institution_pct: 10.27%` (overlapping inside `16.28%` float, leaving `~6%` retail float).\n- **Disclosures:** No rights issue or share pledge disclosed (`fund record`); May 2026 AGM approved `Rp111/sh` dividend and board refresh (`fund record`); July 2026 `IFT` fiber JV (`fund record`) and `80 MHz` spectrum award (`fund record`)."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": null,
+      "markdown": "- **Conviction & EV math:** `4/5`. Anchored at unshaded `infra_tower_compounder` prior (`p_up 0.55`, `3y`). From `Rp1,425` entry to `Rp2,260` Base (`+58.6%`) / `Rp1,120` Bear (`-21.4%`), plus `7.01%/yr` net dividend (`Rp111` less `10%` WHT on up leg only, LESSON-0005) less `1.0%` drag: `expected_pct = +33.2%`, `up/|down| = 3.51x` (`2.74x` price-only) vs `1.75x` library. **Own-Kelly: `+188.3%`** (`1/4` `47.1%`) vs **Library-Kelly: `+146.4%`**; under `25%` ARB kill gap (`Rp840`, `-41.1%`), EV stays `+24.3%` and Kelly `+73.6%` (`1/4` `18.4%`).\n- **Liquidity & regime:** `adtv_3m` `Rp96.39bn/d` (`mcap Rp46.0tn`, `0` zero-vol days; `the price snapshot`/`the liquidity feed` pending auto-add). `20%` ADTV = `Rp19.3bn/d` (<1d exit for full `10%` cap). `TELECOM`/`idr_defensive` sits outside INDO rate-sensitive `AVOID` (`the macro regime memo`), though `BI-Rate 5.75%` and `USD/IDR 18,433` pressure debt refi and USD gear; monitor peer `TLKM` SEC probe spillover."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "0. **Fact-check:** 9M26 rev `Rp45,750.2bn`, EBITDA `Rp21,049.6bn`, Q3 GM `54.6%`, EBITDA `42.7%`, OCF `Rp2,429.3bn`, net debt+MI `Rp62,103.1bn` (`fund record` l.332\u2013463; `fund record` l.23,25), FY25A `Rp56,518.1bn`/`Rp111` DPS (`dossier` l.20\u201325; `fund record` l.25) verify. Yet blaming `Rp17.3tn` 9M capex on spectrum misstates **`fund record` l.49,60**: 700MHz+2.6GHz bids totaled **`Rp879.5bn`**. `[MATERIAL]`\n1. **Estimates (fragile \u2014 single-assumption dependency):** Model lifts FY27E EBITDA `+350bp` off Q3 (`42.7%`\u2192`46.2%`, `Rp30,695bn`), ignoring permanent **IFT fiber-lease COGS** (`fund record` l.30\u201331). Q3 annualized gross interest (`Rp5,541bn`, `fund record` l.413) tops `Rp5,240bn` net interest; Q3 annualized NP (`Rp2.45tn`) under-covers `Rp3.58tn` dividends. At `43.0%` margin (`+3.5%` rev=`Rp27.5tn` EBITDA) and `28%` capex (`51%` 5G+GPU), AFFO drops to `~Rp3.56tn` (` ISAT `Rp46k`, `45.2k` BTS rollout, `fund record` l.191\u2013204) stays passive despite `30MHz` 700MHz edge (`fund record` l.27). `[MATERIAL]`\n4. **Base rate:** `infra_tower_compounder` (`0.55`, `the base-rate library` l.130) fits contracted towers; `fund record` flags telco price war as base rate. `derated_compounder_rerating` (`0.40`, l.60; `the calibration report` `n=0`) cuts EV `+33.2%`\u2192`+18.0%`. `[MATERIAL]`\n5. **Sizing math (both directions):** `1120=45%`, OCF/EBITDA `>=70%`, and `the liquidity feed` populated. `[MATERIAL]`\n11. **Verdict:** **KILL_RECOMMENDED** \u2014 Blaming `Rp17.3tn` 9M capex on `Rp0.88tn` spectrum hides a structural Q3 post-IFT margin/OCF drop (`42.7%`/`37.7%`) erasing AFFO spread over `7.45%` SUN and turning `0.40`-prior ARB EV negative (`-5.9%`). `[FATAL]`\n\n### Bounded re-attack\n**Audit of Revision:** Cuts pass protocol\u2014Pt 1 (`exit_plan.target` `Rp2,260->Rp1,830`, `up_pct` `58.6->28.4%`) and Pt 4 (`derated_compounder_rerating`, `p_up` `0.55->0.40`, `expected_pct` `33.2->5.9%`) match `fund record`/`fund record`/`fund record`/`the base-rate library` l.60 (`Lib-Kelly +13.3%`). `the sizing engine` confirms `54.68%` nominal Kelly and `0.0%` from missing `the liquidity feed` (`fund record` l.73 `Rp96.4bn/d`), not illiquidity.\n\n**Discrepancies & hurdle math:** At `Rp1,425`, `Rp1,830` (`4.4x` `Rp27.5tn` EBITDA) leaves `7.7%` AFFO yield\u2014only `+25bp` over `7.45%` SUN and `=45%`, `OCF/EBITDA >=70%`, clean IFT RPT, `the liquidity feed` live).\n\n**Updated Verdict:** **KILL_RECOMMENDED** \u2014 `Rp1,425` fails IDR cash hurdle (`+1.9%/yr < 5.5%`) and post-ARB EV (`-5.9%`)."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "**Verdict response:** **Concede `KILL_RECOMMENDED`.** Rebutting overreads while conceding proven `[FATAL]` points `1` and `5`:\n- **0 (`[MATERIAL]`):** Conceded. `fund record` l.49,60 confirms 700MHz+2.6GHz bids totaled `Rp879.5bn` vs `Rp17.3tn` 9M/`Rp8.1tn` Q3 capex.\n- **1 (`[FATAL]`):** Conceded (net interest clarified). `Rp5,240bn` net interest reconciles `Rp5,541bn` gross less `~Rp403bn` yield (`4.91%`, `fund record` l.147) on `Rp8.2tn` cash. Post-IFT Q3 (`fund record` l.30\u201331; `54.6%` GM/`42.7%` EBITDA) leaves `+350bp` rebound ungrounded pre-audit; `43.0%` margin/`28%` capex cuts AFFO to `~Rp3.56tn` (`=45%`, `OCF/EBITDA >=70%`, clean IFT RPT).\n- **11 (`[FATAL]`):** Concede `KILL_RECOMMENDED`.\n**Changes & Kelly:**\n- Point `1`: `exit_plan.target` `2260->1830` (`up_pct` `58.6->28.4`).\n- Point `4`: `archetype` -> `derated_compounder_rerating`; `p_up` `0.55->0.40` (`expected_pct` `33.2->5.9`).\nOwn-Kelly `+54.7%` nominal (`-28.9%` ARB) vs Library-Kelly `+13.3%`."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**VERDICT: KILL (`reason_tag: valuation`).** Applying the standing calibration correction (`the kill ledger`: 62 rows, 0 prior `ISAT.JK`; `the calibration report report`: `n=0`; INDO `20.13%` gross, `5/8` names, `79.9%` cash at `5.5%`, `dd_pct -2.58%`, `governor: NONE`), I reject marginal, `\"other\"`, or price-only kills and return Rule 6a defects via `REVISE` \u2014 killing here because business value under post-IFT margins (`Rp1,830` Base, `Rp1,120` Bear) leaves `+1.9%/yr` nominal EV (`-5.9%` post-`25%`-ARB) at spot `Rp1,425`, while no entry above the `Rp1,120` falsification floor clears the `5.5%` cash or `~9.9%/yr` 3y IDGB+4% hurdle (` attacked -> revision -> re_attacked -> judged` stamps, Bear logs are verbatim, Phase-1 is price-free, and cuts (`2260->1830`, `p_up 0.55->0.40`) carry no unflagged raises. Reconciles explicitly with `coverage/companies/ISAT.JK/report.md` (`BUY`, `Rp4,365`) and `T-INDO-EXCL-001` via DCF terminal weight/12m roll, Q3 post-IFT margin/interest drag, and leverage.\n2. **Base rate, citations & Drew's case:** `derated_compounder_rerating` (`0.40`, `n=15`) properly replaces `infra_tower_compounder` (`0.55`) under `fund record` \u00a74 (price-war base rate). `fund record` (l.49,60) disproves the Phase-1 spectrum-capex claim (`Rp879.5bn` bids vs `Rp17.3tn` 9M capex), while `fund record` Q3'26 deterioration (`54.6%` GM, `42.7%` EBITDA, `37.7%` OCF conversion, `0.37x` current ratio, stalled `Rp46k` ARPU) and `fund record` IFT fiber leases leave `43.0%` margin (`~Rp3.56tn` AFFO `=45%`, OCF/EBITDA `>=70%`, and clean IFT disclosures."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute, judgment note above it.)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block above records the sizing engine output; deviation only downward, reason mandatory.)"
+    }
+  ]
+}
