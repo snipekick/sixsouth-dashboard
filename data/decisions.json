@@ -49,6 +49,17 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-12-16T20:00:50.715999+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-16 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-16T20:00:46+07:00] QC=WARN (10 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,016,857.74, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0, week_trades 0/10), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-16T20:00:21+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 39.89 vs max_fill 24.72, gap 61.4%) and T-GLOBAL-TSM-002 (last 317.41 vs max_fill 247.20, gap 28.4%) \u2014 price triggers, no action. Pending INDO orders (ORD-20261214084518-LSIP.JK-f7ad, ORD-20261215084518-AKRA.JK-c9d8, ORD-20261216084518-ICBP.JK-53e3) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-16 (Wed)\n\nSession launched `2026-12-16T13:00:32+07:00` WIB; journal written `2026-12-16T13:16:21+07:00` WIB. **Queue worked strictly in runbook order: queues `(a)`, `(b)`, and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (untouched per standing precedent, superseded by judged `T-INDO-AMRT-002`); queue `(e)` skipped off-universe `fund record`, `fund record`, and `fund record` (absent from `data/universe_indo.csv`, `market-data snapshot`, and `market-data snapshot`) and built `fund record` -> `fund record` (`ISAT.JK`, `COVERAGE` sleeve) through isolated Phase 1/2 construction, Drew `BEAR` `KILL_RECOMMENDED`, re-spawned Dani Revision (`ev_math` >20% relative move), Drew bounded re-attack (`KILL_RECOMMENDED`), and Aldrich `JUDGE` `KILL` (`reason_tag: valuation`).** Zero `PASS` / `PASS_REDUCED` verdicts, so Step 3 (`RISK_OFFICER` / `PM`) was skipped; zero manual orders typed or staged.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-ISAT-001 | (e) ADVANCE (`fund record` -> `PROMOTED`) | Phase 1 (`13:04:15`) -> Phase 2 (`13:05:23`, 1,143w) -> Bear\u2026",
     "persona": ""
@@ -924,11 +935,6 @@
       "kind": "entry"
     },
     "body": "Auto-staged entry tranche (limit) for T-INDO-CPIN-001: buy 133,900 CPIN.JK limit 2200 (max chase 3%, max fill 2266) = 2.00% NAV at most. Target 2.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261124084519-CPIN.JK-1444 is stamped by risk_check and fills at the next open only within the limit.",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION \u2014 2026-11-24 (launched 11:01 WIB, journal 2026-11-24T11:03:14+07:00)\n\n## Session summary\n- Step 1 brief: QC WARN (5 fx_carry_rates asof >60d, unchanged). No kill actions due, no reviews open. Pending LSIP.JK and CPIN.JK orders are trading-session matters, not this session's.\n- Step 2 ingestion: `data/fundamentals_inbox/` holds no raw exports (README plus `fund record` and `fund record`). Skipped. The .py files were not run.\n- Step 3 screens: GLOBAL 79 names, 12 MOMENTUM rows, prices live. INDO 97 names, 9 NEGLECTED plus 12 MOMENTUM, prices live, flow regime STALE. Macro frontmatter read (balance_of_payments_pressure / CAUTIOUS, asof 2026-11-21). Memo not edited.\n- Step 4: uncarded screen row in GLOBAL: UL (#12 MOMENTUM). INDO: every screen row already carded. Kill-revisit candidates: UNH (\u221215.2% since its 09-02 valuation kill) and MUFG, JPM, 0700.HK, none carded.\n\n## Cards\n- **No new cards written.** Early exit under step 4: no uncarded candidate cleared the fast-disqualify check on data available this session.\n- **GLOBAL-UL** (not carded): no dossier in data/dossiers/ and no valuation anchor cached, so the EV and valuation-anchored target checks cannot be run. Same\u2026",
     "persona": ""
   }
 ]
