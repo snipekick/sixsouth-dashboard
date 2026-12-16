@@ -44,6 +44,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-16 (launched 11:00:34 WIB, journal 2026-12-16T11:02:12+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (10 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending orders (`ORD-20261214084518-LSIP.JK-f7ad`, `ORD-20261215084518-AKRA.JK-c9d8`, `ORD-20261216084518-ICBP.JK-53e3`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-12`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 5.1% fetch failures (`AVGO`, `AMD`, `QCOM`, `ORCL` \u2014 DNS/SQLite lock), live prices where fetched.\n  - `fund record --book INDO`: 99 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 2.0% fetch failures (`BBCA.JK`, `BBNI.JK` \u2014 DNS/SQLite lock)\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-15T08:45:54.959065+07:00",
       "book": "INDO",
@@ -930,17 +935,6 @@
       "kind": "pass"
     },
     "body": "QC WARN (not CRITICAL): price cache 47h old and four fx_carry_rates asof >60d; no trading consequence identified here, flagged for QC. Governor NONE, DD -1.67pct, no kill_actions_due, no kill_monitoring_suspended. Kill-level distances all open: MEDC.JK px 1155 vs kill 920 (25.5pct), JPFA 1445 vs 1125 (28.4pct), PTBA 2980 vs 2488 (19.8pct), ERAA 535 vs 420 (27.4pct). No de-gross required. Staged entry T-INDO-LSIP-002 reconfirmed against thesis file: limit 1430 (thesis entry 1434), qty 26,500 (0.25pct NAV, PASS_REDUCED x0.25), target 4883, kill close below 1145; ticket ORD-20261123084520-LSIP.JK-6b2f created 08:45:20 WIB, before the 09:00 clock. Blocked entries: none. Waiting for price (no fault, not ticketed): T-INDO-AKRA-001 (gap 18.0pct), T-INDO-BBRI-001 (36.5pct), T-INDO-AUTO-001 (47.9pct), T-INDO-TINS-001 (283.4pct). No entry tickets typed by this session; no cancels. Pending ticket ORD-20261119084519-CPIN.JK-a5f1 (buy limit 2200) carried unchanged from 2026-11-19, not re-cut. Flow regime STALE for INDO: no regime estimate used.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-23T08:45:20.537586+07:00",
-      "book": "INDO",
-      "title": "auto-staged entry LSIP.JK",
-      "thesis": "T-INDO-LSIP-002",
-      "kind": "entry"
-    },
-    "body": "Auto-staged entry tranche (limit) for T-INDO-LSIP-002: buy 26,500 LSIP.JK limit 1430 (max chase 0%, max fill 1430) = 0.25% NAV at most. Target 0.25% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261123084520-LSIP.JK-6b2f is stamped by risk_check and fills at the next open only within the limit.",
     "persona": ""
   }
 ]
