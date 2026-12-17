@@ -1,6 +1,50 @@
 [
   {
     "meta": {
+      "date": "2026-12-17T08:45:56.083481+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-17: triggers reviewed; GJTL, LSIP, and SMSM staged entries confirmed, no other action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-17T08:45:55+07:00] QC WARN (qc_flags_total 10; stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates USD/EUR/JPY/GBP; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -2.79%, gross_pct 19.96%, cash_pct 80.0%, n_names 5), no de-gross tickets. Entry staging INDO: staged 3, blocked 0. Confirmed staged entries: (1) ORD-20261217084520-GJTL.JK-bdb5 (buy 394,800 GJTL.JK limit 1100.0, max_chase_pct 3.0%, 2.98% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 2.98%, entry_plan level 1100 max_chase_pct 3 mode limit valid_until 2026-12-28, kill price<800 exit_full / <605 exit_full, target 2300); (2) ORD-20261217084521-LSIP.JK-25e0 (buy 26,200 LSIP.JK limit 1430.0, max_chase_pct 0.0%, 0.25% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.25, pm_pct 0.25%, entry_plan level 1434 max_chase_pct 0 mode limit valid_until null, kill price<1145 exit_full, target 4883; limit 1430 rounded to IDX tick below 1434); (3) ORD-20261217084521-SMSM.JK-5d05 (buy 438,100\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-17T08:45:21.368404+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry SMSM.JK",
+      "thesis": "T-INDO-SMSM-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-SMSM-001: buy 438,100 SMSM.JK limit 1630 (max chase 3%, max fill 1678.9) = 4.90% NAV at most. Target 5.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261217084521-SMSM.JK-5d05 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-17T08:45:21.053285+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry LSIP.JK",
+      "thesis": "T-INDO-LSIP-002",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-LSIP-002: buy 26,200 LSIP.JK limit 1430 (max chase 0%, max fill 1430) = 0.25% NAV at most. Target 0.25% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261217084521-LSIP.JK-25e0 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-17T08:45:20.744960+07:00",
+      "book": "INDO",
+      "title": "auto-staged entry GJTL.JK",
+      "thesis": "T-INDO-GJTL-001",
+      "kind": "entry"
+    },
+    "body": "Auto-staged entry tranche (limit) for T-INDO-GJTL-001: buy 394,800 GJTL.JK limit 1100 (max chase 3%, max fill 1133) = 2.98% NAV at most. Target 2.98% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261217084520-GJTL.JK-bdb5 is stamped by risk_check and fills at the next open only within the limit.",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-16T08:45:58.090626+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-16: triggers reviewed; GJTL, ICBP, and SMSM staged entries confirmed, no other action",
@@ -891,50 +935,6 @@
   {
     "meta": {},
     "body": "# IDEATION \u2014 2026-11-26 (launched 11:00 WIB, journal 2026-11-26T11:02:19+07:00)\n\n## Session summary\n- Step 1 brief: QC WARN (5 fx_carry_rates asof >60d, unchanged). No kill actions due, no reviews open. Pending CPIN.JK order is a trading-session matter. INDO flow regime STALE (n=0).\n- Step 2 ingestion: `data/fundamentals_inbox/` holds no raw exports (README plus `fund record` and `fund record`). Skipped. The .py files were not run.\n- Step 3 screens: GLOBAL 79 names, 12 MOMENTUM rows, prices live. INDO 97 names, 9 NEGLECTED plus 12 MOMENTUM, prices live, flow regime STALE. Macro frontmatter read (balance_of_payments_pressure / CAUTIOUS, asof 2026-11-21). Memo not edited.\n- Step 4: uncarded screen rows: GLOBAL UL (#10 MOMENTUM) and GLOBAL MRK (#12 MOMENTUM). INDO: every screen row already carded. Kill-revisit list from the brief: 0700.HK, QCOM, AMD, TAPG, UNH, MS, ELSA, MUFG.\n\n## Cards\n- **GLOBAL-MRK: written, WATCH, regime NEUTRAL.** Screen #12 MOMENTUM, uncarded. Kill revisit of T-GLOBAL-MRK-001 (killed 10-28 at $141.82, tag other; now $140.29). EV at dividend_income_anchor base is +9%/2.5y: positive, but ~3.5%/yr, under the COE band. The valuation anchor is not cleared on the\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-26T20:00:34.018115+07:00",
-      "book": "GLOBAL",
-      "title": "US_PREOPEN 2026-11-26 \u2014 no new tickets; pass",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "[2026-11-26T20:00:33+07:00] QC=WARN (6 flags: fx_carry_rates EUR/JPY/GBP/CNH/MXN asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE, INDO NONE; no de-gross required. Entry staging GLOBAL: staged 0, blocked 0; waiting NVO-002 (gap 65.7%) and TSM-002 (gap 38.5%) \u2014 price triggers, no action. INDO staging: staged 0, blocked 0; waiting AKRA-001 (13.0%), AUTO-001 (51.9%), BBRI-001 (36.1%), LSIP-002 (10.1%), TINS-001 (259%) \u2014 price triggers, no action. Pending CPIN.JK buy ORD-20261124084519-CPIN.JK-1444 is pre-existing (created 2026-11-24), not touched here. FX sleeve: no judged Macro-FX theses live; no FX ticket. Tickets created this session: 0, so risk_check not run. Flags for PM: fx_carry_rates stale >60d (blocks FX sizing until refreshed); IDX disclosures feed down (HUMAN_ATTENTION 2026-11-26T16:00:46) \u2014 carried, not re-escalated. Token use: wrapper-logged.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-25T20:00:33.880347+07:00",
-      "book": "GLOBAL",
-      "title": "US_PREOPEN 2026-11-25: no tickets (pass)",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "QC WARN (not CRITICAL): 5 published cash-rate policy fx_carry_rates stale >60d (EUR, JPY, GBP, CNH, MXN); flagged, no trading action taken. Kill actions due: none (kill_actions_due empty). Governor: NONE in GLOBAL and INDO, so no de-gross step. FX sleeve: no judged Macro-FX theses awaiting ticket; no FX tickets written. Entry staging: GLOBAL staged=0 blocked=0 waiting=2 (T-GLOBAL-NVO-002 gap 63.1%, T-GLOBAL-TSM-002 gap 41.3%); INDO staged=0 blocked=0 waiting=4 (T-INDO-AKRA-001 gap 16.1%, T-INDO-AUTO-001 gap 50.9%, T-INDO-BBRI-001 gap 37.4%, T-INDO-TINS-001 gap 282.2%). All waiting theses are price triggers, not faults. No new tickets created, so risk_check not run. Carry-over: INDO pending orders ORD-20261123084520-LSIP.JK-6b2f and ORD-20261124084519-CPIN.JK-1444 are untouched by this session. Judged-unticketed theses (8) and revise_queue T-INDO-AMRT-001 are not actioned here (no intraday thesis tickets permitted).",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-24T08:45:48.194001+07:00",
-      "book": "INDO",
-      "title": "IDX preopen 08:45 - triggers reviewed; CPIN staged entry confirmed, no other action",
-      "thesis": "T-INDO-CPIN-001",
-      "kind": "other"
-    },
-    "body": "[2026-11-24T08:45:48+07:00] QC WARN (5 stale fx_carry_rates, no CRITICAL): no trading gate tripped. Kill exits: none fired in session brief (kill_actions_due empty, kill_monitoring_suspended empty); no ticket owed. Governor NONE on INDO and GLOBAL, so no de-gross; no buys written. Entries: fund record staged CPIN.JK (T-INDO-CPIN-001) buy 133,900 limit 2200, max chase 3% (max fill 2266), 2.00% NAV, ticket ORD-20261124084519-CPIN.JK-1444, risk_check PASS, no warnings. Confirmed against thesis: verdict PASS_REDUCED size 0.25 (PM 2.0%), entry 2200, kill price<1800, target 3480. Prior blocker resolved: thesis cited missing ADV for CPIN; market-data snapshot now carries CPIN.JK (~Rp50.2bn ADV). Last close 2290 (2026-11-23), so the limit is 3.9% below the tape and waits as a price trigger. Blocked entries: none. Waiting for price (no fault): AKRA-001 (last 1245 vs max fill 1102), AUTO-001 (2950 vs 1988), BBRI-001 (3070 vs 2256), TINS-001 (3060 vs 819). Pre-existing open ticket not created today: ORD-20261123084520-LSIP.JK-6b2f (buy 26,500 limit 1430; 2026-11-23 close 1605, not reached); left as is, outside this session's staging. No tickets created by this session, so no risk_check run\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-24T08:45:19.677522+07:00",
-      "book": "INDO",
-      "title": "auto-staged entry CPIN.JK",
-      "thesis": "T-INDO-CPIN-001",
-      "kind": "entry"
-    },
-    "body": "Auto-staged entry tranche (limit) for T-INDO-CPIN-001: buy 133,900 CPIN.JK limit 2200 (max chase 3%, max fill 2266) = 2.00% NAV at most. Target 2.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261124084519-CPIN.JK-1444 is stamped by risk_check and fills at the next open only within the limit.",
     "persona": ""
   }
 ]
