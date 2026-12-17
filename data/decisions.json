@@ -44,6 +44,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-17 (launched 11:00:36 WIB, journal 2026-12-17T11:02:15+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (10 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending orders (`ORD-20261215084518-AKRA.JK-c9d8`, `ORD-20261216084518-ICBP.JK-53e3`), staged entries (`T-INDO-GJTL-001`, `T-INDO-LSIP-002`, `T-INDO-SMSM-001`), and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-12`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 2 `NEGLECTED` rows + 12 `MOMENTUM` rows (0 `WASHOUT`), 2.0% fetch failures (`BBCA.JK`, `BBRI.JK` \u2014 DNS/SQLite lock), flows `STALE`.\n\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-16T08:45:58.090626+07:00",
       "book": "INDO",
@@ -930,11 +935,6 @@
       "kind": "other"
     },
     "body": "QC WARN (5 stale fx_carry_rates >60d, no FX exposure; not CRITICAL, no trading gate). Kill actions due: none; kill revisits informational only. Governor NONE, no de-gross tickets. Entry staging INDO: staged 0, blocked 0; waiting for price: AKRA-001 (gap 13.0%), LSIP-002 (10.1%), BBRI-001 (36.1%), AUTO-001 (51.9%), TINS-001 (259%). Price triggers, no action. No new tickets created by this session, so no risk_check run and no slip. Carry-over: ORD-20261124084519-CPIN.JK-1444 (buy 133,900 @ 2200, created 2026-11-24) still in orders_pending; not created today, left untouched for PM/ops review. GJTL-001 and SMSM-001 await PM sizing (not my action). Thesis review: no entry requires a line; no new theses intraday.",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# IDEATION \u2014 2026-11-26 (launched 11:00 WIB, journal 2026-11-26T11:02:19+07:00)\n\n## Session summary\n- Step 1 brief: QC WARN (5 fx_carry_rates asof >60d, unchanged). No kill actions due, no reviews open. Pending CPIN.JK order is a trading-session matter. INDO flow regime STALE (n=0).\n- Step 2 ingestion: `data/fundamentals_inbox/` holds no raw exports (README plus `fund record` and `fund record`). Skipped. The .py files were not run.\n- Step 3 screens: GLOBAL 79 names, 12 MOMENTUM rows, prices live. INDO 97 names, 9 NEGLECTED plus 12 MOMENTUM, prices live, flow regime STALE. Macro frontmatter read (balance_of_payments_pressure / CAUTIOUS, asof 2026-11-21). Memo not edited.\n- Step 4: uncarded screen rows: GLOBAL UL (#10 MOMENTUM) and GLOBAL MRK (#12 MOMENTUM). INDO: every screen row already carded. Kill-revisit list from the brief: 0700.HK, QCOM, AMD, TAPG, UNH, MS, ELSA, MUFG.\n\n## Cards\n- **GLOBAL-MRK: written, WATCH, regime NEUTRAL.** Screen #12 MOMENTUM, uncarded. Kill revisit of T-GLOBAL-MRK-001 (killed 10-28 at $141.82, tag other; now $140.29). EV at dividend_income_anchor base is +9%/2.5y: positive, but ~3.5%/yr, under the COE band. The valuation anchor is not cleared on the\u2026",
     "persona": ""
   }
 ]
