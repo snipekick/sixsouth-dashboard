@@ -50,6 +50,17 @@
   },
   {
     "meta": {
+      "date": "2026-12-17T20:00:53.150974+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-17 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-17T20:00:52+07:00] QC=WARN (10 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,016,965.83, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0, week_trades 0/10), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-17T20:00:21+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 39.61 vs max_fill 24.72, gap 60.2%) and T-GLOBAL-TSM-002 (last 333.40 vs max_fill 247.20, gap 34.9%) \u2014 price triggers, no action. Pending INDO orders (ORD-20261215084518-AKRA.JK-c9d8, ORD-20261216084518-ICBP.JK-53e3) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-16T08:45:58.090626+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-16: triggers reviewed; GJTL, ICBP, and SMSM staged entries confirmed, no other action",
@@ -924,17 +935,6 @@
   {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-11-27 (Fri)\n\nSession launched 2026-11-27T13:00:36+07:00 WIB; journal written 2026-11-27T13:20:48+07:00 WIB. **Queue worked strictly in runbook order: (a) both newly universe-tagged buy verdicts (`T-INDO-GJTL-001`, `T-INDO-SMSM-001`) cleared Voss and were jointly sized by Gunawan; (c) `T-INDO-AMRT-002` (superseding `T-INDO-AMRT-001`) completed freshness pass, Bear attack, Revision, bounded re-attack, and Judge `KILL` (`valuation`); (e) newest universe-listed ADVANCE card `fund record` built into `T-INDO-ACES-001`, attacked, revised, re-attacked, and Judge `KILL` (`valuation`).** Session stopped at the ` Gunawan `pm_pct: 2.98%` | `PASS_REDUCED 0.5` (standing) | none today \u2014 stages next pre-open (`4,000` lots @ `1,100`, max fill `1,133`, `2.98%` NAV) |\n| T-INDO-SMSM-001 | (a) awaiting_pm_sizing | Voss `CLEAR_WITH_NOTES` -> Gunawan `pm_pct: 5.00%` | `PASS_REDUCED 0.5` (standing) | none today \u2014 stages next pre-open (`4,439` lots @ `1,630`, max fill `1,678.9`, `4.90%` NAV) |\n| T-INDO-AMRT-002 | (c) draft (supersedes `T-INDO-AMRT-001`) | Freshness (106w) -> Bear `KILL_REC` (394w) -> Rev (272w) -> Re-attack (169w) -> Judge (282w) | **KILL** (`valuation`)\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-26T08:45:34.437882+07:00",
-      "book": "INDO",
-      "title": "IDX_PREOPEN 2026-11-26: triggers reviewed, no action",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "QC WARN (5 stale fx_carry_rates >60d, no FX exposure; not CRITICAL, no trading gate). Kill actions due: none; kill revisits informational only. Governor NONE, no de-gross tickets. Entry staging INDO: staged 0, blocked 0; waiting for price: AKRA-001 (gap 13.0%), LSIP-002 (10.1%), BBRI-001 (36.1%), AUTO-001 (51.9%), TINS-001 (259%). Price triggers, no action. No new tickets created by this session, so no risk_check run and no slip. Carry-over: ORD-20261124084519-CPIN.JK-1444 (buy 133,900 @ 2200, created 2026-11-24) still in orders_pending; not created today, left untouched for PM/ops review. GJTL-001 and SMSM-001 await PM sizing (not my action). Thesis review: no entry requires a line; no new theses intraday.",
     "persona": ""
   }
 ]
