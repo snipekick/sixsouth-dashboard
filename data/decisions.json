@@ -49,6 +49,17 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-12-18T20:00:56.582884+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-18 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-18T20:00:52+07:00] QC=WARN (10 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,017,073.93, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0, week_trades 0/10), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-18T20:00:19+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 40.21 vs max_fill 24.72, gap 62.7%) and T-GLOBAL-TSM-002 (last 357.07 vs max_fill 247.20, gap 44.4%) \u2014 price triggers, no action. Pending INDO orders (ORD-20261216084518-ICBP.JK-53e3, ORD-20261218084522-AKRA.JK-f06f) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-18 (Fri)\n\nSession launched `2026-12-18T13:00:38+07:00` WIB; journal written `2026-12-18T13:19:17+07:00` WIB. **Queue worked strictly in runbook order: queues `(a)`, `(b)`, and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (untouched per standing precedent, superseded by judged `T-INDO-AMRT-002`); queue `(e)` skipped off-universe `fund record`, `fund record`, `fund record`, `fund record`, `fund record`, and `fund record` (absent from `data/universe_indo.csv`, `market-data snapshot`, and `market-data snapshot`) and built `fund record` -> `fund record` (`RALS.JK`, `COVERAGE` sleeve) through isolated Phase 1/2 construction, Drew `BEAR` `KILL_RECOMMENDED`, re-spawned Dani Revision (`up_pct` `-36.99%` rel, `expected_pct` `-50.00%` rel), Drew bounded re-attack (`KILL_RECOMMENDED`), and Aldrich `JUDGE` `KILL` (`reason_tag: liquidity`).** Zero `PASS` / `PASS_REDUCED` verdicts, so Step 3 (`RISK_OFFICER` / `PM`) was skipped; zero manual orders typed or staged.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-RALS-001 | (e) ADVANCE (`fund record` ->\u2026",
     "persona": ""
@@ -924,17 +935,6 @@
       "kind": "review"
     },
     "body": "Portfolio review (Harrison, PM_GLOBAL \u2014 Step 9 of desk procedure macro fund record asof 2026-11-28: balance_of_payments_pressure / CAUTIOUS):\n\n1. Book state & nil holdings review: GLOBAL NAV USD 1,014,914.14 (+1.49% vs USD 1,000,000 initial capital), cash_pct 100.0%, n_names 0, gross_pct 0.0%, dd_pct 0.0%, governor NONE, week_trades 0/10, 0 tickets staged. With 0 holdings, no holding-level distance-to-kill/target re-affirmations, >15% NAV market-value concentration triggers, target-hit re-underwrites, or KPI kill-criteria checks apply.\n\n2. Mandatory zero-deployment cash opportunity cost (agents/PM_GLOBAL.md; fund rules \u00a79a): GLOBAL closes at 0.0% deployed with 0 tickets staged. Benchmark (80% ACWI / 20% AGG in fund record): 100.0 (2026-07-11) -> 96.9416 (2026-11-28) = -3.06%. Realised cash opportunity cost vs benchmark since inception = +4.55pp outperformance (+1.49% book vs -3.06% benchmark). Cash being ahead of the benchmark reflects the tape drawdown, not a licence to stay 100% cash.\n\n3. Resting entry triggers (entry_staging.waiting): T-GLOBAL-NVO-002 (last 40.97 vs max_fill 24.72, gap +65.7%) and T-GLOBAL-TSM-002 (last 342.34 vs max_fill 247.20, gap +38.5%) remain resting\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-27T13:06:37.891382+07:00",
-      "book": "INDO",
-      "title": "SMSM.JK sizing: script 10.00% vs Judge-reduced 5.00% vs PM 5.00% NAV",
-      "thesis": "T-INDO-SMSM-001",
-      "kind": "sizing"
-    },
-    "body": "2026-11-27T13:05:52+07:00. Price at decision Rp1,685.0 (stale=false, ADV Rp5.35bn/day). fund record: script_pct 10.00% NAV (binding: constitution_cap; kelly_full 52.38%, kelly_quarter 13.10%, 15.0% correlation haircut -> 11.14%, liquidity_cap 49.26%). Judge PASS_REDUCED 0.5x sets 5.00% NAV PM ceiling (equals max_single_trade_pct_nav 5.0%). Risk Officer Voss CLEAR_WITH_NOTES. Chosen pm_pct 5.00% NAV (no further PM cut beyond Judge 0.5x). Joint AUTOS/domestic_cycle sizing with GJTL.JK (2.98% NAV): active AUTOS staging totals 7.98% NAV (10.48% pro forma with distant AUTO.JK trigger at Rp1,930; sector cap 30.0%); domestic_cycle primary moves from 9.02% live (+2.00% pending CPIN.JK) to 19.00% NAV if both fill (soft cap 40.0%, pro-forma book heat ~1.80% vs 12.0% budget). SMSM keeps the full 5.00% Judge allowance because GJTL already absorbed the 0.7x cut, SMSM holds Rp907bn net cash with ~29.5% ROE and 62% USD/export revenue (partial weak-IDR hedge alongside MEDC/PTBA under balance_of_payments_pressure / CAUTIOUS, offsetting INDO consumer-discretionary AVOID on its 38% domestic leg), and INDO sits at 19.24% gross (80.8% cash vs 60-95% band). Flows stale (n=0, no fresh foreign-flow data\u2026",
     "persona": ""
   }
 ]
