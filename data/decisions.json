@@ -44,6 +44,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-18 (launched 11:00:36 WIB, journal 2026-12-18T11:02:20+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (10 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books. Pending orders (`ORD-20261216084518-ICBP.JK-53e3`, `ORD-20261218084522-AKRA.JK-f06f`), staged entries (`T-INDO-AKRA-001`, `T-INDO-GJTL-001`, `T-INDO-SMSM-001`), and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-12`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 3 `NEGLECTED` rows + 12 `MOMENTUM` rows (0 `WASHOUT`), 0.0% reported `fetch_failures` (transient download warnings logged on 43 tickers)\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-17T08:45:56.083481+07:00",
       "book": "INDO",
@@ -936,17 +941,6 @@
       "kind": "other"
     },
     "body": "[2026-11-27T08:45:52+07:00] QC WARN (5 stale fx_carry_rates >60d: EUR, JPY, GBP, CNH, MXN; qc_flags_total 6; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -1.67%, gross_pct 19.1%, cash_pct 80.9%, n_names 4), no de-gross tickets. Entry staging INDO: staged 1, blocked 0. Confirmed staged entry ORD-20261127084520-CPIN.JK-48d3 (buy 134,000 CPIN.JK limit 2200, max_chase_pct 3.0%, max fill 2266, 2.00% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.25, pm_pct 2.0%, entry 2200, kill price<1800, target 3480). Waiting for price (no fault, no action): T-INDO-AKRA-001 (last 1265.0 vs max_fill 1102.1, gap 14.8%), T-INDO-AUTO-001 (2980.0 vs 1987.9, gap 49.9%), T-INDO-BBRI-001 (3080.0 vs 2255.7, gap 36.5%), T-INDO-LSIP-002 (1585.0 vs 1430.0, gap 10.8%), T-INDO-TINS-001 (2840.0 vs 819.0, gap 246.8%). T-INDO-GJTL-001 and T-INDO-SMSM-001 await PM sizing; T-INDO-AMRT-001 in revise_queue (not IDX_PREOPEN action). No tickets created by this session, so no risk_check run and no post-09:00 slip. Escalations: none.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-27T13:06:36.944304+07:00",
-      "book": "INDO",
-      "title": "GJTL.JK sizing: script 8.51% vs Judge-reduced 4.25% vs PM 2.98% NAV",
-      "thesis": "T-INDO-GJTL-001",
-      "kind": "sizing"
-    },
-    "body": "2026-11-27T13:05:52+07:00. Price at decision Rp1,170.0 (stale=false, ADV Rp4.11bn/day). fund record: script_pct 8.51% NAV (binding: quarter_kelly_after_haircut; kelly_full 40.04%, kelly_quarter 10.01%, 15.0% correlation haircut on 9% domestic_cycle/em_flows load, liquidity_cap 37.83%, constitution_cap 10.00%). Judge PASS_REDUCED 0.5x sets 4.25% NAV PM ceiling. Risk Officer Voss RECOMMEND_REDUCE (0.7 of PM size) -> accepted pm_pct 2.98% NAV (~Rp453.2m, 0.55 days to exit at 20% ADV, ARB -45% tail -1.34% NAV, book heat +0.15pp). Joint AUTOS/domestic_cycle sizing with SMSM.JK (5.00% NAV): active AUTOS staging totals 7.98% NAV (10.48% pro forma with distant AUTO.JK trigger at Rp1,930 vs ~2,980 tape; sector cap 30.0%); domestic_cycle primary moves from 9.02% live (+2.00% pending CPIN.JK) to 19.00% NAV if both fill (soft cap 40.0%). GJTL takes the 0.7x cut for its Rp3,950.6bn related-party receivable (35% of equity, FY2026 audit Mar/Apr 2027) and IDR-funding/raw-material exposure against macro balance_of_payments_pressure / CAUTIOUS (INDO rate-sensitive consumer discretionary AVOID). Flows stale (n=0, no fresh foreign-flow data \u2014 do not estimate). Entry plan: limit Rp1,100, max_chase 3%\u2026",
     "persona": ""
   }
 ]
