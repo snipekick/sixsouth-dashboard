@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-RALS-001",
+  "title": "Ramayana Lestari Sentosa (RALS.JK)",
+  "meta": {
+    "id": "T-INDO-RALS-001",
+    "book": "INDO",
+    "ticker": "RALS.JK",
+    "name": "Ramayana Lestari Sentosa",
+    "sector": "CONSUMER",
+    "factors": [
+      "domestic_cycle",
+      "idr_defensive"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "dividend_income_anchor",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-18T13:06:52+07:00",
+    "drafted": "2026-12-18T13:08:34+07:00",
+    "judged": "2026-12-18T13:18:43+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 372.0,
+    "target": 464.0,
+    "kill": 312.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Base DCF Rp518 cut -10% for retail EBIT/Milkyverse risk & illiquidity (matching fund record TP Rp464; Point 3)",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.45,
+    "up_pct": 24.7,
+    "p_down": 0.55,
+    "down_pct": -16.1,
+    "net_div_yield_pct_pa": 9.9,
+    "fee_tax_drag_pct": 1.3,
+    "expected_pct": 12.1,
+    "horizon_years": 2.5,
+    "carry_pct": 24.75,
+    "kelly_full_pct": 144.4
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.6,
+    "source": "the base-rate library dividend_income_anchor",
+    "library": {
+      "rate": 0.6,
+      "base_up_pct": 25.0,
+      "base_down_pct": -15.0,
+      "horizon_y": 2.5
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 312.0,
+      "action": "exit_full",
+      "note": "Bear falsification level"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-03-31",
+      "action": "review",
+      "condition": "FY26 rev 50%"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": -10.0,
+      "action": "review",
+      "name": "revenue_yoy_pct",
+      "source": "IDX quarterly LK"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "FY2024A",
+      "FY2025A",
+      "FY2026E",
+      "FY2027E",
+      "FY2028E"
+    ],
+    "lines": {
+      "revenue": [
+        2760.5,
+        2365.3,
+        2117.8,
+        2033.1,
+        2012.7
+      ],
+      "ebit": [
+        255.5,
+        195.6,
+        177.9,
+        178.9,
+        185.2
+      ],
+      "net_income": [
+        314.1,
+        265.3,
+        226.4,
+        226.7,
+        232.2
+      ],
+      "eps": [
+        52.95,
+        44.73,
+        36.91,
+        36.96,
+        37.85
+      ],
+      "dps": [
+        60.0,
+        50.0,
+        40.6,
+        40.65,
+        41.63
+      ]
+    },
+    "valuation": {
+      "method": "10Y DCF (WACC 12.0%, g 0%) + YE26E Net Cash",
+      "bear": {
+        "value": 312.0,
+        "basis": "Rev -8%/-5%/-2.5%, GM 52.5%, -2pp RP rent loss, WACC 13%, tg -2%, 0.80x net cash"
+      },
+      "base": {
+        "value": 518.0,
+        "basis": "Rev -4%/-1%/0%, EBIT 8.8%->9.5%, WACC 12%, tg 0%, 1.0x net cash Rp1,749bn"
+      },
+      "bull": {
+        "value": 704.0,
+        "basis": "Rev +1%/+2%/+2%, GM 55.5%, EBIT 12%, WACC 11%, tg +2%, 1.0x net cash"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-18T13:08:34+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-18T13:12:46+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-18T13:15:35+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-18T13:17:09+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-18T13:18:43+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory",
+      "markdown": "What I believe the market narrative is: RALS.JK is a mature Indonesian mass-market department store and supermarket operator facing structural e-commerce and discounter headwinds, valued largely for its net cash and high dividend payout."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 before any market number",
+      "markdown": "- **EAF Gate (PASS; 0 manipulation / 3 optics flags)**: 3y avg accruals `-7.58%` (FY23 -6.92%, FY24 -9.38%, FY25 -6.43%; 9M26 -5.06%; `data/dossiers/RALS.fund record`, `S4` p.8/254, `S5` p.4/6); `CFO/NI` 2.17x/2.47x/2.18x (9M26 1.98x) on NWC -Rp115.2bn (-4.9% sales). AR 9.7% FY26E) Rp170.2bn) at 12% WACC = OpEV **Rp1,431.0bn** (PV TV 31.9%; **8.00x FY27E EBIT**, **7.42x exit EV/EBIT**) + YE26E Net Cash **Rp1,749.2bn** (`S5` p.4-5 + Rp45bn Q4) = **Base Rp518/sh** (14.0x FY27E P/E, 10.1x ex-cash; Rp1,125bn NJOP land). **Bear Rp312/sh** (Rev -8%/-5%/-2.5%, GM 52.5%, -2pp RP rent, WACC 13%, tg -2%, 0.80x cash; 5.00x exit EV/EBIT); **Bull Rp704/sh** (Rev +1%/+2%/+2%, GM 55.5%, EBIT 12%, WACC 11%, tg +2%; 10.18x exit EV/EBIT). 3-input spread: LT Rev/g **Rp467-586**, LT EBIT margin (7.5-11.5%) **Rp470-567**, Net Cash multiple (0.75-1.0x) **Rp447-518** (WACC 11-13%: Rp501-539)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "- **Market believes:** At Rp372 (`coverage/fund record`, 2026-12-14), RALS is terminal (`fund record` reverse DCF prices ~-17% YoY compounding decline through FY35E) amid CAUTIOUS consumer sentiment and thin turnover.\n- **Why wrong:** YE26E net cash (`Rp1,749.2bn`, Rp285/sh, zero bank debt; `S5` p.4-5) and NJOP land (`Rp1,125.3bn`, Rp183/sh; `S4` p.301) backstop Rp2,282bn mcap, pricing profitable stores (9M26 EBIT 12.6%; `S5` p.6) at ~2.7x FY26E EBIT while FY27E Owner Earnings (`Rp247.0bn`) cover a ~9.9% net dividend yield.\n- **What proves us wrong:** Post-FY26 revenue falls >10%/yr, Milkyverse/RP rent (`Rp69.4bn`) ends (`S4` p.315), or controller cuts dividends / misallocates cash, driving value to Bear Rp312."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, citing filings",
+      "markdown": "1. 9M26 revenue fell -11.4% YoY (`Rp1,664.6bn`; `S5` p.6) after FY25 -14.3% (`S4` p.8) vs BI retail +0.6% (`S7`).\n2. Affiliates supply 50.5% of FY25 Other Income (`Rp69.4bn`, incl. `Rp42.8bn` Milkyverse, no term) and receive 58.87% (`Rp92.5bn`) of leases (`S4` p.315-316).\n3. Mar 2026 treasury sale (203.5m shares to controller at Rp54.3bn APIC loss; `S5` Note 13) lifted control to 67.95%; FY24-25 payout exceeded NI (`S4` p.12, `S5` CF).\n4. `adtv_idr` Rp825m/d (`fund record`) breaches `the fund rules` Rp2.0bn/d floor (`investable.ok: false`); `the liquidity feed`/`fund record` `None` (**flows stale**)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is mid-2029 and this position lost 30%. Core footfall kept falling >10%/yr post-closures, wiping out `Laba Usaha` alongside Milkyverse rent loss (`S4` p.315), while the 67.95% controller cut dividends and discounted remaining treasury shares (`961.2m`; `S5` Note 13). Thin `Rp825m/d` liquidity forced a break below Rp312 to gap `-25%` ARB (`Rp234`, -37%)."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "FY26E-28E revenue (`Rp2,117.8/2,033.1/2,012.7bn`) tracks South Research (`Rp2,102.8/2,039.7/2,039.7bn`; `fund record`) with a -7% Q4 pace and smoother 2-year fade to 0%. EBIT (`Rp177.9/178.9/185.2bn`) matches within =\", value: 2000000000}`**."
+    },
+    {
+      "heading": "EV, Base Rate & Microstructure",
+      "detail": null,
+      "markdown": "- **Base rate (`dividend_income_anchor`, `rate 0.60`, `up +25%`, `down -15%`, `2.5y`)**: `p_up = 0.52` (-8pp: -4pp -11.4% rev loss, -2pp CAUTIOUS/AVOID, -2pp 67.95% control/RP). Payoff: `up +39.2%`, `down -16.1%`, `net_div 9.9%`, `drag 1.3%` -> **EV +24.2%**. Leg `up/|down|` **3.60** (price 2.43 vs library 1.67). **Own full-Kelly +222.2%** (ARB-stressed `Rp234`/-37.1%: EV +14.1%, full-Kelly +58.8%, quarter +14.7%) vs **Library Kelly +240.0%** (quarter +60.0%).\n- **Microstructure**: **Flows stale** (`fund record` `None`, `n=0`). Public float 26.83% (`S5` Note 13); 961.2m treasury overhang; main board; Rp2 tick; \u00b125% ARB. `Rp825m/d` caps 7d/20%-ADV exit at 7.7% NAV, **but breaches Rp2.0bn/d floor** (`the liquidity feed` `None` -> `the risk checker` VETO until ADV clears)."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "**Bear Verdict: `KILL_RECOMMENDED`** \u2014 DREW (BEAR), `2026-12-18T13:12:46+07:00`.\n**Strongest sentence:** A sub-floor (`Rp825m/d  Rp71.6bn`, `S4` p.8/91). At `-6%..-1%` decay and `6.5%` EBIT (Milkyverse `-Rp42.8bn` + deleverage), OpEV halves (`Rp838bn`), giving `Rp414/sh` (`Rp331/sh` at `0.70x` cash).\n4. **Disconfirming facts omitted [MATERIAL]:** (a) **Ex-Lebaran loss:** Q1-26 `Laba Usaha Rp217.09bn` (`S2` L27) vs 9M26 `Rp210.37bn` (`S5` L136) proves Q2+Q3 lost `-Rp6.72bn` after Q4-25 `-Rp34.09bn`; Q1-26 consignment fell `-9.2% YoY` (`S2` L17); Groceries lost `-Rp25.13bn` (`S5` L5081). (b) **Cash/bond drain:** Ex-treasury proceeds, liquid assets fell `-Rp298.5bn` in 9M26; FCF ex-finance income inside CFO was `-Rp56.6bn` (`S5` L208-228), finance income fell `-16.2% YoY` (`S5` L137), and `Rp892.3bn` FR/UST bonds booked `-Rp20.76bn` OCI loss (`S5` L144, L3680-3704). (c) FY25 NI missed target `-24.2%` (`S4` L7299).\n5. **Variant, catalyst & base rate [MATERIAL]:** `73.2%` insider control (`961.2m` treasury), `Rp127.6bn/yr` Intiland rent/repairs (`S4` p.315-316), and `AVOID` macro (`DXY 105.5`) explain the discount; no catalyst unlocks cash. `dividend_income_anchor` (`0.60` SOE prior) flatters a share-loser (`derated_compounder_rerating 0.40`, `n=15`; `ACES`/`MAPA` killed).\n6. **Pre-mortem & anti-gaming [MINOR]:** Steelman: BI tightening hits `Rp784bn` FR bonds while Groceries bleeds and `Rp825m/d` traps exit. `estimates_committed_at` precedes `draft`; `the thesis linter` PASS; no consensus leakage.\n\n**Stop-objecting condition:** `adtv_idr >= Rp2.0bn/d` (`the liquidity feed`) AND entry `= 0` and Milkyverse/dividend continuity.\n\n### Bounded re-attack\n**Re-attack Verdict: `KILL_RECOMMENDED`** \u2014 DREW (BEAR), `2026-12-18T13:17:09+07:00`.\n\nCutting `target` (`518 -> 464`), `p_up` (`0.52 -> 0.45`), and `expected_pct` (`24.2% -> 12.1%`) concedes the bear case without rescuing the trade:\n\n1. **Investability breach [FATAL]:** Analyst concedes `adtv_idr Rp825m/d 2.4x volume cannot cure an ADTV floor breach (`investable.ok: false`), blocking `PASS_REDUCED` at a price \u2014 untradeable today (watchlist only).\n2. **Sub-hurdle & ARB-EV failure [FATAL]:** At `Rp372` entry, `expected_pct +12.1%` over `2.5y` (`+4.84%/yr`) trails INDO `5.50%/yr` cash (`the market-parameter file`), while ARB-stressed kill (`Rp234`, `-37.1%`) crushes EV to `+0.5%` (`+0.2%/yr`, negative if DPS hits the `Rp35` review trigger). Rebuttal cites `Q4-25` NWC inflow (`+Rp128.3bn`) and `Q2+Q3` consignment `+7.9%`, yet `9M26` total consignment fell `-2.7% YoY` (`S5` p.6) with `-Rp6.7bn` Q2+Q3 EBIT.\n3. **Verdict:** Valuation + investability **KILL**; revisit post-cooldown only if `adv_30d_idr >= Rp2.0bn/d` clears and audited FY26 LK confirms ex-Lebaran EBIT `>= 0`."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "**Cuts:**\n- `target` `518 -> 464` (`up_pct 39.2% -> 24.7%`) \u2014 **Point 3**: retail EBIT `-58.4%`, `7.42x` exit EV/EBIT multiple-survival fail, `Rp42.8bn` Milkyverse risk, `-10%` liquidity discount.\n- `p_up` `0.52 -> 0.45` (`p_down 0.48 -> 0.55`; `expected_pct 24.2% -> 12.1%`) \u2014 **Point 5**: `-7pp` extra cut (`-15pp` off `0.60` SOE prior) for `73.2%` insider control, Intiland `Rp127.6bn/yr`, share loss, `AVOID` macro.\n\n1. **Fact-check:** Rebut cash contradiction: despite Q4-25 `-Rp34.1bn` EBIT / `-Rp7.7bn` NI, Q4-25 CFO was `+Rp235.4bn` (`S4` p.254 minus `S5` p.8) and FCF post-capex/ROU/leases `+Rp128.3bn` on NWC inflows; `+Rp45bn` Q4-26E is conservative vs `fund record` (`Rp1,822.8bn`).\n2. **Liquidity & EV:** Concede `adtv_idr Rp825m/d = Rp2.0bn`. Rebut EV: ARB gap (`Rp234`, `-37.1%`) is sizing stress (`+0.5%` ARB-EV at `TP 464`, `p=0.45`), while `9.9%` yield fits `Rp40.6-41.6` DPS (`SIZING_EV_BASE_RATES` \u00a71/\u00a76).\n3. **Fragility:** Concede retail EBIT `-58.4%` (`S4` p.8), `ROIC  464`). Rebut collapse: `9M26` Other Income grew `+23.3%` (`Rp118.6bn`; `Rp99.0bn` rent, `S5` p.6/51), and Drew's stressed `Rp414/sh` (`Rp331` at `0.70x` cash) holds above `Rp312` kill (`Rp1,704bn` net cash + `Rp1,125bn` NJOP land, `S4` p.301).\n4. **Disconfirming:** Concede Q2+Q3 `-Rp6.7bn` EBIT (`S2` L27/`S5` L136), Groceries `-Rp25.1bn` (`S5` L5081), `-Rp20.76bn` OCI (`S5` L144), `-16.2%` fin. income (`S5` L137), FY25 NI miss (`S4` L7299). Rebut drain: `9M26` liquid assets ex-treasury fell `-Rp298.5bn` from `-Rp306.7bn` dividends (`+Rp8.3bn` ex-div, `S5` L228); `9M26` FCF incl. fin. income was `+Rp21.8bn`, and Q2+Q3 rev slowed to `-7.2%` with consignment `+7.9% YoY` (`S2` L17/`S5` L127).\n5. **Base rate:** Concede `73.2%` control (`S5` Note 13), Intiland (`S4` p.315-316), `0.60` SOE bias (`p_up -> 0.45`). Rebut `derated_compounder_rerating`: `0.66x P/BV` cash/dividend name, not `>30x` compounder.\n6. **Pre-mortem:** Concede `Rp892.3bn` bond rate risk (`S5` L3680-3704) + illiquidity; keep `Rp312` kill and `adv_30d_idr` gate."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**KILL** \u2014 `reason_tag: liquidity`. ALDRICH (JUDGE), `2026-12-18T13:18:43+07:00`. Calibration correction applied (`35/40` inception kills, `12/28` left gains; `63` kills in `the kill ledger`, `the calibration report report` `n=0`; INDO `20.3%` gross, `6/8` names, `79.7%` cash): I never kill reflexively, as `other`, or for spot price alone, only for a dispositive flaw. Pipeline verified: `the thesis linter` PASS; `estimates_committed_at` (`13:06:52`) precedes monotonic `stage_log` (`13:08:34->13:12:46->13:15:35->13:17:09`); Bear logs verbatim and independent; revisions are cuts (`target 518->464`, `p_up 0.52->0.45`, `EV 24.2%->12.1%`); coverage reconciliation matches `coverage/companies/RALS.JK/model.json` (`Rp464`) and flags the liquidity breach.\n\n1. **Dispositive liquidity breach:** `adtv_idr Rp825m/d` (`fund record`; `Rp584m/d` in `market-data snapshot`) breaches `the fund rules` `Rp2.0bn/d` floor (`investable.ok: false`), with `the liquidity feed` `None` (`the sizing engine 0.0%`). Unlike a spot-price objection, lowering `entry_plan.level` cannot cure an ADTV-floor breach (`the risk checker` VETO) \u2014 constitutionally untradeable today (watchlist gate `adv_30d_idr >= Rp2.0bn`).\n2. **Sub-hurdle EV & Rule 6a check:** Levels are honestly derived (`Rp464` TP post-`-10%` haircut, `Rp312` Bear DCF, leg `up/|down| 3.07`), not a construction defect (`REVISE` rejected). Yet revised `EV +12.1%` over `2.5y` (`+4.84%/yr`, carry on up leg per `LESSON-0005`) trails INDO `5.50%/yr` cash (`the market-parameter file`) and duration-matched FR net carry (`~5.85%/yr`; `market-data snapshot`, vs `FR+4%` hurdle), while IDX `-25%` ARB (`Rp234`, `-37.1%`) crushes EV to `+0.5%`.\n3. **Base rate & Drew's strongest sentence:** `p_up 0.45` (`-15pp` off `0.60` `dividend_income_anchor`) prices governance/macro drag, yet thesis fails Drew's strongest sentence: ex-Lebaran `Laba Usaha` lost `-Rp6.72bn` in Q2+Q3 (`S2` L27/`S5` L136), Groceries lost `-Rp25.13bn` (`S5` L5081), affiliates control `50.5%` Other Income (`Rp42.8bn` Milkyverse) and `58.87%` leases (`S4` p.315-316), and `73.2%` insider control (`S5` Note 13) traps minority holders in an untradeable name. Revisit post-cooldown (`= Rp2.0bn/d` clears and audited FY26 LK confirms ex-Lebaran EBIT `>= 0`.\n\n*Session close: 1 chain judged (0 PASS / 0 PASS_REDUCED / 0 REVISE / 1 KILL); not passable if built differently \u2014 constitutionally illiquid below Rp2.0bn/d ADTV floor.*"
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block records the sizing engine output)"
+    }
+  ]
+}
