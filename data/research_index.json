@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-19T06:30:58+07:00",
+  "asof": "2026-12-19T10:22:59+07:00",
   "counts": {
-    "theses": 83,
+    "theses": 85,
     "ideas": 86,
     "stocks": 99,
     "dossiers": 98,
@@ -13,13 +13,13 @@
   },
   "pipeline": {
     "by_verdict": {
-      "KILL": 64,
-      "PASS_REDUCED": 18,
+      "KILL": 65,
+      "PASS_REDUCED": 19,
       "REVISE": 1
     },
     "by_book": {
       "GLOBAL": 28,
-      "INDO": 55
+      "INDO": 57
     }
   },
   "kill_scorecard": {
@@ -739,7 +739,7 @@
     "doc": "research_doc_macro_regime",
     "regime": "balance_of_payments_pressure",
     "risk_appetite": "CAUTIOUS",
-    "asof": "2026-12-12",
+    "asof": "2026-12-19",
     "next_full_rebuild": "2027-01-02",
     "authors": [
       "Severin (global macro)",
@@ -774,6 +774,58 @@
     ]
   },
   "theses": [
+    {
+      "id": "T-INDO-AADI-002",
+      "book": "INDO",
+      "ticker": "AADI.JK",
+      "name": "Adaro Andalan Indonesia",
+      "sector": "COAL",
+      "archetype": "commodity_capex_turnaround",
+      "status": "judged",
+      "verdict": "KILL",
+      "size_multiplier": null,
+      "horizon": "long",
+      "drafted": "2026-12-19T10:10:15+07:00",
+      "judged": "2026-12-19T10:20:00+07:00",
+      "entry": 7825.0,
+      "target": 9047.0,
+      "kill": 3570.0,
+      "price": 9250.0,
+      "expected_pct": -30.9,
+      "p_up": 0.35,
+      "kelly_full_pct": -382.0,
+      "pm_pct": null,
+      "has_model": true,
+      "kill_move_pct": null,
+      "entry_state": null,
+      "doc": "research_doc_thesis_t-indo-aadi-002"
+    },
+    {
+      "id": "T-INDO-AALI-001",
+      "book": "INDO",
+      "ticker": "AALI.JK",
+      "name": "Astra Agro Lestari",
+      "sector": "PLANTATION",
+      "archetype": "commodity_capex_turnaround",
+      "status": "judged",
+      "verdict": "PASS_REDUCED",
+      "size_multiplier": 0.5,
+      "horizon": "long",
+      "drafted": "2026-12-19T10:09:38+07:00",
+      "judged": "2026-12-19T10:18:12+07:00",
+      "entry": 8400.0,
+      "target": 18200.0,
+      "kill": 7050.0,
+      "price": null,
+      "expected_pct": 37.8,
+      "p_up": 0.35,
+      "kelly_full_pct": 164.0,
+      "pm_pct": null,
+      "has_model": true,
+      "kill_move_pct": null,
+      "entry_state": null,
+      "doc": "research_doc_thesis_t-indo-aali-001"
+    },
     {
       "id": "T-INDO-RALS-001",
       "book": "INDO",
@@ -2936,6 +2988,16 @@
   "ideas": [
     {
       "book": "INDO",
+      "ticker": "AALI.JK",
+      "name": "Astra Agro Lestari",
+      "verdict": "PROMOTED",
+      "regime": "NEUTRAL",
+      "sleeve": "NEGLECTED",
+      "asof": "2026-12-19",
+      "doc": "research_doc_idea_indo-aali"
+    },
+    {
+      "book": "INDO",
       "ticker": "BTPS.JK",
       "name": "BTPS.JK",
       "verdict": "ADVANCE",
@@ -3033,16 +3095,6 @@
       "sleeve": "MOMENTUM",
       "asof": "2026-12-14",
       "doc": "research_doc_idea_indo-hmsp"
-    },
-    {
-      "book": "INDO",
-      "ticker": "AALI.JK",
-      "name": "Astra Agro Lestari",
-      "verdict": "WATCH",
-      "regime": "NEUTRAL",
-      "sleeve": "MOMENTUM",
-      "asof": "2026-12-10",
-      "doc": "research_doc_idea_indo-aali"
     },
     {
       "book": "INDO",
@@ -4840,6 +4892,14 @@
       "sector": "COAL",
       "theses": [
         {
+          "id": "T-INDO-AADI-002",
+          "verdict": "KILL",
+          "status": "judged",
+          "judged": "2026-12-19T10:20:00+07:00",
+          "drafted": "2026-12-19T10:10:15+07:00",
+          "doc": "research_doc_thesis_t-indo-aadi-002"
+        },
+        {
           "id": "T-INDO-AADI-001",
           "verdict": "KILL",
           "status": "judged",
@@ -4880,11 +4940,20 @@
       "book": "INDO",
       "name": "Astra Agro Lestari",
       "sector": "PLANTATION",
-      "theses": [],
+      "theses": [
+        {
+          "id": "T-INDO-AALI-001",
+          "verdict": "PASS_REDUCED",
+          "status": "judged",
+          "judged": "2026-12-19T10:18:12+07:00",
+          "drafted": "2026-12-19T10:09:38+07:00",
+          "doc": "research_doc_thesis_t-indo-aali-001"
+        }
+      ],
       "ideas": [
         {
-          "verdict": "WATCH",
-          "asof": "2026-12-10",
+          "verdict": "PROMOTED",
+          "asof": "2026-12-19",
           "doc": "research_doc_idea_indo-aali"
         }
       ],
@@ -4895,7 +4964,7 @@
       },
       "price": null,
       "price_asof": null,
-      "latest_verdict": null,
+      "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
     {

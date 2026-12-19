@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-AALI-001",
+  "title": "Astra Agro Lestari (AALI.JK)",
+  "meta": {
+    "id": "T-INDO-AALI-001",
+    "book": "INDO",
+    "ticker": "AALI.JK",
+    "name": "Astra Agro Lestari",
+    "sector": "PLANTATION",
+    "factors": [
+      "cpo",
+      "idr_defensive"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "commodity_capex_turnaround",
+    "status": "judged",
+    "verdict": "PASS_REDUCED",
+    "size_multiplier": 0.5,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-19T10:08:19+07:00",
+    "drafted": "2026-12-19T10:09:38+07:00",
+    "judged": "2026-12-19T10:18:12+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 8400.0,
+    "target": 18200.0,
+    "kill": 7050.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Phase-1 10y through-cycle DCF/NAV base case Rp 18,201 rounded to Rp25 IDX tick",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.35,
+    "up_pct": 116.7,
+    "p_down": 0.65,
+    "down_pct": -16.1,
+    "net_div_yield_pct_pa": 7.56,
+    "fee_tax_drag_pct": 0.5,
+    "expected_pct": 37.8,
+    "horizon_years": 3.0,
+    "carry_pct": 22.68,
+    "kelly_full_pct": 164.0
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": "FAIL-CLOSED HOLD (script_pct=0.0): the liquidity feed omits AALI.JK (screen ADV Rp14.45bn/d); awaits Monday prelude refresh-adv per 2026-11-28 ANTM/ICBP precedent"
+  },
+  "base_rate": {
+    "rate": 0.42,
+    "source": "the base-rate library#commodity_capex_turnaround",
+    "library": {
+      "rate": 0.42,
+      "base_up_pct": 75.0,
+      "base_down_pct": -35.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 7050.0,
+      "action": "exit_full",
+      "note": "Phase-1 bear Rp 8,830 less 20% 1-ARB IDX band (Rp 7,064 -> Rp 7,050 tick; 2-ARB Rp 5,650); thesis-invalidating falsification, NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-06-30",
+      "action": "review",
+      "condition": "El Nino crop loss >3 Mt or PT DSI export fee >US$20/t confirmed"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 6500.0,
+      "action": "review",
+      "name": "annual_replanting_ha",
+      "source": "LK/Annual Report"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        21815.0,
+        28654.6,
+        31619.1,
+        35587.3,
+        35820.5
+      ],
+      "ebit": [
+        1658.5,
+        2417.1,
+        3932.7,
+        5108.2,
+        4946.7
+      ],
+      "net_income": [
+        1147.5,
+        1471.7,
+        2540.0,
+        3731.0,
+        3695.4
+      ],
+      "eps": [
+        596.0,
+        765.0,
+        1320.0,
+        1938.0,
+        1920.0
+      ],
+      "dps": [
+        268.0,
+        458.0,
+        792.0,
+        1163.0,
+        1152.0
+      ]
+    },
+    "valuation": {
+      "method": "10y through-cycle DCF / NAV (WACC 13.5%, g 2.5%, Pink Sheet lt CPO $1,150/t in FY29 money)",
+      "bear": {
+        "value": 8830.0,
+        "basis": "CPO $1,000/t LT, 0.89x real + $20/t DSI fee, 1,660 kt vol, WACC 14.1% (reverts to FY24A trough EBITDA ~Rp 3.1tn) + Rp 2,776/sh net cash"
+      },
+      "base": {
+        "value": 18201.0,
+        "basis": "fund record CPO ($1,240->1,150/t LT), 0.92x real (Nov-26 levy cut, 0 DSI fee), 1,700->1,750 kt vol, WACC 13.5%, g 2.5% + Rp 2,776/sh post-div net cash"
+      },
+      "bull": {
+        "value": 23930.0,
+        "basis": "B50/El Nino holds CPO $1,280->1,220/t LT, 0.94x real, 1,740->1,800 kt vol, WACC 12.8%, g 2.5% + Rp 2,776/sh net cash"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-19T10:09:38+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-19T10:13:04+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-19T10:15:55+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-19T10:16:49+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-19T10:18:12+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    },
+    {
+      "stage": "risk_checked",
+      "at": "2026-12-19T10:19:38+07:00",
+      "actor": "Voss",
+      "role": "RISK_OFFICER"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "- **EARNINGS_QUALITY_FLAGS & IDX Governance**: 3y accruals `(NI-CFO)/avg_assets` negative (FY23 `-5.1%`, FY24 `-7.7%`, FY25 `-9.8%`; CFO/NI `2.4x\u20132.9x`, `data/dossiers/AALI.fund record`). Audited LK (`S4`) corrects pack omissions: FY25A total D&A `Rp 1,462.9 bn` (`S4` p.47/F9) and SG&A `Rp 2,214.4 bn` (`S4` p.11/F5, incl. one-off `Rp 572.1 bn` fine, nil 9M26, `S3` p.61/F40) give FY25A EBIT `Rp 2,417.1 bn` / EBITDA `Rp 3,879.9 bn`. Optics: 9M26 unaudited (`S3`), `14%` affiliate sales (vs `20%` 9M25, `S3` p.33/F19). IDX clean: ~80% Astra Int'l (`18.27%` float `fund record`, >15% floor, `konglo: false`), `60%` FY25 payout (`Rp 458/sh`, `S3`/F30), `Rp 233/sh` interim 9-Oct-26 (F33), `Rp 400 bn` buyback (`S15`/F44).\n- **Operations & Forecasts**: `280,325 ha` (`93%` mature, `16.7y` avg age, `66%` >15y; replanting `5,080\u21928,000 ha/yr`, `S2`/F12,F37-43). FY26E annualises 9M26 (`Rp 23,714.3 bn` rev, `Rp 2,949.5 bn` EBIT, `Rp 1,905.0 bn` parent NI, `S3`/F16-17) at `1,760 kt` (`3.8 Mt` FFB target, F20). FY27E cuts volume `-3.4%` (`1,700 kt`) on GAPKI's `-3 Mt` El Nino (`S18`/F47), recovering to `1,730 kt` (FY28E) and `1,750 kt` (FY29E+). Pink Sheet CPO (`fund record` S1: `$1,135/$1,240/$1,210`, `lt $1,150/t` FY29; spot `$1,180/t`) and IDR (`fund record`: `17,570\u219219,000`) yield `0.920x` realization (`9M26 0.901x` + Nov-26 `-US$61.9/t` levy cut to `$246.4/t`, `S7`/F28, on `36%` exports, F14; zero DSI fee in base). Raw material/processing is `63.5%` of revenue (`76.9%` FY25 prod cost, `S4` p.70/F27); fixed cash cost (`Rp 6,162 bn` FY26E) grows at CPI (`3.28%` FY27-28, `2.5%` LT), tax `28%`, NCI `3.6%`, `60%` payout.\n- **Through-cycle DCF/NAV (`VAL_COMMODITY_CYCLICAL`)**: Unlevered `WACC 13.5%` (`7.45% + 0.90\u00d76.69%`), `g 2.5%`, from 30-Sep-26 (Q4 stub), capex ramping `Rp 750 bn` to `D&A` by FY30E, post-BS net cash `Rp 5,343.1 bn` (`Rp 5,792.2 bn` F22 less `Rp 449.0 bn` Oct-26 div F33 = `Rp 2,776/sh`). Base = `Rp 18,201/sh` (`PV_FCFF 65.9%`, `PV_TV 34.1%`; Spot NAV `$1,180/t` = `Rp 18,229/sh`). Bear = `Rp 8,830/sh` (`$1,000/t`, `0.89x` real + `$20/t` DSI fee, `1,660 kt`, `WACC 14.1%`, EBITDA `~Rp 3.1 tn`). Bull = `Rp 23,930/sh` (`$1,280\u2192$1,220/t`, `0.94x` real, `1,800 kt`, `WACC 12.8%`). Net-debt/trough-EBITDA `-1.74x`; upper-half total / middle fixed cost curve; FY27\u201330E FCF avg `Rp 3,734 bn/yr`."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: Astra Agro Lestari is viewed as a mature, aging-tree Indonesian palm producer with structurally declining yields and export-levy drag that keeps it range-bound despite net cash and Astra governance."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "- **Market believes:** At `Rp 9,425` (`~2.5x` FY26E EV/EBITDA ex-`Rp 5.34 tn` net cash, `~7.1x` P/E), AALI trades as a melting-ice-cube aging estate where CPO falls back toward FY24\u201325 `$963\u20131,007/t` levels, 2027 El Nino crushes margins, and PT DSI export routing erodes netbacks.\n- **Why wrong:** First, Yahoo pack errors mask true earnings power (omitting `Rp 1,295 bn` non-G&A D&A and burying FY25's non-recurring `Rp 572.1 bn` legal fine, `S4`). Second, B50's `14 Mt` CPO mandate (`S17`/F50) plus El Nino supply loss (`-3 Mt`, `S18`/F47) anchor Pink Sheet CPO at `$1,240/t` FY27E / `$1,150/t` LT (`fund record`), while the Nov-26 `-US$61.9/t` export levy cut (`S7`/F45) and weak IDR (`18,350\u201319,000`) boost realizations. Answering `fund record`: (1) 9M26 margins survive El Nino (`1,700 kt`) via price/levy lift; (2) base embeds zero DSI fee (`$20/t` stress sits in bear); (3) Astra's `~80%` stake, `Rp 400 bn` buyback (`S15`), and `60%` payout return cash cleanly rather than trapping it. **Edge claimed:** slow incorporation of LK footnotes/restatements and neglected mid-cap coverage (`NEGLECTED #1`, `MOMENTUM #1` with `-3.08%` 1m pullback).\n- **What proves us wrong:** Pink Sheet CPO sustaining `$20/t` export fees or domestic price caps, or replanting stalling `10%` own-FFB yield drops."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. **Aging estate & shrinking prime cohort:** Average tree age rose to `16.7 years` (`66%` >15y old; `4\u201315y` prime cohort fell from `123,794 ha` in 2021 to `76,292 ha` in 2025, `S2` p.17, F37\u2013F39).\n2. **Rising bought-in FFB dependence & lagged costs:** Own/plasma FFB is `3.82 Mt` of `6.23 Mt` milled (`38.7%` third-party, `S2` p.17, F4/F36); raw material/processing costs rose `31%` in FY25 (`S4` p.70, F27) vs `13%` volume growth.\n3. **Unobservable affiliate sales & regulatory fine history:** `14%` of 9M26 revenue goes to affiliates on unobservable terms (`S3` p.33 note 6b, F19), and FY25 G&A absorbed a `Rp 572.1 bn` forestry spatial-plan fine (`S4` p.71 note 31, F26).\n4. **PT DSI uncertainty & 2027 El Nino:** PP 24/2026 forces exports (`36%` share, F14) through PT DSI from 1-Jan-27 with fee undecided (`fund record` line 65), while GAPKI warns of up to `3 Mt` 2027 crop loss (`S18`, F47)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and this position lost 30% (`~Rp 6,600`). The most likely reason is Indonesia's B50 ramp stalled, global veg-oil supplies rebuilt, and CPO fell to `$950\u20131,000/t` just as PT DSI imposed a heavy export fee/price cap and El Nino damaged AALI's aging estates (`66%` >15y), cutting volume below `1,600 kt` while 1\u20132 IDX ARB gaps trapped exits below `Rp 7,500`."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Our Base (`Rp 18,201/sh`, Target `Rp 18,200`) sits below House Coverage (`tp_base Rp 23,111`, `tp_final Rp 28,450` in `fund record`; `Rp 20,917` 10-Nov brief) for three reasons: (1) **WACC:** Coverage deducts `1.62%` sovereign default spread from `rf_idr` (`beta 0.80`, WACC `11.18%`), whereas we use undeducted `rf_idr 7.45%` + `beta 0.90` (WACC `13.5%`, `~15%` lower DCF); (2) **Margins & Capex:** Coverage forecasts FY27E revenue `Rp 38.15 tn` / EBIT `Rp 5.73 tn` (`15.0%`) with capex staying `Rp 758\u2013825 bn` until FY30E vs our `Rp 35.59 tn` / `Rp 5.11 tn` (`14.4%`) and earlier capex ramp to `D&A` (`Rp 1,634 bn`) for `8,000 ha/yr` replanting; (3) **Weighting:** Coverage probability-weights a `Rp 61,786` bull (`25%`) and `6.0x EV/EBITDA` / `1.45x P/BV`; we anchor strictly to our un-shaded Base DCF (`Meta-principle 10`, `LESSON-0001`)."
+    },
+    {
+      "heading": "Sizing & liquidity input",
+      "detail": null,
+      "markdown": "Conviction `4/5`. **Flows stale** (`fund record: {}`, `n=0`); no cached disclosures. Screen ADV `Rp 14.45 bn/d` (`18.27%` float, `vol 39.87%`, `corr_bench 0.56`); 20% ADV (`Rp 2.89 bn/d`) exits a 10% book position (`Rp 1.5 bn`) in `0.52d` (within 7d cap). Macro tilt `balance_of_payments_pressure / CAUTIOUS` favors net-cash weak-IDR exporters (`T-INDO-LSIP-002` peer overlap noted)."
+    },
+    {
+      "heading": "Output contract",
+      "detail": null,
+      "markdown": "- **Base rate & EV:** Anchored to `commodity_capex_turnaround` (`rate 0.42`, `hz 3.0y`, zero shading). `up_pct +93.1%`, `down_pct -20.4%`, `net_div_yield_pct_pa 8.5%` (up-leg only, `LESSON-0005`), `drag 0.50%` \u2192 **`EV +37.5%`**.\n- **Symmetry & Kelly:** Price `up/|down| = 4.56` (`5.65` div-adjusted) vs library `2.14`; **own-Kelly = `151.8%` (`38.0%` qtr)** vs **library-Kelly = `42.7%` (`10.7%` qtr)**."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "1. **Fact-check.** FY25A rev Rp28,654.6bn / NI Rp1,471.7bn (`dossier` L21,25) and 9M26 rev Rp23,714.3bn / NI Rp1,905.0bn (L51,53) check; FY25A EBIT Rp2,417.1bn and D&A Rp1,462.9bn restate Yahoo via S4 (`F5/F7/F9`). Gap: Rp5,343.1bn net cash (`F22-F33`) lacks a dossier line (FY25 Rp2,755.7bn L32; S3 unaudited), and `0.920x` realisation exceeds `fund record` audited `0.8935x` by blending kernel into CPO. [MATERIAL]\n2. **Estimates (fragile \u2014 single-assumption dependency).** At FY23\u201325 avg CPO `$952/t` (`fund record` L10\u201312), value falls below bear Rp8,830 (`-6.3%` vs entry) toward `fund record` 0.8x bear Rp5,791 (`-38.6%`). FY26E Rp750bn capex lags Rp1,463bn D&A while 66% (`184,635ha`, F38) is >15y and 4\u201315y prime trees shrank `-38%` (F39). [MATERIAL]\n3. **Variant & catalyst.** Market discounts aging yield decay (`38.7%` external FFB, F4/F36), Jan-27 `PT DSI` fee (S12), `14%` affiliate sales (F19), and `18.27%` float (`fund record`) near IDX 15% floor (S15). `catalyst_date: null`; Rp400bn buyback (~2.2% shares) nears 15% floor, capping buybacks. [MATERIAL]\n4. **Base rate & sleeve.** `commodity_capex_turnaround` (0.42, n=40) mismatches: capex ran 34\u201344% of D&A (`fund record` L248) while ID output rose +8.4% (`47Mt`, F46). `NEGLECTED #1`/`MOMENTUM #1` (`mom6 +57.6%`, `mom1 -3.1%`) follows 6 plantation kills (`T-INDO-SSMS-001` `fragile_estimates`; only `LSIP-002` live at 0.25x). [MATERIAL]\n5. **Sizing/ARB.** (a) `net_div_yield_pct_pa 8.5%` overstates FY26E net `792*0.9/9,425=7.56%` (trailing `4.37%`), inflating EV +1.2pp. (b) IDX ARB >Rp5,000 is 20% (`the fund rules`), not 15%: 1-ARB below Rp8,830 is Rp7,064 (`-25.1%`), below Rp7,500 is Rp6,000 (`-36.3%`, `up/|down| 2.56`). (c) `the liquidity feed` omits `AALI.JK` (`the sizing engine 0.0%`), `LSIP-002` shares `cpo`/`idr_defensive` (10% haircut); 20% screen ADV exits 10% NAV in `0.52d`. [MATERIAL]\n6. **New facts.** (a) Soyoil (`ZL=F`) fell to `$1,285.1/t` (2026-12-18), `-17.4%` below `fund record` FY27E `$1,556.7/t` (`fund record` L67 ceiling), while `fund record` CPO `$1,180/t` is 2026-09-30 stale (`the macro regime memo` L51). (b) Own CPO output fell `-18.7%` 2021\u201325 (`1,473->1,198kt`, S2 p.17 F3). [MATERIAL]\n7. **Pre-mortem steelman.** El Nino scarring (S17) plus catch-up replanting `>Rp1.5tn/yr` squeezes FCF, forcing a payout cut while 15% float floor halts buybacks and `14%` affiliate terms absorb margin \u2014 trapping capital above Rp7,500. [MATERIAL]\n8. **Anti-gaming.** `estimates_committed_at` precedes `draft` (`10:08:19 $1,100/t`, and `<=0.5x` size alongside `LSIP-002`.\n**Verdict: `MAJOR_REVISION`** \u2014 Fragile dependency on stale `$1,180\u20131,240/t` CPO against `-17.4%` weaker soyoil, `-18.7%` falling own output, and wrong `8.5%` carry / `15%`-ARB math block Judge submission."
+    },
+    {
+      "heading": "Revision",
+      "detail": "analyst answers each numbered Bear point; may only lower estimates or widen down_pct without new evidence \u2014 raising p_up/up_pct/target requires a flagged \"new evidence\" citation",
+      "markdown": "**DANI (ANALYST_INDO), 2026-12-19T10:15:55+07:00 \u2014 MAJOR_REVISION (cuts cited; no new evidence):**\n- `entry`: `9425\u21928400` (Pt 2/6: clears `Rp8,830` bear, `-17.4%` soyoil, stale CPO).\n- `kill`: `7500\u21927050` (Pt 5b: `20%` ARB on `Rp8,830`=`Rp7,064\u21927,050`; 2-ARB `5,650`).\n- `p_up`: `0.42\u21920.35` (Pt 4/6: `34\u201344%` D&A capex, `+8.4%` ID output, `-18.7%` own CPO, `-17.4%` soyoil, `1.56x` win).\n- `net_div_yield_pct_pa`: `8.5\u21927.56` (Pt 5a: WHT `792\u00d70.9/9,425=7.56%`; held at `8,400`, replanting cushion).\n- `target`: `18200` held (`up_pct 93.1\u2192116.7` is entry math on untouched model, per `T-INDO-LSIP-002`).\n\n1. **Fact-check.** `Rp5,343.1bn` cash = 30-Sep-26 `Rp5,792.153bn` (`S3` p.2/`F22`, nil debt `2p,20`) less `Rp449.030bn` Oct-26 div (`S3` p.58 n.27/`F33`), unaudited (`FY25 Rp2,755.7bn`, `dossier` L32). `0.920x` blends kernel (`1,700kt\u00d70.920\u00d7$1,240\u00d718,350=Rp35,587bn`, `-6.7%` vs `fund record`); CPO-only audited is `0.8935x` (`0.8755` `F31`+`0.0180`).\n2. **Estimates.** Conceded: `$952/t` breaks `Rp8,830` (`fund record` `5,791`); `66%` >15y (`F38`), `-38%` prime (`F39`). `8,400` sits `-4.9%` under bear; capex-to-D&A ramp holds.\n3. **Variant.** `18.27%` float (`fund record`) leaves `~1.1%` above `15%` floor post-`Rp400bn` buyback; `14%` affiliate (`F19`), Jan-27 `DSI` (`S12`) priced in (`catalyst_date: null`, `Mar-27` audit).\n4. **Base rate.** Conceded: `34\u201344%` D&A capex, `+8.4%` ID output (`47Mt`, `F46`), 6 palm kills (`SSMS-001`)\u2192`p_up 0.35`.\n5. **Sizing/ARB.** Conceded: `7.56%` yield (`4.91%` trailing), `20%` ARB\u2192`7,050`. `the liquidity feed` lacks `AALI.JK` (`0.0%` till refresh); `LSIP-002` `10%` haircut, `\u22640.5x` size endorsed.\n6. **New facts.** Conceded: `ZL=F` `$1,285.1/t` (`-17.4%` vs `$1,556.7`), CPO `$1,180` `09-30` stale (`the macro regime memo` L51), own CPO `-18.7%` (`1,473\u21921,198kt`, `S2` p.17/`F3`; `38.7%` bought FFB); needs CPO `>$1,100/t`.\n7. **Pre-mortem.** Conceded: `>Rp1.5tn/yr` replanting+El Nino risks payout; `Mar-27` audit, `annual_replanting_ha20%`\u2192Drew re-attack."
+    },
+    {
+      "heading": "Re-attack",
+      "detail": null,
+      "markdown": "Revision meets every stop-objecting condition (`Rp8,400` limit, `7.56%` net yield, `Rp7,050` 20%-ARB kill, `p_up 0.35`, `<=0.5x` size endorsed) without estimate gaming. Remaining scars for Aldrich:\n\n1. **Tail & CPO dependency:** `Rp8,400` clears analyst bear (`Rp8,830`), but `fund record` 0.8x bear (`Rp5,791`) sits below `Rp7,050`, and a 2-ARB gap fills at `Rp5,650` (`-32.7%`, not `-16.1%`). `fund record` CPO (`$1,180/t`) remains 2026-09-30 stale against `-17.4%` weaker `ZL=F` (`$1,285.1/t`). `[MATERIAL]`\n2. **Archetype & optics:** `commodity_capex_turnaround` key stayed despite zero capex cycle, though `p_up 0.35` cuts below `0.42`. `Rp5,343.1bn` net cash rests on unaudited `S3`; `0.920x` vs `0.8935x` gap is explained (`-6.7%` vs `fund record` rev). `[MINOR]`\n3. **Plumbing & overlap:** `the liquidity feed` omits `AALI.JK` (`the sizing engine 0.0%`); `T-INDO-LSIP-002` shares `cpo`/`idr_defensive` (10% haircut). Limit `Rp8,400` sits `-10.9%` below `Rp9,425`. `[MATERIAL]`\n\n**Final Verdict: `SURVIVES_WITH_SCARS`** \u2014 At `Rp8,400` (`p_up 0.35`) the margin of safety holds if sized `<=0.5x` alongside `LSIP-002`, yet stale `$1,180/t` CPO, `-17.4%` weaker soyoil, and `-32.7%` 2-ARB gap risk require strict limit discipline and `the liquidity feed` refresh."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "**VERDICT: PASS_REDUCED** (`size_multiplier: 0.5`, limit `Rp8,400`, `max_chase_pct: 3`, valid `2027-01-16`).\n\nStanding calibration correction: inception-to-2026-10-15 saw 35/40 kills with 12/28 leaving gains; with `INDO` `20.1%` deployed (`6/8` names, cash yielding `5.5%`), uncertainty shrinks size and price objections become limits. `AALI.JK` has no dispositive flaw: debt-free with `Rp5.34tn` post-div net cash (`Rp2,776/sh`), cash-covered `60%` payout, clean Astra governance (`18.27%` float, `konglo: false`), and macro alignment (`the macro regime memo`: `balance_of_payments_pressure / CAUTIOUS` favors net-cash USD-linked exporters).\n\n1. **Process:** `the thesis linter` PASS. `estimates_committed_at` (`10:08:19`) precedes `draft` (`10:09:38`); `stage_log` is monotonic (`draft -> attacked -> revision -> re_attacked -> judged`) across `ANALYST_INDO`, `BEAR`, `JUDGE`. Quarantine clean; revision cut `entry`, `kill`, `p_up`, and `net_div_yield_pct_pa` without raising model lines or `Rp18,200` target (`up_pct +116.7%` is entry math).\n2. **Base rate & EV:** `commodity_capex_turnaround` (`0.42`, `the base-rate library`). `p_up 0.35` is argued on Bear Pt 4/6 (no capex cycle at `34-44%` D&A, `-18.7%` 5y own CPO, `-17.4%` weaker `ZL=F`, 6 plantation kills). `EV +37.8%` (`11.3%/yr`, `7.56%` net yield up-leg only) clears the sovereign hurdle.\n3. **Citations & reconciliation:** Figures cite audited `S4` (`Rp1,462.9bn` D&A, one-off `Rp572.1bn` fine), `S3` (`Rp5.34tn` cash; `Rp2,755.7bn` audited floor), `fund record` (`$1,150/t` LT CPO), and `S7` levy cut. Base `Rp18,201` reconciles to `coverage/companies/AALI.JK/report.md` (`tp_base Rp23,111`, `tp_final Rp28,450`) via `13.5%` vs `11.18%` WACC, capex ramp, and unweighted DCF.\n4. **Drew's strongest sentence:** Margin of safety holds at `Rp8,400` and `<=0.5x` size alongside `T-INDO-LSIP-002` only with strict limit discipline and `the liquidity feed` refresh governing stale `09-30` CPO (`$1,180/t`), `-17.4%` weaker `ZL=F` (`$1,285.1/t`), Jan-27 `PT DSI`, and `-32.7%` 2-ARB gap (`Rp5,650`). Ruled: `Rp8,400` clears `Rp8,830` bear, `Rp7,050` kill is 1-ARB coherent, `0.5x` bounds `cpo` overlap, and missing `the liquidity feed` is Risk/PM plumbing.\n\nSession throughput: 1 chain judged (`1 PASS_REDUCED`, `0 PASS`, `0 REVISE`, `0 KILL`); `AALI.JK` passes at `Rp8,400` limit / `0.5x` size."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "**`CLEAR_WITH_NOTES` \u2014 VOSS (2026-12-19T10:19:38+07:00; fail-closed `the liquidity feed` / `the price snapshot` plumbing blocks sizing/staging at `0.00%` NAV until next prelude `refresh-adv`, conditional `5.0%` NAV post-refresh).**\n\n- **Layer 1 (deterministic & plumbing):** `governor: NONE` (official `2026-12-19` `dd -2.83%` vs `peak Rp15,442,359,817.26`; indicative `-2.83%`), `nav Rp15,005,929,593.01` (`Rp15.01bn`), `6` live names (`20.15%` gross, `79.85%`/`79.9%` cash), `week_trades 1/10` (`2` per `the risk checker`). `AALI.JK` passes universe/dossier/mcap gates: `the INDO universe:L71` (`PLANTATION`, `cpo`/`idr_defensive`, `mid`, `main`), `the market-cap feed` `Rp18.14tn` (`>= Rp1tn`), `data/dossiers/AALI.fund record` (`asof 2026-12-07`, `12d  post-trade stress-day book loss = **`1.64%` NAV (`Rp245.51mn`)** (` `10.3%` `the sizing engine` haircut), plus identical Indonesian CPO/export-levy/B50/Jan-27 `PT DSI` routing (`36%` exports) exposure. Post-refresh at `5.0%` `AALI` + `0.24%` `LSIP`: `PLANTATION` / `cpo` = `5.24%` (` `0.0%` cap). House screen/audit (`market-data snapshot`, `fund record`) reports `30d ADV Rp14.45bn/d` (`Rp14,448,688,333 >= Rp2bn` floor; `20%` ADV = `Rp2.89bn/d`). Post-refresh at `Rp14.45bn/d`, `liquidity_cap_pct` = `134.80%` NAV (non-binding) and full-position days-to-exit = **`0.26d`** at `5.0%` NAV (`0.52d` at `10.0%`), well inside `7d`. Note `18.27%` float (`fund record`) near IDX `15%` floor under `Rp400bn` buyback.\n5. **Kill-criteria hygiene:** Machine-monitorable \u2014 PASS (`price  2027-06-30` El Nino `>3 Mt` / `PT DSI >$20/t` `review`; `annual_replanting_ha  0` before `the liquidity feed` refresh is a VETO-level breach. Post-refresh (`Rp14.45bn/d` ADV), `recommended_pct` becomes `10.0%` (`quarter-Kelly 25.0% \u00d7 0.897 = 22.43%`, `constitution_cap 10.0%` binds) and Judge `0.5x` sets PM ceiling at **`5.0%` NAV** (`<= max_single_trade_pct_nav 5.0%`).\n7. **Horizon balance:** `horizon: long` (`3y`). INDO holds `6` live long theses and `0` short-horizon (`<6m`) theses (below `2` NORM minimum; flagged in writing \u2014 never force a catalyst trade). Deployment (`20.15%` vs `60-95%` band) never overrides fail-closed `the liquidity feed`."
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "**2026-12-19 (Gunawan / PM_INDO) \u2014 FAIL-CLOSED HOLD (awaits Monday prelude `refresh-adv`):**\n- `the sizing engine size --thesis fund record --book INDO`: `recommended_pct: 0.0`, `hard_max_pct: 0.0` (`kelly_full_pct: 100.0`, `kelly_quarter_pct: 25.0`, `correlation_haircut_pct: 10.3` from existing `['cpo', 'idr_defensive']` load 6% NAV, `liquidity_cap_pct: 0.0`, `constitution_cap_pct: 10.0`, `book_heat_before_pct: 1.34`, `book_heat_after_pct: 1.34`, binding constraint: `liquidity_cap` due to `ADV unknown for AALI.JK` in `the liquidity feed`).\n- Judge `PASS_REDUCED 0.5x` binds (`5.0%` NAV pro-forma ceiling once `the liquidity feed` populates on `Rp14.45bn/d` screen ADV -> `0.26d` exit at 20% ADV); Risk Officer Voss `CLEAR_WITH_NOTES` (conditional `5.0%` NAV post-refresh, `+0.30pp` stress-day heat -> `1.64%` vs `12.0%` budget). Aligns with `balance_of_payments_pressure / CAUTIOUS` (`the macro regime memo`) favoring net-cash USD-linked exporters; `flows stale` (`n=0`, no foreign flow estimate).\n- Per `2026-11-28` ANTM/ICBP precedent, `pm_pct` remains `null` and `stage_log: sized` is omitted so `the session brief` surfaces `T-INDO-AALI-001` in `awaiting_pm_sizing` on Monday after `refresh-adv`; no ticket staged and `the sizing engine ticket` not run. `entry_plan: {level: 8400, max_chase_pct: 3, mode: limit, valid_until: \"2027-01-16\"}` retained."
+    }
+  ]
+}

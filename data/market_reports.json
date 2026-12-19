@@ -1,7 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T00:32:07+00:00",
+  "generated_at": "2026-12-19T00:31:50+00:00",
   "weekly": [
+    {
+      "id": "MR-weekly-W51-2026",
+      "kind": "weekly",
+      "label": "W51-2026",
+      "title": "Six South Weekly Report \u00b7 W51-2026",
+      "period_start": "2026-12-12",
+      "period_end": "2026-12-18",
+      "narrative": "### Market Tape and Book Impact\nIn W51-2026 (2026-12-12 to 2026-12-18), `MSCI ACWI ETF` rose `+0.9963%` to `149.00999450683594`, `U.S. Aggregate Bond ETF` fell `-0.2818%` to `95.54000091552734`, `Jakarta Composite` gained `+2.5728%` to `5191.4990234375`, `USD / IDR` eased `-0.2391%` to `18355.0`, and `USD / HKD` edged `+0.0116%` to `7.83489990234375`. Macro remains in `balance_of_payments_pressure` (`CAUTIOUS`, as of 2026-12-12): `DXY` `105.097` and `10y UST` `5.076%` keep INDO rate-sensitives on `AVOID`, while commodity dispersion (Brent `89.45`, gold `3,712.7`, silver `44.705`, copper `12,302.9`) keeps nickel/ID supply-discipline names on `FAVOR`.\n\nSouth Book (`INDO`, NAV `15,005,929,593.01` IDR, `6` names, `20.15%` gross exposure) returned `-1.49%` vs `-4.63%` benchmark (`+3.14` pp active, 2026-12-11 to 2026-12-18); the data does not state why the INDO benchmark fell while Jakarta Composite rose. North Book (`GLOBAL`, NAV `1,017,182.05` USD, `0` names, `100.0%` cash) returned `0.07%` vs `1.07%` (`-1.0` pp active).\n\n### Candid Review of Decisions\nSouth Book logged `20` decisions (`15` auto-staged entries, `5` `IDX_PREOPEN` reviews) and `1` trade: buying `26200.0` `LSIP.JK` at `1430.0` on 2026-12-17. Holding `79.9%` cash (`5.5%` rf) and issuing `3` `KILL` verdicts (`RALS.JK`, `ISAT.JK`, `HMSP.JK`) looks sound; historically, `41` kills avoided losses vs `23` missed (`avg_move_pct` `-2.7%`). However, buying `LSIP.JK` is questionable because it sits `7.1%` from kill (`verdict: null`), and `ERAA.JK` (`10.0%`) and `JPFA.JK` (`13.2%`) still carry `ADD` stances despite near-kill proximity. North Book's `5` `US_PREOPEN` passes (`0` trades) cost `-1.0` pp active, with `0` memos and `0` resolved theses in the period.\n\n### What to Do and Watch Next\nWatch `LSIP.JK` (`7.1%`), `ERAA.JK` (`10.0%`), and `JPFA.JK` (`13.2%`) near kill levels before adding risk, and maintain macro tilts until the `2027-01-02` rebuild. North Book's analyst should address superinvestor cuts in covered names (`V` `-3` net, `MSFT` `-4`, `MA` `-1`, `TSM` `-2`) and examine `DIS` (`+3`) and `SUNB` (`+3`).\n\n### Learning Curve\nCalibration trails the base rate (`brier` `0.3668` vs `0.2925`, `skill_vs_base` `-0.254`, `n_resolved=6`), yet open forecasts drift favourably (`+0.0552` vs `mean_p_up` `0.3829`). Because `quality_bank_rerating` (`-0.17`, `n=7`) and `holdco_discount_narrowing` (`-0.11`, `n=4`) drift negatively, calibrate probabilities by archetype rather than uniformly.",
+      "model": "AI desk model",
+      "body": "## Market condition\n- Macro regime **balance_of_payments_pressure**, risk appetite **CAUTIOUS** (desk view as of 2026-12-12; next full rebuild 2027-01-02).\n- MSCI ACWI ETF: 149.01 (latest session +1.00%, as of 2026-12-18)\n- U.S. Aggregate Bond ETF: 95.54 (latest session -0.28%, as of 2026-12-18)\n- Jakarta Composite: 5,191 (latest session +2.57%, as of 2026-12-18)\n- USD / IDR: 18,355 (latest session -0.24%, as of 2026-12-18)\n- USD / HKD: 7.83 (latest session +0.01%, as of 2026-12-18)\n- Superinvestor net buying: AMZN (+1), DIS (+3), ELV (+2), FERG (+2), NVR (+1), SUNB (+3), FICO (+2), GLD (+2)\n- Superinvestor net selling: V (-3), GOOGL (-5), GOOG (-2), MSFT (-4), MA (-1), BRK.B (-2), META (-4), TSM (-2)\n\n## The fund\n- **South Book** (IDR): period -1.49% vs benchmark -4.63% \u2192 active +3.14pp; since inception +0.04% (alpha +11.71pp); gross 20.15%, 6 names, 1 trades, 20 decisions.\n- **North Book** (USD): period +0.07% vs benchmark +1.07% \u2192 active -1.00pp; since inception +1.72% (alpha +5.13pp); gross 0.0%, 0 names, 0 trades, 5 decisions.\n\n## Looking back\n- Forecast ledger: 77 forecasts, 6 resolved, Brier 0.3668 vs base-rate 0.2925.\n- New thesis T-INDO-RALS-001 (RALS.JK): KILL \u00b7 p_up 0.45 \u00b7 EV 12.1%\n- New thesis T-INDO-ISAT-001 (ISAT.JK): KILL \u00b7 p_up 0.4 \u00b7 EV 5.9%\n- New thesis T-INDO-HMSP-001 (HMSP.JK): KILL \u00b7 p_up 0.45 \u00b7 EV -13.4%\n- Judge kill scorecard: 41 avoided / 23 missed of 64 (avg move -2.7%).\n\n## Looking forward\n- 6S house estimate, GLOBAL: 3.88% expected 12m (covers 100.0% of NAV).\n- 6S house estimate, INDO: 7.7% expected 12m (covers 99.8% of NAV).\n- CPIN.JK: house p 0.45 \u00b7 EV 35.1% (24.0% p.a.) \u2192 **ADD**\n- ERAA.JK: house p 0.44 \u00b7 EV 49.2% (19.3% p.a.) \u2192 **ADD**\n- JPFA.JK: house p 0.44 \u00b7 EV 49.4% (18.5% p.a.) \u2192 **ADD**\n- PTBA.JK: house p 0.42 \u00b7 EV 53.8% (16.3% p.a.) \u2192 **ADD**\n- MEDC.JK: house p 0.42 \u00b7 EV 41.3% (13.5% p.a.) \u2192 **HOLD**\n- PTBA.JK: house p 0.42 \u00b7 EV 43.8% (13.0% p.a.) \u2192 **HOLD**\n- GJTL.JK: house p 0.4 \u00b7 EV 37.5% (11.7% p.a.) \u2192 **HOLD**\n- UNTR.JK: house p 0.42 \u00b7 EV 30.3% (9.3% p.a.) \u2192 **HOLD**\n- Near kill: LSIP.JK (7.1% of the kill\u2192target path)\n- Near kill: JPFA.JK (13.2% of the kill\u2192target path)\n- Near kill: BAC (8.7% of the kill\u2192target path)\n- Near kill: ERAA.JK (10.0% of the kill\u2192target path)\n- Near kill: JPM (11.3% of the kill\u2192target path)\n- Near kill: TOWR.JK (14.9% of the kill\u2192target path)\n\n## Lessons handed to the learning curve\n- [watch] Open holdco_discount_narrowing forecasts are drifting -0.11 vs committed p_up (n=4). Consider shrinking analyst p_up further toward the base rate for this archetype.\n- [watch] Open quality_bank_rerating forecasts are drifting -0.17 vs committed p_up (n=7). Consider shrinking analyst p_up further toward the base rate for this archetype.\n- [watch] Committed probabilities are low but open forecasts are drifting favourably \u2014 possible systematic under-confidence.\n- [info] 4 tracked superinvestors added DIS last filing (5 hold it). Not a signal by itself \u2014 ask what they see that we do not.\n- [info] 3 tracked superinvestors added SUNB last filing (3 hold it). Not a signal by itself \u2014 ask what they see that we do not.\n- [info] 2 tracked superinvestors added ELV last filing (4 hold it). Not a signal by itself \u2014 ask what they see that we do not.\n- [info] 2 tracked superinvestors added FERG last filing (4 hold it). Not a signal by itself \u2014 ask what they see that we do not.\n- [info] 2 tracked superinvestors added FICO last filing (3 hold it). Not a signal by itself \u2014 ask what they see that we do not.",
+      "headline": {
+        "GLOBAL": {
+          "active_pp": -1.0,
+          "bench_pct": 1.07,
+          "from": "2026-12-11",
+          "fund_pct": 0.07,
+          "to": "2026-12-18"
+        },
+        "INDO": {
+          "active_pp": 3.14,
+          "bench_pct": -4.63,
+          "from": "2026-12-11",
+          "fund_pct": -1.49,
+          "to": "2026-12-18"
+        }
+      },
+      "recorded_at": "2026-12-19T00:31:50+00:00"
+    },
     {
       "id": "MR-weekly-W50-2026",
       "kind": "weekly",

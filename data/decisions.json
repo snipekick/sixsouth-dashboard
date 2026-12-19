@@ -1,5 +1,43 @@
 [
   {
+    "meta": {},
+    "body": "# WEEKLY_DEEP Session Journal \u2014 2026-12-19 (Sat)\n\nSession launched `2026-12-19T10:02:07+07:00` WIB; journal written `2026-12-19T10:22:07+07:00` WIB. **Macro DELTA completed by Severin (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-19`, `next_full_rebuild: 2027-01-02`; all 5 markers untripped; Ferrand not spawned). Two isolated INDO deep-dives built (`2026-W51` quota `5/8`): `T-INDO-AALI-001` (`PASS_REDUCED 0.5x`, resting limit `Rp8,400`, target `Rp18,200`, kill `Rp7,050`, Voss `CLEAR_WITH_NOTES`, Gunawan fail-closed HOLD in `awaiting_pm_sizing` pending Monday prelude `refresh-adv`) and `T-INDO-AADI-002` (`KILL`, `valuation`, `supersedes: T-INDO-AADI-001`). GLOBAL yielded `0` eligible deep-dives (`0/5` W51 quota). Step 9 portfolio reviews completed for both books (`6` live INDO theses stamped `last_reviewed: 2026-12-19`; GLOBAL `0.0%` deployed, `+5.13pp` vs benchmark since inception).**\n\n## State at entry\n- **QC:** `WARN`, 10 flags (`published cash-rate policy` `cash_yield_proxy_annual_pct.GLOBAL` `2026-10-02` >60d and `fx_carry_rates` `USD`, `EUR`, `JPY`, `GBP`, etc. >60d). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-19T10:21:45.164859+07:00",
+      "book": "INDO",
+      "title": "INDO Step 9 weekly portfolio review: 6 live names re-affirmed",
+      "thesis": "",
+      "kind": "review"
+    },
+    "body": "2026-12-19 WEEKLY_DEEP Step 9 (PM_INDO / Gunawan). Book NAV IDR 15,005,929,593.01 (79.9% cash, 20.15% gross across 6 live long holdings, dd_pct -2.83%, governor NONE, flow_regime: STALE (n=0), benchmark 88.3335 (-11.67% vs 100.0 -> +11.71pp vs benchmark since inception)). Macro regime: fund record asof 2026-12-19 DELTA held balance_of_payments_pressure / CAUTIOUS (DXY 106.31, 10y UST 4.987%, Brent 87.96, USD/IDR 18,355.0, fed_path UNVERIFIED, INDO rate-sensitive AVOID, INDO cash proxy 5.50%). Deployment 20.15% sits below the 60-95% target band: 3 staged pending orders (AKRA.JK, GJTL.JK, SMSM.JK ~10.4% NAV), 5 waiting entries (ANTM.JK, AUTO.JK, BBRI.JK, TINS.JK, UNTR.JK; plus ICBP.JK and T-INDO-PTBA-002 blocked below min_topup alongside PTBA-001), and T-INDO-AALI-001 in awaiting_pm_sizing (Step 8 fail-closed hold awaiting Monday refresh-adv) are working their way in. No live holding within 10% of kill (+11.0% to +22.3%) or target (+64.7% to +248.8%; all remaining EVs well above 5.50% cash yield), none >15% NAV, no target hit; full thesis bodies not opened for revision. KPI kill-criteria, remaining EV, and dossier age (vs 45d warn / 60d freeze) checked: (1) T-INDO-CPIN-001\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-19T10:21:45.005142+07:00",
+      "book": "INDO",
+      "title": "AALI.JK sizing hold: script 0.00% (ADV unknown) awaiting Monday refresh-adv; pro-forma 5.00% NAV",
+      "thesis": "T-INDO-AALI-001",
+      "kind": "sizing"
+    },
+    "body": "2026-12-19 WEEKLY_DEEP Step 8 (PM_INDO / Gunawan). Screen price Rp9,425 (fund record unpopulated pending Monday prelude). fund record size --thesis fund record --book INDO returned recommended_pct: 0.0, hard_max_pct: 0.0 (kelly_full_pct 100.0, kelly_quarter_pct 25.0, correlation_haircut_pct 10.3 on existing ['cpo', 'idr_defensive'] load 6% NAV, constitution_cap_pct 10.0, book_heat_before_pct 1.34, book_heat_after_pct 1.34, binding constraint: liquidity_cap 0.00% NAV due to ADV unknown for AALI.JK in market-data snapshot). Screen/audit ADV is Rp14.45bn/day (Rp14,448,688,333 >= Rp2bn floor; 0.26d exit at 20% ADV for 5.0% NAV). Flows stale (n=0, no foreign flow estimate). Judge PASS_REDUCED 0.5x binds (pro-forma 5.0% NAV ceiling once fund record populates); Risk Officer Voss CLEAR_WITH_NOTES (+0.30pp stress-day heat -> 1.64% vs 12.0% budget; aligned with balance_of_payments_pressure / CAUTIOUS favoring net-cash USD-linked exporters). Entry plan retained: {level: 8400, max_chase_pct: 3, mode: limit, valid_until: '2027-01-16'}. Per 2026-11-28 ANTM/ICBP precedent, kept sizing.script_pct: null and sizing.pm_pct: null (with deviation_reason recording script_pct=0.0 fail-closed) and\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
+      "date": "2026-12-19T10:20:47.123022+07:00",
+      "book": "GLOBAL",
+      "title": "WEEKLY_DEEP 2026-12-19 GLOBAL portfolio review & zero-deployment opportunity cost",
+      "thesis": "",
+      "kind": "review"
+    },
+    "body": "Portfolio review (Harrison, PM_GLOBAL \u2014 Step 9 of desk procedure macro fund record asof 2026-12-19: balance_of_payments_pressure / CAUTIOUS, DXY 106.31, 10y ^TNX 4.987%, brent 87.96, fed_path UNVERIFIED):\n\n1. Book state & nil holdings review: GLOBAL NAV USD 1,017,182.05 (+1.72% vs USD 1,000,000 initial capital), cash_pct 100.0%, n_names 0, gross_pct 0.0%, dd_pct 0.0%, governor NONE, week_trades 0/10, 0 tickets staged, 0 new PASSes sized today (Step 6 yielded 0 GLOBAL deep-dives). With 0 live holdings, no per-holding distance-to-kill/target re-affirmations, >15% NAV market-value triggers, target-hit re-underwrites, or KPI kill-criteria checks on open positions apply.\n\n2. Mandatory zero-deployment cash opportunity cost (agents/PM_GLOBAL.md; fund rules \u00a79a): GLOBAL closes at 0.0% deployed (below the 60-95% deployment.target_band_pct band) with 0 tickets staged. Benchmark (80% ACWI / 20% AGG in fund record 2026-12-19): 100.0 inception -> 96.5859 (-3.41%; ACWI 149.01, AGG 95.54 on 2026-12-18). Realised cash opportunity cost since inception = +5.13pp outperformance (+1.72% book vs -3.41% benchmark). Outperformance reflects benchmark softness and cash yield accrual rather than a licence\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-18T08:45:58.612442+07:00",
       "book": "INDO",
@@ -891,50 +929,6 @@
   {
     "meta": {},
     "body": "# WEEKLY_DEEP Session Journal \u2014 2026-11-28 (Sat)\n\nSession launched `2026-11-28T10:00:33+07:00` WIB; journal written `2026-11-28T10:28:12+07:00` WIB. **Four INDO deep-dives built from the `COVERAGE` `ADVANCE` backlog: two survived to `PASS_REDUCED 0.25x` at patient limit entries (`T-INDO-ANTM-001` at Rp2,150, `T-INDO-ICBP-001` at Rp6,325) and two were `KILL`ed after revision and bounded re-attack (`T-INDO-EXCL-001` `valuation`, `T-INDO-SSMS-001` `fragile_estimates`).** Macro = DELTA (markers intact, `balance_of_payments_pressure` / `CAUTIOUS` held, `asof: 2026-11-28`). Post-mortem queue empty (0 open). No ingestion (empty inbox). GLOBAL = 0 deep-dives (100% cash, `+4.55pp` vs benchmark since inception). Both new `PASS_REDUCED` theses cleared Voss (`CLEAR_WITH_NOTES`) and wait in `awaiting_pm_sizing` pending Monday prelude `refresh-adv`.\n\n## State at entry\n- **QC:** `WARN`, 6 flags (5 `published cash-rate policy.fx_carry_rates` `asof > 60d`: `EUR`, `JPY`, `GBP`, `CNH`, `MXN` + 1 additional flag). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0 open (`T-INDO-ERAA-001` closed 2026-11-07).\n- **GLOBAL:** NAV `$1,014,914.14`, `100.0%` cash\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-28T10:27:33.698106+07:00",
-      "book": "INDO",
-      "title": "INDO Step 9 weekly portfolio review: 4 live names re-affirmed",
-      "thesis": "",
-      "kind": "review"
-    },
-    "body": "2026-11-28 WEEKLY_DEEP Step 9 (PM_INDO / Gunawan). Book NAV Rp15,252,892,605.6 (80.5% cash, 19.45% gross across 4 live holdings, dd -1.23%, governor NONE, flows stale n=0). No holding within 10% of kill (+20.6% to +37.5%) or target (+61.4% to +86.4%), none >15% NAV, no target hit or raise-target; full theses not opened for revision. KPI kill-criteria checked vs latest dossiers: (1) T-INDO-ERAA-001 (px 515.0, target 960.0 +86.4%, kill 420.0 +22.6%): dossier 2026-11-25 shows Q3-26 rev Rp21,077.0bn / EBIT Rp480.4bn / NI Rp303.7bn (no quarterly CFO lines in auto-dossier to re-test LTM CFO/NI 0.42 floor). (3) T-INDO-JPFA-001 (px 1450.0, target 2450.0 +69.0%, kill 1125.0 +28.9%): dossier 2026-10-31 unchanged, Q2-26 EBITm 6.25% / Q1-26 13.74% (>5.0% floor), FY25 net debt/EBITDA 1.27x (1.0 intact. All 4 live theses stamped last_reviewed: '2026-11-28' and passed fund record.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-28T10:27:33.542079+07:00",
-      "book": "INDO",
-      "title": "ICBP.JK sizing hold: script 0.00% (ADV unknown) awaiting Monday refresh-adv; pro-forma 2.50% starter",
-      "thesis": "T-INDO-ICBP-001",
-      "kind": "sizing"
-    },
-    "body": "2026-11-28 WEEKLY_DEEP Step 8 (PM_INDO / Gunawan). Thesis spot Rp7,050 (fund record unpopulated pending Monday prelude). fund record size returned recommended_pct: 0.0 (kelly_full_pct 82.28, kelly_quarter_pct 20.57, correlation_haircut_pct 15.1 on 9% idr_defensive/domestic_cycle load, constitution_cap_pct 10.0, book_heat_before_pct 1.32, binding constraint liquidity_cap 0.00% NAV due to ADV unknown for ICBP.JK in market-data snapshot adv_feed_gap_new_passes). Underlying fund record adv_book is Rp57.57bn/day. Flows stale (n=0, no foreign flow estimate). Judge PASS_REDUCED 0.25x binds; Risk Officer Voss CLEAR_WITH_NOTES (pro-forma 2.50% NAV starter cap once fund record lands; +0.13% stress-day heat -> 1.45% vs 12.0% budget; staples NEUTRAL macro tilt). Set entry_plan: {level: 6325, max_chase_pct: 3, mode: limit, valid_until: '2027-02-28'}. Kept sizing.script_pct: null and sizing.pm_pct: null (with deviation_reason recording script_pct=0.0 fail-closed) and omitted stage_log: sized so fund record passes and fund record keeps T-INDO-ICBP-001 in awaiting_pm_sizing for Monday CONSTRUCT Step 1(a). Book deployment 19.45% gross (80.5% cash vs 60-95% band). No order placed; fund record\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-28T10:27:33.383111+07:00",
-      "book": "INDO",
-      "title": "ANTM.JK sizing hold: script 0.00% (ADV unknown) awaiting Monday refresh-adv; pro-forma 2.50% starter",
-      "thesis": "T-INDO-ANTM-001",
-      "kind": "sizing"
-    },
-    "body": "2026-11-28 WEEKLY_DEEP Step 8 (PM_INDO / Gunawan). Thesis spot Rp2,680 (fund record unpopulated pending Monday prelude). fund record size returned recommended_pct: 0.0 (kelly_full_pct 100.0, kelly_quarter_pct 25.0, correlation_haircut_pct 0.0, constitution_cap_pct 10.0, book_heat_before_pct 1.32, binding constraint liquidity_cap 0.00% NAV due to ADV unknown for ANTM.JK in market-data snapshot adv_feed_gap_new_passes). Underlying fund record adv_book is Rp232.93bn/day. Flows stale (n=0, no foreign flow estimate). Judge PASS_REDUCED 0.25x binds; Risk Officer Voss CLEAR_WITH_NOTES (pro-forma 2.50% NAV starter cap once fund record lands; +0.20% stress-day heat -> 1.52% vs 12.0% budget; nickel FAVOR macro tilt). Set entry_plan: {level: 2150, max_chase_pct: 3, mode: limit, valid_until: '2027-02-28'}. Kept sizing.script_pct: null and sizing.pm_pct: null (with deviation_reason recording script_pct=0.0 fail-closed) and omitted stage_log: sized so fund record passes and fund record keeps T-INDO-ANTM-001 in awaiting_pm_sizing for Monday CONSTRUCT Step 1(a). Book deployment 19.45% gross (80.5% cash vs 60-95% band). No order placed; fund record ticket not run.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-28T10:26:22.225352+07:00",
-      "book": "GLOBAL",
-      "title": "WEEKLY_DEEP 2026-11-28 GLOBAL portfolio review & zero-deployment opportunity cost",
-      "thesis": "",
-      "kind": "review"
-    },
-    "body": "Portfolio review (Harrison, PM_GLOBAL \u2014 Step 9 of desk procedure macro fund record asof 2026-11-28: balance_of_payments_pressure / CAUTIOUS):\n\n1. Book state & nil holdings review: GLOBAL NAV USD 1,014,914.14 (+1.49% vs USD 1,000,000 initial capital), cash_pct 100.0%, n_names 0, gross_pct 0.0%, dd_pct 0.0%, governor NONE, week_trades 0/10, 0 tickets staged. With 0 holdings, no holding-level distance-to-kill/target re-affirmations, >15% NAV market-value concentration triggers, target-hit re-underwrites, or KPI kill-criteria checks apply.\n\n2. Mandatory zero-deployment cash opportunity cost (agents/PM_GLOBAL.md; fund rules \u00a79a): GLOBAL closes at 0.0% deployed with 0 tickets staged. Benchmark (80% ACWI / 20% AGG in fund record): 100.0 (2026-07-11) -> 96.9416 (2026-11-28) = -3.06%. Realised cash opportunity cost vs benchmark since inception = +4.55pp outperformance (+1.49% book vs -3.06% benchmark). Cash being ahead of the benchmark reflects the tape drawdown, not a licence to stay 100% cash.\n\n3. Resting entry triggers (entry_staging.waiting): T-GLOBAL-NVO-002 (last 40.97 vs max_fill 24.72, gap +65.7%) and T-GLOBAL-TSM-002 (last 342.34 vs max_fill 247.20, gap +38.5%) remain resting\u2026",
     "persona": ""
   }
 ]
