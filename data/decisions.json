@@ -71,6 +71,17 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-12-21T20:00:55.479804+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-21 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-21T20:00:55+07:00] QC=WARN (11 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, cash_yield_proxy_annual_pct.INDO asof 2026-10-21 >60d, fx_carry_rates USD/EUR/JPY asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,017,182.05, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0, week_trades 0/10), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-21T20:00:19+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 38.49 vs max_fill 24.72, gap 55.7%) and T-GLOBAL-TSM-002 (last 355.06 vs max_fill 247.20, gap 43.6%) \u2014 price triggers, no action. Pending INDO orders (ORD-20261218084522-AKRA.JK-f06f, ORD-20261221084522-ICBP.JK-7ed7, ORD-20261221084523-UNTR.JK-0a14) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-21 (Mon)\n\nSession launched `2026-12-21T13:00:35+07:00` WIB; journal written `2026-12-21T13:05:10+07:00` WIB. **Queue worked strictly in `desk procedure` order: queue `(a)` (`theses.awaiting_pm_sizing`) cleared `T-INDO-AALI-001` (`AALI.JK`, `PASS_REDUCED 0.5x`) after Monday prelude populated `market-data snapshot` (`Rp13.80bn/d`) and `market-data snapshot` (`Rp9,375.0`), through refreshed Voss `RISK_OFFICER` `CLEAR_WITH_NOTES` (`1.64%` live / `2.33%` incl. pending heat, `0.27d` exit) and Gunawan `PM_INDO` sizing (`script_pct: 10.0`, `pm_pct: 5.0`, dry-run ticket `85,100` sh / `851` lots @ `Rp8,400` limit, `max_fill Rp8,652` sits `+8.36%` below `Rp9,375` within `10.0%` `stage_within_pct` for next pre-open `fund record` staging); queues `(b)` and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (untouched per standing precedent, superseded by judged `T-INDO-AMRT-002`); queue `(e)` skipped all 7 off-universe `ADVANCE` cards (`fund record`, `fund record`, `fund record`, `fund record`, `fund record`, `fund record`, `fund record` \u2014 all absent from `data/universe_indo.csv`, `market-data snapshot`, and `market-data snapshot`; `BIRD.JK`\u2026",
     "persona": ""
@@ -924,17 +935,6 @@
       "kind": "other"
     },
     "body": "[2026-12-01T20:01:10+07:00] QC=WARN (7 total flags; sample: published cash-rate policy fx_carry_rates EUR/JPY/GBP/AUD/CNH asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,015,237.80, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-01T20:00:23+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 41.14 vs max_fill 24.72, gap 66.4%) and T-GLOBAL-TSM-002 (last 365.37 vs max_fill 247.20, gap 47.8%) \u2014 price triggers, no action. Pending INDO orders (CPIN.JK, GJTL.JK, SMSM.JK, ICBP.JK, LSIP.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: fx_carry_rates stale >60d (WARN, no FX sizing active).",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-30T08:45:56.572433+07:00",
-      "book": "INDO",
-      "title": "IDX_PREOPEN 2026-11-30: triggers reviewed; GJTL and SMSM staged entries confirmed, CPIN pending, no other action",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "[2026-11-30T08:45:56+07:00] QC WARN (price cache 47h old over weekend; stale fx_carry_rates >60d for EUR/JPY/GBP/AUD; qc_flags_total 8; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -1.23%, gross_pct 19.45%, cash_pct 80.5%, n_names 4), no de-gross tickets. Entry staging INDO: staged 2, blocked 0. Confirmed staged entry ORD-20261130084519-GJTL.JK-2de0 (buy 401,100 GJTL.JK limit 1100, max_chase_pct 3.0%, 2.979% NAV at max fill, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 2.98%, entry 1100, kill price<800 / <605 exit_full, target 2300). Confirmed staged entry ORD-20261130084519-SMSM.JK-7c8b (buy 445,100 SMSM.JK limit 1630, max_chase_pct 3.0%, 4.899% NAV at max fill, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 5.0%, entry 1630, kill price<1200 exit_full, target 2300). Existing pending order ORD-20261127084520-CPIN.JK-48d3 (buy 134,000 CPIN.JK limit 2200, risk PASS) remains aligned with fund record Waiting for price (no fault, no action): T-INDO-AKRA-001 (last\u2026",
     "persona": ""
   }
 ]
