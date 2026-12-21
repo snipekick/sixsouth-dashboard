@@ -56,6 +56,11 @@
   },
   {
     "meta": {},
+    "body": "# IDEATION \u2014 2026-12-21 (launched 11:00:36 WIB, journal 2026-12-21T11:02:46+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (11 flags total, stale `published cash-rate policy` > 60d). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books (`GLOBAL` cash `100.0%`, `INDO` cash `79.7%` / 6 live names). Pending orders (`ORD-20261218084522-AKRA.JK-f06f`, `ORD-20261221084522-ICBP.JK-7ed7`, `ORD-20261221084523-UNTR.JK-0a14`), `awaiting_pm_sizing` (`T-INDO-AALI-001`), and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-19`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (`0` `WASHOUT`, `0` `NEGLECTED`), `6.3%` fetch failures (`MSFT`, `AAPL`, `AMZN`, `META`, `AVGO`), live prices.\n  - `fund record --book INDO`: 99 names, 1 `NEGLECTED` row (`DMAS.JK`) + 12 `MOMENTUM` rows (`0` `WASHOUT`), `8.1%` fetch failures (8\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {},
     "body": "# WEEKLY_DEEP Session Journal \u2014 2026-12-19 (Sat)\n\nSession launched `2026-12-19T10:02:07+07:00` WIB; journal written `2026-12-19T10:22:07+07:00` WIB. **Macro DELTA completed by Severin (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-19`, `next_full_rebuild: 2027-01-02`; all 5 markers untripped; Ferrand not spawned). Two isolated INDO deep-dives built (`2026-W51` quota `5/8`): `T-INDO-AALI-001` (`PASS_REDUCED 0.5x`, resting limit `Rp8,400`, target `Rp18,200`, kill `Rp7,050`, Voss `CLEAR_WITH_NOTES`, Gunawan fail-closed HOLD in `awaiting_pm_sizing` pending Monday prelude `refresh-adv`) and `T-INDO-AADI-002` (`KILL`, `valuation`, `supersedes: T-INDO-AADI-001`). GLOBAL yielded `0` eligible deep-dives (`0/5` W51 quota). Step 9 portfolio reviews completed for both books (`6` live INDO theses stamped `last_reviewed: 2026-12-19`; GLOBAL `0.0%` deployed, `+5.13pp` vs benchmark since inception).**\n\n## State at entry\n- **QC:** `WARN`, 10 flags (`published cash-rate policy` `cash_yield_proxy_annual_pct.GLOBAL` `2026-10-02` >60d and `fx_carry_rates` `USD`, `EUR`, `JPY`, `GBP`, etc. >60d). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0\u2026",
     "persona": ""
   },
@@ -936,17 +941,6 @@
       "kind": "entry"
     },
     "body": "Auto-staged entry tranche (limit) for T-INDO-SMSM-001: buy 445,100 SMSM.JK limit 1630 (max chase 3%, max fill 1678.9) = 4.90% NAV at most. Target 5.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261130084519-SMSM.JK-7c8b is stamped by risk_check and fills at the next open only within the limit.",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-30T08:45:19.400472+07:00",
-      "book": "INDO",
-      "title": "auto-staged entry GJTL.JK",
-      "thesis": "T-INDO-GJTL-001",
-      "kind": "entry"
-    },
-    "body": "Auto-staged entry tranche (limit) for T-INDO-GJTL-001: buy 401,100 GJTL.JK limit 1100 (max chase 3%, max fill 1133) = 2.98% NAV at most. Target 2.98% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261130084519-GJTL.JK-2de0 is stamped by risk_check and fills at the next open only within the limit.",
     "persona": ""
   }
 ]
