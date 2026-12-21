@@ -55,8 +55,24 @@
     "persona": ""
   },
   {
+    "meta": {
+      "date": "2026-12-21T13:04:55.414598+07:00",
+      "book": "INDO",
+      "title": "AALI.JK sized 5.00% NAV (script 10.00% x Judge 0.5x PASS_REDUCED); dry-run 85,100 sh @ Rp8,400 limit",
+      "thesis": "T-INDO-AALI-001",
+      "kind": "sizing"
+    },
+    "body": "2026-12-21 SESSION_CONSTRUCT (PM_INDO / Gunawan). Price-at-decision: Rp9,375 (market-data snapshot 2026-12-21). Post-refresh market-data snapshot populates AALI.JK at Rp13,804,844,583/d (Rp13.80bn/d), clearing the 2026-12-19 ADV-unknown hold; Voss (RISK_OFFICER) re-audited CLEAR_WITH_NOTES (5.00% NAV PM ceiling). fund record size --thesis fund record --book INDO returned recommended_pct: 10.0, hard_max_pct: 10.0 (kelly_full_pct 100.0, kelly_quarter_pct 25.0, correlation_haircut_pct 10.6 on ['cpo', 'idr_defensive'] 6% NAV load, liquidity_cap_pct 128.54, constitution_cap_pct 10.0 binding, book_heat_before_pct 1.34, book_heat_after_pct 1.94 vs 12.0 budget). Judge PASS_REDUCED (size_multiplier: 0.5) binds recommended_pct 10.0% to a 5.0% NAV ceiling (matching max_single_trade_pct_nav 5.0%). Chosen pm_pct: 5.0% (deviation -5.0pp). Rationale: INDO sits at 20.31% gross / 79.7% cash across 6 live names (below 60-95% deployment band; 9.87% pending in AKRA.JK, ICBP.JK, UNTR.JK), 5.0% NAV exits in 0.27d at 20% ADV (Rp2.76bn/d) and adds +0.30pp stress heat (1.64% live / 2.33% incl. pending vs 12.0% budget), while Judge 0.5x already bounds stale 09-30 CPO ($1,180/t), -17.4% weaker ZL=F, Jan-27\u2026",
+    "persona": ""
+  },
+  {
     "meta": {},
     "body": "# IDEATION \u2014 2026-12-21 (launched 11:00:36 WIB, journal 2026-12-21T11:02:46+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (11 flags total, stale `published cash-rate policy` > 60d). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books (`GLOBAL` cash `100.0%`, `INDO` cash `79.7%` / 6 live names). Pending orders (`ORD-20261218084522-AKRA.JK-f06f`, `ORD-20261221084522-ICBP.JK-7ed7`, `ORD-20261221084523-UNTR.JK-0a14`), `awaiting_pm_sizing` (`T-INDO-AALI-001`), and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-19`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (`0` `WASHOUT`, `0` `NEGLECTED`), `6.3%` fetch failures (`MSFT`, `AAPL`, `AMZN`, `META`, `AVGO`), live prices.\n  - `fund record --book INDO`: 99 names, 1 `NEGLECTED` row (`DMAS.JK`) + 12 `MOMENTUM` rows (`0` `WASHOUT`), `8.1%` fetch failures (8\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {},
+    "body": "# CONSTRUCT Session Journal \u2014 2026-12-21 (Mon)\n\nSession launched `2026-12-21T13:00:35+07:00` WIB; journal written `2026-12-21T13:05:10+07:00` WIB. **Queue worked strictly in `desk procedure` order: queue `(a)` (`theses.awaiting_pm_sizing`) cleared `T-INDO-AALI-001` (`AALI.JK`, `PASS_REDUCED 0.5x`) after Monday prelude populated `market-data snapshot` (`Rp13.80bn/d`) and `market-data snapshot` (`Rp9,375.0`), through refreshed Voss `RISK_OFFICER` `CLEAR_WITH_NOTES` (`1.64%` live / `2.33%` incl. pending heat, `0.27d` exit) and Gunawan `PM_INDO` sizing (`script_pct: 10.0`, `pm_pct: 5.0`, dry-run ticket `85,100` sh / `851` lots @ `Rp8,400` limit, `max_fill Rp8,652` sits `+8.36%` below `Rp9,375` within `10.0%` `stage_within_pct` for next pre-open `fund record` staging); queues `(b)` and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (untouched per standing precedent, superseded by judged `T-INDO-AMRT-002`); queue `(e)` skipped all 7 off-universe `ADVANCE` cards (`fund record`, `fund record`, `fund record`, `fund record`, `fund record`, `fund record`, `fund record` \u2014 all absent from `data/universe_indo.csv`, `market-data snapshot`, and `market-data snapshot`; `BIRD.JK`\u2026",
     "persona": ""
   },
   {
@@ -919,28 +935,6 @@
       "kind": "other"
     },
     "body": "[2026-11-30T08:45:56+07:00] QC WARN (price cache 47h old over weekend; stale fx_carry_rates >60d for EUR/JPY/GBP/AUD; qc_flags_total 8; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -1.23%, gross_pct 19.45%, cash_pct 80.5%, n_names 4), no de-gross tickets. Entry staging INDO: staged 2, blocked 0. Confirmed staged entry ORD-20261130084519-GJTL.JK-2de0 (buy 401,100 GJTL.JK limit 1100, max_chase_pct 3.0%, 2.979% NAV at max fill, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 2.98%, entry 1100, kill price<800 / <605 exit_full, target 2300). Confirmed staged entry ORD-20261130084519-SMSM.JK-7c8b (buy 445,100 SMSM.JK limit 1630, max_chase_pct 3.0%, 4.899% NAV at max fill, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 5.0%, entry 1630, kill price<1200 exit_full, target 2300). Existing pending order ORD-20261127084520-CPIN.JK-48d3 (buy 134,000 CPIN.JK limit 2200, risk PASS) remains aligned with fund record Waiting for price (no fault, no action): T-INDO-AKRA-001 (last\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-30T13:03:54.052448+07:00",
-      "book": "INDO",
-      "title": "ICBP.JK sizing: script 10.00% vs Judge-reduced 2.50% vs PM 2.50% NAV",
-      "thesis": "T-INDO-ICBP-001",
-      "kind": "sizing"
-    },
-    "body": "2026-11-30T13:03:15+07:00. Price at decision Rp7,225.0 (fund record Rp57,677,022,167/day). fund record size: script_pct 10.00% NAV (binding: constitution_cap; kelly_full 82.28%, kelly_quarter 20.57%, 15.4% correlation haircut on 9% idr_defensive/domestic_cycle load, liquidity_cap 528.07%, book_heat_before 1.33%). Judge PASS_REDUCED 0.25x sets 2.50% NAV PM ceiling; Risk Officer Voss CLEAR_WITH_NOTES. Chosen pm_pct 2.50% NAV (no further PM cut beyond Judge 0.25x starter in an 80.35%-cash / 4-live-name book vs 60-95% band; <0.01d exit at 20% ADV). Flows stale (n=0, no foreign flow estimate). Entry plan: limit Rp6,325, max_chase 3% (max fill Rp6,514.75; last close Rp7,225.0 is +10.90% above max fill, beyond stage_within_pct 10.0%, so fund record holds as waiting price trigger), valid_until 2027-02-28. Ticket dry-run (fund record ticket): 58,600 sh (586 lots), est Rp381,764,350 (2.497% NAV, 0.003% remaining). Pro-forma exposure & heat: CONSUMER moves from 9.25% live (+2.00% pending CPIN.JK) to 13.75% NAV (<30% cap); domestic_cycle from 9.25% (+9.88% pending CPIN/GJTL/SMSM) to 21.63% (<40% soft cap); idr_defensive 4.63% to 7.13%; book heat +0.13pp to 1.46% live (~1.95% incl. pending\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-11-30T08:45:19.686594+07:00",
-      "book": "INDO",
-      "title": "auto-staged entry SMSM.JK",
-      "thesis": "T-INDO-SMSM-001",
-      "kind": "entry"
-    },
-    "body": "Auto-staged entry tranche (limit) for T-INDO-SMSM-001: buy 445,100 SMSM.JK limit 1630 (max chase 3%, max fill 1678.9) = 4.90% NAV at most. Target 5.00% NAV (PM sizing); held 0.00%, pending 0.00% before this ticket. Dry-run risk check PASS; ticket ORD-20261130084519-SMSM.JK-7c8b is stamped by risk_check and fills at the next open only within the limit.",
     "persona": ""
   }
 ]
