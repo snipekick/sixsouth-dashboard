@@ -66,6 +66,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-22 (launched 11:00:36 WIB, journal 2026-12-22T11:02:34+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (11 flags total, stale `published cash-rate policy` > 60d). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books (`GLOBAL` cash `100.0%`, `INDO` cash `79.9%` / 6 live names). Pending orders (`ORD-20261218084522-AKRA.JK-f06f`, `ORD-20261221084522-ICBP.JK-7ed7`, `ORD-20261221084523-UNTR.JK-0a14`, `ORD-20261222084522-AALI.JK-d963`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-19`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (`0` `WASHOUT`, `0` `NEGLECTED`), `0.0%` fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 12 `MOMENTUM` rows (`0` `WASHOUT`, `0` `NEGLECTED`), `0.0%` fetch failures, flows `STALE`.\n- **Step 4 & 4b:**\n  - **GLOBAL:** no new cards\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-21T08:46:05.857841+07:00",
       "book": "INDO",
@@ -936,17 +941,6 @@
   {
     "meta": {},
     "body": "# IDEATION \u2014 2026-12-02 (launched 11:00:35 WIB, journal 2026-12-02T11:02:14+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (9 flags total, including `published cash-rate policy.cash_yield_proxy_annual_pct.GLOBAL` and 4 `fx_carry_rates` `asof > 60d`). `kill_actions_due: []`, `reviews_open: []`. Pending orders (`GJTL.JK`, `SMSM.JK`, `ICBP.JK`, `LSIP.JK`, `CPIN.JK`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-11-28`); memo not edited. `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (0 `NEGLECTED`, 0 `WASHOUT`), 0.0% fetch failures, live prices. `fund record --book INDO`: 99 names, 7 `NEGLECTED` rows, 12 `MOMENTUM` rows (0 `WASHOUT`), 4.0% fetch failures (`BBNI.JK`, `BRIS.JK`, `ARTO.JK`, `BJTM.JK`), live prices, flows `STALE`.\n- **Step 4 & 4b:**\n  - **INDO `INDF.JK` (`#12 MOMENTUM`, `Rp7,400`, `-1.33%` off 52w high, ADV `Rp50.0bn`; house\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-12-02T20:01:29.117359+07:00",
-      "book": "GLOBAL",
-      "title": "US_PREOPEN 2026-12-02 \u2014 no new tickets; pass",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "[2026-12-02T20:01:28+07:00] QC=WARN (9 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, fx_carry_rates USD/EUR/JPY/GBP asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,015,345.72, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-02T20:00:44+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 40.78 vs max_fill 24.72, gap 65.0%) and T-GLOBAL-TSM-002 (last 378.32 vs max_fill 247.20, gap 53.0%) \u2014 price triggers, no action. Pending INDO orders (GJTL.JK, SMSM.JK, ICBP.JK, LSIP.JK, CPIN.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
     "persona": ""
   }
 ]
