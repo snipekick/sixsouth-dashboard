@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-BBNI-001",
+  "title": "Bank Negara Indonesia (BBNI.JK)",
+  "meta": {
+    "id": "T-INDO-BBNI-001",
+    "book": "INDO",
+    "ticker": "BBNI.JK",
+    "name": "Bank Negara Indonesia",
+    "sector": "FINANCIALS",
+    "factors": [
+      "bi_rate",
+      "domestic_cycle"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "quality_bank_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-23T13:04:39+07:00",
+    "drafted": "2026-12-23T13:06:09+07:00",
+    "judged": "2026-12-23T13:12:41+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 3450.0,
+    "target": 4800.0,
+    "kill": 2850.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Revised target IDR 4,800 (Pt 1): re-anchoring COE to live 8.0% SBN + 5.5% ERP = 13.50% (on committed Phase-1 13.67% sust ROE, 4.2% g) yields 1.018x FY26E BVPS IDR 4,713 = IDR 4,800 (committed 6.95%-FR Phase-1 base IDR 5,420 untouched). Kill Rp2,850 = Bear falsification level (0.63x BVPS).",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.35,
+    "up_pct": 39.13,
+    "p_down": 0.65,
+    "down_pct": -17.39,
+    "net_div_yield_pct_pa": 9.83,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 11.71,
+    "horizon_years": 3.0,
+    "carry_pct": 29.49,
+    "kelly_full_pct": 94.2
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.48,
+    "source": "the base-rate library quality_bank_rerating (n=20, 3y, base +42%/-20%)",
+    "library": {
+      "rate": 0.48,
+      "base_up_pct": 42.0,
+      "base_down_pct": -20.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 2850.0,
+      "action": "exit_full",
+      "note": "Bear falsification level (0.63x FY26E BVPS, 9.95% sust ROE), NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-02-15",
+      "action": "review",
+      "condition": "FY2026 audited LK (due ~2027-02-02) shows NIM 1.35%, or LaR >8.5%"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 0.0135,
+      "action": "review",
+      "name": "credit_cost",
+      "source": "BBNI quarterly/FY26 LK: provisions / avg gross loans"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 1.75,
+      "action": "review",
+      "name": "npl_coverage",
+      "source": "BBNI quarterly LK / presentation: CKPN / gross NPL"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "FY2024A",
+      "FY2025A",
+      "FY2026E",
+      "FY2027E",
+      "FY2028E"
+    ],
+    "lines": {
+      "revenue": [
+        56348.0,
+        57910.0,
+        63406.0,
+        70169.0,
+        76691.0
+      ],
+      "ebit": [
+        26569.0,
+        24397.0,
+        26437.0,
+        29556.0,
+        32697.0
+      ],
+      "net_income": [
+        21464.0,
+        20041.0,
+        21544.0,
+        24086.0,
+        26645.0
+      ],
+      "eps": [
+        576.1,
+        537.9,
+        580.0,
+        648.4,
+        717.3
+      ],
+      "dps": [
+        374.1,
+        349.4,
+        377.0,
+        421.5,
+        466.3
+      ]
+    },
+    "valuation": {
+      "method": "Residual income / warranted P/BV (VAL_BANKS; COE 12.45% = 6.95% 10y FR + 5.50% IDR ERP)",
+      "bear": {
+        "value": 2850.0,
+        "basis": "RI IDR 2,844 / 0.63x FY26E BVPS IDR 4,547 (9.95% sust ROE on 150bps CoR, 3.30% NIM, 58% payout; 13.45% COE, 4.0% g)"
+      },
+      "base": {
+        "value": 5420.0,
+        "basis": "RI IDR 5,432 / 1.15x FY26E BVPS IDR 4,713 (13.67% sust ROE on 105bps CoR, 3.55% NIM, 65% payout; 12.45% COE, 4.2% g)"
+      },
+      "bull": {
+        "value": 7575.0,
+        "basis": "RI IDR 7,623 / 1.57x FY26E BVPS IDR 4,799 (16.19% sust ROE on 80bps CoR, 3.75% NIM, 70% payout; 11.95% COE, 4.5% g)"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-23T13:06:09+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-23T13:09:09+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-23T13:10:56+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-23T13:11:33+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-23T13:12:41+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "What I believe the market narrative is: BBNI is viewed as the lowest-NIM, historically corporate-restructuring-prone Himbara SOE bank whose wholesale growth and CASA transformation remain discounted relative to higher-ROE domestic peers under tight rupiah liquidity."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": null,
+      "markdown": "**EQ Gate (`EARNINGS_QUALITY_FLAGS`):** **PASS \u2014 0 manipulation-class flags; 3 optics-class flags.** (1) *Provisioning/NPLs (optics):* Audited FY25 PDFs are not locally archived (`coverage/companies/BBNI.JK/report.md` \u00a76; write-offs unprinted). Derived 9M-2026 CoR is ~1.09% annualised (PPOP Rp27.53T `F19`/`S13`/`S24` less ~Rp19.8T PBT on Rp16.12T NI `F24`/`S22`) vs ~1.16% FY25; NPL coverage slipped 205.5%\u2192193.3% (`F17`\u2013`F18`/`S3`/`S6`) and nominal NPLs rose +11.1% YTD to Rp18,978bn (`F53`\u2013`F54`/`S15`), while 1.9% gross NPL (`F14`) masked creep in commercial (5.9%), small (3.9%), and consumer (3.2%; `S15`). Offset: reserves at 3.8% of loans (vs 3.5% industry `F50`) and LaR fell 10.4%\u21927.8% (`F16`/`S4`). (2) *Equity bridge (optics):* Total equity fell -1.18% YTD (`F42`\u2013`F43`/`S12`) despite Rp16.12T NI minus Rp13.03T dividend (`F28`), implying a -Rp5,170bn OCI/reserve drag deducted in FY26E equity. (3) *Governance/IDX:* Regular IDX board, no special notations; FY25 LK AGM-approved (`S11`); Danantara holds 59.57% (`F30`/`S23`, no share pledge; Rp547bn buyback active `S7`); KUR is Rp25.6T (-8% YoY, 2.6% of loans `F59` vs Rp386.9T 2027 programme ceiling `F60`/`F62`).\n\n**`VAL_BANKS` Build:** `revenue` = NII + fee-based NOII (`data/dossiers/BBNI.fund record`); `ebit` = PPOP less provisions. Under flat 5.75% BI-Rate (`fund record`/`F33`), 9M-2026 loan yield fell 40bps (7.3%\u21926.9% `F51`) vs 6bps CoF drop (2.83%\u21922.77% `F10`; ~0.15 deposit beta), with CASA Rp733.7T (65.2% of Rp1,124.6T DPK `F7`\u2013`F8`) and LDR 87.9% (`F39`). NIM holds flat at 3.55% (3.5% reported `F9`; EA/loans 1.315x\u21921.325x on 9%\u21927% GWM cut `F34`/`S10`). Loans grow 12.5% FY26E (`F32`/`S19`), slowing to 10.0%/8.5% as CAR drifts 20.7%\u219219.2% (`F27`/`F38`)\u219218.1% (est. CET1 ~17.3\u201317.8%); 65% SOE payout (`F29`) caps self-funded `g` at ~4.8% (4.2% terminal). Normalized CoR 105bps seasons +105.6% YoY Enterprise growth (`S15`). FY27\u201328E sustainable ROE = **13.67%** (28.0% NII/Eq + 11.6% NOII/Eq \u2212 16.5% Opex/Eq \u2212 6.3% CoR/Eq \u2212 3.1% Tax/Min). At **COE 12.45%** (6.95% 10y FR `market-data snapshot` + 5.50% ERP), warranted P/BV = **1.15x**; Base BVPS IDR 4,713\u21924,985\u21925,281 gives Base **IDR 5,420** (Bear **2,850**, Bull **7,575**)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At Rp3,450 (`0.73x` FY26E BVPS Rp4,713, `5.95x` FY26E EPS), the market capitalises perpetual ~10.2% ROE (well below 12.45% COE), pricing `balance_of_payments_pressure` (`INDO rate-sensitive: AVOID`), wholesale/SAL funding competition, and Enterprise loan seasoning as permanent earnings impairment.\n**Why wrong:** We accept the `AGAINST` macro tilt by holding NIM flat at 3.55%, normalizing CoR at 105bps, and deducting the -Rp5.17T OCI drag \u2014 no rate cuts or margin recovery are required. Even so, BBNI delivered 12.0% FY25 ROE, cut LaR to 7.8% with 3.8% loan reserves, and adds ~Rp22T earning liquidity from the GWM cut (`S10`), lifting ROE to 13.4\u201314.0% (1.15x warranted P/BV = Rp5,420) while paying a 9.8% net FY26E dividend yield.\n**What proves us wrong:** Two quarters of CoF >2.95% (NIM 1.35% with NPL coverage 6.00%, or SOE payout cut <55%."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Our committed Base value (**IDR 5,420**; target **IDR 5,425** on Rp25 IDX tick) sits 4.4% below South Research's `tp_final` **IDR 5,674** (`coverage/companies/BBNI.JK/report.md` \u00a74, virtually identical to coverage `v0` IDR 5,416). Three differences: (1) we explicitly deduct the 9M-2026 `-Rp5,170bn` equity/OCI residual inside FY26E BVPS (`IDR 4,713` vs `4,853`), whereas coverage holds FY26E equity unadjusted and anchors justified P/BV on Sep-26 BVPS (`4,556`); (2) we value on Dec-2026 RI/Warranted P/BV (`13.67%` ROE on the smaller equity base vs coverage `13.00%`) without rolling 12m forward or weighting 20% DDM; (3) our Bear (`IDR 2,850` at `13.45%` COE, `150bps` CoR) is harsher than coverage's (near `Rp3,450`) to price Enterprise seasoning and BoP stress."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **Nominal NPLs rising despite flat headline ratio:** Gross NPLs climbed +21.8% YoY / +11.1% YTD from Rp15.59T (Sep-25) and Rp17.08T (Dec-25) to Rp18.98T (Sep-26, `F53`\u2013`F54`/`S15`), while NPL coverage dropped 205.5%\u2192193.3% (`F17`\u2013`F18`) and non-corporate NPLs rose (commercial 5.9% vs 5.2%, small 3.9% vs 3.5%, consumer 3.2% vs 2.7%; `S15`).\n2. **Unseasoned enterprise surge & NIM squeeze:** Wholesale loans reached Rp673.8T (+30.3% YoY, 67.9% of book), led by Enterprise +105.6% YoY to Rp136.3T (`F4`/`S15`), while 9M-2026 NIM fell -30bps YoY to 3.5% (`F9`/`S4`) as interest expense jumped +22.2% (`S12`).\n3. **FY25 profit dip & 9M-26 capital/equity erosion:** FY25 NI fell -6.6% YoY (Rp21,464bn\u2192Rp20,041bn, `data/dossiers/BBNI.fund record`), CAR fell 150bps to 19.2% (`F27`/`F38`), and 9M-26 total equity fell -1.18% YTD (`F42`\u2013`F43`/`S12`).\n4. **Tight IDR funding & SAL drawdown:** BI-Rate stays 5.75% with Deposit Facility 5.00% (`fund record`/`S4`) under `balance_of_payments_pressure`, and the government withdrew Rp82.3T of SAL deposits from SOE banks in Dec-2026 (`coverage/companies/BBNI.JK/news.jsonl`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and this position lost 30%. The most likely reason is that prolonged BoP pressure forced BI to hike >6.0% as BNGA-style sector NIM compression (BNGA Nov-26 profit fell Rp1.84T) hit BBNI's TD base, pushing CoF >3.1% and NIM 1.55% and forced an SOE payout cut below 55%. An ARB-locked (-25% band) exit below the Rp2,850 kill filled near Rp2,140 (-38%), wiping out prior dividends."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": "Flow, ownership & sizing input",
+      "markdown": "- **Flows & ownership:** **Flows stale** (`market-data snapshot` `{}`, `n=0`; no flow guess made). Free float 38.58% (`fund record`, compliant \u226515% `fund record`; `konglo: false`, `hsc: false`); insider/state 68.78% (Danantara 59.57% `F30`), institutions 16.71%. Recent disclosures: Rp547bn buyback tranche through `2027-01-27` (`S7`), Rp82.3T SAL withdrawal (`fund record`).\n- **Liquidity & plumbing flag:** ADTV 3m `Rp166.63bn/day` (`0` zero-vol days); a max 10% NAV position (~Rp1.5bn on Rp15.0bn book) exits in **0.045 days** at 20% participation. **Plumbing flag:** `the price snapshot` and `the liquidity feed` currently omit `BBNI.JK` (prelude refreshes once open thesis exists).\n- **EV, Symmetry & Kelly (`SIZING_EV_BASE_RATES`):** Anchored at `quality_bank_rerating` (`rate 0.48`, 3y horizon, no double-counted p_up haircut because macro/credit risks sit in flat NIM, 105bps CoR, and -Rp5.17T OCI drag). `up_pct` `+57.25%` (`3,450\u21925,425`), `down_pct` `-17.39%` (`3,450\u21922,850`), `net_div_yield_pct_pa` `9.83%` (FY26E Rp377 \u00d7 0.90 after 10% ID WHT on up-leg only), `fee_tax_drag_pct` `1.0%` \u2192 **EV +31.60%**. Symmetry `(57.25+29.49-1)/(17.39+1) = 4.66` (vs library `2.10`). **Own-Kelly:** `+200.4%` full (`+50.1%` quarter; ARB-adjusted `-38%` fill still `+62.4%` full / `+15.6%` quarter) vs **Library-Kelly `+116.2%`**.\n- **Conviction & book fit:** **4/5**. `0` live banks in INDO book (20.21% gross, 79.8% cash; `T-INDO-BBRI-001` resting +31.7% below tape)."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "0. **Facts.** FY25 rev `57,910` / NI `20,041` (`data/dossiers/BBNI.fund record:23-24`), 9M26 NII `33,240`, NIM `3.5%`, CoF `2.77%`, NPL `1.9%`, cover `193.3%`, CAR `19.2%` (`F9-F14,F17,F38`), and `-Rp5,170bn` equity drag (`F24,F28,F42-F43`) check out; `F19` mis-cited for `S19`, FY25 PDFs unarchived (`fund record` \u00a76). `[MINOR]`\n1. **Stale rate & CoR fragility.** Thesis models flat `5.75%` BI-Rate (`macro.yaml/F33`) and `6.95%` 10y FR (`fund record` vs `fund record` `7.45%`). News cache shows BI hiked to `6.00%` (`11-18`) and `6.25%` (`12-17/21`), LPS guarantee to `4.25%` (`11-30`), and 10y SBN to `8.0%` (`12-17`) \u2014 **triggering the thesis's own `>6.00%` falsifier**. At `13.50%` COE (`8.0%+5.5%`), Base falls to `1.02x` (`Rp4,800`). `105bps` CoR rests on unaudited 9M26 `1.09%` while nominal NPLs rose `+11.1%` YTD (`F53-F54`), coverage fell `205.5%\u2192193.3%` (`F17-F18`), commercial/small/consumer NPLs rose (`S15`), and Enterprise grew `+105.6%` (`S15`). `CoR 160bps` cuts ROE to `11.1%` (`0.84x` = `Rp3,970`, -74% upside) \u2014 fragile. `[FATAL]`\n2. **Variant.** `0.73x` P/BV fairly prices `INDO rate-sensitive: AVOID` (`the macro regime memo:12`), `59.57%` Danantara control (`F30`), Prabowo's `12-22` Himbara warning, `Rp386.9T` programme credit (`2.14%` NPL, `F60/F62`), and ROE lift from falling CAR (`20.7%\u219218.1%`), which `fund record` \u00a75 would most readily surrender. `[MATERIAL]`\n4. **Base rate & sleeve.** `quality_bank_rerating` (`0.48`, `n=20`, `+42%/-20%`, `the base-rate library:50-58`) flags *\"cost-of-funds squeeze\"* as dominant failure; `0.48` and `+86.7%` up-leg (`2.06x` library) into `6.25%` BI-Rate overstates `p_up`; `COVERAGE` `n=0`. `[MATERIAL]`\n5. **Sizing & hurdle.** Analyst EV (`+31.60%/3y` = `9.58%/yr`) fails `FR+4%` (`10.95%` at `6.95%`, `12.0%` at `8.0%` SBN, `the base-rate library:168`). `down_pct -17.39%` ignores `-25%` ARB risk (`-38%` pre-mortem). At `8.0%` SBN (`Rp4,800`) + `-25%` ARB (`p_up 0.48`), EV is `18.9%/3y` (`5.95%/yr 6.0%` hike triggered; `10\u201313%` policy credit + `8%` SBN/`Rp200T` SAL drain pins CAR `6.00%` falsifier already triggered (`6.25%`, `8.0%` SBN), while even unadjusted `+31.6%` EV (`9.58%/yr`) fails the `FR+4%` hurdle.\n\n### Bear re-attack\n\n1. **Cut audit:** Every downward adjustment cites its exact attack point \u2014 `target 5,425\u21924,800` / `up_pct 57.25%\u219239.13%` (`-31.7%` rel) bought by Point 1 (`8.0%` SBN + `5.5%` ERP = `13.50%` COE); `p_up 0.48\u21920.35` (`-27.1%` rel) bought by Points 1 & 4 (`6.25%` BI-Rate/`4.25%` LPS tightening); `expected_pct 31.60%\u219211.71%` (`-62.9%` rel). Zero unbacked raises occurred; committed `model:` is untouched. `[MINOR]`\n2. **Surviving FATALs & hurdle failure:** Revision honestly concedes `(c) no trade` and `KILL_RECOMMENDED`. At `+11.71%/3y` (`+3.76%/yr`), EV sits `424bp` below the `8.0%` 10y SBN yield alone (and `824bp` below `FR+4%`), turning negative (`-1.66%/3y`) at the `-25%` ARB-locked `-37.97%` (`Rp2,140`) exit; meanwhile the thesis's own `BI-Rate >6.00%` falsifier (`6.25%`) remains breached and `the liquidity feed` still lacks `BBNI.JK`. `[FATAL]`\n\n**Re-attack verdict: KILL_RECOMMENDED.** Revision concedes both `FATAL` points (`>6.00%` BI-Rate falsifier already fired and `+3.76%/yr` sub-SBN / `-1.66%` ARB-adjusted EV); kill cleanly with `reason_tag: valuation` / macro falsification."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "0. **Facts (`[MINOR]`):** Checked: `F19/S13` (`ppop 27,530`) and `F32/S19` (`13%` loan target) were cited accurately; unarchived FY25 PDFs (`fund record` \u00a76) were already flagged in EQ Gate.\n1. **Rates & CoR (`[FATAL]`):** **CONCEDE.** Verified `fund record:212` (`6.00%` BI-Rate), `fund record:68` (`4.25%` LPS), `fund record:97` (`6.25%` BI-Rate, `8.0%` SBN), `fund record:126`, and `BBNI.JK/news.jsonl:18`. Our own `BI-Rate >6.00%` falsifier has fired. Holding committed `model:` (`13.67%` ROE, `4.2%` g), `8.0%` SBN + `5.5%` ERP (`13.50%` COE) cuts warranted P/BV `1.15x\u21921.02x` (**`Rp4,800`**; `exit_plan.target` `5425\u21924800`, `up_pct` `57.25%\u219239.13%`), while `+11.1%` YTD nominal NPLs (`F53\u2013F54`) and `+105.6%` Enterprise growth (`S15`) leave `105bps` CoR exposed.\n2. **Variant (`[MATERIAL]`):** **CONCEDE.** Verified `the macro regime memo:12` (`INDO rate-sensitive: AVOID`), `fund record` \u00a75 (`CAR` drift driving ROE), `Rp386.9T` programme ceiling (`2.14%` NPL, `F60/F62`), and `fund record:222` (Prabowo's Himbara warning). At `6.25%` BI-Rate/`4.25%` LPS, `0.73x` BVPS is defensible.\n4. **Base rate (`[MATERIAL]`):** **CONCEDE.** `quality_bank_rerating` (`0.48`, `the base-rate library:50-58`) flags *\"cost-of-funds squeeze\"* as dominant failure; into active `6.25%` BI-Rate/`4.25%` LPS tightening, cut `p_up` `0.48\u21920.35` (`p_down` `0.52\u21920.65`, bought by Points 1 & 4).\n5. **Sizing & hurdle (`[FATAL]`):** **CONCEDE `(c) no trade`.** Revised `EV +11.71%/3y` (`+3.76%/yr`; `-1.66%` with `-25%` ARB `Rp2,140`/`-37.97%`) fails `8.0%` SBN (`11.20%/yr` net `LESSON-0005` / `12.0%/yr` gross hurdle); `the liquidity feed`/`the price snapshot` omit `BBNI.JK` (`recommended_pct 0%`); `fund record` stale (`n=0`). Dropping entry `6.0%` BI-Rate + `Rp200T` SAL drain pressures CAR `20%` relative). Revisit post-FY26 LK if BI-Rate returns `<=6.00%` or SBN/CoF stabilizes with positive `FR+4%` EV."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "ALDRICH (JUDGE), 2026-12-23T13:12:41+07:00 \u2014 **VERDICT: KILL (`reason_tag: valuation`; `status: judged`; `size_multiplier: null`).**\n\n**Calibration & deployment:** `the kill ledger` holds 65 kills (`the calibration report report` `n=0`). Applying the standing correction (vs inception `35/40` kills, `12/28` leaving gains), I reject marginal, `\"other\"`, or price-only kills and return Rule 6a defects via `REVISE` \u2014 though INDO (`20.21%` gross, `6/8` names, `0` live banks, `79.8%` cash) never overrides broken falsifiers or negative EV (`fund record` \u00a79a).\n\n1. **Process & coverage (`V5`):** `the thesis linter` passes (`problems: []`). `estimates_committed_at` (`13:04:39+07:00`) precedes monotonic `draft -> attacked -> revision -> re_attacked -> judged` stamps across separate actors; Bear logs are verbatim, Phase-1 is price-free, and Revision cuts (`target 5,425->4,800`, `p_up 0.48->0.35`, `EV 31.60%->11.71%`) cite Bear points with zero unbacked raises. Reconciles with `coverage/companies/BBNI.JK/report.md` (`BUY`, `Rp5,674`).\n2. **Merits, Drew's test & `LESSON-0004`/`0005`:** Primary news (`fund record:212`, `fund record:68`, `fund record:97`, `fund record:126`, `BBNI.JK/news.jsonl:18`) confirms `6.25%` BI-Rate, `4.25%` LPS, and `8.0%` 10y SBN \u2014 firing the thesis's own `BI-Rate >6.00%` falsifier that Phase-1 (`5.75%`) missed. At `8.0%` SBN (`13.50%` COE), revised `Rp4,800` / `p_up 0.35` (`quality_bank_rerating` `0.48`, `n=20`; justified by tightening, `+11.1%` YTD nominal NPLs, `193.3%` coverage, `+105.6%` Enterprise growth) yields `+11.71%/3y` (`+3.76%/yr`, up-leg carry only), failing the `7.20%/yr` net SBN / `11.20%/yr` net `FR+4%` hurdle and turning `-1.66%/3y` under `-25%` ARB (`Rp2,140`, `-37.97%`). Even un-haircutted `p_up 0.48` fails net SBN (`+7.11%/yr`), ruling out Rule 6a `REVISE`. Under Rule 7/`LESSON-0004`, `<=Rp2,700` breaches `kill 2,850 < entry`, and both a fired KPI/macro falsifier and credit/equity quality slippage block a resting-price `PASS`.\n3. **Session close:** 1 chain judged (`0 PASS`, `0 PASS_REDUCED`, `0 REVISE`, `1 KILL`); `BBNI.JK` is unpassable under the committed `5.75%`-rate model \u2014 revisit via `supersedes:` post-FY26 LK if BI-Rate returns `<=6.00%` or `8.0%`-SBN-rebuilt math clears `FR+4%`."
+    }
+  ]
+}
