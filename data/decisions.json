@@ -66,6 +66,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-23 (launched 11:00:36 WIB, journal 2026-12-23T11:02:52+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (11 flags total, stale `published cash-rate policy` > 60d). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books (`GLOBAL` cash `100.0%`, `INDO` cash `79.8%` / `20.24%` gross / 6 live names). Pending orders (`ORD-20261221084522-ICBP.JK-7ed7`, `ORD-20261221084523-UNTR.JK-0a14`, `ORD-20261222084522-AALI.JK-d963`, `ORD-20261223084520-AKRA.JK-ddc0`) and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-19`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (`0` `WASHOUT`, `0` `NEGLECTED`), `0.0%` fetch failures, live prices.\n  - `fund record --book INDO`: 99 names, 4 `NEGLECTED` rows (`SSMS.JK`, `DMAS.JK`, `AUTO.JK`, `AALI.JK`), 12 `MOMENTUM` rows (`0` `WASHOUT`), `0.0%` fetch failures\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-22 08:45:25.313409+07:00",
       "book": "INDO",
@@ -942,17 +947,6 @@
   {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-04 (Fri)\n\nSession launched `2026-12-04T13:00:45+07:00` WIB; journal written `2026-12-04T13:24:46+07:00` WIB. **Queue worked strictly in runbook order: queues `(a)`, `(b)`, and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (`status: attacked`, `verdict: REVISE`, cured by judged `T-INDO-AMRT-002` per `2026-11-30` / `2026-12-02` precedent, left untouched); queue `(e)` built the two newest universe-eligible INDO `ADVANCE` cards (`fund record` -> `T-INDO-GGRM-001`, `fund record` -> `T-INDO-DMAS-002`) through isolated Phase 1/2 construction, Bear attack, Analyst revision, bounded re-attack, and Judge `KILL` (`valuation`).** Session stopped at the ` `PROMOTED`) | Phase 1 -> Phase 2 (1,180w) -> Bear `KILL_REC` (382w) -> Rev (283w) -> Re-attack `KILL_REC` (162w) -> Judge (277w) | **KILL** (`valuation`) | none |\n| T-INDO-DMAS-002 | (e) ADVANCE (`fund record` -> `PROMOTED`, supersedes `T-INDO-DMAS-001`) | Phase 1 -> Phase 2 (1,123w) -> Bear `KILL_REC` (387w) -> Rev (279w) -> Re-attack `KILL_REC` (160w) -> Judge (260w) | **KILL** (`valuation`) | none |\n\n## Step 1 \u2014 Queue Inventory & Triage\n\n- **Queues (a), (b), (d):** Empty\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-12-03T08:46:05.138031+07:00",
-      "book": "INDO",
-      "title": "IDX_PREOPEN 2026-12-03: triggers reviewed; GJTL and SMSM staged entries confirmed, ICBP/LSIP/CPIN pending, no other action",
-      "thesis": "",
-      "kind": "other"
-    },
-    "body": "[2026-12-03T08:46:04+07:00] QC WARN (qc_flags_total 9; stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates USD/EUR/JPY/GBP; no FX exposure on INDO; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); kill_revisits informational only. Governor NONE on INDO (dd_pct -0.65%, gross_pct 19.86%, cash_pct 80.1%, n_names 4), no de-gross tickets. Entry staging INDO: staged 2, blocked 0. Confirmed staged entry ORD-20261203084524-GJTL.JK-2612 (buy 403,500 GJTL.JK limit 1100, max_chase_pct 3.0%, 2.98% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 2.98%, entry 1100, kill price<800 / <605 exit_full, target 2300) and ORD-20261203084524-SMSM.JK-09b1 (buy 447,700 SMSM.JK limit 1630, max_chase_pct 3.0%, 4.899% NAV, risk PASS) against fund record (verdict PASS_REDUCED size_multiplier 0.5, pm_pct 5.0%, entry 1630, kill price<1200 exit_full, target 2300). Existing pending orders ORD-20261201084522-ICBP.JK-dc82 (buy 58,500 ICBP.JK limit 6325, risk PASS), ORD-20261201084522-LSIP.JK-6441 (buy 26,600 LSIP.JK limit 1430, risk PASS), and ORD-20261202084517-CPIN.JK-6bf4\u2026",
     "persona": ""
   }
 ]
