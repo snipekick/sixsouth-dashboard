@@ -44,6 +44,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-24 (launched 11:00:35 WIB, journal 2026-12-24T11:02:04+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (11 flags total, stale `published cash-rate policy` > 60d). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books (`GLOBAL` cash `100.0%`, `INDO` cash `79.9%` / `20.06%` gross / 6 live names). Five pending INDO orders (`AALI.JK`, `AKRA.JK`, `GJTL.JK`, `ICBP.JK`, `SMSM.JK`) and `judged_unticketed` (`T-INDO-BBRI-001`, `T-GLOBAL-TSM-002`, etc.) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`. `HUMAN_ATTENTION` head carries `macro_indo_bi_rate_sbn_drift` (`BI-Rate 6.25%` / `10y SBN 8.0%` vs `5.75%`/`6.95%` deck) for `WEEKLY_DEEP`.\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-19`); memo not edited.\n  - `fund record --book GLOBAL` (sequential re-run after parallel yfinance lock/DNS noise): 79 names, 12 `MOMENTUM` rows (`0` `WASHOUT`, `0` `NEGLECTED`), `0.0%` fetch failures, live prices.\n  - `fund\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-23 08:45:23.095906+07:00",
       "book": "INDO",
@@ -942,17 +947,6 @@
       "kind": "review"
     },
     "body": "2026-12-05 WEEKLY_DEEP Step 9 (PM_INDO / Gunawan). Book NAV IDR 15,296,407,870.94 (80.4% cash, 19.6% gross across 4 live holdings, dd_pct -0.95%, governor NONE, week_trades 0/10, flow_regime: STALE (n=0)). Macro regime: balance_of_payments_pressure / CAUTIOUS (DXY 105.097, 10y UST 5.076%, INDO rate-sensitive AVOID; INDO cash proxy 5.50%). Deployment 19.6% sits below the 60-95% target band: today's 2 INDO chains (T-INDO-TKIM-001, T-INDO-MAPA-001) both ended KILL (0 new PASSed theses for Step 8), while 3 pending orders (GJTL.JK 403,500 @ 1,100; SMSM.JK 447,700 @ 1,630; LSIP.JK 26,700 @ 1,430) and 6 waiting entries (AKRA, ANTM, AUTO, BBRI, ICBP, TINS) await fills or limit triggers. No live holding within 10% of kill (+20.2% to +39.1%) or target (+53.2% to +90.1%, all far above 5.50% INDO cash proxy), none >15% NAV, no target hit, all stale: false; full thesis bodies not opened. KPI kill-criteria and dossier age (vs 45d warn / 60d freeze) checked: (1) T-INDO-ERAA-001 (ERAA.JK): px 505.0, target 960.0 (+90.1%), kill 420.0 (+20.2%), pnl_pct -3.81%; dossier data/dossiers/ERAA.fund record asof 2026-11-25 (10d old, fresh), Q3-26 rev Rp21,077.0bn / EBIT Rp480.4bn / NI Rp303.7bn (no\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-12-05T10:26:41.710750+07:00",
-      "book": "GLOBAL",
-      "title": "WEEKLY_DEEP 2026-12-05 GLOBAL portfolio review & zero-deployment opportunity cost",
-      "thesis": "",
-      "kind": "review"
-    },
-    "body": "Portfolio review (Harrison, PM_GLOBAL \u2014 Step 9 of desk procedure macro fund record asof 2026-12-05: balance_of_payments_pressure / CAUTIOUS, DXY 105.097, 10y ^TNX 5.076%, fed_path UNVERIFIED):\n\n1. Book state & nil holdings review: GLOBAL NAV USD 1,015,669.55 (+1.57% vs USD 1,000,000 initial capital), cash_pct 100.0%, n_names 0, gross_pct 0.0%, dd_pct 0.0%, governor NONE, week_trades 0/10, 0 tickets staged, 0 new PASSes sized today. With 0 live holdings, no per-holding distance-to-kill/target re-affirmations, >15% NAV market-value concentration triggers, target-hit re-underwrites, or KPI kill-criteria checks apply.\n\n2. Mandatory zero-deployment cash opportunity cost (agents/PM_GLOBAL.md; fund rules \u00a79a): GLOBAL closes at 0.0% deployed (below the 60-95% deployment.target_band_pct band) with 0 tickets staged. Benchmark (80% ACWI / 20% AGG in fund record 2026-12-05): 100.0 inception -> 97.2157 (-2.78%). Realised cash opportunity cost since inception = +4.35pp outperformance (+1.57% book vs -2.78% benchmark). Cash outperforming the benchmark reflects tape softness rather than a licence to sit uninvested.\n\n3. Waiting triggers & today's construction state:\n- Entry staging waiting (2)\u2026",
     "persona": ""
   }
 ]
