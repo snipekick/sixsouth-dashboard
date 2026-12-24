@@ -50,6 +50,17 @@
   },
   {
     "meta": {
+      "date": "2026-12-24T20:00:48.165031+07:00",
+      "book": "GLOBAL",
+      "title": "US_PREOPEN 2026-12-24 \u2014 no new tickets; pass",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-24T20:00:47+07:00] QC=WARN (11 total flags; sample: published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL asof 2026-10-02 >60d, cash_yield_proxy_annual_pct.INDO asof 2026-10-21 >60d, fx_carry_rates USD/EUR/JPY asof >60d; not CRITICAL, run continued). Kill actions due: none; kill_monitoring_suspended: none. Governor: GLOBAL NONE (NAV $1,017,722.76, cash 100.0%, gross 0.0%, dd 0.0%, n_names 0, week_trades 0/10), INDO NONE; no de-gross required. Entry staging GLOBAL (asof 2026-12-24T20:00:20+07:00): staged 0, blocked 0; waiting T-GLOBAL-NVO-002 (last 39.28 vs max_fill 24.72, gap 58.9%) and T-GLOBAL-TSM-002 (last 349.85 vs max_fill 247.20, gap 41.5%) \u2014 price triggers, no action. Pending INDO orders (AALI.JK, AKRA.JK, GJTL.JK, ICBP.JK, SMSM.JK) are INDO-book, not touched here. FX sleeve: no judged Macro-FX theses; no FX ticket. Tickets created this session: 0, so risk_check not run. Carried notes: cash_yield_proxy_annual_pct.GLOBAL and fx_carry_rates stale >60d (WARN, no FX sizing active).",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-23 08:45:23.095906+07:00",
       "book": "INDO",
       "title": "VETO SMSM.JK buy 437800.0",
@@ -936,17 +947,6 @@
   {
     "meta": {},
     "body": "# SESSION_MONTHLY_IC \u2014 2026-12-05\n\n- **Timestamp:** 2026-12-05T10:37:08+07:00\n- **Session:** `SESSION_MONTHLY_IC` (launched `2026-12-05T10:29:51+07:00`)\n- **Precedent note:** `ls -t fund record` returned no prior `MONTHLY_IC` journal entry; `fund report` and `2026-11-07` entries in `fund record` served as the session precedent.\n\n## 1. Packet & Calibration (Steps 1\u20132)\n- Ran `venv/bin/python3 calculation engine`, `venv/bin/python3 calculation engine ic-packet`, and `venv/bin/python3 calculation engine report`.\n- **Books:** `GLOBAL` NAV `$1,015,669.55` (`0.0%` deployed / `100.0%` cash, `+1.57%` vs `-2.78%` benchmark = `+4.35pp` active, `0` live, `2` waiting below spot); `INDO` NAV `Rp15,296,407,870.94` (`19.6%` gross / `80.4%` cash, `+1.98%` vs `-5.77%` benchmark = `+7.74pp` active, `4` live, `3` pending orders, `7` waiting below spot). Governor `NONE` in both books.\n- **Calibration:** `n=0` (zero closed positions with realized outcomes).\n- **Kill ledger:** ITD `n=61` (`-0.0%` avg missed, `29` avoided loss, `27` missed gain, `5` flat). Month window `2026-11-07..2026-12-05` `n=18` (`+2.38%` avg missed, `2` avoided, `11` missed, `5` flat; `\"other\"` parser artifact fell to `1/18`).\n\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {
-      "date": "2026-12-05T10:26:59.490289+07:00",
-      "book": "INDO",
-      "title": "INDO Step 9 weekly portfolio review: 4 live names re-affirmed",
-      "thesis": "",
-      "kind": "review"
-    },
-    "body": "2026-12-05 WEEKLY_DEEP Step 9 (PM_INDO / Gunawan). Book NAV IDR 15,296,407,870.94 (80.4% cash, 19.6% gross across 4 live holdings, dd_pct -0.95%, governor NONE, week_trades 0/10, flow_regime: STALE (n=0)). Macro regime: balance_of_payments_pressure / CAUTIOUS (DXY 105.097, 10y UST 5.076%, INDO rate-sensitive AVOID; INDO cash proxy 5.50%). Deployment 19.6% sits below the 60-95% target band: today's 2 INDO chains (T-INDO-TKIM-001, T-INDO-MAPA-001) both ended KILL (0 new PASSed theses for Step 8), while 3 pending orders (GJTL.JK 403,500 @ 1,100; SMSM.JK 447,700 @ 1,630; LSIP.JK 26,700 @ 1,430) and 6 waiting entries (AKRA, ANTM, AUTO, BBRI, ICBP, TINS) await fills or limit triggers. No live holding within 10% of kill (+20.2% to +39.1%) or target (+53.2% to +90.1%, all far above 5.50% INDO cash proxy), none >15% NAV, no target hit, all stale: false; full thesis bodies not opened. KPI kill-criteria and dossier age (vs 45d warn / 60d freeze) checked: (1) T-INDO-ERAA-001 (ERAA.JK): px 505.0, target 960.0 (+90.1%), kill 420.0 (+20.2%), pnl_pct -3.81%; dossier data/dossiers/ERAA.fund record asof 2026-11-25 (10d old, fresh), Q3-26 rev Rp21,077.0bn / EBIT Rp480.4bn / NI Rp303.7bn (no\u2026",
     "persona": ""
   }
 ]
