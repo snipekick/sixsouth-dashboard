@@ -111,7 +111,7 @@ const CSS=`
   .mk-cols .panel,.mk-pair{break-inside:avoid}.ptitle,.shead{break-after:avoid;break-inside:avoid}.mk-men details,#view-market tr{break-inside:avoid}.mk-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-pair .mk-book+.mk-book{border-top:none;border-left:1px solid var(--hair2)}
 }
 `;
-function addStyle(){if(document.getElementById('mk-style'))return;const s=document.createElement('style');s.id='mk-style';s.textContent=CSS;document.head.appendChild(s);}
+function addStyle(){if(document.getElementById('mk-style'))return;const s=document.createElement('style');s.id='mk-style';s.textContent=CSS;document.head.insertBefore(s,document.getElementById('a4-style'));}
 
 /* ---------------------------------------------------------------- small parts */
 const num=v=>validNumber(v)?Number(v):null;
@@ -243,7 +243,7 @@ function causeOf(r,n,b){
   return m&&v!=null?`${cap(gapWords(v))}, ${m[1]}.`:'';
 }
 const startWords=(row,to)=>{const g=k=>{const v=parseFloat(String(row&&row[k]||''));return Number.isFinite(v)?v:null;},f=g('Return since inception'),m=g('Benchmark since inception');
-  return f==null||m==null?'':tied(`${M.start&&realDay(to)?`From ${dayShort(M.start)} to ${dayShort(to)}`:'Since the start'}: ${pct(f)}, its benchmark\u00a0${pct(m)}`);};
+  return f==null||m==null?'':tied(`${realDay(to)?`From ${M.start?dayShort(M.start):'the start'} to ${dayShort(to)}`:'Since the start'}: ${pct(f)}, its benchmark\u00a0${pct(m)}`);};
 function bookBlock(r,b,row,more){
   const f=figure(r,b),v=(x,t)=>`<b class="${t}">${x}</b>`;
   if(f.fund==null&&f.bench==null)return`<div class="mk-book"><div class="h"><span>${bookKey(b)}${esc(bookName(b))}</span></div><p class="small muted">Not measured: an official close of the ${monthly(r)?'month':'week'} is missing.</p></div>`;
@@ -505,6 +505,7 @@ async function reportPage(el,id,live){
   if(isRecord(r.correction))right.splice(1,0,correctionSheet(r,n));
   const step=(x,label)=>x?`<a class="rbtn" href="${esc(reportLink(x))}">${label}: ${esc(titleOf(x,true))}</a>`:'';
   $('mk-hop').innerHTML=step(earlier,'Earlier')+step(later,'Later');
+  if(/^#market/.test(location.hash))document.title=`${titleOf(r)}, Six South Capital`;
   main.innerHTML=`<article><div class="pagehead" style="margin-top:0"><div><h1>${esc(titleOf(r))}</h1>
       <p>${esc(won?`${won}, measured ${span(r)}.`:'')} ${written?esc(tied(`Written on ${longDay(written)}.`)):''}</p>${fixNote(r)}</div></div>
     <div class="panel mk-pair">${BOOKS.map(b=>bookBlock(r,b,bt[b])).join('')}</div>

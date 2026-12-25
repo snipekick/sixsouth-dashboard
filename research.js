@@ -355,7 +355,7 @@ const CSS=`
   .rs-d>div{padding-left:0}.rs-t th button{min-height:32px}
 }
 `;
-function styles(){if(!PAGE||PAGE.getElementById('rs-style'))return;const s=PAGE.createElement('style');s.id='rs-style';s.textContent=CSS+CSS_READ;PAGE.head.appendChild(s);}   // CSS_READ: the reading pages, part5
+function styles(){if(!PAGE||PAGE.getElementById('rs-style'))return;const s=PAGE.createElement('style');s.id='rs-style';s.textContent=CSS+CSS_READ;PAGE.head.insertBefore(s,PAGE.getElementById('a4-style'));}   // the paper's own rules stay last, whatever was opened first   // CSS_READ: the reading pages, part5
 
 /* ------------------------------------------------------------------ the frame every page of the section shares */
 const view=()=>PAGE.getElementById('view-research');
@@ -1158,10 +1158,18 @@ function rdOrder(root){                  // the source lists the newest year fir
 function rdGo(s){const h=s.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}s.scrollIntoView({block:'start',behavior:'instant'});}   // from the contents list to a section
 const rdPut=(my,html)=>{const ok=put(my,html),a=ok&&inside('.rnav a.on');if(a)a.parentNode.scrollLeft=Math.max(0,a.offsetLeft-a.parentNode.offsetLeft-56);return ok;};   // on a phone the open tab is in sight
 const rdBar=(href,label,tools)=>`<div class="rs-top"><div class="rcrumb"><a href="${esc(href)}">${esc(label)}</a></div><div class="rd-tools">${tools||''}</div></div>`;
+async function crewNames(){for(let i=0;i<50&&!shell(()=>persona('JUDGE'));i++)await sleep(50);}      // the agents' names come with the page's first records; 2.5 s at most
+/* The same paper set once more, with the reader left at the line they were reading. */
+async function rdAgain(body,set){
+  const heads=()=>[...body.querySelectorAll('h1,h2,h3,h4')].filter(h=>h.getClientRects().length),at=heads(),n=at.filter(h=>h.getBoundingClientRect().top<=90).length-1,was=at[n],top=was&&was.getBoundingClientRect().top;
+  await set();const now=heads()[n];if(was&&now&&now.textContent===was.textContent)window.scrollBy({top:now.getBoundingClientRect().top-top,behavior:'instant'});
+}
 async function pageCase(my,id){
   const want=String(id||'').toUpperCase();if(!rdPut(my,`${tabs('theses')}${rdBar('#research/theses','All cases')}<div id="rsBody">${wait('Loading the case…')}</div>`))return;
   const file=`research_doc_thesis_${want.toLowerCase()}`,text=loadDoc(file),record=getLedger();              // asked for together with the index, not after it
-  const ix=await start(my);if(!ix)return;const row=records(ix.theses).find(x=>String(x.id).toUpperCase()===want),[d]=await Promise.all([row&&row.doc&&docName(row.doc)!==file?loadDoc(row.doc):text,record]);if(!live(my))return;const body=inside('#rsBody');if(!body)return;
+  const ix=await start(my);if(!ix)return;const row=records(ix.theses).find(x=>String(x.id).toUpperCase()===want),[d]=await Promise.all([row&&row.doc&&docName(row.doc)!==file?loadDoc(row.doc):text,record]);
+  await crewNames();if(!live(my))return;
+  const body=inside('#rsBody');if(!body)return;
   if(!d){titled(row?nm(row):'Case');body.innerHTML=`<div class="rd-head"><h1>${esc(row?`${nm(row)}`:'Case not found')}</h1>${row?`<p class="r">${esc(rdVerdict(row))}</p><p>The text of this case cannot be read right now. Please try again later.</p>`:'<p>There is no case under this address. The list of all cases shows every one the fund has argued.</p>'}</div>`;return;}
   if(row&&held(row)){await rdBooks();if(!live(my))return;}
   const t=rdCase(row,d),A=SixA4(),paper=!!A&&A.getView('reportView')==='a4';titled(`${nm(t)}, investment case`);
@@ -1170,7 +1178,13 @@ async function pageCase(my,id){
     if(b.dataset.view){A.setView('reportView',b.dataset.view);const n=++RS.nav;await pageCase(n,id);const f=inside(`.rd-tools [data-view="${b.dataset.view}"]`);if(f&&live(n))f.focus();return;}
     if(b.dataset.do==='csv')return rdSave(d);
     if(b.dataset.do==='print'){const r=body.querySelector('.a4-doc');if(r&&window.innerWidth<860)await A.paginate(r,{force:true});A.print();}};
-  if(paper){const [,lim]=await Promise.all([Promise.race([rdPrices(),sleep(900)]),Promise.race([Promise.resolve(shell(()=>L)||feed('limits')),sleep(900)])]);if(!live(my))return;rdLimits=lim||rdLimits;body.innerHTML=rdPaper(t,d);rdAlign(body);await A.paginate(body.querySelector('.a4-doc'));return;}
+  if(paper){
+    const all=Promise.all([rdPrices(),Promise.resolve(shell(()=>L)||feed('limits')).then(x=>{rdLimits=x||rdLimits;})]).then(()=>!!RS.prices,()=>false);
+    const set=async()=>{body.innerHTML=rdPaper(t,d);rdAlign(body);await A.paginate(body.querySelector('.a4-doc'));};
+    const full=await Promise.race([all,sleep(900)]);if(!live(my))return;await set();
+    if(full===undefined&&await all&&live(my))await rdAgain(body,set);       // on a slow line the year of prices comes after the paper
+    return;
+  }
   body.innerHTML=rdScreen(t,d);rdAlign(body);
   const lev=body.querySelector('[data-lev]');if(lev)fitted(lev,W=>{lev.innerHTML=rdTrack(t,W);});
   body.onclick=e=>{const a=e.target.closest('a[data-to]');if(!a)return;e.preventDefault();const s=body.querySelector(`[data-sec="${a.dataset.to}"]`);if(s)rdGo(s);};
@@ -1351,7 +1365,7 @@ const LSCSS=`
 }
 `;
 const lsPut=(my,html)=>{const ok=put(my,html),a=ok&&inside('.rnav a.on');if(a&&a.parentNode)a.parentNode.scrollLeft=Math.max(0,a.offsetLeft-a.parentNode.offsetLeft-56);return ok;};   // on a phone the open tab stays in sight
-function lsStyles(){if(!PAGE||PAGE.getElementById('rs-style-l'))return;const s=PAGE.createElement('style');s.id='rs-style-l';s.textContent=LSCSS;PAGE.head.appendChild(s);}
+function lsStyles(){if(!PAGE||PAGE.getElementById('rs-style-l'))return;const s=PAGE.createElement('style');s.id='rs-style-l';s.textContent=LSCSS;PAGE.head.insertBefore(s,PAGE.getElementById('a4-style'));}
 
 /* ------------------------------------------------------------------ one frame for every list: filters, count, order, "show all", export */
 const lsPick=(v,o)=>Object.prototype.hasOwnProperty.call(o,v||'')?v:'';
@@ -1588,7 +1602,7 @@ async function pageMacro(my){
   lsStyles();lsPut(my,frame('macro','Macro view',lead,wait('Loading the macro memo…')));
   const ix=await start(my);if(!ix)return;const m=asRecord(ix.macro);
   if(!m.regime&&!records(m.tilts).length){lsPut(my,frame('macro','Macro view',lead,wait('No macro memo is on file. It is written on weekends and appears here.')));return;}
-  const d=await loadDoc(m.doc||'research_doc_macro_regime');if(!live(my))return;
+  const d=await loadDoc(m.doc||'research_doc_macro_regime');await crewNames();if(!live(my))return;
   const [a,b]=macroCrew(),tone={FAVOR:0,AVOID:1,NEUTRAL:2},tilts=records(m.tilts).slice().sort((x,y)=>(tone[x.stance]??3)-(tone[y.stance]??3)),marks=records(d&&d.markers),secs=records(d&&d.sections);
   const log=lsLog((secs.find(s=>/^changelog/i.test(s.heading))||{}).markdown),memos=secs.filter(s=>!/^(changelog|overview)/i.test(s.heading)).map((s,i)=>({i,title:lsMacroTitle(s.heading),who:lsWho(s.heading),at:(/20\d\d-\d\d-\d\d/.exec(s.heading)||[''])[0],parts:lsParts(s.markdown)}));
   const wrote=memos.map(x=>x.at).filter(Boolean).sort().pop(),say=s=>{const t=lsMac(s).replace(/\*\*/g,'').replace(/\s+/g,' ').trim();return esc(Cap(t)+(/[.!?]$/.test(t)?'':'.'));},last=log[0]||null;

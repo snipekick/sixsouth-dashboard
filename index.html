@@ -66,6 +66,7 @@ if(/^#(south|north|coverage|research|market|learning|desk|about|structure)(\/|$)
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+#main{scroll-margin-top:88px}
 body{background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .mono,.num,td.num,th.num{font-family:var(--cond);font-variant-numeric:tabular-nums lining-nums}
 .small{font-size:12.5px}.muted{color:var(--muted)}
@@ -246,7 +247,7 @@ a.lrow{color:inherit;text-decoration:none}a.lrow:hover{background:var(--panel2)}
 .hours span{position:absolute;transform:translateX(-50%)}
 .hours span:first-child{transform:none}.hours span:last-child{transform:translateX(-100%)}
 .mkts{position:relative;height:22px}
-.mkts i{position:absolute;top:0;height:20px;border-radius:2px;font:normal 12.5px/20px var(--cond);padding:0 8px;overflow:hidden;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--mc) 30%,transparent);border-left:3px solid var(--mc)}
+.mkts i{position:absolute;top:0;height:20px;border-radius:2px;font:normal 12.5px/20px var(--cond);padding:0 8px;overflow:visible;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--mc) 30%,transparent);border-left:3px solid var(--mc)}
 .nowline{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--ink);z-index:2;pointer-events:none}
 .nowline span{position:absolute;bottom:-20px;left:0;transform:translateX(-50%);font:600 12.5px var(--cond);white-space:nowrap;background:var(--bg);padding:0 4px}
 
@@ -376,7 +377,8 @@ details.office-panel>summary{list-style:none;cursor:pointer}details.office-panel
 .rcrumb{font-size:13px;margin:20px 0 10px}
 .rfilters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:0 0 14px}
 .rfilters label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}.rfilters label.grow{flex:1;min-width:180px}
-.rfilters select,.rfilters input{background:var(--panel3);color:var(--ink);border:1px solid var(--hair);padding:6px 9px;font-size:14px;border-radius:var(--r);min-height:34px}
+.rfilters select,.rfilters input{background:var(--panel3);color:var(--ink);border:1px solid var(--hair);padding:6px 9px;font-size:14px;border-radius:var(--r);min-height:36px}
+.rfilters select{height:36px;box-sizing:border-box}      /* Safari does not follow a minimum height here */
 .rbtn{background:transparent;color:var(--ink2);border:1px solid var(--hair);padding:5px 12px;font-size:13px;cursor:pointer;border-radius:var(--r);text-decoration:none;display:inline-block}
 .rbtn:hover{color:var(--ink);border-color:var(--dim)}.rbtn.on{background:var(--panel3);color:var(--ink);font-weight:600}
 .rtable{width:100%;border-collapse:collapse}
@@ -585,7 +587,7 @@ footer p{max-width:92ch;margin-top:6px}footer p:first-child{margin-top:0;color:v
     <div id="desk-journal" style="display:none">
       <div class="panel">
         <div class="tabs" id="tabs" role="tablist" aria-label="Journal sections"></div>
-        <div class="feed pairs" id="feed" role="tabpanel" aria-live="polite" style="max-height:none"></div>
+        <div class="feed pairs" id="feed" role="tabpanel" style="max-height:none"></div>
       </div>
     </div>
     <div id="desk-guide" style="display:none">
@@ -644,12 +646,16 @@ function holdAt(y,ms){
   moves.forEach(t=>window.addEventListener(t,end,{passive:true}));endHold=end;step();
 }
 // A refresh draws blocks anew. What the reader had opened stays open, and the keyboard stays where it was.
+// A fold-out is known by its page, its heading and its number among equal ones: its place in the list moves while feeds arrive.
+function folds(root){
+  const n={};return [...root.querySelectorAll('details')].map(d=>{const v=d.closest('[id^="view-"]'),h=d.querySelector('summary'),k=`${v?v.id:''}|${h?h.textContent:''}`;n[k]=(n[k]||0)+1;return [`${k}|${n[k]}`,d];});
+}
 function keepPlace(){
   const root=$('main');if(!root||!root.querySelectorAll)return()=>{};
-  const open=[...root.querySelectorAll('details')].map(d=>[d,d.open]),e=document.activeElement,path=[],same=x=>x&&e&&x.tagName===e.tagName&&x.textContent===words,words=e?e.textContent:'',y=window.scrollY;
+  const open=new Map(folds(root).map(([k,d])=>[k,[d,d.open]])),e=document.activeElement,path=[],same=x=>x&&e&&x.tagName===e.tagName&&x.textContent===words,words=e?e.textContent:'',y=window.scrollY;
   if(e&&e!==root&&root.contains(e))for(let x=e;x!==root;x=x.parentElement)path.unshift([...x.parentElement.children].indexOf(x));
   return()=>{
-    [...root.querySelectorAll('details')].forEach((d,i)=>{const was=open[i];if(was&&d!==was[0]&&d.open!==was[1])d.open=was[1];});
+    folds(root).forEach(([k,d])=>{const was=open.get(k);if(was&&d!==was[0]&&d.open!==was[1])d.open=was[1];});
     if(path.length&&!root.contains(e)){let x=root;for(const i of path)x=x&&x.children[i];if(same(x)&&x.focus)x.focus({preventScroll:true});}
     if(y>0)holdAt(y,400);
   };
@@ -940,6 +946,7 @@ function route(){
   }
   if(previousWorkspace!==null&&previousWorkspace!==cur&&typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'instant'});
   const left=fresh?placeLeft():0;
+  if(cur==='monitor'&&previousWorkspace!==null&&previousWorkspace!=='monitor')renderDay();      // drawn while the page was hidden it had no width to go by
   if(cur==='coverage'&&window.SixSouthCoverage){
     const sub=h.slice('coverage'.length).replace(/^\//,'');
     if(sub!==lastCoveragePath||previousWorkspace!=='coverage'){lastCoveragePath=sub;window.SixSouthCoverage.render(sub);}
@@ -1069,10 +1076,11 @@ function renderDay(){
   let nx=null,nxDay=0;if(!next)for(nxDay=1;nxDay<=7&&!nx;nxDay++)nx=sessionsOn(new Date(now.getTime()+nxDay*864e5)).find(x=>!x.off)||null;   // over a weekend the next session is on Monday
   const gap=ses.map((x,i)=>((ses[i+1]?ses[i+1].min:1440)-x.min)/1440);
   const [no,nc]=newYorkHours(),bars=[],closed=(m,d)=>{const c=asRecord(ST&&ST.closures)[m];return asArray(c).includes(d.toISOString().slice(0,10));},yest=new Date(now.getTime()-864e5);
+  const ends=d=>{const m=d.getUTCMonth(),n=d.getUTCDate();return nc-((m===11&&n===24)||(m===10&&d.getUTCDay()===5&&n>22&&n<30)?180:0);};   // New York closes at 13:00 on Christmas Eve and on the day after Thanksgiving
   const known=records(ST&&ST.schedule).length>0;
   if(known&&wd>=1&&wd<=5&&!closed('IDX',now))bars.push([540,960,'Jakarta exchange open','s']);
-  if(known&&wd>=1&&wd<=5&&!closed('US',now))bars.push([no,Math.min(1440,nc),'New York open','n']);
-  if(known&&yest.getUTCDay()>=1&&yest.getUTCDay()<=5&&nc>1440&&!closed('US',yest))bars.push([0,nc-1440,'New York open','n']);
+  if(known&&wd>=1&&wd<=5&&!closed('US',now))bars.push([no,Math.min(1440,ends(now)),'New York open','n']);
+  if(known&&yest.getUTCDay()>=1&&yest.getUTCDay()<=5&&ends(yest)>1440&&!closed('US',yest))bars.push([0,ends(yest)-1440,'New York open','n']);
   el.innerHTML=`<div class="people">${ses.map((x,i)=>{const room=gap[i]*(el.clientWidth||1200)-10,lap=Math.min(-9,Math.floor((room-32)/Math.max(1,x.crew.length-1))-32);   // crews never run into the next session
       if(x.off)return `<div class="sess off" style="left:${X(x.min)}"><span class="cap" style="width:${Math.max(84,Math.floor(room))}px"><b><span class="tx">${esc(x.t)}</span></b><span class="tx">${esc(x.name)}: exchange closed, a short check only</span></span></div>`;
       return `<div class="sess" style="left:${X(x.min)};--lap:${lap}px"><span class="cap" style="width:${Math.max(84,Math.floor(room))}px"><b><span class="tx">${esc(x.t)}${next===x?' <span class="muted" style="font-weight:400">next</span>':''}</span></b><span class="tx">${esc(x.name)}</span></span><span class="crew" role="img" aria-label="${esc(list(x.crew))}">${x.crew.map(n=>stand(n,32)).join('')}</span></div>`;}).join('')||`<p class="muted" style="padding-top:40px">${known?'No sessions today. The markets are closed.':'The timetable could not be loaded. Try again in a few minutes.'}</p>`}</div>
@@ -1121,7 +1129,7 @@ function renderRecord(){
     for(const bk of ['INDO','GLOBAL'])for(const [k,c] of Object.entries(cols[bk]))c.forEach((t,i)=>{
       const x=padL+(Number(k)+.5)*cw,y=bk==='INDO'?y0-7-r-i*st:y0+hS+21+r+i*st,on=t.status==='live'&&held.has(t.ticker);
       const label=`${nameOf(t)}: ${verdictWord(t.verdict,t.size_multiplier).toLowerCase()} ${day(thesisDate(t))}${on?', held today':''}`;
-      s+=`<a href="#research/thesis/${encodeURIComponent(t.id)}" aria-label="${esc(label)}"><title>${esc(label)}</title><circle class="m${isYes(t)?' yes':t.verdict==='REVISE'?' back':''}${on?' held':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/></a>`;});
+      s+=`<a href="#research/thesis/${encodeURIComponent(t.id)}" tabindex="-1" aria-label="${esc(label)}"><title>${esc(label)}</title><circle class="m${isYes(t)?' yes':t.verdict==='REVISE'?' back':''}${on?' held':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/></a>`;});
     $('record').innerHTML=`<svg viewBox="0 0 ${W} ${Hh.toFixed(0)}" class="chart" role="group" aria-label="${n} cases by week of ruling, South Book above the time scale and North Book below"><text x="0" y="${y0-8}" class="axl">South</text><text x="0" y="${y0+hS+34}" class="axl">North</text>${graduated(timeUnits(a,a+nW*wk),X,y0,hS)}${s}</svg>
       <div class="legend" style="padding-top:12px"><span><span class="mk"></span>Rejected, ${no}</span><span><span class="mk yes"></span>Approved, ${yes}</span>${lost?'':`<span><span class="mk held"></span>Held today, ${live}</span>`}${n-no-yes?`<span><span class="mk back"></span>Sent back, ${n-no-yes}</span>`:''}</div>`;
   });

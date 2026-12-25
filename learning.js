@@ -91,7 +91,7 @@ th[aria-sort="descending"] .lr-th::after{content:" \\25BC";font-size:.8em;margin
   .lr-hold{display:block}.lr-hr.lr-lab{display:none}.lr-hr{display:grid;grid-template-columns:minmax(0,1fr) auto 38px;gap:5px 12px;align-items:baseline;margin-bottom:13px}.lr-hr>.lr-ev,.lr-hr>.bt{grid-column:1/-1;order:9}
   .lr-lesson{grid-template-columns:auto minmax(0,1fr);gap:0 12px}.lr-lesson .fc{grid-row:auto}.lr-lesson .hd2{align-self:center}.lr-lesson .tx,.lr-cases{grid-column:1/-1}
   .lr-note dl{grid-template-columns:minmax(0,1fr);gap:1px}.lr-note dd{margin-bottom:7px}
-  .lr-fs.two>*{width:38px!important;height:38px!important}.lr-th{min-height:28px}.lr-note{grid-template-columns:minmax(0,1fr)}.lr-src{display:block;margin:2px 0 0;width:max-content}.rfilters label{flex:1 1 44%}.rfilters label.grow{flex:1 1 100%}
+  .lr-fs.two>*{width:38px!important;height:38px!important}.lr-th{min-height:28px}.lr-note{grid-template-columns:minmax(0,1fr)}.lr-src{display:block;margin:2px 0 0;width:max-content}:where(#view-learning) .rfilters label{flex:1 1 44%}:where(#view-learning) .rfilters label.grow{flex:1 1 100%}
   .lr-bars{gap:9px 10px}}
 `;
 const ENOUGH=20,FEW=5;                    // results needed before a share says something, and before a row is not marked
@@ -722,7 +722,7 @@ let nav=0,back=false;const places=new Map();
 const keepPlace=()=>{if(CUR.page!=null&&location.hash==='#learning'+(CUR.page?'/'+CUR.page:'')+(CUR.query?'?'+CUR.query:''))places.set(location.hash,window.scrollY);};
 window.addEventListener('scroll',keepPlace,{passive:true});
 if(window.navigation&&window.navigation.addEventListener)window.navigation.addEventListener('navigate',e=>{keepPlace();back=e.navigationType==='traverse';});
-function inject(){if($('learning-style'))return;const s=document.createElement('style');s.id='learning-style';s.textContent=CSS;document.head.appendChild(s);}
+function inject(){if($('learning-style'))return;const s=document.createElement('style');s.id='learning-style';s.textContent=CSS;document.head.insertBefore(s,document.getElementById('a4-style'));}
 function frame(el,p){
   if(!$('lr-body'))el.innerHTML=`<div class="pagehead"><div><h1 id="lr-h"></h1><p id="lr-p"></p></div></div><nav class="rnav" id="lr-nav" aria-label="Track record pages">${PAGES.map(x=>`<a href="#learning${x.k?'/'+x.k:''}" data-k="${x.k}">${esc(x.t)}</a>`).join('')}</nav><div id="lr-body"></div>`;
   $('lr-h').textContent=p.h;$('lr-p').textContent=p.p();
