@@ -532,7 +532,7 @@ async function pageMethod(my){
         ${step(D,'Pick the company',`${D} works through a queue, one industry at a time. Code collects the company’s accounts, filings and share prices into one file.`)}
         ${step('Analyst','Write the report','An analyst on the sector’s desk writes it. The analyst never types a financial figure: code works each one out from the reported accounts. Every fact about the business carries a quote that a script must find in the stored source.')}
         ${step(R,'Attack it',`${R} looks for the missing bull case, the missing bear case, weak evidence, the wrong valuation method, and caution without a reason. The analyst must answer every serious point in writing, and the report prints both sides.`)}
-        ${step(Q,'Check it',`${Q} works out the key figures again from the filings and tests the view for bias in both directions. A failed check sends the report back, and a second failure puts it on hold.`)}
+        ${step(Q,'Check it',`${Q} works out the key figures again from the filings and tests the view for bias in both directions. A failed check sends the report back, and a third failure puts it on hold.`)}
         ${step(leads[0]&&leads[0].lead,'Sign it off',`The lead of the desk${leads[0]&&leads[0].lead?`, ${leads[0].lead} for ${leads[0].name},`:''} signs the report or sends it back. Code then checks the evidence, the model and the record of the review one last time before anything is published.`)}
         ${step(N,'Keep it up to date',`${N} reads the news and sends a report back to its desk when something important happens. New results, a large move in the share price or a changed input do the same, and in time every report is written afresh.`)}
       </ol></section>

@@ -661,7 +661,7 @@ async function lettersPage(el,slug,q,live,link){
       +(a.length>st.n?`<div class="mk-more"><button type="button" class="rbtn" data-more="1">Show ${Math.min(20,a.length-st.n)} more</button></div>`:'');};
   const mark=()=>{const a=rows(),k=a.indexOf(now());nav.querySelectorAll('a').forEach((e,i)=>{e.classList.toggle('on',i===k);if(i===k)e.setAttribute('aria-current','true');else e.removeAttribute('aria-current');});
     main.querySelectorAll('[data-by]').forEach(b=>{const on=b.dataset.by===st.by;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
-    main.querySelector('.mk-mood').textContent=moodWords(a);read.innerHTML=letterText(now(),ro,address(null));box.classList.toggle('open',!!st.open);main.querySelector('.mk-let').classList.toggle('open',!!st.open);if(strip.__fit)strip.__fit(strip.__w);};
+    main.querySelector('.mk-mood').textContent=moodWords(a);read.innerHTML=letterText(now(),ro,address(null));box.classList.toggle('open',!!st.open);main.querySelector('.mk-let').classList.toggle('open',!!st.open);if(strip.__fit&&strip.__w)strip.__fit(strip.__w);};
   const go=(slug_,by,byLink)=>{
     const before=st.by;st.by=groups.some(g=>g[0]===by)?by:'';st.open=all.find(x=>x.slug===slug_)||null;if(st.open&&st.by&&st.open.d.source!==st.by)st.by='';
     const long=nav.querySelectorAll('a').length;if(before!==st.by||!long||rows().indexOf(now())>=long){if(before!==st.by)st.n=FIRST;drawList();}
