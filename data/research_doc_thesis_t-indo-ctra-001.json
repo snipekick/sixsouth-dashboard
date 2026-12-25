@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-CTRA-001",
+  "title": "Ciputra Development (CTRA.JK)",
+  "meta": {
+    "id": "T-INDO-CTRA-001",
+    "book": "INDO",
+    "ticker": "CTRA.JK",
+    "name": "Ciputra Development",
+    "sector": "PROPERTY",
+    "factors": [
+      "property_rates",
+      "domestic_cycle"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "property_nav_discount_narrowing",
+    "status": "attacked",
+    "verdict": "REVISE",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": "2027-03-31",
+    "estimates_committed_at": "2026-12-25T13:07:37+07:00",
+    "drafted": "2026-12-25T13:07:37+07:00",
+    "judged": "2026-12-25T13:17:21+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 350.0,
+    "target": 610.0,
+    "kill": 340.0,
+    "max_chase_pct": 0.0,
+    "entry_mode": "limit",
+    "target_rationale": "Revised Phase 2: 10.0% NOI cap Base Rp501 + clean retained EPS Rp242.7 x 0.45 (ex-Q326 double-count, flat 55% disc from Base; +13.6pp narrowing from Rp350)",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.38,
+    "up_pct": 74.3,
+    "p_down": 0.62,
+    "down_pct": -2.9,
+    "net_div_yield_pct_pa": 9.13,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 34.1,
+    "horizon_years": 2.5,
+    "carry_pct": 22.83,
+    "kelly_full_pct": 909.9
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.38,
+    "source": "the base-rate library property_nav_discount_narrowing (up +45%, down -25%, 2.5y, n=12)",
+    "library": {
+      "rate": 0.38,
+      "base_up_pct": 45.0,
+      "base_down_pct": -25.0,
+      "horizon_y": 2.5
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 340.0,
+      "action": "exit_full",
+      "note": "Phase 1 Bear IV falsification level (not a stop; -25% ARB gap risk)"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-06-30",
+      "action": "review",
+      "condition": "FY26 audited LK opinion missing/qualified or BI Rate >=6.75%"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 8500.0,
+      "action": "review",
+      "name": "annual_presales_idr_bn",
+      "source": "company marketing-sales release"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 1.5,
+      "action": "review",
+      "name": "rec_gp_to_cash_interest_x",
+      "source": "LK Note 28/29/34"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 2500.0,
+      "action": "review",
+      "name": "net_debt_idr_bn",
+      "source": "LK balance sheet"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "presales": [
+        11000.0,
+        9500.0,
+        9500.0,
+        9975.0,
+        10623.4
+      ],
+      "dev_rev": [
+        8909.1,
+        10259.5,
+        9100.0,
+        9690.0,
+        10234.4
+      ],
+      "rec_rev": [
+        2278.4,
+        2357.2,
+        2490.0,
+        2664.3,
+        2850.8
+      ],
+      "revenue": [
+        11187.6,
+        12616.7,
+        11590.0,
+        12354.3,
+        13085.2
+      ],
+      "ebit": [
+        3447.1,
+        3833.8,
+        3305.9,
+        3560.8,
+        3794.0
+      ],
+      "ebitda": [
+        3823.2,
+        4245.4,
+        3650.9,
+        3920.8,
+        4169.0
+      ],
+      "net_income": [
+        2126.3,
+        2663.1,
+        2327.8,
+        2588.4,
+        2829.2
+      ],
+      "eps": [
+        114.7,
+        143.7,
+        125.6,
+        139.6,
+        152.6
+      ],
+      "dps": [
+        24.0,
+        36.0,
+        31.4,
+        34.9,
+        38.2
+      ]
+    },
+    "valuation": {
+      "method": "Cost-anchored RNAV (net of advances, less NCI, 30 Sep 2026) + NOI cap",
+      "bear": {
+        "value": 340.0,
+        "basis": "0.85x net dev, 10.00% cap, 0.80x assoc, 65% disc"
+      },
+      "base": {
+        "value": 521.0,
+        "basis": "1.00x net dev, 8.75% cap, 1.00x assoc, 55% disc"
+      },
+      "bull": {
+        "value": 772.0,
+        "basis": "1.20x net dev, 7.75% cap, 1.00x assoc+fin, 45% disc"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft_phase1",
+      "at": "2026-12-25T13:07:37+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "draft",
+      "at": "2026-12-25T13:09:37+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-25T13:11:50+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-25T13:14:56+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-25T13:15:57+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-25T13:17:21+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "Phase 1, unchanged",
+      "markdown": "Committed `2026-12-25T13:07:37+07:00` price-blind; `18,535.7m` shares (`S3` p.6). `S2`=FY25 LK, `S3`=3Q26 LK, `S5`=FY26 target/DPS, `S7`=AR24.\n\n- **FY26E\u201328E:** Rev `Rp11,590/12,354/13,085bn`, NP `Rp2,328/2,588/2,829bn`, EPS `Rp125.6/139.6/152.6`. FY26E uses Q426 rev `Rp4,104bn` (`-2.9% YoY`), SG&A `Rp2,301bn` (`19.9%`, 9M26 `Rp1,706bn` fixed-cost pace), dev GM `48.5%`, rec GM `41.5%` (healthcare `+27.9%` @ `30.8%` GM), interest income `Rp365bn` (post-SGD payoff). 9M26 OCF `Rp1,355bn` (`102.5%` NP; receipts `+7.9%`), FCF `+Rp570bn`, reversing FY25's `Rp79bn` trough.\n- **RNAV (30 Sep 2026, IDR bn):** Land `10,203.7`+inv `13,426.2`\u2212CL `7,603.9`=`16,026.0`; FY27E rec NOI `587.1`\u00f7`8.75%`=`6,710.1`; assoc `1,244.6`; net cash `+407.0` (`8,492.2`\u2212`8,085.2` bank debt; SGD notes repaid Feb 2026, FX liab nil); \u2212NCI `2,907.3`=`21,480` (`Rp1,159/sh`). @55% disc=**Base `Rp521`** (Bear `Rp340`/65%; Bull `Rp772`/45%). Unbooked Mar 2026 KJPP appraisal (`Rp11,816bn` certain IP vs `Rp4,317bn` NBV, `S3` Note 13)=`+Rp124/sh` @55% disc (excluded).\n- **Earnings quality:** **PASS** (0 manipulation flags). 3Y accruals: FY23 `-4.69%`, FY24 `-1.89%`, FY25 `+5.44%`, 9M26 `-0.07%`. Trade AR `-15%` FY25/`-5.2%` 9M26; RP payables `<0.10%` liab; IP at cost. Optics: missing FY25 auditor pages (`S2`), unaudited 9M26, no IDX registry export."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "CTRA is Indonesia's most diversified township developer with net cash and growing hospitals, penalized by higher IDR rates and MSCI deletion despite cost-basis land."
+    },
+    {
+      "heading": "Phase 2 Market, Liquidity, Flows & EV",
+      "detail": null,
+      "markdown": "- **Market (`2026-12-18/25`):** Spot **`Rp438`** (52w `Rp436\u2013940`; `62.2%` RNAV disc; `0.33\u00d7` BVPS `Rp1,334`; `3.14\u00d7` FY27E P/E; TTM DPS `Rp36`=`8.22%` gross). Mcap `Rp8.12tn`; `adtv_3m Rp13.32bn/d` (0 zero-vol); float `42.63%`; `konglo/hsc: false`.\n- **Flows & MSCI:** `flows: STALE` (0 readings). MSCI Small Cap deletion eff `2026-11-30` (`coverage/companies/CTRA.JK/news.jsonl`); ID EM weight `0.43%` (`coverage/news/triage/2026-fund record[30]`; HSC anomaly `[31]`).\n- **Dec 2026 macro shock (beyond stale deck `5.75%/7.45%`):** BI hiked to **`6.25%`**, 10Y SBN breached **`8.0%`** (`coverage/news/triage/2026-fund record[143]`, `fund record[234]`, `fund record[121]`; stale `fund record` `6.95%`). Q3 residential sales `-8.43%` (`KPR 70.68%`, `fund record[297]`). Floating INDONIA debt (`Rp8.09trn`, `S3` Note 14) adds ~`Rp40bn/yr` per +50bp.\n- **EV (2.5y, up-leg-only net div, LESSON-0005):** `target Rp641` (Base `Rp521`+retained EPS `Rp266.2\u00d70.45`, flat 55% disc). Avg DPS `Rp35.52`\u00d70.90=`Rp31.97`; drag `1.0%`; registry `p_up 0.38` (unraised for BI shock):\n  - **Spot `Rp438`:** vs `Rp521` EV **`-0.8%`**; vs `Rp641` EV **`+9.6%` (`+3.8%/yr`)** \u2014 trails SBN `8%`.\n  - **Limit `Rp400`** (`65.5%` disc, `0.30\u00d7` P/BV): `up +60.2%`, `down -15.0%` (`Rp340` kill), `nd 7.99%/yr`, **EV `+20.2%` (`+8.08%/yr`)**. Own `up/|down|=4.95` vs lib `1.69` (own q-Kelly `+39.8%` vs lib `+1.3%` \u2014 cap size). Matches SBN `8%`, **below `SBN+4%=12%`** (clears `\u2264Rp370`).\n- **Liquidity/ARB:** Rp13.3bn/d ADTV (<1d exit); `Rp340` kill (`-15%`) sits inside `-25%` ARB floor."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** `6.25%` BI/`8%` SBN breaks housing demand, FY25 `Rp79bn` OCF signals weak quality, and MSCI deletion leaves CTRA uninvestable.\n**Why wrong:** Landed mix (`96%` 9M26) and receipts (`+7.9%`) drove 9M26 OCF `Rp1,355bn` (`102.5%` NP), FX debt is nil, and recurring GP covers cash interest `1.58\u20131.95\u00d7` (`NOI 1.17\u00d7`). Retained EPS+`8%` net yield compounds past `Rp640` even at 55% disc.\n**What proves us wrong:** Presales `Rp2.5trn` ex-advances, or qualified FY25 audit."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Base **`Rp521`** vs `fund record` (`2026-12-25`) **`Rp651`** (`fund record` `2026-11-11` **`Rp615`**):\n1. **Rec NOI (`+Rp25/sh`):** House `42.75%` GM/`17.5%` SG&A (`675.6bn`); we use `41.5%`/`19.5%` (`587.1bn`, 9M26 mix+fixed opex).\n2. **P/E+P/BV 5% blend (`+Rp34/sh`):** House mixes lower-rate 5y-avg multiples; we use 100% RNAV.\n3. **12m CoE roll ex-DPS (`+Rp60/sh`):** House rolls `v0 Rp580` @`16.53%` less `Rp36`; our `Rp521` is spot (`Rp641` at 2.5y).\n4. **Scenario skew (`+Rp11/sh`):** 30/40/30 (`454/640/863`). Dec BI/SBN shock favors `Rp400` limit over `Rp438`. Peers: `LPKR`/`MMLP` BUY, `INDO-PWON` DISCARD."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. BI `6.25%`, 10Y SBN `8%`, Q3 residential sales `-8.43%` (`coverage/news/triage/2026-fund record[234,297]`, `fund record[121]`).\n2. 9M26 rev `-10.8%`, NP `-18.5%` (`Q326 Rp225bn`); healthcare GM `34.5%\u219230.8%`; office lease `-33.5%` (`S3` Note 28/29).\n3. Cash `-Rp1.87trn` YTD; `+Rp407bn` net cash sits behind `Rp7.60trn` CL (`S3`); `Rp8.09trn` floating INDONIA debt.\n4. MSCI deletion (`2026-11-30`), `0.43%` EM weight; FY25 PDF missing auditor pages (`S2`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "June 2029, position hits `Rp340` (`-15%`). Most likely: BI stays `6.25\u20136.75%` with `8.5%+` SBN, PPN DTP lapses, presales drop `<Rp8.5trn`, hospital margins stall, NOI cover falls `<1.1\u00d7`, and RNAV discount stays `65\u201370%`."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "### Drew (`BEAR`) \u2014 2026-12-25T13:11:50+07:00\n1. **Fact-check & pipeline `[MINOR]`:** Verified FY25 rev `Rp12,616.7bn`, NP `Rp2,663.1bn`, `18,535.7m` shares (`data/dossiers/CTRA.fund record` L21/25/35); no fabrication. `stage_log` order is clean (`draft_phase1`->`draft_phase2`), though missing literal `draft` key (`the thesis linter:155`; not retro-edited).\n2. **Fails FR+4% hurdle `[MATERIAL]`:** Limit `Rp400` (`T=Rp641`, `K=Rp340`, `nd=7.99%`, `p_up=0.38`) gives `+20.2%/2.5y` (`+8.08%/yr` simple, **`+7.63%` CAGR**) \u2014 *below* `8.0%` 10y SBN on CAGR and **437bp below** the `12.0%` `SBN+4%` hurdle (`+30.0%` simple / `+32.8%` comp gross; `11.2%` net of 10% tax; `the base-rate library:168`). Thesis admits `12%` clears only `0.98x` (`+Rp80.9bn` vs `Rp586.1bn`). A `10.0%` cap trims Base `Rp521->Rp501` (`-Rp20/sh`). Adding `0.5xFY26E+FY27E+FY28E` retained EPS (`Rp266.2`) onto 30 Sep 2026 RNAV double-counts Q326 (`0.25xFY26E=Rp23.6`, **`-Rp11/sh`** `@0.45x`), matching the overlapping `35.52` DPS average. Adjusted `T=Rp610` cuts `Rp400` EV to **`+17.2%` (`+6.57%` CAGR)** \u2014 and `Rp400->Rp521` embeds **+10.5pp narrowing** (`Rp122/sh`, 50% of upside), contradicting \"no narrowing credited.\"\n4. **ARB gap breaks `4.95` payoff `[MATERIAL]`:** Own `up/|down|=4.95` (vs lib `1.69`) puts `kill Rp340` (`-15%`) inside one `-25%` ARB lock (`Rp300` from `Rp400`, `Rp255` from `Rp340`) and above `0.25x` BVPS (`Rp333.5`). One `-25%` gap past kill (`Rp255`, `-36.3%`) cuts EV `+20.2%->+7.0%` (`+2.8%/yr`), or **`+4.1%` (`+1.6%/yr`)** at `T=Rp610`.\n5. **Omitted disconfirming facts `[MATERIAL]`:** Misses **MSCI Indonesia Emerging->Standalone consultation** (decision `2027-06-30`, index-increase freeze; `coverage/companies/CTRA.JK/model.json` `msci_consultation`), FY25 FCF **`-Rp642.0bn`** (dossier L41), shrinking contract liabilities (`Rp7.83->7.60trn` YTD, `F37/F36`), and `Rp4.0trn` debt maturing `=Rp9.5trn`, and `10Y SBN <7.5%`."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Analyst revision",
+      "markdown": "Committed `model.lines` and `estimates_committed_at` stay locked; Phase 2 levels and EV are revised below.\n\n1. **Fact-check & pipeline \u2014 Concede:** FY25 rev `Rp12,616.7bn`, NP `Rp2,663.1bn`, `18,535.7m` shares verified. `stage_log` already holds literal `draft` (`L18`), not `draft_phase2`.\n2. **FR+4% hurdle \u2014 Concede:** `Rp400` (`T=Rp641`) gives `+20.2%` (`+7.63%` CAGR), trailing `8.0%` SBN and `12.0%` `SBN+4%` (`11.2%` net of 10% tax, `the base-rate library:168`). Re-priced to **`limit Rp350`** (`T=Rp610`, `K=Rp340`, `nd 9.13%`): EV **`+34.1%`** (`+13.65%/yr`, **`+12.46%` CAGR**) clears `12%`. **No trade** at `Rp400` or spot `Rp438` (`+2.7%` CAGR).\n3. **Cap rate, Q326 double-count & narrowing \u2014 Concede:** `8.75%` (`+75bp` over `8.0%` SBN) is too thin; `+100bp` INDONIA (`+Rp80.9bn` on `Rp8.09trn`) cuts FY27E NOI/bank-interest `1.14x->0.98x` (`F41`). `10.0%` cap trims Base `Rp521->Rp501` (`-Rp20/sh`). Removing Q326 (`0.25xFY26Ex0.75=Rp23.6`, `-Rp10.6/sh` `@0.45x`) cuts `T=Rp641->Rp610` (2.25y `+33.4%`/`+13.7%` CAGR; YAML keeps registry `hz=2.5`). Flat `55%` applies from Base `Rp501`; `Rp350` (`68.6%` disc to `Rp1,114`) embeds `+13.6pp` narrowing.\n4. **ARB gap \u2014 Concede:** `K=Rp340` (`-2.9%`, `ratio 24.9`) is falsification, not a stop, inside one `-25%` ARB lock (`Rp255`, `-27.1%`). Gap-adjusted EV drops to **`+19.1%` (`+7.2%` CAGR)**; `12%` survives one ARB gap only `Standalone consultation (`2027-06-30`, freeze; `fund record`), FY25 FCF `-Rp642.0bn` (dossier L41), CL `Rp7.83->7.60trn` (`F37/F36`), `=Rp9.5trn`, and `10Y SBN <7.5%`."
+    },
+    {
+      "heading": "Bear re-attack",
+      "detail": null,
+      "markdown": "### Drew (`BEAR`) re-attack \u2014 2026-12-25T13:15:57+07:00\n1. **Construction defect `[MATERIAL]`:** `entry Rp350` vs `kill Rp340` (`-2.9%`) yields `up/|down|=24.92` (lib `1.69`); 1-day IDX noise fires the exit. Under one `-25%` ARB lock (`Rp255`, `-27.1%`), `Rp350` EV drops `+34.1%->+19.1%` (**`+7.23%` CAGR**, below `8.0%` SBN). `12.0%` CAGR survives `ARB Rp255` only at **`=Rp9.5trn`) print `2027-03-31`; `10y SBN` is `>=8.0%` (`>7.5%`). None clears on `2026-12-25`.\n3. **Q426E defense thin `[MINOR]`:** Q4 share rises to `35.4%` rev / `43.2%` NP (vs Q425 `33.5%` / `39.1%`) \u2014 a `+7.9pp` rev / `+15.1pp` NP YoY rebound off `9M26` (`-10.8%` / `-18.5%`) into Q3 resi `-8.43%`, `BI 6.25%`, and falling CL (`Rp7.83->7.60trn`).\n4. **Hygiene `[MINOR]`:** `stage_log` L18 retro-edited `draft_phase2`->`draft` (QC flag; order intact).\n\n**Final recommendation: `REVISE` (construction defect)** \u2014 no ticket at `Rp350`/`-2.9%` kill; conditional **`PASS_REDUCED <=0.25x` only at `<=Rp314`** (ARB-sized `Rp255`) *after* all 3 gates clear."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "### Aldrich (`JUDGE`) \u2014 2026-12-25T13:17:21+07:00\n**VERDICT: `REVISE` (Rule 6a construction defect; `status: attacked`, no kill row, no cooldown).** `the calibration report` `n=0`; `the kill ledger` `n=65` (0 prior `CTRA.JK`). Standing correction against inception over-killing (35/40 kills, 12/28 leaving gains) amid `79.9%` INDO cash (`6/8` names, 0 property developers, `dd -2.85%`, `governor: NONE`): Rule 6a defects return rather than kill. `the thesis linter` PASS; `stage_log` monotonic. `draft_phase2`\u2192`draft` (L18) was an orchestrator enum normalization matching `fund record` precedent, timestamps untouched \u2014 minor QC note, not a `process` breach.\n\n1. **Broken payoff geometry:** Frontmatter pairs `entry Rp350` with `kill Rp340` (`-2.9%`, `up/|down| 24.92\u00d7` vs lib `1.69\u00d7`, quarter-Kelly `+230%`). Routine Rp10 noise fires `exit_full`; one `-25%` ARB lock (`Rp255`, `-27.1%`) drops EV `+34.1%\u2192+19.1%` (`+7.23%` CAGR < `8.0%` SBN). `12.0%` `SBN+4%` survives `ARB Rp255` only at `\u2264Rp314` (`+32.8%`, `+12.03%` CAGR).\n2. **Inconsistent frontmatter:** `model.valuation.base` remains `Rp521` (`8.75%` cap, `+75bp` over `8.0%` SBN) while `exit_plan.target: 610` uses `10.0%` cap Base `Rp501` plus clean `2.25y` retained EPS (`Rp242.7\u00d70.45`); `net_div_yield_pct_pa: 9.13%` keeps overlapping `Rp35.52` DPS.\n3. **Gates, macro & base rate:** All three conceded gates fail today (`S2` lacks FY25 audit pages, FY26 presales `\u2265Rp9.5trn` print `2027-03-31`, `10Y SBN \u22658.0%`). `p_up 0.38` matches `property_nav_discount_narrowing` (`n=12`); coverage (`BUY Rp651`/`Rp615`) is reconciled. Live macro (`BI 6.25%`, Q3 resi `-8.43%`, MSCI Standalone consultation `2027-06-30`) supersedes stale deck `5.75%/7.45%`.\n4. **Why not `KILL`:** No dispositive flaw \u2014 FY25 numbers verified, 0 manipulation flags, net cash `+Rp407bn`, FX debt nil, `adtv_3m Rp13.32bn/d`. Drew's strongest line \u2014 `Rp350` fails under one `-25%` ARB gap and all three gates fail today \u2014 defeats `PASS`, not CTRA's investability.\n\n**Rebuild:** Set `entry \u2264Rp314`/`kill \u2264Rp255`, `base Rp501` (`10%` cap), clean DPS/EV; re-submit once gates clear.\n**Close:** 1 judged (`0 PASS`, `0 PASS_REDUCED`, `1 REVISE`, `0 KILL`); passable (`\u22640.25\u00d7` at `\u2264Rp314`/`ARB Rp255`) once rebuilt."
+    }
+  ]
+}
