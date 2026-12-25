@@ -602,13 +602,13 @@ footer p{max-width:92ch;margin-top:6px}footer p:first-child{margin-top:0;color:v
   </footer>
 </main>
 
-<script src="office-floor.js?v=20261224-chart"></script>
-<script src="a4.js?v=20261224-chart"></script>
-<script src="research.js?v=20261224-chart"></script>
-<script src="coverage.js?v=20261224-chart"></script>
-<script src="learning.js?v=20261224-chart"></script>
-<script src="market.js?v=20261224-chart"></script>
-<script src="insight.js?v=20261224-chart"></script>
+<script src="office-floor.js?v=20261224-chart" async></script>
+<script src="a4.js?v=20261224-chart" defer></script>
+<script src="research.js?v=20261224-chart" defer></script>
+<script src="coverage.js?v=20261224-chart" defer></script>
+<script src="learning.js?v=20261224-chart" async></script>
+<script src="market.js?v=20261224-chart" async></script>
+<script src="insight.js?v=20261224-chart" async></script>
 <script>
 "use strict";
 // ---- token: header only; strip from URL after bootstrap (findings state-data-20) ----
@@ -924,6 +924,7 @@ const TITLES={monitor:'',south:'South Book',north:'North Book',coverage:'IDX cov
 let activeWorkspace=null,bookViewGeneration=0,deskPage='floor',shownAt=null,journalFor=null;
 function go(v){ if(location.hash!=='#'+v){location.hash=v;} else route(); }
 let lastResearchPath=null,lastCoveragePath=null;const SUBPATH={learning:null,market:null};
+const FILE_OF={research:'SixSouthResearch',coverage:'SixSouthCoverage',learning:'SixSouthLearning',market:'SixSouthMarket'},LOST=new Set();
 function route(){
   let h=(location.hash||'#overview').slice(1);
   if(h==='about'||h==='structure')h='desk/how';           // older links keep working
@@ -939,6 +940,7 @@ function route(){
   const show=(id,on)=>{const e=$(id);if(e)e.style.display=on?'':'none';};
   show('view-monitor',cur==='monitor');show('view-book',!!BOOK_OF[cur]);show('view-desk',cur==='desk');
   for(const k of ['research','coverage','learning','market'])show('view-'+k,cur===k);
+  if(FILE_OF[cur]&&!window[FILE_OF[cur]])$('view-'+cur).innerHTML=`<p class="muted" style="padding:32px 0">${LOST.has(cur)?'This page could not be loaded. Reload it to try again.':'Loading the page…'}</p>`;
   for(const [key,mod] of [['learning','SixSouthLearning'],['market','SixSouthMarket']]){
     if(cur===key&&window[mod]){const sub=h.slice(key.length).replace(/^\//,'');
       if(sub!==SUBPATH[key]||previousWorkspace!==key){SUBPATH[key]=sub;window[mod].render(sub);}}
@@ -1590,6 +1592,20 @@ if($('themeBtn')&&$('themeBtn').addEventListener)$('themeBtn').addEventListener(
   try{localStorage.setItem('theme',v);}catch(_){}
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',v==='day'?'#E8F0F3':'#061820');
 });
+// Every other section has a file of its own. This part does not wait for them: a slow file holds up its own section and nothing else.
+function arrived(file){
+  if(file==='office-floor'){if(S)renderOffice();const e=$('officeLoading');if(e&&LOST.has(file))e.textContent='The office could not be loaded. Reload the page to try again.';}
+  if(file==='learning'&&curTab==='lessons')journalFor=null;      // the journal borrows its wording for the lessons
+  if(activeWorkspace&&!BOOK_OF[activeWorkspace])route();
+}
+function follow(s,n){
+  const file=(/([\w-]+)\.js(\?[^/]*)?$/.exec(s.src)||[])[1];
+  s.addEventListener('load',()=>arrived(file));
+  s.addEventListener('error',()=>{
+    if(n>3){LOST.add(file);arrived(file);return;}
+    setTimeout(()=>{const again=document.createElement('script');again.src=s.src.replace(/(&try=\d+)?$/,'&try='+n);follow(again,n+1);document.body.appendChild(again);},3000*n);});
+}
+document.querySelectorAll('script[src]').forEach(s=>follow(s,1));
 if(location.hash)try{route();}catch(_){}      // a deep link opens its page at once, before the data arrives
 boot();
 </script>
