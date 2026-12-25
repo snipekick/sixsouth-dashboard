@@ -45,7 +45,7 @@
         },
         {
           "date": "Ongoing",
-          "event": "Refinancing, extension or amortisation of the {{fact.F28|money}} finance lease book",
+          "event": "Refinancing, extension or amortisation of the IDR143.6bn finance lease book",
           "source": "S2"
         }
       ],
@@ -98,7 +98,7 @@
           },
           {
             "type": "para",
-            "text": "Capacity is the business. At the end of 2024 the company operated 226 units \u2014 trailers, drop-side trucks, CDD box trucks and blind vans \u2014 supported by 172 driver partners, with all units emission-tested and maintained at partner workshops [S3]. The driver relationship matters to the economics: the company reports 44.0 employees, so the driving workforce is engaged as partners rather than payroll, which converts a fixed labour cost into a variable one and shifts wage pressure into the gross margin rather than the opex line [S0][S3]. Fleet additions are the growth mechanism, and they are lumpy: gross fixed-asset additions were IDR67.5bn in FY2024, of which a large part was finance-lease assets, against disposals of old units in the same year [S4]."
+            "text": "Capacity is the business. At the end of 2024 the company operated 226 units \u2014 trailers, drop-side trucks, CDD box trucks and blind vans \u2014 supported by 172 driver partners, with all units emission-tested and maintained at partner workshops [S3]. The driver relationship matters to the economics: the company reports 44 employees, so the driving workforce is engaged as partners rather than payroll, which converts a fixed labour cost into a variable one and shifts wage pressure into the gross margin rather than the opex line [S0][S3]. Fleet additions are the growth mechanism, and they are lumpy: gross fixed-asset additions were IDR67.5bn in FY2024, of which a large part was finance-lease assets, against disposals of old units in the same year [S4]."
           },
           {
             "type": "para",
@@ -468,13 +468,13 @@
       },
       "S7": {
         "title": "Konglo registry (groups, HSC list, free float, index and enforcement flags) \u2014 JAYA.JK",
-        "url": "coverage/universe/konglo.yaml",
+        "url": null,
         "publisher": "South Research (house registry)",
         "date": "2026-11-14",
         "kind": "house"
       }
     },
-    "rendered_at": "2026-11-15T05:07:21+07:00"
+    "rendered_at": "2026-12-25T15:12:54+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -485,6 +485,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -31.97,
+    "split_since_report": null,
     "upside_pct": -31.97,
     "v0": 39.0,
     "tp_base": 47.0,
@@ -792,7 +793,7 @@
         "tp": 47.0,
         "v0": 39.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.35,
@@ -803,17 +804,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.025
+            "value": -0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Capex / revenue (gross fleet additions, leased assets included)"
           }
         ]
       },
@@ -826,17 +830,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.025
+            "value": 0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Capex / revenue (gross fleet additions, leased assets included)"
           }
         ]
       }
@@ -976,7 +983,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2770,7 +2778,7 @@
           "id": "Q3",
           "severity": "FIX",
           "area": "record-consistency",
-          "finding": "The C2 answer still says 'net borrowing 115/30/18/8/0 rolls debt to 195bn in FY2026E and 225bn in FY2027E', but fund record and fund record carry 143.8/30/18/8/0 and debt of 223.79bn / 253.79bn, which is what the report prints (223.8bn) [S0]. The reply is stale against the file it describes.",
+          "finding": "The C2 answer still says 'net borrowing 115/30/18/8/0 rolls debt to 195bn in FY2026E and 225bn in FY2027E', but the assumptions sheet and the company model carry 143.8/30/18/8/0 and debt of 223.79bn / 253.79bn, which is what the report prints (223.8bn) [S0]. The reply is stale against the file it describes.",
           "response": null,
           "answer": null
         },
@@ -2792,6 +2800,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

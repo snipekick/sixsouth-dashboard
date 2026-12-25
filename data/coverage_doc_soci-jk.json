@@ -121,7 +121,7 @@
           },
           {
             "type": "para",
-            "text": "Oil prices reach this business through two channels, and neither is a mechanical cost link. Bunker fuel is the largest variable cost on spot voyages, but on time charter it is the charterer's cost, and the time-charter book is the majority of revenue [S2]. The oil deck has Brent at US$84.0 for FY2027E against US$91.8 spot, and Indonesian crude at US$78.0 against US$112.8 \u2014 a disinflationary path for the oil complex [S0]. For a tanker owner that is a modest bunker tailwind and a modest trade-value headwind; it is not a revenue line, because freight rates are set by vessel supply and cargo demand, not by the price of the cargo. We therefore keep the cost link switched off. That is a deliberate divergence from the covered downstream peer that runs its fuel cost against Brent: a distributor buys and resells the molecule and its margin is a spread on it, while this company sells the voyage [S2]."
+            "text": "Oil prices reach this business through two channels, and neither is a mechanical cost link. Bunker fuel is the largest variable cost on spot voyages, but on time charter it is the charterer's cost, and the time-charter book is the majority of revenue [S2]. The oil deck has Brent at US$84.0 for FY2027E against US$95.1 spot, and Indonesian crude at US$78.0 against US$112.8 \u2014 a disinflationary path for the oil complex [S0]. For a tanker owner that is a modest bunker tailwind and a modest trade-value headwind; it is not a revenue line, because freight rates are set by vessel supply and cargo demand, not by the price of the cargo. We therefore keep the cost link switched off. That is a deliberate divergence from the covered downstream peer that runs its fuel cost against Brent: a distributor buys and resells the molecule and its margin is a spread on it, while this company sells the voyage [S2]."
           },
           {
             "type": "para",
@@ -408,7 +408,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-11T22:36:57+07:00"
+    "rendered_at": "2026-12-25T15:13:11+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -419,6 +419,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": 9.1,
+    "split_since_report": null,
     "upside_pct": 7.15,
     "v0": 234.0,
     "tp_base": 266.0,
@@ -704,7 +705,7 @@
         "tp": 266.0,
         "v0": 234.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -715,22 +716,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Cost of debt (on opening debt)"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Capex / revenue"
           }
         ]
       },
@@ -743,22 +748,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Cost of debt (on opening debt)"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Capex / revenue"
           }
         ]
       }
@@ -902,7 +911,8 @@
       "factor": 0.026186,
       "period": "FY2027E",
       "implied_value": 0.086186,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2481,7 +2491,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The 30%-weighted cross-check supplies 57% of the blend value (0.3 x 705 = 211 of 371) yet \u00a74 names no peer and cites no source for the 10.71x median. In fund record the nine peer multiples are 3.56, 3.66, 5.64, 7.68, 10.71 (RAJA - a gas-infrastructure name this firm's own brief calls a konglo price), 13.15, 14.45, 17.10 and 41.90 (GTSI, whose EBITDA is near zero). Drop the two distorted observations and the median is 7.68x (AKRA): Rp329 per share, a blend of Rp258, target about Rp293 - a 27% downside, i.e. SELL.",
+        "challenge": "The 30%-weighted cross-check supplies 57% of the blend value (0.3 x 705 = 211 of 371) yet \u00a74 names no peer and cites no source for the 10.71x median. In the company model the nine peer multiples are 3.56, 3.66, 5.64, 7.68, 10.71 (RAJA - a gas-infrastructure name this firm's own brief calls a konglo price), 13.15, 14.45, 17.10 and 41.90 (GTSI, whose EBITDA is near zero). Drop the two distorted observations and the median is 7.68x (AKRA): Rp329 per share, a blend of Rp258, target about Rp293 - a 27% downside, i.e. SELL.",
         "response": "accepted",
         "answer": "Peer leg cut to 10% weight and re-based on SOCI's own five-year average; the peer table now names each name with its LTM EV/EBITDA, period and EBITDA definition. GTSI (near-zero EBITDA) and RAJA (gas infrastructure) are excluded from the multiple, and the trimmed and shipping-only medians are shown in the table so the reader sees the dispersion [S0]."
       },
@@ -2490,7 +2500,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The report's explanation of its own multiple is wrong. \u00a74 says the 10.7x is applied to 'a 2026 EBITDA that is cyclically strong', but fund record valuation.methods.ev_ebitda.metric is 48.477717 - FY2025A EBITDA, the year \u00a73 itself calls the trough. Applying a mid-cycle peer multiple to one year of EBITDA is the procyclical error the house cyclical card prohibits, and applying it to the trough year while describing it as the peak hides which error was made.",
+        "challenge": "The report's explanation of its own multiple is wrong. \u00a74 says the 10.7x is applied to 'a 2026 EBITDA that is cyclically strong', but the company model valuation.methods.ev_ebitda.metric is 48.477717 - FY2025A EBITDA, the year \u00a73 itself calls the trough. Applying a mid-cycle peer multiple to one year of EBITDA is the procyclical error the house cyclical card prohibits, and applying it to the trough year while describing it as the peak hides which error was made.",
         "response": "accepted",
         "answer": "Metric and year now stated explicitly: the leg uses LTM FY2025A EBITDA of US$48.5m, the trough, not a peak. Normalised EBITDA for FY2024A, FY2025A and FY2026E is shown with the value the same multiple would give on each, and the earlier 'cyclically strong' sentence is deleted [S0][S3]."
       },
@@ -2562,7 +2572,7 @@
         "severity": "MATERIAL",
         "category": "bias_and_tone",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "The rating is produced entirely by the 30% cross-check: the 70%-weighted DCF is Rp227, 45% below the price, and removing the multiple leg flips BUY to SELL. The scenario prose also does not match the model - \u00a75 prints bear 0.2, bull 0.2, base 0.5 (a sum of 0.9) while fund record sets 0.25/0.25/0.5, and a reader applying the printed weights to the printed values gets about Rp470, not Rp534. Credit where due: doubling the bear probability to 0.5 still leaves about +21%, so the call is not bear-fragile - the multiple is what is fragile.",
+        "challenge": "The rating is produced entirely by the 30% cross-check: the 70%-weighted DCF is Rp227, 45% below the price, and removing the multiple leg flips BUY to SELL. The scenario prose also does not match the model - \u00a75 prints bear 0.2, bull 0.2, base 0.5 (a sum of 0.9) while the assumptions sheet sets 0.25/0.25/0.5, and a reader applying the printed weights to the printed values gets about Rp470, not Rp534. Credit where due: doubling the bear probability to 0.5 still leaves about +21%, so the call is not bear-fragile - the multiple is what is fragile.",
         "response": "accepted",
         "answer": "Section 5 now prints the model's probabilities exactly (bear 0.3, base 0.5, bull 0.2) and the weighted target, and it shows the target with the multiple legs at zero (the DCF of Rp234) and at 15% weight, so the dependency on the bull tail is explicit [S0]."
       },
@@ -2682,7 +2692,7 @@
           "id": "Q10",
           "severity": "FIX",
           "area": "text",
-          "finding": "Investment summary says the EV/EBITDA cross-check 'now carries a tenth of the weight', but fund record valuation.methods contains only dcf_fcff at weight 1.0 and section 4 says all multiple legs are removed.",
+          "finding": "Investment summary says the EV/EBITDA cross-check 'now carries a tenth of the weight', but the company model valuation.methods contains only dcf_fcff at weight 1.0 and section 4 says all multiple legs are removed.",
           "response": null,
           "answer": null
         },
@@ -2760,6 +2770,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2818,10 +2829,10 @@
     {
       "date": "2026-11-11",
       "title": "Soechi Lines (SOCI) Dirikan Dua Anak Usaha Baru di Marshall Islands",
-      "url": "https://investasi.kontan.co.id/news/soechi-lines-soci-dirikan-dua-anak-usaha-baru-di-marshall-islands",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Soechi Lines established two shipping subsidiaries in the Marshall Islands: Victory Ocean Maritime Ltd and Wave Maritime Lines Ltd. No capital, ownership or financial details disclosed."
+      "note": "Soechi Lines established two shipping subsidiaries in the Marshall Islands: Victory Ocean Maritime Ltd and Wave Maritime Lines Ltd. No capital, ownership or financial details disclosed.",
+      "url": "https://investasi.kontan.co.id/news/soechi-lines-soci-dirikan-dua-anak-usaha-baru-di-marshall-islands"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

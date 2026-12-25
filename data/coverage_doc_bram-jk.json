@@ -249,7 +249,7 @@
           },
           {
             "type": "para",
-            "text": "The reverse DCF returns no solution: the engine reports that the market price is not bracketed by its growth search range, so we do not publish an implied growth rate. What the levels say is plain. At Rp4,600 the market capitalisation is IDR2,070,262,108.00tn, while the DCF's enterprise value is US$128.9m and the non-operating items add a further US$40.0m plus US$15.1m [S0][S2][S3]. Converted at the spot rate of 18,103 rupiah to the dollar, the balance-sheet items alone account for a substantial share of the market capitalisation, so the price is discounting a deep and lasting contraction of the operating business. We report that as a signal about how little the market is paying for the operating franchise, not as a valuation output [S0][S2]."
+            "text": "The reverse DCF returns no solution: the engine reports that the market price is not bracketed by its growth search range, so we do not publish an implied growth rate. What the levels say is plain. At Rp4,600 the market capitalisation is IDR2.07tn, while the DCF's enterprise value is US$128.9m and the non-operating items add a further US$40.0m plus US$15.1m [S0][S2][S3]. Converted at the spot rate of 18,103 rupiah to the dollar, the balance-sheet items alone account for a substantial share of the market capitalisation, so the price is discounting a deep and lasting contraction of the operating business. We report that as a signal about how little the market is paying for the operating franchise, not as a valuation output [S0][S2]."
           }
         ]
       },
@@ -413,7 +413,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-08T01:41:05+07:00"
+    "rendered_at": "2026-12-25T15:12:40+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -424,6 +424,7 @@
     "suspended": null,
     "price_date": "2026-11-02",
     "tr_pct": 34.59,
+    "split_since_report": null,
     "upside_pct": 30.74,
     "v0": 7429.0,
     "tp_base": 8067.0,
@@ -742,7 +743,7 @@
         "tp": 8067.0,
         "v0": 7429.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -753,17 +754,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.025
+            "value": -0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "SG&A / revenue"
           }
         ]
       },
@@ -776,17 +780,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.08
+            "value": 0.08,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.025
+            "value": 0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "SG&A / revenue"
           }
         ]
       }
@@ -926,7 +933,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2576,7 +2584,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "The FY2026E revenue and gross-margin basis rests on Q2 2026 figures that are not in the archive. The assumptions cite [S2] for \"Q2 alone at US$45.90m\" and \"Q2 alone was 18.36%\", but S2 is the H1 LK with no quarterly columns; grep for 45.90/18.36 finds nothing and fund record has no Q2 fact. The \"hold the Q2 run-rate gives about US$175m\" argument and the \"H2 2025 was stronger than H1\" haircut are therefore unverifiable.",
+        "challenge": "The FY2026E revenue and gross-margin basis rests on Q2 2026 figures that are not in the archive. The assumptions cite [S2] for \"Q2 alone at US$45.90m\" and \"Q2 alone was 18.36%\", but S2 is the H1 LK with no quarterly columns; grep for 45.90/18.36 finds nothing and the fact sheet has no Q2 fact. The \"hold the Q2 run-rate gives about US$175m\" argument and the \"H2 2025 was stronger than H1\" haircut are therefore unverifiable.",
         "response": "accepted",
         "answer": "Q2 2026 figures are removed: the H1 LK has no quarterly columns and no Q2 fact exists. The FY2026E revenue and gross-margin bases now rest on the H1 2026 actual (revenue US$83.05m against US$61.78m, gross margin 16.50%) and on doubling the half-year, with F68 added for the H1 2025 comparative and the H2 haircut deleted [S2]."
       },
@@ -2758,7 +2766,7 @@
       "by": "SECTOR_LEAD_CONSUMER_CYCLICALS",
       "at": "2026-11-08T01:29:22+07:00",
       "verdict": "APPROVED",
-      "notes": "Approved. The flood-normalisation case is well built: the bear is rebuilt and mirrored (C8), revenue is carried past FY2024 by FY2030 with capex at or above D&A (C5, C10), and cash conversion is restated ex-insurance (C16). The 10.98% COE sits 2bp under the IDR floor and is argued on leverage (2.1% debt weight), so it is inside tolerance for a USD-reporting name. Noted for the Director, not the analyst: the {{mkt.mcap_idr|idrtn}} placeholder renders as IDR2,070,262,108.00tn in section 4; the same filter is used in 41 reports, so this is an engine formatter bug. Q1 (bridge still quotes 31-Dec cash of US$21.7m against US$2.6m of debt, not the 30-Jun US$24.37m/US$2.47m) and Q2 (4.7x vs the corrected 5.0x) are stale but immaterial in value."
+      "notes": "Approved. The flood-normalisation case is well built: the bear is rebuilt and mirrored (C8), revenue is carried past FY2024 by FY2030 with capex at or above D&A (C5, C10), and cash conversion is restated ex-insurance (C16). The 10.98% COE sits 2bp under the IDR floor and is argued on leverage (2.1% debt weight), so it is inside tolerance for a USD-reporting name. Noted for the Director, not the analyst: the IDR2.07tn placeholder renders as IDR2,070,262,108.00tn in section 4; the same filter is used in 41 reports, so this is an engine formatter bug. Q1 (bridge still quotes 31-Dec cash of US$21.7m against US$2.6m of debt, not the 30-Jun US$24.37m/US$2.47m) and Q2 (4.7x vs the corrected 5.0x) are stale but immaterial in value."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2821,12 +2829,13 @@
           "id": "Q4",
           "severity": "NOTE",
           "area": "evidence_and_citations",
-          "finding": "The free float of 16.0% in section 4 is not in fund record; the only float-related fact is the 61.59% controlling stake (F33) [S4]. The ADTV of IDR6.0m is the S0 field that drives the 30% liquidity discount and should carry the S0 cite alone.",
+          "finding": "The free float of 16.0% in section 4 is not in the fact sheet; the only float-related fact is the 61.59% controlling stake (F33) [S4]. The ADTV of IDR6.0m is the S0 field that drives the 30% liquidity discount and should carry the S0 cite alone.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

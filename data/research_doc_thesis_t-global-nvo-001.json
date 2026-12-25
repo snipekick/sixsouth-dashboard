@@ -109,6 +109,7 @@
       "role": "JUDGE"
     }
   ],
+  "kill_reason": "The thesis broke the research rules, so its case could not be relied on.",
   "kill_outcome": {
     "thesis_id": "T-GLOBAL-NVO-001",
     "ticker": "NVO",
@@ -118,7 +119,10 @@
     "reason": "process",
     "px_now": 39.61000061035156,
     "px_asof": "2026-12-24",
-    "move_pct": -19.9
+    "px_stale": false,
+    "move_pct": -19.9,
+    "bench_pct": -2.5,
+    "rel_pct": -17.4
   },
   "entry_status": null,
   "sections": [
@@ -165,7 +169,7 @@
     {
       "heading": "Judge verdict",
       "detail": null,
-      "markdown": "**KILL (reason_tag: process).** The stage_log gates this before merits are even reached: the `attacked` stamp (2026-07-11T14:43:37Z) chronologically precedes the `draft` stamp (2026-07-11T15:10:00Z) \u2014 I confirmed this is a live, not cosmetic, defect by running `the thesis linter` against a copy with `status: judged`, where it fails outright with `\"stage_log timestamps not monotonic\"` (it is silent today only because status is still `draft`, which the lint script doesn't gate on) \u2014 and the 2026-07-12 Revision section has no corresponding `{stage: revised, actor: ANALYST_GLOBAL}` entry; both anomalies were self-flagged by Bear (attack point 8; re-attack anti-gaming check) but never corrected, and per protocol a stage_log anomaly is a kill on process regardless of how the merits read. The merits, independently, unanimously agree: p_up sits 20pp below the `derated_compounder_rerating` registry rate (0.40\u21920.20) on an argument that is self-undermining \u2014 it rests on the archetype's own clearance condition (\"intact competitive position\") having failed per CagriSema's REDEFINE 4 loss to Zepbound; the entry ($46) is explicitly anchored to recent price momentum (\"below the trailing-month's +15.58% bounce,\" the thesis's own words) rather than to its own base-case DCF ($42.58, itself below both spot and entry \u2014 a second, independent judgment auto-kill under protocol point 3, no valuation margin of safety exists at the proposed entry); and the thesis does not survive Drew's strongest sentence restated \u2014 on the analyst's own fully-revised, internally consistent numbers (expected_pct \u221233.5%/3yr, full Kelly \u22120.84), this is negative-EV at any size, a conclusion the analyst does not contest. No unflagged raise of p_up/up_pct/target occurred in the revision (p_up 0.35\u21920.20, down_pct \u221230\u2192\u221265, kill price 32.20\u219216.15 \u2014 every change moved down/wider per protocol), so there is no additional violation on that front. The stage_log anomaly is escalated to QC_FLAGS for pipeline-hygiene attention; this kill is final, and resubmission requires the sponsoring analyst to bring materially new evidence \u2014 a corrected timestamp alone would not reopen this, since the valuation/fragile-estimates/base-rate case is independently dispositive."
+      "markdown": "**KILL (reason_tag: process).** The stage_log gates this before merits are even reached: the `attacked` stamp (2026-07-11T14:43:37Z) chronologically precedes the `draft` stamp (2026-07-11T15:10:00Z) \u2014 I confirmed this is a live, not cosmetic, defect by running `the thesis linter` against a copy with `status: judged`, where it fails outright with `\"stage_log timestamps not monotonic\"` (it is silent today only because status is still `draft`, which the lint script doesn't gate on) \u2014 and the 2026-07-12 Revision section has no corresponding `{stage: revised, actor: ANALYST_GLOBAL}` entry; both anomalies were self-flagged by Bear (attack point 8; re-attack anti-gaming check) but never corrected, and per protocol a stage_log anomaly is a kill on process regardless of how the merits read. The merits, independently, unanimously agree: p_up sits 20pp below the `derated_compounder_rerating` registry rate (0.40\u21920.20) on an argument that is self-undermining \u2014 it rests on the archetype's own clearance condition (\"intact competitive position\") having failed per CagriSema's REDEFINE 4 loss to Zepbound; the entry ($46) is explicitly anchored to recent price momentum (\"below the trailing-month's +15.58% bounce,\" the thesis's own words) rather than to its own base-case DCF ($42.58, itself below both spot and entry \u2014 a second, independent judgment auto-kill under protocol point 3, no valuation margin of safety exists at the proposed entry); and the thesis does not survive Drew's strongest sentence restated \u2014 on the analyst's own fully-revised, internally consistent numbers (expected_pct \u221233.5%/3yr, full Kelly \u22120.84), this is negative-EV at any size, a conclusion the analyst does not contest. No unflagged raise of p_up/up_pct/target occurred in the revision (p_up 0.35\u21920.20, down_pct \u221230\u2192\u221265, kill price 32.20\u219216.15 \u2014 every change moved down/wider per protocol), so there is no additional violation on that front. This kill is final, and resubmission requires the sponsoring analyst to bring materially new evidence \u2014 a corrected timestamp alone would not reopen this, since the valuation/fragile-estimates/base-rate case is independently dispositive."
     },
     {
       "heading": "Risk check",

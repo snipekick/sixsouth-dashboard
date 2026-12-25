@@ -391,7 +391,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-12T04:13:25+07:00"
+    "rendered_at": "2026-12-25T15:12:38+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -402,6 +402,7 @@
     "suspended": null,
     "price_date": "2026-11-10",
     "tr_pct": 117.04,
+    "split_since_report": null,
     "upside_pct": 113.1,
     "v0": 386.0,
     "tp_base": 430.0,
@@ -709,7 +710,7 @@
         "tp": 430.0,
         "v0": 386.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -720,17 +721,20 @@
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 0.95
+            "value": 0.95,
+            "label": "Sales volume (million m3 AAC)"
           },
           {
             "target": "a.price",
             "op": "mult",
-            "value": 0.847
+            "value": 0.847,
+            "label": "Average selling price (IDR/m3)"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -743,17 +747,20 @@
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 1.116
+            "value": 1.116,
+            "label": "Sales volume (million m3 AAC)"
           },
           {
             "target": "a.price",
             "op": "mult",
-            "value": 1.08
+            "value": 1.08,
+            "label": "Average selling price (IDR/m3)"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -893,7 +900,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2537,7 +2545,7 @@
         "section": "5. Investment risks and scenario analysis",
         "challenge": "Free float is 7.71% with insiders at 92.3% and ADTV of Rp2.67bn/day, yet the target construction applies liquidity_discount 0.0% while section 5 says the structure 'warrants a discount for anyone who needs to exit in size'. The model's registry also shows minimum free float 15%, compliant false, next step 2029-03-31, which section 5 omits.",
         "response": "rebutted",
-        "answer": "The zero liquidity discount is the house rule, not an omission: fund rules applies a haircut only below an ADTV floor, and BLES trades about Rp2.7bn a day, above the highest floor, so a one-day position exits at negligible impact; we state the exit horizon and that size is a holder constraint. We accepted the disclosure half: the unmet minimum-float obligation and its placement and dilution risk now sit in section 5 and the bear case [S0]."
+        "answer": "The zero liquidity discount is the house rule, not an omission: the fund rules applies a haircut only below an ADTV floor, and BLES trades about Rp2.7bn a day, above the highest floor, so a one-day position exits at negligible impact; we state the exit horizon and that size is a holder constraint. We accepted the disclosure half: the unmet minimum-float obligation and its placement and dilution risk now sit in section 5 and the bear case [S0]."
       },
       {
         "id": "C5",
@@ -2598,7 +2606,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "fund record carries two top-level valuation blocks (lines 247 and 287) with conflicting weights, 70/20/10 and 80/12/8, and two weight_basis texts; it also sets cost_of_debt 8.0% while the engine uses kd_pre_tax 9.45%. The packet's 80/12/8 depends on the YAML parser taking the last duplicate key, so the shipped file does not unambiguously reproduce the valuation.",
+        "challenge": "The assumptions sheet carries two top-level valuation blocks (lines 247 and 287) with conflicting weights, 70/20/10 and 80/12/8, and two weight_basis texts; it also sets cost_of_debt 8.0% while the engine uses kd_pre_tax 9.45%. The packet's 80/12/8 depends on the YAML parser taking the last duplicate key, so the shipped file does not unambiguously reproduce the valuation.",
         "response": "accepted",
         "answer": "The first, duplicate valuation block is deleted; one block remains at 80/12/8 with one weight basis. cost_of_debt is set to 9.45%, matching the engine's rf 7.45% plus corporate spread and the kd_pre_tax actually used in the WACC, with the FY2025 effective 8.9% cited as history [S3]."
       },
@@ -2618,7 +2626,7 @@
         "section": "3. Business",
         "challenge": "Section 3 still opens with the claim that the data pack carries D&A of IDR137.3bn for FY2025, then gives the same IDR137.3bn as the audited total; the pack figure is Rp27.7bn. The self-contradiction destroys the audited-vs-pack contrast in the paragraph that carries the restatement thesis, which is what lifts FY+1 EBITDA margin 16.9pp above FY2025A. QC Q1 is unresponded.",
         "response": "accepted",
-        "answer": "Same correction as Q1: the pack figure is no longer given as the placeholder that resolves to the audited charge, and the paragraph now contrasts the audited FY2025 and FY2024 totals with a pack figure described only as a fraction [S3][S13]. On the volume NOTE, the model own series is FY2030 4.7m m3 and FY2035 4.75m m3 (fund record lines.volume), so the text now presents both years through volume placeholders rather than a typed path; the judge 4.58 reading does not reproduce from the current model [S10][S4]."
+        "answer": "Same correction as Q1: the pack figure is no longer given as the placeholder that resolves to the audited charge, and the paragraph now contrasts the audited FY2025 and FY2024 totals with a pack figure described only as a fraction [S3][S13]. On the volume NOTE, the model own series is FY2030 4.7m m3 and FY2035 4.75m m3 (the company model lines.volume), so the text now presents both years through volume placeholders rather than a typed path; the judge 4.58 reading does not reproduce from the current model [S10][S4]."
       },
       {
         "id": "L2",
@@ -2726,7 +2734,7 @@
           "id": "Q2",
           "severity": "FIX",
           "area": "text_vs_numbers",
-          "finding": "Section 4 says the beta is 'the industry unlevered median of 0.90'. The engine records beta_source as 'industry default (config)' and operating configuration sets beta_unlevered_default: 0.9 for CEMENT - it is a house sector default, not a computed peer-regression median. The 13.2% COE uses the same 0.90, so no number changes, but the evidence basis for the discount rate is overstated.",
+          "finding": "Section 4 says the beta is 'the industry unlevered median of 0.90'. The engine records beta_source as 'industry default (config)' and the house industry table sets beta_unlevered_default: 0.9 for CEMENT - it is a house sector default, not a computed peer-regression median. The 13.2% COE uses the same 0.90, so no number changes, but the evidence basis for the discount rate is overstated.",
           "response": null,
           "answer": null
         },
@@ -2780,6 +2788,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2873,10 +2882,10 @@
     {
       "date": "2026-10-26",
       "title": "Laba Superior Prima Sukses (BLES) Melonjak 484% hingga Kuartal III-2026",
-      "url": "https://investasi.kontan.co.id/news/laba-superior-prima-sukses-bles-melonjak-484-hingga-kuartal-iii-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Superior Prima Sukses (BLES) booked Rp 1.4tn sales to Q3-2026, up 31% YoY, and Rp 284bn profit, up 484%."
+      "note": "Superior Prima Sukses (BLES) booked Rp 1.4tn sales to Q3-2026, up 31% YoY, and Rp 284bn profit, up 484%.",
+      "url": "https://investasi.kontan.co.id/news/laba-superior-prima-sukses-bles-melonjak-484-hingga-kuartal-iii-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

@@ -348,7 +348,7 @@
       },
       "S10": {
         "title": "FOLK investor relations page content",
-        "url": "https://www.folkgroup.co/page-data/investor-relations/page-fund record",
+        "url": "https://www.folkgroup.co/page-data/investor-relations/page-data.json",
         "publisher": "folkgroup.co",
         "date": "2026-10-28",
         "kind": "company"
@@ -362,21 +362,21 @@
       },
       "S12": {
         "title": "FOLK ecosystem page: ecosystem/sustainable-infrastructure/traya",
-        "url": "https://www.folkgroup.co/page-data/ecosystem/sustainable-infrastructure/traya/page-fund record",
+        "url": "https://www.folkgroup.co/page-data/ecosystem/sustainable-infrastructure/traya/page-data.json",
         "publisher": "folkgroup.co",
         "date": "2026-10-28",
         "kind": "company"
       },
       "S13": {
         "title": "FOLK ecosystem page: ecosystem/healthcare/diagnos",
-        "url": "https://www.folkgroup.co/page-data/ecosystem/healthcare/diagnos/page-fund record",
+        "url": "https://www.folkgroup.co/page-data/ecosystem/healthcare/diagnos/page-data.json",
         "publisher": "folkgroup.co",
         "date": "2026-10-28",
         "kind": "company"
       },
       "S14": {
         "title": "FOLK ecosystem page: ecosystem/media/folkative",
-        "url": "https://www.folkgroup.co/page-data/ecosystem/media/folkative/page-fund record",
+        "url": "https://www.folkgroup.co/page-data/ecosystem/media/folkative/page-data.json",
         "publisher": "folkgroup.co",
         "date": "2026-10-28",
         "kind": "company"
@@ -452,7 +452,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-05T14:48:32+07:00"
+    "rendered_at": "2026-12-25T15:12:49+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -463,6 +463,7 @@
     "suspended": null,
     "price_date": "2026-11-04",
     "tr_pct": -55.11,
+    "split_since_report": null,
     "upside_pct": -55.11,
     "v0": 24.0,
     "tp_base": 26.0,
@@ -628,7 +629,7 @@
         "tp": 26.0,
         "v0": 24.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -639,7 +640,8 @@
           {
             "target": "a.holdco_discount",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Holding-company discount to SOTP"
           }
         ]
       },
@@ -652,7 +654,8 @@
           {
             "target": "a.holdco_discount",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Holding-company discount to SOTP"
           }
         ]
       }
@@ -727,7 +730,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.holdco_discount",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Holding-company discount to SOTP"
     },
     "multiples": {
       "FY2025A": {
@@ -2491,6 +2495,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

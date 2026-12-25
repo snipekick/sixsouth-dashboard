@@ -76,7 +76,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "NFC Indonesia was incorporated in August 2013 and listed on the Indonesia Stock Exchange in July 2018 [S17, S25]. It describes itself as a provider of digital infrastructure for brick-and-mortar retailers: a digital product aggregator, cloud-based digital advertising, digital wholesale, content and entertainment, and, more recently, electric-vehicle infrastructure from motorcycle distribution to battery-swap stations [S17]. The company is domiciled and managed in Jakarta, with a single reportable operating structure rather than separate disclosed segments, and it employed 166.0 people at the last count [S17, S19]."
+            "text": "NFC Indonesia was incorporated in August 2013 and listed on the Indonesia Stock Exchange in July 2018 [S17, S25]. It describes itself as a provider of digital infrastructure for brick-and-mortar retailers: a digital product aggregator, cloud-based digital advertising, digital wholesale, content and entertainment, and, more recently, electric-vehicle infrastructure from motorcycle distribution to battery-swap stations [S17]. The company is domiciled and managed in Jakarta, with a single reportable operating structure rather than separate disclosed segments, and it employed 166 people at the last count [S17, S19]."
           },
           {
             "type": "para",
@@ -352,6 +352,20 @@
         "date": "2026-11-12",
         "kind": "company"
       },
+      "S4": {
+        "title": "NFC Indonesia (NFCX) Siapkan Dana Rp86,97 Miliar untuk Buyback 49 Juta Saham",
+        "url": "https://www.idxchannel.com/market-news/nfc-indonesia-nfcx-siapkan-dana-rp8697-miliar-untuk-buyback-49-juta-saham",
+        "publisher": "www.idxchannel.com",
+        "date": "2026-11-12",
+        "kind": "news"
+      },
+      "S5": {
+        "title": "NFC Indonesia (NFCX) Siapkan Buyback 49 Juta Saham, Anggarkan Dana Rp 86,97 Miliar",
+        "url": "https://investasi.kontan.co.id/news/nfc-indonesia-nfcx-siapkan-buyback-49-juta-saham-anggarkan-dana-rp-8697-miliar",
+        "publisher": "investasi.kontan.co.id",
+        "date": "2026-11-06",
+        "kind": "news"
+      },
       "S7": {
         "title": "https://www.nfcindonesia.id/_files/ugd/d17ef4_c25d61bf70a742f3879019a18a7d10f0.pdf",
         "url": "https://www.nfcindonesia.id/_files/ugd/d17ef4_c25d61bf70a742f3879019a18a7d10f0.pdf",
@@ -458,7 +472,7 @@
         "kind": "data"
       }
     },
-    "rendered_at": "2026-12-09T09:58:47+07:00"
+    "rendered_at": "2026-12-25T15:13:03+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -469,6 +483,7 @@
     "suspended": null,
     "price_date": "2026-11-10",
     "tr_pct": -100.0,
+    "split_since_report": null,
     "upside_pct": null,
     "v0": 0.0,
     "tp_base": 0.0,
@@ -754,7 +769,7 @@
         "tp": 0.0,
         "v0": 0.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -765,12 +780,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -783,12 +800,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.08
+            "value": 0.08,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -928,7 +947,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2749,6 +2769,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2793,25 +2814,25 @@
       "date": "2026-11-12",
       "type": "initiation",
       "rating": "SELL",
-      "tp": null
+      "tp": 0
     }
   ],
   "news": [
     {
       "date": "2026-12-09",
       "title": "NFC Indonesia (NFCX) Berpotensi Kehilangan Status Pengendali di Anak Usaha ESB",
-      "url": "https://investasi.kontan.co.id/news/nfc-indonesia-nfcx-berpotensi-kehilangan-status-pengendali-di-anak-usaha-esb",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "NFC Indonesia (NFCX) faces dilution in subsidiary Energi Selalu Baru (ESB) and may lose controlling status after ESB issued new shares absorbed by Volta Global Pte. Ltd."
+      "note": "NFC Indonesia (NFCX) faces dilution in subsidiary Energi Selalu Baru (ESB) and may lose controlling status after ESB issued new shares absorbed by Volta Global Pte. Ltd.",
+      "url": "https://investasi.kontan.co.id/news/nfc-indonesia-nfcx-berpotensi-kehilangan-status-pengendali-di-anak-usaha-esb"
     },
     {
       "date": "2026-11-06",
       "title": "NFC Indonesia (NFCX) Siapkan Buyback 49 Juta Saham, Anggarkan Dana Rp 86,97 Miliar",
-      "url": "https://investasi.kontan.co.id/news/nfc-indonesia-nfcx-siapkan-buyback-49-juta-saham-anggarkan-dana-rp-8697-miliar",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "NFC Indonesia (NFCX) plans a buyback of up to 49 million shares, budgeting Rp 86.97 billion for the repurchase."
+      "note": "NFC Indonesia (NFCX) plans a buyback of up to 49 million shares, budgeting Rp 86.97 billion for the repurchase.",
+      "url": "https://investasi.kontan.co.id/news/nfc-indonesia-nfcx-siapkan-buyback-49-juta-saham-anggarkan-dana-rp-8697-miliar"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

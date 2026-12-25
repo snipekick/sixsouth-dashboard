@@ -373,7 +373,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-19T00:16:48+07:00"
+    "rendered_at": "2026-12-25T15:13:08+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -384,6 +384,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 282.24,
+    "split_since_report": null,
     "upside_pct": 278.9,
     "v0": 709.0,
     "tp_base": 865.0,
@@ -691,7 +692,7 @@
         "tp": 865.0,
         "v0": 709.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -702,22 +703,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.008
+            "value": 0.008,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       },
@@ -730,22 +735,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.008
+            "value": -0.008,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       }
@@ -889,7 +898,8 @@
       "factor": 0.088358,
       "period": "FY2027E",
       "implied_value": 0.148358,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2504,16 +2514,16 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "fund record runs dcf_fcff at weight_cfg 0.60 with value 0.0 (equity value -459.9, floored true) while fund record's own comment says a 60% weight 'would manufacture a nonsense target' and the methods should carry 0.25/0.15. The blend is therefore 0.60 x 0 + 0.25 x 347.28 + 0.15 x 561.58 = Rp171.06, i.e. 60% of the target is a hard zero from a floored negative FCFF. Either renormalise the two live methods to 0.40 total (v0 about Rp428, target about Rp519 before the discount) or rebuild FCFF from EBITDA charging full D&A and working-capital movement.",
+        "challenge": "The company model runs dcf_fcff at weight_cfg 0.60 with value 0.0 (equity value -459.9, floored true) while the assumptions sheet's own comment says a 60% weight 'would manufacture a nonsense target' and the methods should carry 0.25/0.15. The blend is therefore 0.60 x 0 + 0.25 x 347.28 + 0.15 x 561.58 = Rp171.06, i.e. 60% of the target is a hard zero from a floored negative FCFF. Either renormalise the two live methods to 0.40 total (v0 about Rp428, target about Rp519 before the discount) or rebuild FCFF from EBITDA charging full D&A and working-capital movement.",
         "response": "accepted",
-        "answer": "Restated FY2024A-FY2025A D&A from S16 (Rp78.85bn in FY2025A, 3.85% of revenue) in fund record and da_pct in fund record, restoring positive FCFF (Rp90.5bn FY2026E) and non-floored DCF equity value of Rp901/sh at 60% weight; blended v0 is Rp712 and final target is Rp697 [S16]."
+        "answer": "Restated FY2024A-FY2025A D&A from S16 (Rp78.85bn in FY2025A, 3.85% of revenue) in the fact sheet and da_pct in the assumptions sheet, restoring positive FCFF (Rp90.5bn FY2026E) and non-floored DCF equity value of Rp901/sh at 60% weight; blended v0 is Rp712 and final target is Rp697 [S16]."
       },
       {
         "id": "C2",
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "3. Financials",
-        "challenge": "Section 3 states 'reported operating cash flow of IDR147.7bn in the pack against capex of IDR30.0bn'. IDR147.7bn is the cash balance used in the same paragraph's net debt of IDR352.1bn, it exists in no fact or source (grep of fund record for 147.7 returns nothing), and it contradicts the model's FY2025A FCFF of about -95.2. The report reverses the sign of the company's cash generation on an uncited number.",
+        "challenge": "Section 3 states 'reported operating cash flow of IDR147.7bn in the pack against capex of IDR30.0bn'. IDR147.7bn is the cash balance used in the same paragraph's net debt of IDR352.1bn, it exists in no fact or source (grep of the fact sheet for 147.7 returns nothing), and it contradicts the model's FY2025A FCFF of about -95.2. The report reverses the sign of the company's cash generation on an uncited number.",
         "response": "accepted",
         "answer": "Withdrew the erroneous IDR147.7bn CFO claim (which was cash balance) and added sourced OCF facts for FY2023A-FY2025A (Rp78.3bn, Rp14.9bn, Rp54.5bn [S16]) and capex (Rp24.7bn FY2024A [S16], Rp30.0bn FY2025A [S8]); rebuilt Section 3 around restated FCFF [S16][S8]."
       },
@@ -2641,7 +2651,7 @@
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "IDR147.7bn is described as reported operating cash flow but is the cash balance (same number in net debt IDR352.1bn) and appears in no fact or source; the 8.08x and 0.77x peer medians are not reproducible from cov_publish comps (RUIS 8.10x/0.25x at spot); ownership, suspension notice and related-party percentage are uncited."
+        "note": "IDR147.7bn is described as reported operating cash flow but is the cash balance (same number in net debt IDR352.1bn) and appears in no fact or source; the 8.08x and 0.77x peer medians are not reproducible from the publishing check (RUIS 8.10x/0.25x at spot); ownership, suspension notice and related-party percentage are uncited."
       },
       "valuation_method_fit": {
         "status": "issue",
@@ -2713,6 +2723,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

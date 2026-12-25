@@ -211,25 +211,9 @@
           {
             "type": "list",
             "items": [
-              "*Ex-trough own history.* Dropping the FY2025A observation takes the P/E mean down by about a",
-              "  fifth and the EV/EBITDA mean down by about a tenth. On those multiples the P/E leg is about a",
-              "  third above the DCF and the EV/EBITDA leg about four-fifths above it - both still above the",
-              "  cash-flow value, because a through-cycle multiple applied to trough earnings is biased up, which",
-              "  is the same problem one step further out.",
-              "*Peer median.* The two peers with multiples are a gold-jewellery retailer and a polyester-fibre",
-              "  producer, at about five times and eight and a half times EBITDA respectively. The lower of the two",
-              "  EBITDA multiples is below our own net-debt-to-EBITDA ratio, so applying it produces a negative",
-              "  equity value and the method floors at zero. That is not evidence the equity is worthless; it is",
-              "  evidence that a peer multiple drawn from unrelated sub-sectors with different leverage cannot",
-              "  value this company.",
-              "*The peers we do publish.* The engine cannot strike a median: the peer-median line in the model",
-              "  is empty, and only two names in the cohort carry trailing multiples - a gold-jewellery retailer",
-              "  at about five times both earnings and EBITDA, and a polyester-fibre producer at about",
-              "  twenty-five times earnings and eight and a half times EBITDA [S0]. Those are the numbers the",
-              "  data pack holds; the legs in the valuation table are own-history and labelled as such. A reader",
-              "  who wants the full multiple weight can see the effect in the",
-              "  sensitivity grid, where revenue growth and gross margin move the twelve-month value across a range",
-              "  wider than the difference between those two weighting choices."
+              "*Ex-trough own history.* Dropping the FY2025A observation takes the P/E mean down by about a fifth and the EV/EBITDA mean down by about a tenth. On those multiples the P/E leg is about a third above the DCF and the EV/EBITDA leg about four-fifths above it - both still above the cash-flow value, because a through-cycle multiple applied to trough earnings is biased up, which is the same problem one step further out.",
+              "*Peer median.* The two peers with multiples are a gold-jewellery retailer and a polyester-fibre producer, at about five times and eight and a half times EBITDA respectively. The lower of the two EBITDA multiples is below our own net-debt-to-EBITDA ratio, so applying it produces a negative equity value and the method floors at zero. That is not evidence the equity is worthless; it is evidence that a peer multiple drawn from unrelated sub-sectors with different leverage cannot value this company.",
+              "*The peers we do publish.* The engine cannot strike a median: the peer-median line in the model is empty, and only two names in the cohort carry trailing multiples - a gold-jewellery retailer at about five times both earnings and EBITDA, and a polyester-fibre producer at about twenty-five times earnings and eight and a half times EBITDA [S0]. Those are the numbers the data pack holds; the legs in the valuation table are own-history and labelled as such. A reader who wants the full multiple weight can see the effect in the sensitivity grid, where revenue growth and gross margin move the twelve-month value across a range wider than the difference between those two weighting choices."
             ]
           },
           {
@@ -377,19 +361,12 @@
           {
             "type": "list",
             "items": [
-              "Working-capital ratio: from 1.7x revenue at the start of the forecast to",
-              "  1.1x by FY2030E. A second consecutive year of decline confirms the unwind; a flat",
-              "  year breaks the thesis [S0], [S2].",
-              "Inventory in absolute terms: IDR3,322.7bn at end-2025. We want it lower, not merely slower-",
-              "  growing [S2].",
-              "Building components as a share of revenue: about seven-eighths of the nine-month total, growing at a",
-              "  double-digit rate [S3]. A stall here means the US homebuilder channel is not recovering.",
-              "US share of revenue: 70.0%, falling. Further diversification is the main way the",
-              "  company reduces the housing beta without shrinking [S3].",
-              "Gross margin: 21.4% for the nine months. Below the FY2025 level would mean the mix shift",
-              "  is destroying margin rather than reallocating it [S3], [S2].",
-              "Short-term debt rollover: IDR2,334.1bn, renewed annually [S2]. The single largest risk and the",
-              "  one we cannot observe until it fails."
+              "Working-capital ratio: from 1.7x revenue at the start of the forecast to 1.1x by FY2030E. A second consecutive year of decline confirms the unwind; a flat year breaks the thesis [S0], [S2].",
+              "Inventory in absolute terms: IDR3,322.7bn at end-2025. We want it lower, not merely slower- growing [S2].",
+              "Building components as a share of revenue: about seven-eighths of the nine-month total, growing at a double-digit rate [S3]. A stall here means the US homebuilder channel is not recovering.",
+              "US share of revenue: 70.0%, falling. Further diversification is the main way the company reduces the housing beta without shrinking [S3].",
+              "Gross margin: 21.4% for the nine months. Below the FY2025 level would mean the mix shift is destroying margin rather than reallocating it [S3], [S2].",
+              "Short-term debt rollover: IDR2,334.1bn, renewed annually [S2]. The single largest risk and the one we cannot observe until it fails."
             ]
           },
           {
@@ -436,7 +413,7 @@
         "kind": "company"
       }
     },
-    "rendered_at": "2026-11-15T03:04:08+07:00"
+    "rendered_at": "2026-12-25T15:13:16+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -447,6 +424,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 41.69,
+    "split_since_report": null,
     "upside_pct": 41.69,
     "v0": 178.0,
     "tp_base": 216.0,
@@ -754,7 +732,7 @@
         "tp": 216.0,
         "v0": 178.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -765,22 +743,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "WACC"
           }
         ]
       },
@@ -793,22 +775,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "WACC"
           }
         ]
       }
@@ -948,7 +934,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2507,7 +2494,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation and QC",
-        "challenge": "qc_justifications.extreme_call and section 4 say a reverse DCF needs FCFF to fall to the market value, which requires the working-capital ratio to stop unwinding. fund record reverse_dcf is available false, note price not bracketed, and no reverse DCF on nwc_pct was run. The base DCF of Rp157 is only 4% above the Rp151 price, so the price plainly does not imply a permanently stranded Rp4.8trn working capital: that case takes the DCF toward roughly Rp105. The BLOCK flag was cleared with a claim the engine does not support.",
+        "challenge": "qc_justifications.extreme_call and section 4 say a reverse DCF needs FCFF to fall to the market value, which requires the working-capital ratio to stop unwinding. The company model reverse_dcf is available false, note price not bracketed, and no reverse DCF on nwc_pct was run. The base DCF of Rp157 is only 4% above the Rp151 price, so the price plainly does not imply a permanently stranded Rp4.8trn working capital: that case takes the DCF toward roughly Rp105. The BLOCK flag was cleared with a claim the engine does not support.",
         "response": "accepted",
         "answer": "Reverse DCF re-run on revenue growth across the solver range and the results quoted in section 4: the value is above the price for every growth rate near ours, rises when growth is cut because slower revenue releases working capital, and the engine cannot bracket it. The stranded-working-capital sentence is deleted and replaced with what the model shows [S0, F14]."
       },
@@ -2572,14 +2559,14 @@
         "section": "4. Valuation",
         "challenge": "The cost of capital is internally inconsistent. The engine applies kd 9.45% (rf 7.45 plus a 2.0pp default spread) and D/E 2.0 (capped) for a WACC of 12.495%, while assumptions sets cost_of_debt at 8.0% and the LK shows 8.4% actually paid on opening debt. coe_basis says the model uses 13% WACC plus a 1.5pp premium, which is 14.5%, but 12.5% is applied, and the 1.5pp premium is inside coe (22.74%) not on top of WACC. Market D/E is about 3.1 against the 2.0 cap.",
         "response": "accepted",
-        "answer": "coe_basis rewritten to the single construction fund record applies: rf less spread, beta 2.30 relevered at the 2.0x cap, ERP plus CRP, 0.5pp premium, COE 21.7%, WACC 12.2%; kd is the deck spread at 9.45% against 8.4% paid, and cost_of_debt is now 8.4% and described as the P&L rate only [S2, F18]."
+        "answer": "coe_basis rewritten to the single construction the company model applies: rf less spread, beta 2.30 relevered at the 2.0x cap, ERP plus CRP, 0.5pp premium, COE 21.7%, WACC 12.2%; kd is the deck spread at 9.45% against 8.4% paid, and cost_of_debt is now 8.4% and described as the P&L rate only [S2, F18]."
       },
       {
         "id": "C10",
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "Section 4 says all three drivers are in the sensitivity grid and that the grid runs well beyond the 11-13% band, but fund record holds two grids: WACC 11.5-13.5% against terminal g, and revenue growth against gross margin. There is no working-capital grid, no grid reaches 15% WACC, and the falls-by-a-third, rises-by-half magnitudes appear in no exhibit. By the analyst's own estimate working capital carries about half the DCF value.",
+        "challenge": "Section 4 says all three drivers are in the sensitivity grid and that the grid runs well beyond the 11-13% band, but the company model holds two grids: WACC 11.5-13.5% against terminal g, and revenue growth against gross margin. There is no working-capital grid, no grid reaches 15% WACC, and the falls-by-a-third, rises-by-half magnitudes appear in no exhibit. By the analyst's own estimate working capital carries about half the DCF value.",
         "response": "accepted",
         "answer": "Section 4 now states the two grids that exist (WACC one point either side against g one point either side; growth four points against margin two) and says plainly that the engine has no working-capital axis, which the scenarios carry instead. The beyond-the-band and falls-by-a-third claims are deleted [S0]."
       },
@@ -2606,7 +2593,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "4. Valuation, post-balance-sheet review",
-        "challenge": "post_bs_review asserts the exchange high-shareholding-concentration list of 11 November 2026 and WOOD removal from the IHSG calculation from 13 November 2026. No archived source contains either event: the review cites S0, S2, S3, S5 and S6, all of which predate or do not mention it, and fund record records nothing fetched on 11-13 November. The liquidity discount therefore leans on an uncited regulatory fact.",
+        "challenge": "post_bs_review asserts the exchange high-shareholding-concentration list of 11 November 2026 and WOOD removal from the IHSG calculation from 13 November 2026. No archived source contains either event: the review cites S0, S2, S3, S5 and S6, all of which predate or do not mention it, and the source list records nothing fetched on 11-13 November. The liquidity discount therefore leans on an uncited regulatory fact.",
         "response": "accepted",
         "answer": "The high-shareholding-concentration list and the IHSG removal sentences are deleted from post_bs_review and appear nowhere in the report; no admissible source (idx.co.id is out of bounds) could be archived, so the discount rests on the ADTV schedule alone [S0]."
       },
@@ -2680,7 +2667,7 @@
       "by": "SECTOR_LEAD_CONSUMER_CYCLICALS",
       "at": "2026-11-15T02:30:54+07:00",
       "verdict": "APPROVED",
-      "notes": "Batch bias check done. The two signoff names are both BUYs while the industry cohort carries two SELLs (MGLV, POLU). The shared cause is trough-cycle earnings and a deep discount to book, not a shared deck input or valuation template: WOOD runs WACC 12.2% and g 3.0% against 10.7% and 2.5% at INDR, and WOOD uses own-history P/E and EV/EBITDA legs while INDR drops P/E and uses P/BV. WOOD construction is disclosed rather than assumed: the DCF is Rp142, about six per cent below the Rp151 price, so the +41.7% expected return is carried by the twelve-month COE roll and the 30% multiple weight, and section 4 states both the ex-trough sensitivity and that the multiple legs are upper bounds. The DCF-only rerun still gives +21.0%, so the BUY does not rest on the multiple legs alone. Two auditor NOTEs are carried into the next update rather than blocking publication: (1) fund record:132-135 (nwc_pct basis) says the ratio falls to 1.10x by FY2030E and 1.05x in perpetuity while the series at :144-148 carries FY2030E 1.08 and lt 1.02 - move the text or the series so basis and values agree; no published figure is wrong because the prose uses the templated values. (2) the valuation table renders the engine label \"own five-year average (too few peers)\" while section 4 prose correctly says four trailing observations; the label is engine-generated and also mislabels the P/BV leg at INDR, so log it as a house-level label defect, not a per-report edit. No konglo group membership for this name."
+      "notes": "Batch bias check done. The two signoff names are both BUYs while the industry cohort carries two SELLs (MGLV, POLU). The shared cause is trough-cycle earnings and a deep discount to book, not a shared deck input or valuation template: WOOD runs WACC 12.2% and g 3.0% against 10.7% and 2.5% at INDR, and WOOD uses own-history P/E and EV/EBITDA legs while INDR drops P/E and uses P/BV. WOOD construction is disclosed rather than assumed: the DCF is Rp142, about six per cent below the Rp151 price, so the +41.7% expected return is carried by the twelve-month COE roll and the 30% multiple weight, and section 4 states both the ex-trough sensitivity and that the multiple legs are upper bounds. The DCF-only rerun still gives +21.0%, so the BUY does not rest on the multiple legs alone. Two auditor NOTEs are carried into the next update rather than blocking publication: (1) the assumptions sheet (nwc_pct basis) says the ratio falls to 1.10x by FY2030E and 1.05x in perpetuity while the series at :144-148 carries FY2030E 1.08 and lt 1.02 - move the text or the series so basis and values agree; no published figure is wrong because the prose uses the templated values. (2) the valuation table renders the engine label \"own five-year average (too few peers)\" while section 4 prose correctly says four trailing observations; the label is engine-generated and also mislabels the P/BV leg at INDR, so log it as a house-level label defect, not a per-report edit. No konglo group membership for this name."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2740,7 +2727,7 @@
           "id": "Q16",
           "severity": "NOTE",
           "area": "inputs",
-          "finding": "fund record:132 (nwc_pct basis) says the ratio falls to 1.10x by FY2030E and 1.05x in perpetuity, but the input series carries FY2030E 1.08 and lt 1.02 (fund record:144-148); the report prose uses the correct templated values, so no published number moves.",
+          "finding": "The assumptions sheet (nwc_pct basis) says the ratio falls to 1.10x by FY2030E and 1.05x in perpetuity, but the input series carries FY2030E 1.08 and lt 1.02 (the assumptions sheet); the report prose uses the correct templated values, so no published number moves.",
           "response": null,
           "answer": null
         },
@@ -2754,6 +2741,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

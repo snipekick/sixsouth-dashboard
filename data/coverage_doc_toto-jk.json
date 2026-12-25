@@ -18,7 +18,7 @@
         "FY2026E is a cyclical trough, not a structural decline \u2014 nine-month sales fell to 1,605.0 from 1,817.5, but the fixed cost base stayed, compressing EBITDA margin to 15.2% from 21.2%; we model recovery from FY2027E on the Q3 gross margin and operating leverage only, with no return to the FY2025 margin of 26.8% or to peak volume in real terms before FY2030E.",
         "The balance sheet carries the downside \u2014 net debt of -202.6 at end-2025 (a negative figure is net cash; shown for reference, the valuation bridge uses the 30 September 2026 balance sheet), associates we mark at eight times their share of FY2025 earnings rather than at their 744.4 book value, a bond portfolio at 149.4, less the unfunded employee-benefit obligation of 384.7, deducted net of tax relief.",
         "The Toto brand is licensed, not owned \u2014 a 1.5% royalty under a licence that runs to 2031, a 2.5% export commission and 95.8% of sales to related parties are the price of the franchise and the core governance exposure.",
-        "{'Valuation \u2014 the FCFF DCF gives Rp352 a share against a price of Rp232; after a 20.0% liquidity discount the target is Rp277. The earnings and EV/EBITDA cross-checks, both on FY2025A (peak) metrics, sit -35.3% and -11.4% below the DCF': 'only the DCF supports the premium to the price.'}",
+        "Valuation \u2014 the FCFF DCF gives Rp352 a share against a price of Rp232; after a 20.0% liquidity discount the target is Rp277. The earnings and EV/EBITDA cross-checks, both on FY2025A (peak) metrics, sit -35.3% and -11.4% below the DCF: only the DCF supports the premium to the price.",
         "A property-cycle turn, cost normalisation and the FY2026 dividend are the catalysts we can date; the free float means the re-rating will be slow."
       ],
       "catalysts": [
@@ -427,7 +427,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-29T21:22:26+07:00"
+    "rendered_at": "2026-12-25T15:13:14+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -438,6 +438,7 @@
     "suspended": null,
     "price_date": "2026-11-11",
     "tr_pct": 25.52,
+    "split_since_report": null,
     "upside_pct": 19.47,
     "v0": 318.0,
     "tp_base": 341.0,
@@ -756,7 +757,7 @@
         "tp": 341.0,
         "v0": 318.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -767,17 +768,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Operating working capital / revenue"
           }
         ]
       },
@@ -790,17 +794,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Operating working capital / revenue"
           }
         ]
       }
@@ -940,7 +947,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2830,6 +2838,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2888,10 +2897,10 @@
     {
       "date": "2026-11-17",
       "title": "Surya Toto (TOTO) Tebar Dividen Interim Rp 103,2 Miliar, Cek Jadwalnya",
-      "url": "https://investasi.kontan.co.id/news/surya-toto-toto-tebar-dividen-interim-rp-1032-miliar-cek-jadwalnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Surya Toto (TOTO) will pay an interim cash dividend of Rp 103.2 billion for fiscal year 2026, with schedule given in the article."
+      "note": "Surya Toto (TOTO) will pay an interim cash dividend of Rp 103.2 billion for fiscal year 2026, with schedule given in the article.",
+      "url": "https://investasi.kontan.co.id/news/surya-toto-toto-tebar-dividen-interim-rp-1032-miliar-cek-jadwalnya"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

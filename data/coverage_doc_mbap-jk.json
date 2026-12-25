@@ -95,7 +95,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "Indonesian thermal-coal production was 790 Mt Mt in 2025 and the government plans to cut the 2026 RKAB to about 600 Mt Mt [S2]. Indonesia supplies roughly 43.0% of globally traded coal [S2]. The policy intent is to support price by restricting supply, which helps a high-cost producer's realisation but also caps the volume a small miner can sell. MBAP's approved 2026 production is 1.1 Mt Mt against a 1.4 Mt Mt sales target, the gap funded from stock [S9]."
+            "text": "Indonesian thermal-coal production was 790 Mt in 2025 and the government plans to cut the 2026 RKAB to about 600 Mt [S2]. Indonesia supplies roughly 43.0% of globally traded coal [S2]. The policy intent is to support price by restricting supply, which helps a high-cost producer's realisation but also caps the volume a small miner can sell. MBAP's approved 2026 production is 1.1 Mt against a 1.4 Mt sales target, the gap funded from stock [S9]."
           },
           {
             "type": "para",
@@ -113,7 +113,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "FY2025 was a trough: revenue US$164.9m, cost of revenues US$146.9m, EBITDA US$8.6m and net profit to parent US$1.5m on 1.7 Mt Mt of sales at a US$81.0/t/t ASP [S4][S2]. The D&A restatement matters: the data pack understated the charge, while the LK's depreciation-note allocation is US$8.3m, plus mine-property amortisation, so EBITDA is rebuilt from the filing [S4]."
+            "text": "FY2025 was a trough: revenue US$164.9m, cost of revenues US$146.9m, EBITDA US$8.6m and net profit to parent US$1.5m on 1.7 Mt of sales at a US$81.0/t ASP [S4][S2]. The D&A restatement matters: the data pack understated the charge, while the LK's depreciation-note allocation is US$8.3m, plus mine-property amortisation, so EBITDA is rebuilt from the filing [S4]."
           },
           {
             "type": "para",
@@ -194,23 +194,17 @@
           {
             "type": "list",
             "items": [
-              "**Regulatory (high likelihood, medium impact):** the RKAB quota stays at 1.1 Mt Mt and the",
-              "  DMO obligation is enforced at 25.0% of production, capping both volume and price [S2][S3].",
+              "**Regulatory (high likelihood, medium impact):** the RKAB quota stays at 1.1 Mt and the DMO obligation is enforced at 25.0% of production, capping both volume and price [S2][S3].",
               "**Commodity (medium, high):** Newcastle falls to the bear-case deck multiple through 2028.",
-              "**Capital allocation (medium, high):** the US$105.0m subsidiary programme earns no",
-              "  disclosed return; a half write-down of the programme is enough to break the base on its own [S9].",
-              "**Governance and structure (medium, high):** a discounted placement to affiliates to fix the",
-              "  9.7% float is the modal value-destruction channel on IDX; we model a diluted share count",
-              "  in the bear. Related-party revenue is 14.8% and the controller holds 60.0%",
-              "  [S3][S4].",
-              "**Liquidity (high, high):** ADTV of IDR252.7m and the house discount make",
-              "  the position unactionable at size; the rating is not a trade recommendation.",
+              "**Capital allocation (medium, high):** the US$105.0m subsidiary programme earns no disclosed return; a half write-down of the programme is enough to break the base on its own [S9].",
+              "**Governance and structure (medium, high):** a discounted placement to affiliates to fix the 9.7% float is the modal value-destruction channel on IDX; we model a diluted share count in the bear. Related-party revenue is 14.8% and the controller holds 60.0% [S3][S4].",
+              "**Liquidity (high, high):** ADTV of IDR252.7m and the house discount make the position unactionable at size; the rating is not a trade recommendation.",
               "**Operational (low, medium):** a single mine, contractor dependence and weather."
             ]
           },
           {
             "type": "para",
-            "text": "The scenarios are mirrored on the same drivers. The bear cuts Newcastle, sets volume to the 1.1 Mt Mt quota, cuts non-coal revenue and adds a discounted placement that dilutes the share count; the bull holds Newcastle at spot through 2028 and lifts non-coal revenue, with volume capped at the base because the reserve is already fully sold. The shock sizes are the deck's bear/bull multiples, not free parameters. Probabilities are 25% bear, 50% base and 25% bull. We do not value a replacement mine in the bull: [S10] gives no price or reserve life and no sunk capex, so it is a free option, and a distribution of terminal net cash is already in the DCF and is target-neutral. The bull is therefore the upper bound of the observable drivers, and the bear is a genuine cash-and-dilution stress, not a price-only one."
+            "text": "The scenarios are mirrored on the same drivers. The bear cuts Newcastle, sets volume to the 1.1 Mt quota, cuts non-coal revenue and adds a discounted placement that dilutes the share count; the bull holds Newcastle at spot through 2028 and lifts non-coal revenue, with volume capped at the base because the reserve is already fully sold. The shock sizes are the deck's bear/bull multiples, not free parameters. Probabilities are 25% bear, 50% base and 25% bull. We do not value a replacement mine in the bull: [S10] gives no price or reserve life and no sunk capex, so it is a free option, and a distribution of terminal net cash is already in the DCF and is target-neutral. The bull is therefore the upper bound of the observable drivers, and the bear is a genuine cash-and-dilution stress, not a price-only one."
           },
           {
             "type": "block",
@@ -312,7 +306,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-12T10:25:38+07:00"
+    "rendered_at": "2026-12-25T15:12:59+07:00"
   },
   "meta": {
     "rating": "ADD",
@@ -323,6 +317,7 @@
     "suspended": null,
     "price_date": "2026-11-11",
     "tr_pct": 12.46,
+    "split_since_report": null,
     "upside_pct": 12.46,
     "v0": 2155.0,
     "tp_base": 2409.0,
@@ -655,7 +650,7 @@
         "tp": 2409.0,
         "v0": 2155.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -666,22 +661,26 @@
           {
             "target": "d.coal.newc",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Newcastle 6,000 kcal/kg NAR thermal coal"
           },
           {
             "target": "a.volume",
             "op": "set",
-            "value": 1.05
+            "value": 1.05,
+            "label": "Sales volume plan"
           },
           {
             "target": "a.other_revenue",
             "op": "mult",
-            "value": 0.9
+            "value": 0.9,
+            "label": "Other revenue"
           },
           {
             "target": "a.share_change",
             "op": "set",
-            "value": 0.2
+            "value": 0.2,
+            "label": "Change in share count"
           }
         ]
       },
@@ -694,22 +693,26 @@
           {
             "target": "d.coal.newc",
             "op": "mult",
-            "value": 1.2742
+            "value": 1.2742,
+            "label": "Newcastle 6,000 kcal/kg NAR thermal coal"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 1.0
+            "value": 1.0,
+            "label": "Sales volume plan"
           },
           {
             "target": "a.other_revenue",
             "op": "mult",
-            "value": 1.1
+            "value": 1.1,
+            "label": "Other revenue"
           },
           {
             "target": "a.share_change",
             "op": "mult",
-            "value": 1.0
+            "value": 1.0,
+            "label": "Change in share count"
           }
         ]
       }
@@ -853,7 +856,8 @@
       "factor": 0.755147,
       "period": "FY2027E",
       "implied_value": 89.107297,
-      "method": "dcf_life"
+      "method": "dcf_life",
+      "label": "Newcastle 6,000 kcal/kg NAR thermal coal"
     },
     "multiples": {
       "FY2025A": {
@@ -2815,7 +2819,7 @@
           "id": "Q1",
           "severity": "FIX",
           "area": "citations",
-          "finding": "The calibration.ebitda and drift.realisation justifications cite [S23] (and [S19]) for the 2026 Newcastle tape (9M avg 131.9; Q1 122.3/Q2 135.4/Q3 138.1), but fund record stops at S14 - the citation is dangling on the load-bearing realisation justification.",
+          "finding": "The calibration.ebitda and drift.realisation justifications cite [S23] (and [S19]) for the 2026 Newcastle tape (9M avg 131.9; Q1 122.3/Q2 135.4/Q3 138.1), but the source list stops at S14 - the citation is dangling on the load-bearing realisation justification.",
           "response": null,
           "answer": null
         },
@@ -2837,6 +2841,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

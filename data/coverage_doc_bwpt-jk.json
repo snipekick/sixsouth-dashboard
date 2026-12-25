@@ -371,7 +371,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-29T21:21:56+07:00"
+    "rendered_at": "2026-12-25T15:12:42+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -382,6 +382,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": 291.61,
+    "split_since_report": null,
     "upside_pct": 289.02,
     "v0": 295.0,
     "tp_base": 350.0,
@@ -702,7 +703,7 @@
         "tp": 350.0,
         "v0": 295.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -713,22 +714,26 @@
           {
             "target": "d.agri.cpo",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Crude palm oil (benchmark)"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 0.95
+            "value": 0.95,
+            "label": "CPO sales volume (kt)"
           },
           {
             "target": "a.cost_per_bcm",
             "op": "mult",
-            "value": 0.87
+            "value": 0.87,
+            "label": "Cash cost per tonne of CPO (IDR)"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "WACC"
           }
         ]
       },
@@ -741,22 +746,26 @@
           {
             "target": "d.agri.cpo",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Crude palm oil (benchmark)"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 1.05
+            "value": 1.05,
+            "label": "CPO sales volume (kt)"
           },
           {
             "target": "a.cost_per_bcm",
             "op": "mult",
-            "value": 1.13
+            "value": 1.13,
+            "label": "Cash cost per tonne of CPO (IDR)"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "WACC"
           }
         ]
       }
@@ -900,7 +909,8 @@
       "factor": 0.932675,
       "period": "FY2027E",
       "implied_value": 1156.517147,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Crude palm oil (benchmark)"
     },
     "multiples": {
       "FY2025A": {
@@ -3351,7 +3361,7 @@
           "id": "Q9",
           "severity": "FIX",
           "area": "evidence_and_citations",
-          "finding": "The reverse-DCF gap is still misdescribed in two places. The summary and section 1 say the implied US$1,157/t is 'only about three per cent below the deck spot of 1,180.0'; the engine solves 1,156.5 against a 1,180.2 spot, i.e. 1.98% below, so the typed 'three per cent' overstates the discount by half. The extreme_call justification in fund record still cites 'US$1,146/t in FY2027E, only 2.9% below spot', a stale round-1 figure 10.5 USD below the model [S0, engine reverse_dcf].",
+          "finding": "The reverse-DCF gap is still misdescribed in two places. The summary and section 1 say the implied US$1,157/t is 'only about three per cent below the deck spot of 1,180.0'; the engine solves 1,156.5 against a 1,180.2 spot, i.e. 1.98% below, so the typed 'three per cent' overstates the discount by half. The extreme_call justification in the assumptions sheet still cites 'US$1,146/t in FY2027E, only 2.9% below spot', a stale round-1 figure 10.5 USD below the model [S0, engine reverse_dcf].",
           "response": null,
           "answer": null
         },
@@ -3359,7 +3369,7 @@
           "id": "Q10",
           "severity": "FIX",
           "area": "assumption_realism",
-          "finding": "The tax disclosure misstates its own direction and support. The basis says 'FY2023-25 average effective charge of 35%', which is not reproducible: the model's own history gives FY2024 41.6% and FY2025 51.1% (FY2023 is a loss year at 228.8%), and the 35% is the template's clamped historical ratio (fund record clamp 0.10-0.35). Section 3 then says 'a normalisation of the charge is upside not in our numbers' although the model already carries 35.0% against the 51.1% actually paid in FY2025 [S5 p.6] - a 16pp cut worth roughly 8% of the DCF, i.e. an uplift versus the last actual, not a conservatism.",
+          "finding": "The tax disclosure misstates its own direction and support. The basis says 'FY2023-25 average effective charge of 35%', which is not reproducible: the model's own history gives FY2024 41.6% and FY2025 51.1% (FY2023 is a loss year at 228.8%), and the 35% is the template's clamped historical ratio (the model templates clamp 0.10-0.35). Section 3 then says 'a normalisation of the charge is upside not in our numbers' although the model already carries 35.0% against the 51.1% actually paid in FY2025 [S5 p.6] - a 16pp cut worth roughly 8% of the DCF, i.e. an uplift versus the last actual, not a conservatism.",
           "response": null,
           "answer": null
         },
@@ -3397,6 +3407,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -3441,18 +3452,18 @@
     {
       "date": "2026-11-29",
       "title": "Eagle High (BWPT) Segera Catatkan Obligasi dan Sukuk di BEI, Imbal Hasil hingga 12%",
-      "url": "https://investasi.kontan.co.id/news/eagle-high-bwpt-segera-catatkan-obligasi-dan-sukuk-di-bei-imbal-hasil-hingga-12",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "BWPT plans to list bonds and sukuk mudharabah on IDX up to Rp 550B with coupon/yield up to 12% p.a."
+      "note": "BWPT plans to list bonds and sukuk mudharabah on IDX up to Rp 550B with coupon/yield up to 12% p.a.",
+      "url": "https://investasi.kontan.co.id/news/eagle-high-bwpt-segera-catatkan-obligasi-dan-sukuk-di-bei-imbal-hasil-hingga-12"
     },
     {
       "date": "2026-10-26",
       "title": "El Nino Menekan Ekspor Minyak Sawit Indonesia",
-      "url": "https://insight.kontan.co.id/news/el-nino-menekan-ekspor-minyak-sawit-indonesia",
       "publisher": "insight.kontan.co.id",
       "materiality": "minor",
-      "note": "Kontan report: El Nino seen cutting Indonesia palm oil production by about 2.2 million tonnes next year versus this year, weighing on exports."
+      "note": "Kontan report: El Nino seen cutting Indonesia palm oil production by about 2.2 million tonnes next year versus this year, weighing on exports.",
+      "url": "https://insight.kontan.co.id/news/el-nino-menekan-ekspor-minyak-sawit-indonesia"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

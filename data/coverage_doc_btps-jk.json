@@ -19,7 +19,7 @@
         "The credit cycle has turned; management reports NPF improving while FY2025 profit reached IDR1,200.0bn and the first nine months of 2026 profit IDR1,010.0bn [S2][S5].",
         "Capital is not the constraint - CAR of 59.0% at September 2026 - so growth is self-funded and the payout can stay at 55.0% [S2][S6].",
         "The dividend is Rp92 per share against a Rp1,020 price, and the board has applied for a buyback of up to IDR1,000.0bn [S6][S9].",
-        "{'What we disagree with': 'the price implies a sustainable ROE below the cost of equity, which this book has only earned in the credit-shock trough.'}"
+        "What we disagree with: the price implies a sustainable ROE below the cost of equity, which this book has only earned in the credit-shock trough."
       ],
       "catalysts": [
         {
@@ -197,7 +197,7 @@
           },
           {
             "type": "para",
-            "text": "The capital bridge is not the corporate one, and the buyback does not enter the target. The packet's valuation table prints a corporate net-debt bridge - the reported cash position against the reported debt [S0] - and it is applied to none of our three legs: a bank valued on equity already has its depositors' money inside the book, so deducting net debt from an equity value would double count the funding, and the warranted P/BV, residual-income and dividend-discount methods all produce per-share equity values that need no enterprise-to-equity walk. That is why this report carries no bridge contribution in its value: the engine records the buyback in its market bridge at the probability set in `fund record` [S9], but the bank's equity methods do not consume a bridge field, so the IDR1,000.0bn buyback is disclosed and not valued. If approved and executed at the traded price of Rp1,020 against a book value per share of Rp1,375, it would transfer value to continuing holders by retiring shares below book [S9]; we carry that as unquantified upside rather than putting our own probability on an authorisation that has been applied for but not confirmed [S9], and it is not in the Rp1,622 target, which is the probability-weighted blend of the three equity methods - Rp1,612 in the base case, being the blended method value of Rp1,524 rolled one year at the cost of equity of 11.9% less the next-twelve-month dividend of Rp92.43 [S0]."
+            "text": "The capital bridge is not the corporate one, and the buyback does not enter the target. The packet's valuation table prints a corporate net-debt bridge - the reported cash position against the reported debt [S0] - and it is applied to none of our three legs: a bank valued on equity already has its depositors' money inside the book, so deducting net debt from an equity value would double count the funding, and the warranted P/BV, residual-income and dividend-discount methods all produce per-share equity values that need no enterprise-to-equity walk. That is why this report carries no bridge contribution in its value: the engine records the buyback in its market bridge at the probability set in the assumptions sheet [S9], but the bank's equity methods do not consume a bridge field, so the IDR1,000.0bn buyback is disclosed and not valued. If approved and executed at the traded price of Rp1,020 against a book value per share of Rp1,375, it would transfer value to continuing holders by retiring shares below book [S9]; we carry that as unquantified upside rather than putting our own probability on an authorisation that has been applied for but not confirmed [S9], and it is not in the Rp1,622 target, which is the probability-weighted blend of the three equity methods - Rp1,612 in the base case, being the blended method value of Rp1,524 rolled one year at the cost of equity of 11.9% less the next-twelve-month dividend of Rp92.43 [S0]."
           },
           {
             "type": "para",
@@ -231,7 +231,7 @@
           },
           {
             "type": "para",
-            "text": "**Concentration and model risk, medium likelihood, medium impact.** The franchise depends on one product architecture and a field force of 14,482.0 people [S0]. Wage inflation or attrition among community officers would raise the cost base faster than the model assumes; a competitor that replicates the *sentra* model at scale would compress the margin."
+            "text": "**Concentration and model risk, medium likelihood, medium impact.** The franchise depends on one product architecture and a field force of 14,482 people [S0]. Wage inflation or attrition among community officers would raise the cost base faster than the model assumes; a competitor that replicates the *sentra* model at scale would compress the margin."
           },
           {
             "type": "para",
@@ -251,7 +251,7 @@
           },
           {
             "type": "para",
-            "text": "Scenarios are mirrored on the operating drivers, with the shocks and probabilities set in `fund record`: ROE and revenue growth move by the same amount in each direction, the bear case adds a second credit cycle and the bull a faster normalisation plus a higher payout. The payout shock is one-sided on purpose and sourced - with a CAR of 59.0% there is no funding reason to retain capital [S2], so a board can pay out more but cannot pay out less than the dividend it has just declared. The base carries half the probability mass [S0]."
+            "text": "Scenarios are mirrored on the operating drivers, with the shocks and probabilities set in the assumptions sheet: ROE and revenue growth move by the same amount in each direction, the bear case adds a second credit cycle and the bull a faster normalisation plus a higher payout. The payout shock is one-sided on purpose and sourced - with a CAR of 59.0% there is no funding reason to retain capital [S2], so a board can pay out more but cannot pay out less than the dividend it has just declared. The base carries half the probability mass [S0]."
           },
           {
             "type": "block",
@@ -383,7 +383,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-12T23:02:13+07:00"
+    "rendered_at": "2026-12-25T15:12:41+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -394,6 +394,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": 68.12,
+    "split_since_report": null,
     "upside_pct": 59.05,
     "v0": 1524.0,
     "tp_base": 1612.0,
@@ -581,7 +582,7 @@
         "tp": 1612.0,
         "v0": 1524.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -592,12 +593,14 @@
           {
             "target": "a.roe",
             "op": "add",
-            "value": -0.025
+            "value": -0.025,
+            "label": "ROE on opening equity"
           },
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Total operating income growth"
           }
         ]
       },
@@ -610,17 +613,20 @@
           {
             "target": "a.roe",
             "op": "add",
-            "value": 0.025
+            "value": 0.025,
+            "label": "ROE on opening equity"
           },
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Total operating income growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -760,7 +766,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -1908,7 +1915,7 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "QC Q1 is uncorrected. Section 4 says \"The engine's bridge for this name is zero\" and \"The only post-balance-sheet item we do bridge is the buyback ... it sits in the valuation bridge\". The model output has valuation.bridge = null and the target is the probability-weighted business scenarios computed from method values only (base: 1,523.68 x 1.1185 - 92.43 = 1,611.82; weighted 1,622.36), so the fund record buyback item of 266.6 x 0.5 = Rp133.3bn, about Rp17/share or 1.1% of the target, has zero effect on value. Separately, the packet does display a corporate net-debt bridge of -2,732.2 (cash 2,798.7 less debt 66.5), so \"the engine's bridge is zero\" is the wrong description; what is true is that the corporate bridge is not applied to an equity-valued bank.\n",
+        "challenge": "QC Q1 is uncorrected. Section 4 says \"The engine's bridge for this name is zero\" and \"The only post-balance-sheet item we do bridge is the buyback ... it sits in the valuation bridge\". The model output has valuation.bridge = null and the target is the probability-weighted business scenarios computed from method values only (base: 1,523.68 x 1.1185 - 92.43 = 1,611.82; weighted 1,622.36), so the assumptions sheet buyback item of 266.6 x 0.5 = Rp133.3bn, about Rp17/share or 1.1% of the target, has zero effect on value. Separately, the packet does display a corporate net-debt bridge of -2,732.2 (cash 2,798.7 less debt 66.5), so \"the engine's bridge is zero\" is the wrong description; what is true is that the corporate bridge is not applied to an equity-valued bank.\n",
         "response": "accepted",
         "answer": "Section 4 now says plainly that the buyback does not enter the target: the bank's three equity methods consume no valuation bridge, so the 266.6 x 0.5 item is recorded at 50pct for disclosure and not valued, and the corporate net-debt bridge the packet prints (reported cash against reported debt) is not applied because deposits already fund an equity-valued bank [S0][S9]. The target is stated as the probability-weighted method blend rolled at COE less the next-twelve-month dividend. This supersedes the C6 answer that said the buyback was bridged."
       },
@@ -1964,7 +1971,7 @@
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-11-10T05:09:08+07:00",
       "verdict": "APPROVED",
-      "notes": "Round 2 signoff on the face of the report. House view is the most likely path, not a cautious or a promotional one: FY2026E ROE 13.0% against FY2025A 12.88% (+0.12pp), total income +1.0%, payout at the observed 55%, no provision release, share count unchanged - the last actual's economics re-priced, not a recovery call; the only conservative choice (sustainable ROE 12.8% below the FY2026E 13.0%) is disclosed and does not move the call. Target is on the house methods: 0.50x warranted P/BV 1,544 + 0.30x residual income 1,577 + 0.20x DDM 1,391 = 1,524, rolled one year at COE 11.85% less the next-twelve-month DPS of Rp92.43 = 1,612 base, blended 50/25/25 on scenarios to Rp1,622; expected return (1,622.36 + 92.43)/1,020 - 1 = 68.1%, recomputed independently and matching. Bank valued on equity, corporate net-debt bridge not applied, Rp1trn buyback disclosed but not valued - all correct and now stated explicitly in section 4. Scenarios mirrored on ROE (+/-2.5pp) and revenue growth (+/-3pp), one-sided payout shock sourced to the 59% CAR and recorded in qc_justifications.scenario.mirror; base carries 50% of the mass. Every factual paragraph cited across the 18 challenge answers (facts PASS, lint PASS, 4,602 words). Batch bias check: BANKS comps are mixed (BUY/ADD/REDUCE/SELL) and BTPS's 11.85% COE is the shared config default also carried by SELL and REDUCE names, so no systematic tilt from a shared input. Two items remain, neither touching rating, target or any method. Q3 (FIX, text_vs_numbers) is still open and is why it is recorded here: fund record qc_justifications.extreme_call still reads that the Rp1trn buyback is 'bridged at 50pct probability' among the drivers of the 68% return, which is false - fund record valuation.bridge is null, no equity method consumes a bridge field, and the buyback contributes nothing to the expected return. Required wording for the next update: 'recorded for disclosure at 50pct, not valued, not in the target'. I approve rather than return on this second and final round because the string renders nowhere (it is referenced only by the fund record extreme_call flag and appears in no section of fund record), it moves no rupiah of value, and the reader-facing section 4 already states the correct position; returning a sound, QC-PASSED BUY whose numbers I have recomputed end to end would park it with the Director over a one-line text edit that revision cannot resolve better than the next update can. Q4 (NOTE): the disclosure-only 266.6 bridge item uses FY2025A BVPS Rp1,292 while section 4 illustrates with FY2026E Rp1,375 - align on one labelled basis next update, no value impact. Approval is on the report as published; the extreme_call string is wrong on the record and must not be carried into the next vintage."
+      "notes": "Round 2 signoff on the face of the report. House view is the most likely path, not a cautious or a promotional one: FY2026E ROE 13.0% against FY2025A 12.88% (+0.12pp), total income +1.0%, payout at the observed 55%, no provision release, share count unchanged - the last actual's economics re-priced, not a recovery call; the only conservative choice (sustainable ROE 12.8% below the FY2026E 13.0%) is disclosed and does not move the call. Target is on the house methods: 0.50x warranted P/BV 1,544 + 0.30x residual income 1,577 + 0.20x DDM 1,391 = 1,524, rolled one year at COE 11.85% less the next-twelve-month DPS of Rp92.43 = 1,612 base, blended 50/25/25 on scenarios to Rp1,622; expected return (1,622.36 + 92.43)/1,020 - 1 = 68.1%, recomputed independently and matching. Bank valued on equity, corporate net-debt bridge not applied, Rp1trn buyback disclosed but not valued - all correct and now stated explicitly in section 4. Scenarios mirrored on ROE (+/-2.5pp) and revenue growth (+/-3pp), one-sided payout shock sourced to the 59% CAR and recorded in qc_justifications.scenario.mirror; base carries 50% of the mass. Every factual paragraph cited across the 18 challenge answers (facts PASS, lint PASS, 4,602 words). Batch bias check: BANKS comps are mixed (BUY/ADD/REDUCE/SELL) and BTPS's 11.85% COE is the shared config default also carried by SELL and REDUCE names, so no systematic tilt from a shared input. Two items remain, neither touching rating, target or any method. Q3 (FIX, text_vs_numbers) is still open and is why it is recorded here: the assumptions sheet qc_justifications.extreme_call still reads that the Rp1trn buyback is 'bridged at 50pct probability' among the drivers of the 68% return, which is false - the company model valuation.bridge is null, no equity method consumes a bridge field, and the buyback contributes nothing to the expected return. Required wording for the next update: 'recorded for disclosure at 50pct, not valued, not in the target'. I approve rather than return on this second and final round because the string renders nowhere (it is referenced only by the valuation engine extreme_call flag and appears in no section of the report), it moves no rupiah of value, and the reader-facing section 4 already states the correct position; returning a sound, QC-PASSED BUY whose numbers I have recomputed end to end would park it with the Director over a one-line text edit that revision cannot resolve better than the next update can. Q4 (NOTE): the disclosure-only 266.6 bridge item uses FY2025A BVPS Rp1,292 while section 4 illustrates with FY2026E Rp1,375 - align on one labelled basis next update, no value impact. Approval is on the report as published; the extreme_call string is wrong on the record and must not be carried into the next vintage."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2010,7 +2017,7 @@
           "id": "Q3",
           "severity": "FIX",
           "area": "text_vs_numbers",
-          "finding": "fund record qc_justifications.extreme_call still lists the Rp1trn buyback as 'bridged at 50pct probability' among the drivers of the 68% return, contradicting the corrected section 4 and the model, where the buyback is recorded in valuation.bridge for disclosure only and is not consumed by any equity method (tp_base 1,611.8 = 1,523.7 x 1.11851 - 92.43, no bridge term).",
+          "finding": "The assumptions sheet qc_justifications.extreme_call still lists the Rp1trn buyback as 'bridged at 50pct probability' among the drivers of the 68% return, contradicting the corrected section 4 and the model, where the buyback is recorded in valuation.bridge for disclosure only and is not consumed by any equity method (tp_base 1,611.8 = 1,523.7 x 1.11851 - 92.43, no bridge term).",
           "response": null,
           "answer": null
         },
@@ -2024,6 +2031,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2075,10 +2083,10 @@
     {
       "date": "2026-11-12",
       "title": "BTPN Syariah Berangkatkan 383 Nasabah Umroh sebagai Apresiasi atas Pertumbuhan dan Inspirasi",
-      "url": "https://www.idxchannel.com/syariah/btpn-syariah-berangkatkan-383-nasabah-umroh-sebagai-apresiasi-atas-pertumbuhan-dan-inspirasi",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "BTPN Syariah sent 383 customers on umrah as appreciation for their growth and inspiration."
+      "note": "BTPN Syariah sent 383 customers on umrah as appreciation for their growth and inspiration.",
+      "url": "https://www.idxchannel.com/syariah/btpn-syariah-berangkatkan-383-nasabah-umroh-sebagai-apresiasi-atas-pertumbuhan-dan-inspirasi"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

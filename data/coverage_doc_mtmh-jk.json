@@ -87,7 +87,7 @@
           },
           {
             "type": "para",
-            "text": "The revenue base is broad rather than concentrated. Inpatient and outpatient care, pharmacy, laboratory and diagnostics all contribute, and no single payer disclosure in the public material suggests dependence on one corporate client [S2]. The group employed 4,157.0 people at the last count [S0]. Scale is mid-tier: it is larger than a single-site operator but far smaller than the listed national chains, which puts it in the challenger group that has to compete for consultants, nurses and payer contracts without the procurement leverage of the leaders."
+            "text": "The revenue base is broad rather than concentrated. Inpatient and outpatient care, pharmacy, laboratory and diagnostics all contribute, and no single payer disclosure in the public material suggests dependence on one corporate client [S2]. The group employed 4,157 people at the last count [S0]. Scale is mid-tier: it is larger than a single-site operator but far smaller than the listed national chains, which puts it in the challenger group that has to compete for consultants, nurses and payer contracts without the procurement leverage of the leaders."
           },
           {
             "type": "para",
@@ -373,7 +373,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-16T01:00:36+07:00"
+    "rendered_at": "2026-12-25T15:13:02+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -384,6 +384,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -31.55,
+    "split_since_report": null,
     "upside_pct": -31.99,
     "v0": 608.0,
     "tp_base": 680.0,
@@ -691,7 +692,7 @@
         "tp": 680.0,
         "v0": 608.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -702,22 +703,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Capex / revenue"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "WACC"
           }
         ]
       },
@@ -730,22 +735,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Capex / revenue"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "WACC"
           }
         ]
       }
@@ -889,7 +898,8 @@
       "factor": 0.200733,
       "period": "FY2027E",
       "implied_value": 0.350733,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2479,7 +2489,7 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "The capex glide path, the report first value lever and the sole justification attached to the BLOCK drift flag, rests on the Ciledug hospital, which appears nowhere in the archive: not in S2, S12, S3/S6/S7 or fund record, and S12 (the cited source) is a September 2025 JawaPos piece on the Pejaten opening with no mention of Ciledug. The QC justification that capex reverts to maintenance after Ciledug is therefore unsourced.",
+        "challenge": "The capex glide path, the report first value lever and the sole justification attached to the BLOCK drift flag, rests on the Ciledug hospital, which appears nowhere in the archive: not in S2, S12, S3/S6/S7 or the fact sheet, and S12 (the cited source) is a September 2025 JawaPos piece on the Pejaten opening with no mention of Ciledug. The QC justification that capex reverts to maintenance after Ciledug is therefore unsourced.",
         "response": "accepted",
         "answer": "The Ciledug reference is gone: no archived source names it. The capex path and the drift.capex_pct justification now rest on the demonstrated FY2025A and 9M-2026 ratios and the balance-sheet constraint, and the report says the long-run step-down is a steady-state terminal assumption rather than a dated project [S0, S2]."
       },
@@ -2562,7 +2572,7 @@
         "section": "5. Investment risks and scenario analysis",
         "challenge": "The scenario spread is not what the report says. EV/EBITDA and P/E are applied to LTM metrics (Rp228.0bn EBITDA, Rp49.6bn NP) that no scenario shock touches, so 40% of the target is frozen. Bear v0 (Rp569.5) is exactly base (Rp612.3) minus the DCF weighted Rp42.7, i.e. the bear case is simply the DCF worth zero; bull v0 (Rp1,533.2) requires the DCF to rise from Rp71 to Rp1,606, a 22.5x move on a -4pp capex shock. That is why mirrored inputs produce -7% and +151%, and why the probability-weighted value of Rp934 is 36% above the base case of Rp687.",
         "response": "rebutted",
-        "answer": "This is the engine's defined method, not a weighting error: m_multiple() in fund record values EV/EBITDA and P/E on the pack's LTM EBITDA and net profit, and scenario shocks apply only to model inputs and val.* overrides, so no mirrored shock can move the multiple metrics. Bear equals base once the DCF floors at zero; bull is the DCF turning positive. I removed the false claim that the asymmetry comes from the cash flow and now state the mechanic in section 5. Per-method scenario values and a multiple-metric shock require an engine change, flagged for OPS [S0]."
+        "answer": "This is the engine's defined method, not a weighting error: m_multiple() in the valuation engine values EV/EBITDA and P/E on the pack's LTM EBITDA and net profit, and scenario shocks apply only to model inputs and val.* overrides, so no mirrored shock can move the multiple metrics. Bear equals base once the DCF floors at zero; bull is the DCF turning positive. I removed the false claim that the asymmetry comes from the cash flow and now state the mechanic in section 5. Per-method scenario values and a multiple-metric shock require an engine change, flagged for OPS [S0]."
       },
       {
         "id": "C11",
@@ -2587,7 +2597,7 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "6. Governance and ESG",
-        "challenge": "Source hygiene is weak: S8 is titled MTMH dividends 5bn IDR but its archived text and URL are an investor.id Binance crypto-hack article; S3, S6 and S7 total 732 characters and carry no facts; fund record has six facts, none for a financial line, so every financial input rests on S0; and the accounts-filed-on-time and board/notation checks required by the earnings-quality card are asserted from S0.",
+        "challenge": "Source hygiene is weak: S8 is titled MTMH dividends 5bn IDR but its archived text and URL are an investor.id Binance crypto-hack article; S3, S6 and S7 total 732 characters and carry no facts; the fact sheet has six facts, none for a financial line, so every financial input rests on S0; and the accounts-filed-on-time and board/notation checks required by the earnings-quality card are asserted from S0.",
         "response": "accepted",
         "answer": "S8 was a mis-archive (an investor.id crypto article under a dividend title) and has been removed from the source registry, and nothing cites it now. The board, notation and filing-punctuality assertions are deleted as unsupported. A revenue fact now comes from the public-expose coverage; EBITDA, capex and net-debt facts still rest on the vendor pack because we could not retrieve the LK or annual report, which is stated in the report and flagged as thin [S2, S0]."
       },
@@ -2729,6 +2739,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

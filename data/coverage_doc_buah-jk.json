@@ -19,7 +19,7 @@
         "The incremental business is thin and the fourth quarter is the weakest: FY2025 Q4 gross margin was far below the nine-month rate [S9][S10], and applying that actual Q4 pattern to the 9M2026 margin gives FY2026E gross margin of 6.6%, not the nine-month run-rate.",
         "At 18.1x FY2025A earnings against a peer median of 9.1x, the shares discount a growth and margin profile the accounts do not show [S0].",
         "Our DCF values the equity at Rp473 a share, only just above the price, and the peer\u2011multiple cross\u2011checks and the 20.0% illiquidity discount take the target to Rp356. The 4.9% yield does not cover the gap.",
-        "Related-party purchases of IDR617.2bn, around a fifth of all buying, and an 11.0% per cent free float against a fifteen per cent minimum are the governance items to watch [S9][S11]."
+        "Related-party purchases of IDR617.2bn, around a fifth of all buying, and an 11.0% free float against a fifteen per cent minimum are the governance items to watch [S9][S11]."
       ],
       "catalysts": [
         {
@@ -80,11 +80,11 @@
         "blocks": [
           {
             "type": "para",
-            "text": "Segar Kumala was founded in 2017 and listed on the Indonesia Stock Exchange in August 2022 [S4]. It is, in substance, an import-and-distribute business: fruit is bought overseas \u2014 the company says 66.0% of its imported products come from China \u2014 landed, quality-checked at a distribution centre in Surabaya and moved through refrigerated branches to modern retail, traditional trade and, increasingly, institutional caterers [S11]. Frozen chicken is a small second line. In FY2025 fruit sales were IDR3,226.0bn against IDR65.6bn in chicken, with the balance of the gross figure being sales discounts [S9]. Volumes in FY2024, the last year the annual report quantifies them, were 119,109 tonnes tonnes of fruit and 1,211 tonnes tonnes of frozen chicken [S4]."
+            "text": "Segar Kumala was founded in 2017 and listed on the Indonesia Stock Exchange in August 2022 [S4]. It is, in substance, an import-and-distribute business: fruit is bought overseas \u2014 the company says 66.0% of its imported products come from China \u2014 landed, quality-checked at a distribution centre in Surabaya and moved through refrigerated branches to modern retail, traditional trade and, increasingly, institutional caterers [S11]. Frozen chicken is a small second line. In FY2025 fruit sales were IDR3,226.0bn against IDR65.6bn in chicken, with the balance of the gross figure being sales discounts [S9]. Volumes in FY2024, the last year the annual report quantifies them, were 119,109 tonnes of fruit and 1,211 tonnes of frozen chicken [S4]."
           },
           {
             "type": "para",
-            "text": "The asset base is the cold chain, not the warehouse. At the end of 2024 the company operated 16.0 branches branches or cold stores with 8,305 tonnes tonnes of capacity after the Ternate and Jayapura openings in 2025 [S4][S7]. It added Lampung in 2026 and has Gorontalo under construction; the IDR12.0bn 2026 budget covers both branches alongside warehouse modernisation and refrigerated trucks, so it is a programme total, not a per-branch cost [S11]. The company does not disclose branch-level revenue, and we do not invent one: we treat the branch count as a capacity constraint on consolidated growth rather than a per-branch build-up. The four openings since the end-2024 base are a meaningful increase in distribution points, but the new branches are in smaller markets, and there is no disclosed revenue per branch to extrapolate [S4][S11]. The company employed 466 people people at the end of 2025, up from a smaller base the year before [S9] \u2014 the branch network, not head office, is where the cost sits."
+            "text": "The asset base is the cold chain, not the warehouse. At the end of 2024 the company operated 16 branches or cold stores with 8,305 tonnes of capacity after the Ternate and Jayapura openings in 2025 [S4][S7]. It added Lampung in 2026 and has Gorontalo under construction; the IDR12.0bn 2026 budget covers both branches alongside warehouse modernisation and refrigerated trucks, so it is a programme total, not a per-branch cost [S11]. The company does not disclose branch-level revenue, and we do not invent one: we treat the branch count as a capacity constraint on consolidated growth rather than a per-branch build-up. The four openings since the end-2024 base are a meaningful increase in distribution points, but the new branches are in smaller markets, and there is no disclosed revenue per branch to extrapolate [S4][S11]. The company employed 466 people at the end of 2025, up from a smaller base the year before [S9] \u2014 the branch network, not head office, is where the cost sits."
           },
           {
             "type": "para",
@@ -431,7 +431,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-11T04:06:23+07:00"
+    "rendered_at": "2026-12-25T15:12:41+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -442,6 +442,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -16.98,
+    "split_since_report": null,
     "upside_pct": -21.89,
     "v0": 380.0,
     "tp_base": 400.0,
@@ -749,7 +750,7 @@
         "tp": 400.0,
         "v0": 380.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -760,22 +761,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.012
+            "value": -0.012,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Change in share count"
           }
         ]
       },
@@ -788,17 +793,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.012
+            "value": 0.012,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Operating working capital / revenue"
           }
         ]
       }
@@ -942,7 +950,8 @@
       "factor": -0.006888,
       "period": "FY2027E",
       "implied_value": 0.093112,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2530,7 +2539,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "Cost of equity is set to the band floor and the disclosed build does not reconcile. The report quotes 7.4% risk-free + 4.2% ERP + 2.5% CRP at beta 0.70 + 0.5% premium, which gives ~12.6%, not 11.0%; the engine actually subtracts a 1.62pp sovereign default spread (COE = (7.45-1.62) + 0.70 x (4.23+2.46) + 0.50), which is not disclosed. Separately, the 50bp premium is justified partly by 'small size' and an 11-12% float - the same illiquidity the 20% target haircut prices, contrary to fund record's 'shown as its own line, never a hidden WACC premium'. A 12.0% WACC, still inside the 11-13% band, gives a DCF of Rp523 and a target of ~Rp413 (total return ~-4%).",
+        "challenge": "Cost of equity is set to the band floor and the disclosed build does not reconcile. The report quotes 7.4% risk-free + 4.2% ERP + 2.5% CRP at beta 0.70 + 0.5% premium, which gives ~12.6%, not 11.0%; the engine actually subtracts a 1.62pp sovereign default spread (COE = (7.45-1.62) + 0.70 x (4.23+2.46) + 0.50), which is not disclosed. Separately, the 50bp premium is justified partly by 'small size' and an 11-12% float - the same illiquidity the 20% target haircut prices, contrary to the fund rules's 'shown as its own line, never a hidden WACC premium'. A 12.0% WACC, still inside the 11-13% band, gives a DCF of Rp523 and a target of ~Rp413 (total return ~-4%).",
         "response": "accepted",
         "answer": "Full build disclosed: COE = (7.45 - 1.62) + 0.70 x (4.23 + 2.46) + 0.50 = 11.0%, including the 1.62pp sovereign default spread previously omitted. The 50bp premium is re-based on control and related-party concentration only; illiquidity is the separate 20% traded-value discount [S9]."
       },
@@ -2656,7 +2665,7 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "fund record has no valuation.post_bs_review block and an empty valuation.bridge, although the method card requires a note and sources on what was searched since the 30-Sep-2026 balance-sheet date; the Rp20bn October-2026 interim dividend [S3] and the float plan are the obvious post-balance-sheet items.",
+        "challenge": "The assumptions sheet has no valuation.post_bs_review block and an empty valuation.bridge, although the method card requires a note and sources on what was searched since the 30-Sep-2026 balance-sheet date; the Rp20bn October-2026 interim dividend [S3] and the float plan are the obvious post-balance-sheet items.",
         "response": "accepted",
         "answer": "Added valuation.post_bs_review with sources and a section 4 paragraph: the Oct-2026 interim dividend of Rp20bn is inside the FY2026E payout and the post-declaration price, the float plan is the bear share shock, and no other post-balance-sheet event exists; the empty bridge is deliberate [S3][S10][S11]."
       },
@@ -2721,7 +2730,7 @@
       "by": "SECTOR_LEAD_CONSUMER_NON_CYCLICALS",
       "at": "2026-11-11T04:05:09+07:00",
       "verdict": "APPROVED",
-      "notes": "Round-2 defects verified closed: FY2025A yield now 5.5% on the declared Rp25.00 DPS (F49; FY2026E forward 4.9% labelled by field); multiple-survival restated like-for-like (PV of TV 1,094.6 on FY2035E EBITDA 125.4 = 8.7x vs 8.96x today EV 732.3 / FY2027E 81.7 and 10.4x FY2026E) = mild contraction with DCF 472.8 above 456; WACC +1pp = 472.8 to 425.7 (-10.0%) and -12.2% with g -1pp, matching the grid; float 11% throughout with the 12.2% data-page figure reconciled once as a different share base in s1 [S0]; valuation.post_bs_review present in fund record and mirrored in s4 (Oct-2026 interim dividend, float plan, empty bridge deliberate); s6 states the FY2025 opinion and IDX board/notation as open gates with the notation-P phase-in dated [S16]. DCF and bridge use the actual Sep-2026 net cash -179.7, confirming NOTE Q9 is presentation-only; NOTE Q8 (FY2024A DPS line one year late) does not touch payout, yield or value. QC PASS, 0 BLOCK, check PASS. Rating and target unchanged."
+      "notes": "Round-2 defects verified closed: FY2025A yield now 5.5% on the declared Rp25.00 DPS (F49; FY2026E forward 4.9% labelled by field); multiple-survival restated like-for-like (PV of TV 1,094.6 on FY2035E EBITDA 125.4 = 8.7x vs 8.96x today EV 732.3 / FY2027E 81.7 and 10.4x FY2026E) = mild contraction with DCF 472.8 above 456; WACC +1pp = 472.8 to 425.7 (-10.0%) and -12.2% with g -1pp, matching the grid; float 11% throughout with the 12.2% data-page figure reconciled once as a different share base in s1 [S0]; valuation.post_bs_review present in the assumptions sheet and mirrored in s4 (Oct-2026 interim dividend, float plan, empty bridge deliberate); s6 states the FY2025 opinion and IDX board/notation as open gates with the notation-P phase-in dated [S16]. DCF and bridge use the actual Sep-2026 net cash -179.7, confirming NOTE Q9 is presentation-only; NOTE Q8 (FY2024A DPS line one year late) does not touch payout, yield or value. QC PASS, 0 BLOCK, check PASS. Rating and target unchanged."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2774,6 +2783,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

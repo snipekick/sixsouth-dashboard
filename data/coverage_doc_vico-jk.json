@@ -112,7 +112,7 @@
           },
           {
             "type": "para",
-            "text": "The company is tightly held: insiders own 90.4% of the shares and the free float is 14.6%, with 689.0 employees [S0]. There are 15,217 m shares in issue, unchanged for years [S6]. Strategy since the Syariah sale has been to concentrate capital in the bank: on 9 November 2026 VICO disclosed that it had raised its voting stake in Bank Victoria to 64.2% by buying 749,634,400 shares at Rp80 each, taking its holding to 11,830 million shares [S4]. The company said the purpose was to increase its equity participation in a subsidiary and that it intends to remain the controlling shareholder [S4]."
+            "text": "The company is tightly held: insiders own 90.4% of the shares and the free float is 14.6%, with 689 employees [S0]. There are 15,217 m shares in issue, unchanged for years [S6]. Strategy since the Syariah sale has been to concentrate capital in the bank: on 9 November 2026 VICO disclosed that it had raised its voting stake in Bank Victoria to 64.2% by buying 749,634,400 shares at Rp80 each, taking its holding to 11,830 million shares [S4]. The company said the purpose was to increase its equity participation in a subsidiary and that it intends to remain the controlling shareholder [S4]."
           },
           {
             "type": "para",
@@ -434,7 +434,7 @@
           },
           {
             "type": "para",
-            "text": "The group's direct environmental footprint is small: it is an insurance, securities and banking group with 689.0 employees, and its financed emissions sit in the bank's loan book [S0]. Social and governance issues dominate. The governance score is weak on free float, board independence and related-party transparency [S11]. The social dimension is a positive in one respect: the group sold its Islamic bank into a consolidation that the regulator expects to create a stronger sharia institution, which is consistent with financial inclusion objectives [S3][S9]."
+            "text": "The group's direct environmental footprint is small: it is an insurance, securities and banking group with 689 employees, and its financed emissions sit in the bank's loan book [S0]. Social and governance issues dominate. The governance score is weak on free float, board independence and related-party transparency [S11]. The social dimension is a positive in one respect: the group sold its Islamic bank into a consolidation that the regulator expects to create a stronger sharia institution, which is consistent with financial inclusion objectives [S3][S9]."
           }
         ]
       },
@@ -518,7 +518,7 @@
         "kind": "company"
       }
     },
-    "rendered_at": "2026-11-16T02:00:11+07:00"
+    "rendered_at": "2026-12-25T15:13:15+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -529,6 +529,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -49.63,
+    "split_since_report": null,
     "upside_pct": -51.95,
     "v0": 61.0,
     "tp_base": 66.0,
@@ -716,7 +717,7 @@
         "tp": 66.0,
         "v0": 61.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -727,17 +728,20 @@
           {
             "target": "a.roe",
             "op": "add",
-            "value": -0.035
+            "value": -0.035,
+            "label": "ROE on opening equity"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Dividend payout"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Change in share count"
           }
         ]
       },
@@ -750,17 +754,20 @@
           {
             "target": "a.roe",
             "op": "add",
-            "value": 0.035
+            "value": 0.035,
+            "label": "ROE on opening equity"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Dividend payout"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Change in share count"
           }
         ]
       }
@@ -839,7 +846,8 @@
       "factor": 0.039538,
       "period": "FY2027E",
       "implied_value": 0.094538,
-      "method": "justified_pbv"
+      "method": "justified_pbv",
+      "label": "ROE on opening equity"
     },
     "multiples": {
       "FY2025A": {
@@ -1786,7 +1794,7 @@
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-11-16T01:43:38+07:00",
       "verdict": "APPROVED",
-      "notes": "APPROVED. The target reconciles: justified P/B 36 at 60% on a single sustainable ROE of 5.433% (FY2026-28E average, consistent across the leg, assumptions and prose), DDM 40 at 25% on the observed 25.7% payout, own five-year P/B 195 at 15%, blend Rp61, rolled at COE 13.85% less Rp3 of dividends to a base of Rp66, and the 45/30/25 scenario weighting reproduces the Rp82 pre-discount and Rp66 target exactly. The FY2025A 14.8% ROE is correctly normalised for the Rp532.8bn BVIS disposal gain, and the revenue restatements to the audited LK net presentation are sourced and justified. Holdco discipline is met as far as this template allows: the card requires an SOTP, the engine has no SOTP method and would silently drop the weight, so the parts are published outside the engine with per-component marks, a 25% holdco discount inside the 20-40% band, nil holdco net debt and an explicit statement that it carries no weight and is not double-counted against the 20% liquidity discount; the bank stake is marked at the Rp80 VICO paid on 9 November 2026, which is the only defensible mark. Strongest counter-case is on the page (SOTP lands above the base target; the bull at Rp168 rests on provision halving and a larger bank stake). Judge: the call returned an unparseable reply, so no judge verdict is recorded - I treat that as neither a pass nor a fail and rest the sign-off on QC round 2 PASS plus my own read. Two QC FIX items remain open, to be fixed next session and neither call-bearing: Q1, the plus/minus 10% share-count shock is a per-annum input while s5 describes a one-off tender for a tenth (a 65% cumulative buyback is unaffordable; removing it moves the target to about Rp59.7, a true one-off to about Rp63, so the SELL holds either way) - express the shock as the one-off the prose states or rewrite s5 to say 10% a year; Q2, print the leg own BVPS (Rp250.5) so the multiple, book and value multiply through rather than the FY2026E Rp252."
+      "notes": "APPROVED. The target reconciles: justified P/B 36 at 60% on a single sustainable ROE of 5.433% (FY2026-28E average, consistent across the leg, assumptions and prose), DDM 40 at 25% on the observed 25.7% payout, own five-year P/B 195 at 15%, blend Rp61, rolled at COE 13.85% less Rp3 of dividends to a base of Rp66, and the 45/30/25 scenario weighting reproduces the Rp82 pre-discount and Rp66 target exactly. The FY2025A 14.8% ROE is correctly normalised for the Rp532.8bn BVIS disposal gain, and the revenue restatements to the audited LK net presentation are sourced and justified. Holdco discipline is met as far as this template allows: the card requires an SOTP, the engine has no SOTP method and would silently drop the weight, so the parts are published outside the engine with per-component marks, a 25% holdco discount inside the 20-40% band, nil holdco net debt and an explicit statement that it carries no weight and is not double-counted against the 20% liquidity discount; the bank stake is marked at the Rp80 VICO paid on 9 November 2026, which is the only defensible mark. Strongest counter-case is on the page (SOTP lands above the base target; the bull at Rp168 rests on provision halving and a larger bank stake). The second model check was not available for this version; approval rests on the QC audit. Two QC FIX items remain open, to be fixed next session and neither call-bearing: Q1, the plus/minus 10% share-count shock is a per-annum input while s5 describes a one-off tender for a tenth (a 65% cumulative buyback is unaffordable; removing it moves the target to about Rp59.7, a true one-off to about Rp63, so the SELL holds either way) - express the shock as the one-off the prose states or rewrite s5 to say 10% a year; Q2, print the leg own BVPS (Rp250.5) so the multiple, book and value multiply through rather than the FY2026E Rp252."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -1869,6 +1877,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

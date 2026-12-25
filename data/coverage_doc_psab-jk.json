@@ -91,7 +91,7 @@
           },
           {
             "type": "para",
-            "text": "The asset base is the case. Bakan carries proven and probable reserves of 219 koz thousand ounces inside a resource of 707 koz thousand ounces (F11, F12) [S2]. The company states a multi-year reserve sufficiency at its disclosed capacity ([S2], company profile), but that claim cannot be reconciled with its own P&P: 219 koz koz covers only a handful of years, and Bakan produced 42.6 koz thousand ounces in H1-2026 (F44), a run-rate that exhausts the reserve in under three years. The base therefore mines the stated reserve and stops; the M&I outside the reserve \u2014 36.0 koz measured plus 460 koz indicated less the reserve \u2014 is a bridge mark, and the conversion that would extend the mine is in the bull case [S2][S4]. The H1-2026 article puts Bakan's proved reserve at 52.0 koz thousand ounces (F45), consistent with that arithmetic. The other ounces are real but small \u2014 Lanut 157 koz thousand ounces of reserve, Seruyung 184 koz of resource, Penjom 384 koz of reserve of which 379 koz probable (F31-F34) \u2014 and are marked in the bridge: Lanut and Seruyung on the per-ounce bracket, Penjom at the company's own post-impairment recoverable amount rather than at its probable reserve [S2][S4]."
+            "text": "The asset base is the case. Bakan carries proven and probable reserves of 219 koz thousand ounces inside a resource of 707 koz thousand ounces (F11, F12) [S2]. The company states a multi-year reserve sufficiency at its disclosed capacity ([S2], company profile), but that claim cannot be reconciled with its own P&P: 219 koz covers only a handful of years, and Bakan produced 42.6 koz thousand ounces in H1-2026 (F44), a run-rate that exhausts the reserve in under three years. The base therefore mines the stated reserve and stops; the M&I outside the reserve \u2014 36 koz measured plus 460 koz indicated less the reserve \u2014 is a bridge mark, and the conversion that would extend the mine is in the bull case [S2][S4]. The H1-2026 article puts Bakan's proved reserve at 52 koz thousand ounces (F45), consistent with that arithmetic. The other ounces are real but small \u2014 Lanut 157 koz thousand ounces of reserve, Seruyung 184 koz of resource, Penjom 384 koz of reserve of which 379 koz probable (F31-F34) \u2014 and are marked in the bridge: Lanut and Seruyung on the per-ounce bracket, Penjom at the company's own post-impairment recoverable amount rather than at its probable reserve [S2][S4]."
           },
           {
             "type": "para",
@@ -197,7 +197,7 @@
           },
           {
             "type": "para",
-            "text": "The bridge marks every omitted asset on one basis. It reconciles the June liquidity split (cash US$17.1m plus investments US$195.3m) to the pack's September total \u2014 chiefly the Rp793.8bn interim paid on 29 September, one day before the balance-sheet date and largely offset by second-half operating cash flow, so it is not deducted twice [S0][S5]. The working-capital correction removes the FY2025 held-for-sale unwind the DCF stub credits (F29, F30) [S2]. The US$16.0m closure provision is deducted here rather than carried as debt, and net debt is total interest-bearing debt including the related-party loan, deducted once (F36) [S2]. Outside-reserve ounces are marked: Lanut at the sourced per-ounce bracket, Seruyung at the reserve-conversion ratio, Bakan M&I outside the reserve at the same ratio \u2014 36.0 koz measured plus 460 koz indicated less the 219 koz reserve \u2014 and Penjom at post-impairment value (F31-F34, F21, F35, F46, F47) [S2][S4]. The US$195.3m investments are credited at face; a haircut sensitivity is carried at zero probability because the H1-2026 filing identifies the instrument categories but not counterparties or any affiliate [S4]."
+            "text": "The bridge marks every omitted asset on one basis. It reconciles the June liquidity split (cash US$17.1m plus investments US$195.3m) to the pack's September total \u2014 chiefly the Rp793.8bn interim paid on 29 September, one day before the balance-sheet date and largely offset by second-half operating cash flow, so it is not deducted twice [S0][S5]. The working-capital correction removes the FY2025 held-for-sale unwind the DCF stub credits (F29, F30) [S2]. The US$16.0m closure provision is deducted here rather than carried as debt, and net debt is total interest-bearing debt including the related-party loan, deducted once (F36) [S2]. Outside-reserve ounces are marked: Lanut at the sourced per-ounce bracket, Seruyung at the reserve-conversion ratio, Bakan M&I outside the reserve at the same ratio \u2014 36 koz measured plus 460 koz indicated less the 219 koz reserve \u2014 and Penjom at post-impairment value (F31-F34, F21, F35, F46, F47) [S2][S4]. The US$195.3m investments are credited at face; a haircut sensitivity is carried at zero probability because the H1-2026 filing identifies the instrument categories but not counterparties or any affiliate [S4]."
           },
           {
             "type": "block",
@@ -388,7 +388,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-10T14:08:37+07:00"
+    "rendered_at": "2026-12-25T15:13:06+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -399,6 +399,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -9.96,
+    "split_since_report": null,
     "upside_pct": -13.26,
     "v0": 243.0,
     "tp_base": 259.0,
@@ -657,7 +658,7 @@
         "tp": 259.0,
         "v0": 243.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -668,22 +669,26 @@
           {
             "target": "d.metals.gold",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Gold"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 0.9
+            "value": 0.9,
+            "label": "Sales volume plan"
           },
           {
             "target": "a.realisation",
             "op": "mult",
-            "value": 0.97
+            "value": 0.97,
+            "label": "Realised price / benchmark"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "WACC"
           }
         ]
       },
@@ -696,22 +701,26 @@
           {
             "target": "d.metals.gold",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Gold"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 1.1
+            "value": 1.1,
+            "label": "Sales volume plan"
           },
           {
             "target": "a.realisation",
             "op": "mult",
-            "value": 1.03
+            "value": 1.03,
+            "label": "Realised price / benchmark"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "WACC"
           }
         ]
       }
@@ -855,7 +864,8 @@
       "factor": 1.877723,
       "period": "FY2027E",
       "implied_value": 8074.207616,
-      "method": "dcf_life"
+      "method": "dcf_life",
+      "label": "Gold"
     },
     "multiples": {
       "FY2025A": {
@@ -2705,7 +2715,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "Section 4 reports pre-tax debt at 6.9%, but fund record cost_of_debt says 5.2% is kept and that it matters little; the engine uses kd_pre_tax 6.872% and D/E 0.1689 to lever an unlevered beta of 1.0 to 1.13 even though the 30 September position is net cash of US$96.16m. The reader cannot reproduce the 11.4% WACC from the file.",
+        "challenge": "Section 4 reports pre-tax debt at 6.9%, but the assumptions sheet cost_of_debt says 5.2% is kept and that it matters little; the engine uses kd_pre_tax 6.872% and D/E 0.1689 to lever an unlevered beta of 1.0 to 1.13 even though the 30 September position is net cash of US$96.16m. The reader cannot reproduce the 11.4% WACC from the file.",
         "response": "accepted",
         "answer": "The 5.2% is the historical P&L interest-expense line; the WACC uses the deck USD risk-free rate plus corporate spread, kd_pre_tax 6.864%. Gross-debt D/E 0.169 is the engine convention; a net-cash D/E would set the debt weight to zero, beta to 1.00 and WACC higher, so the convention does not flatter value. Section 4 and cost_of_debt.basis now align with the engine [S0]."
       },
@@ -2831,7 +2841,7 @@
         "severity": "MINOR",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "The report prints expected return -10.0% beside HOLD, but -10.0% is the REDUCE boundary (fund record reduce_max_pct) and the actual figure is -9.958%: mechanically correct, unexplained, and confusing next to a target 9 points below the published REDUCE.",
+        "challenge": "The report prints expected return -10.0% beside HOLD, but -10.0% is the REDUCE boundary (the fund rules reduce_max_pct) and the actual figure is -9.958%: mechanically correct, unexplained, and confusing next to a target 9 points below the published REDUCE.",
         "response": "accepted",
         "answer": "The report prints -9.96 per cent via the placeholder rather than the rounded -10.0, and section 4 adds the line that the Rp14 forward DPS is what holds the name inside the HOLD band against the published REDUCE on a slightly deeper return [S0][S5]."
       },
@@ -2864,7 +2874,7 @@
       },
       "valuation_method_fit": {
         "status": "issue",
-        "note": "Life-of-inventory DCF is right and the bridge reproduces exactly (243.90-87.97+195.35-18.64 = 332.62 = Rp226.8), but WACC uses kd 6.87% and D/E 0.169 to lever beta to 1.13 while fund record says 5.2% is kept and the group holds US$96.2m net cash."
+        "note": "Life-of-inventory DCF is right and the bridge reproduces exactly (243.90-87.97+195.35-18.64 = 332.62 = Rp226.8), but WACC uses kd 6.87% and D/E 0.169 to lever beta to 1.13 while the assumptions sheet says 5.2% is kept and the group holds US$96.2m net cash."
       },
       "bias_and_tone": {
         "status": "issue",
@@ -2964,6 +2974,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -3036,10 +3047,10 @@
     {
       "date": "2026-11-01",
       "title": "Catat! Saham HSC Resmi Keluar dari Perhitungan IHSG Mulai Senin (2/11)",
-      "url": "https://investasi.kontan.co.id/news/catat-saham-hsc-resmi-keluar-dari-perhitungan-ihsg-mulai-senin-211",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "HSC-designated shares leave the IHSG calculation from Monday 2 November 2026; IDX president director said the change does not affect the IHSG level."
+      "note": "HSC-designated shares leave the IHSG calculation from Monday 2 November 2026; IDX president director said the change does not affect the IHSG level.",
+      "url": "https://investasi.kontan.co.id/news/catat-saham-hsc-resmi-keluar-dari-perhitungan-ihsg-mulai-senin-211"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

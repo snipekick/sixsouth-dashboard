@@ -24,12 +24,12 @@
       "catalysts": [
         {
           "date": "2026-12-02",
-          "event": "Buyback window closes ({{fact.F40|money}} maximum)",
+          "event": "Buyback window closes (IDR300.0bn maximum)",
           "source": "S8"
         },
         {
           "date": "2027-03-31",
-          "event": "First free-float step: {{fact.F45|pctv}} must be met",
+          "event": "First free-float step: 12.5% must be met",
           "source": "S16"
         },
         {
@@ -407,7 +407,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-10T00:56:05+07:00"
+    "rendered_at": "2026-12-25T15:12:35+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -418,6 +418,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -28.47,
+    "split_since_report": null,
     "upside_pct": -30.26,
     "v0": 160.0,
     "tp_base": 169.0,
@@ -657,7 +658,7 @@
         "tp": 169.0,
         "v0": 160.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -668,22 +669,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.008
+            "value": 0.008,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.006
+            "value": -0.006,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Dividend payout"
           }
         ]
       },
@@ -696,22 +701,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.008
+            "value": -0.008,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -851,7 +860,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2500,9 +2510,9 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "Investment summary",
-        "challenge": "The summary and S4 say the primary justified P/BV (50% weight) was run at a 0.1% sustainable ROE and 0.0% terminal growth. fund record has roe_sustainable 0.095 and g 0.04, and at 0.1%/0.0% the warranted P/BV is 0.008x (about Rp3), not 0.70x/Rp233. Root cause: fund record _RATE_KEY does not match val.methods.justified_pbv.roe_sustainable or val.g, so the 0.095 and 0.04 fractions print as 0.1% and 0.0%.",
+        "challenge": "The summary and S4 say the primary justified P/BV (50% weight) was run at a 0.1% sustainable ROE and 0.0% terminal growth. An internal file has roe_sustainable 0.095 and g 0.04, and at 0.1%/0.0% the warranted P/BV is 0.008x (about Rp3), not 0.70x/Rp233. Root cause: the report check _RATE_KEY does not match val.methods.justified_pbv.roe_sustainable or val.g, so the 0.095 and 0.04 fractions print as 0.1% and 0.0%.",
         "response": "accepted",
-        "answer": "Root cause confirmed. The report now calls the keys with formats that render the fractions: pct2 on val.methods.justified_pbv.roe_sustainable and pct on val.g, so the summary and section 4 print 8.34% and 4.0%. The 0.1%/0.0% came from pctv on val.g and methods roe_sustainable, which fund record _RATE_KEY/_default_fmt do not guard - a script defect I cannot fix here; TCID.JK carries the same pattern. [S6][S8]"
+        "answer": "Root cause confirmed. The report now calls the keys with formats that render the fractions: pct2 on val.methods.justified_pbv.roe_sustainable and pct on val.g, so the summary and section 4 print 8.34% and 4.0%. The 0.1%/0.0% came from pctv on val.g and methods roe_sustainable, which the report check _RATE_KEY/_default_fmt do not guard - a script defect I cannot fix here; TCID.JK carries the same pattern. [S6][S8]"
       },
       {
         "id": "C2",
@@ -2520,7 +2530,7 @@
         "section": "4. Valuation",
         "challenge": "COE 11.85% (config beta 0.9, coe_premium 0.0) is 60bp below BBCA (12.45%, same 0.9 beta but a +0.6% premium) and 348bp below ARTO (15.33%, beta 1.33), the closest digital peer. A name with an 11.85% float, HSC status and a 180.4% LDR should not price risk below Indonesia's largest bank; at 15.33% the justified P/BV falls from 0.70x to 0.49x and the value from 233 to about 162.",
         "response": "accepted",
-        "answer": "Beta stays 0.90 because it is the reviewed BANKS config default and coverage/universe/betas.json has no BANKS regression set, so the ARTO beta of 1.33 is not a measurement of this unsecured consumer book. Added a sourced 60bp company premium lifting COE to 12.45%, the bank card 10-year SUN plus 5.0% ERP floor, reflecting the 11.85% float, HSC status and 180.4% LDR. The COE sensitivity table shows a further +/-1pp. [S13][S16][S19]"
+        "answer": "Beta stays 0.90 because it is the reviewed BANKS config default and the beta table has no BANKS regression set, so the ARTO beta of 1.33 is not a measurement of this unsecured consumer book. Added a sourced 60bp company premium lifting COE to 12.45%, the bank card 10-year SUN plus 5.0% ERP floor, reflecting the 11.85% float, HSC status and 180.4% LDR. The COE sensitivity table shows a further +/-1pp. [S13][S16][S19]"
       },
       {
         "id": "C4",
@@ -2772,6 +2782,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

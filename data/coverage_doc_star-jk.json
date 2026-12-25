@@ -374,7 +374,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-16T02:00:10+07:00"
+    "rendered_at": "2026-12-25T15:13:12+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -385,6 +385,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -93.1,
+    "split_since_report": null,
     "upside_pct": -93.1,
     "v0": 18.0,
     "tp_base": 20.0,
@@ -561,7 +562,7 @@
         "tp": 20.0,
         "v0": 18.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -572,12 +573,14 @@
           {
             "target": "a.roe",
             "op": "mult",
-            "value": 0.75
+            "value": 0.75,
+            "label": "ROE on opening equity"
           },
           {
             "target": "val.coe",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Cost of equity"
           }
         ]
       },
@@ -590,12 +593,14 @@
           {
             "target": "a.roe",
             "op": "mult",
-            "value": 1.35
+            "value": 1.35,
+            "label": "ROE on opening equity"
           },
           {
             "target": "val.coe",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Cost of equity"
           }
         ]
       }
@@ -674,7 +679,8 @@
       "factor": 0.206439,
       "period": "FY2027E",
       "implied_value": 0.245439,
-      "method": "justified_pbv"
+      "method": "justified_pbv",
+      "label": "ROE on opening equity"
     },
     "multiples": {
       "FY2025A": {
@@ -1707,6 +1713,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

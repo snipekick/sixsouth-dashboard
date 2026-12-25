@@ -57,7 +57,7 @@
           },
           {
             "type": "para",
-            "text": "What changed in this revision is the operating base, and it changed in the company's favour. The H1-2026 pack shows the first positive gross margin in five years, at 10.0%, with EBIT still negative but EBITDA near breakeven after the workforce cut to 51.0 employees [S0][S4]. The prior draft carried a negative gross margin and treated the gross line as permanently negative. That was a drift defect and it is corrected: FY2026E is rebuilt from the H1-2026 run-rate, with gross margin held at the last actual and opex at the H1 ratio, which produces EBITDA of IDR1.6bn for FY2026E rather than a deepening loss [S0]. The equity is still worth zero, but for the honest reason: net debt of IDR694.6bn is larger than any enterprise value this business supports, not because the gross line never turns."
+            "text": "What changed in this revision is the operating base, and it changed in the company's favour. The H1-2026 pack shows the first positive gross margin in five years, at 10.0%, with EBIT still negative but EBITDA near breakeven after the workforce cut to 51 employees [S0][S4]. The prior draft carried a negative gross margin and treated the gross line as permanently negative. That was a drift defect and it is corrected: FY2026E is rebuilt from the H1-2026 run-rate, with gross margin held at the last actual and opex at the H1 ratio, which produces EBITDA of IDR1.6bn for FY2026E rather than a deepening loss [S0]. The equity is still worth zero, but for the honest reason: net debt of IDR694.6bn is larger than any enterprise value this business supports, not because the gross line never turns."
           },
           {
             "type": "para",
@@ -87,7 +87,7 @@
           },
           {
             "type": "para",
-            "text": "The footprint is a single large manufacturing site at Jl. Indofarma No. 1 in Bekasi, west Java, built for a volume the company no longer has [S0][S4]. The most telling operating statistic in the annual report is the workforce: headcount fell from over four hundred to 51.0 employees during the restructuring, a cut management describes as executed without disruption [S4]. A plant of that scale run by that many people is a plant running well below any sensible utilisation."
+            "text": "The footprint is a single large manufacturing site at Jl. Indofarma No. 1 in Bekasi, west Java, built for a volume the company no longer has [S0][S4]. The most telling operating statistic in the annual report is the workforce: headcount fell from over four hundred to 51 employees during the restructuring, a cut management describes as executed without disruption [S4]. A plant of that scale run by that many people is a plant running well below any sensible utilisation."
           },
           {
             "type": "para",
@@ -354,17 +354,23 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-14T18:18:13+07:00"
+    "rendered_at": "2026-12-25T15:12:53+07:00"
   },
   "meta": {
-    "rating": "SELL",
-    "tp": 0.0,
+    "rating": "NOT RATED",
+    "tp": null,
     "price": 126.0,
     "tp_fundamental": 0.0,
     "konglo": false,
-    "suspended": null,
+    "suspended": {
+      "at": "2026-12-25T15:12:30+07:00",
+      "reason": "No trade on at least 60 of the last 63 trading days: the last price is not a market price. The rating is withdrawn until trading resumes.",
+      "prior_rating": "SELL",
+      "prior_tp": 0.0
+    },
     "price_date": "2026-11-13",
-    "tr_pct": -100.0,
+    "tr_pct": null,
+    "split_since_report": null,
     "upside_pct": null,
     "v0": 0.0,
     "tp_base": 0.0,
@@ -661,7 +667,7 @@
         "tp": 0.0,
         "v0": 0.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -672,12 +678,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -690,12 +698,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -835,7 +845,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2569,7 +2580,7 @@
       },
       "consistency_with_sector_deck": {
         "status": "issue",
-        "note": "No PHARMA sector deck is in the packet and the section 2 deck sentence is uncited. Against the covered peer set (cov_publish comps) cost_of_debt 4.5% is the lowest (DVLA 9.0, KAEF 6.9, KLBF 7.5, MERK 8.5, SIDO 15.0), terminal g 3.0% is below the 4.0-4.5% common peer rate, and terminal opex 40% is above KLBF, MERK and PYFA. Each needs alignment or a source."
+        "note": "No PHARMA sector deck is in the packet and the section 2 deck sentence is uncited. Against the covered peer set (the publishing check) cost_of_debt 4.5% is the lowest (DVLA 9.0, KAEF 6.9, KLBF 7.5, MERK 8.5, SIDO 15.0), terminal g 3.0% is below the 4.0-4.5% common peer rate, and terminal opex 40% is above KLBF, MERK and PYFA. Each needs alignment or a source."
       },
       "conservatism_audit": {
         "status": "issue",
@@ -2683,6 +2694,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2741,33 +2753,33 @@
       "date": "2026-11-14",
       "type": "initiation",
       "rating": "SELL",
-      "tp": null
+      "tp": 0
     }
   ],
   "news": [
     {
       "date": "2026-11-13",
       "title": "Indofarma (INAF) Bersama IPB Kembangkan Produk Herbal",
-      "url": "https://www.idxchannel.com/economics/indofarma-inaf-bersama-ipb-kembangkan-produk-herbal",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Indofarma said it is working with Bogor Agricultural University (IPB) to develop herbal products; no contract value, timeline or financial terms disclosed."
+      "note": "Indofarma said it is working with Bogor Agricultural University (IPB) to develop herbal products; no contract value, timeline or financial terms disclosed.",
+      "url": "https://www.idxchannel.com/economics/indofarma-inaf-bersama-ipb-kembangkan-produk-herbal"
     },
     {
       "date": "2026-10-30",
       "title": "Indofarma (INAF) Angkat Direktur Utama Baru",
-      "url": "https://www.idxchannel.com/market-news/indofarma-inaf-angkat-direktur-utama-baru",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Indofarma appointed a new President Director (Direktur Utama), per IdxChannel. The item gives no name, effective date or reason for the change."
+      "note": "Indofarma appointed a new President Director (Direktur Utama), per IdxChannel. The item gives no name, effective date or reason for the change.",
+      "url": "https://www.idxchannel.com/market-news/indofarma-inaf-angkat-direktur-utama-baru"
     },
     {
       "date": "2026-10-28",
       "title": "Indofarma perkuat hilirisasi biodiversitas lewat teknologi dan riset",
-      "url": "https://www.antaranews.com/berita/5816535/indofarma-perkuat-hilirisasi-biodiversitas-lewat-teknologi-dan-riset",
       "publisher": "www.antaranews.com",
       "materiality": "minor",
-      "note": "Indofarma said it is strengthening downstreaming of biodiversity into natural-based medicinal raw materials and products through technology and research."
+      "note": "Indofarma said it is strengthening downstreaming of biodiversity into natural-based medicinal raw materials and products through technology and research.",
+      "url": "https://www.antaranews.com/berita/5816535/indofarma-perkuat-hilirisasi-biodiversitas-lewat-teknologi-dan-riset"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

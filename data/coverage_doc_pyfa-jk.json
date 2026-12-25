@@ -91,7 +91,7 @@
           },
           {
             "type": "para",
-            "text": "The workforce is small for the revenue base: 2,341.0 employees across the group [S0], which is consistent with a manufacturing model that runs a few large sites rather than a distributed sales organisation. That is an advantage while volumes rise, because incremental revenue carries little incremental headcount, and a risk if a single site loses a client or a certification, because there is no second line of capacity in the same country to absorb the work. We treat site concentration as an operating risk rather than a financial one, but it reinforces why we do not pay a quality multiple for this business."
+            "text": "The workforce is small for the revenue base: 2,341 employees across the group [S0], which is consistent with a manufacturing model that runs a few large sites rather than a distributed sales organisation. That is an advantage while volumes rise, because incremental revenue carries little incremental headcount, and a risk if a single site loses a client or a certification, because there is no second line of capacity in the same country to absorb the work. We treat site concentration as an operating risk rather than a financial one, but it reinforces why we do not pay a quality multiple for this business."
           }
         ]
       },
@@ -385,7 +385,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-12-20T05:20:26+07:00"
+    "rendered_at": "2026-12-25T15:13:07+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -396,6 +396,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": -72.63,
+    "split_since_report": null,
     "upside_pct": -72.63,
     "v0": 0.0,
     "tp_base": 0.0,
@@ -681,7 +682,7 @@
         "tp": 0.0,
         "v0": 0.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.35,
@@ -692,17 +693,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "SG&A / revenue"
           }
         ]
       },
@@ -715,17 +719,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "SG&A / revenue"
           }
         ]
       }
@@ -865,7 +872,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2734,6 +2742,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2792,10 +2801,10 @@
     {
       "date": "2026-12-19",
       "title": "PYFA Sepakati Pengalihan Saham AVCH ke Meranti, Kepemilikan Tersisa 8,97%",
-      "url": "https://investasi.kontan.co.id/news/pyfa-sepakati-pengalihan-saham-avch-ke-meranti-kepemilikan-tersisa-897",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "PYFA agreed to transfer AVCH shares to Meranti, leaving 8.97% ownership; PYFA stated no material impact on operations or financials."
+      "note": "PYFA agreed to transfer AVCH shares to Meranti, leaving 8.97% ownership; PYFA stated no material impact on operations or financials.",
+      "url": "https://investasi.kontan.co.id/news/pyfa-sepakati-pengalihan-saham-avch-ke-meranti-kepemilikan-tersisa-897"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

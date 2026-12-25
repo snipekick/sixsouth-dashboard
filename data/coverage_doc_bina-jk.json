@@ -441,7 +441,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-09T03:21:10+07:00"
+    "rendered_at": "2026-12-25T15:12:37+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -452,6 +452,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": -42.5,
+    "split_since_report": null,
     "upside_pct": -42.5,
     "v0": 66.0,
     "tp_base": 74.0,
@@ -691,7 +692,7 @@
         "tp": 74.0,
         "v0": 66.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -702,22 +703,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Deposit growth"
           }
         ]
       },
@@ -730,22 +735,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": 0.08
+            "value": 0.08,
+            "label": "Deposit growth"
           }
         ]
       }
@@ -885,7 +894,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2362,7 +2372,7 @@
         "section": "4. Valuation",
         "challenge": "COE 11.85% is built as (7.45% rf - 1.62% default spread) + 0.90 x (4.23% mature ERP + 2.46% CRP), i.e. an effective risk-free of 5.83%. The house card requires the 10y IDR sovereign (9.07% = 7.45 + 1.62) plus an ERP of 5.0-6.0%, which at beta 0.90 gives 13.6-14.5%. The total ERP used, 6.69%, is outside the band and is not argued as the card requires. The prose is also wrong: \"7.4% (the rupiah sovereign less a 1.6% default spread)\" - 7.45 - 1.62 = 5.83. The sensitivity grid shows +1pp of COE takes the 12-month value from Rp81.6 to Rp56.3 (-31%).",
         "response": "accepted",
-        "answer": "Beta raised to 1.0 (the engine default 0.9 was not a measurement; fund record has no BANKS set). Build: rf_idr 7.45% - 1.62% default spread = 5.83%, + 1.0 x 6.69% total ERP = 12.52%, i.e. 7.45% sovereign + 5.07% effective ERP, inside the card's 5.0-6.0% IDR band. The 9.07% figure in the challenge adds the default spread to a yield that already contains it. The rf sentence is rewritten. [deck macro][S0]"
+        "answer": "Beta raised to 1.0 (the engine default 0.9 was not a measurement; the beta table has no BANKS set). Build: rf_idr 7.45% - 1.62% default spread = 5.83%, + 1.0 x 6.69% total ERP = 12.52%, i.e. 7.45% sovereign + 5.07% effective ERP, inside the card's 5.0-6.0% IDR band. The 9.07% figure in the challenge adds the default spread to a yield that already contains it. The rf sentence is rewritten. [deck macro][S0]"
       },
       {
         "id": "L3",
@@ -2590,12 +2600,13 @@
           "id": "Q15",
           "severity": "NOTE",
           "area": "process",
-          "finding": "fund record judge returned skipped: daily cap of 80 judge calls reached, so the house judgment model was not run this round; audit done from sources and engine.",
+          "finding": "The second model check was not available for this version; approval rests on the QC audit. Audit done from sources and engine.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2661,18 +2672,18 @@
     {
       "date": "2026-11-08",
       "title": "Bank Ina (BINA) Kantongi Rp50 Miliar dari Aksi Private Placement",
-      "url": "https://www.idxchannel.com/market-news/bank-ina-bina-kantongi-rp50-miliar-dari-aksi-private-placement",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Bank Ina (BINA) raised Rp50bn via private placement, per the report; capital increase affects share count and equity base."
+      "note": "Bank Ina (BINA) raised Rp50bn via private placement, per the report; capital increase affects share count and equity base.",
+      "url": "https://www.idxchannel.com/market-news/bank-ina-bina-kantongi-rp50-miliar-dari-aksi-private-placement"
     },
     {
       "date": "2026-11-06",
       "title": "BINA Private Placement 350 Juta Saham, Dua Entitas Anthoni Salim Jadi Pembeli",
-      "url": "https://www.idxchannel.com/market-news/bina-private-placement-350-juta-saham-dua-entitas-anthoni-salim-jadi-pembeli",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Bank Ina Perdana will issue 350 million shares in a private placement, with two entities belonging to Anthoni Salim named as buyers."
+      "note": "Bank Ina Perdana will issue 350 million shares in a private placement, with two entities belonging to Anthoni Salim named as buyers.",
+      "url": "https://www.idxchannel.com/market-news/bina-private-placement-350-juta-saham-dua-entitas-anthoni-salim-jadi-pembeli"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

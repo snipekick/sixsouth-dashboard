@@ -24,7 +24,7 @@
       "catalysts": [
         {
           "date": "Q1 2027",
-          "event": "FY2026 audited financial statements, against unaudited nine\u2011month revenue of {{fact.F40|money}} [S3]",
+          "event": "FY2026 audited financial statements, against unaudited nine\u2011month revenue of IDR1,196.2bn [S3]",
           "source": "S3"
         },
         {
@@ -147,7 +147,7 @@
           },
           {
             "type": "para",
-            "text": "The nine-month 2026 unaudited LK shows revenue of IDR1,196.2bn, up only marginally year on year, an operating loss of IDR92.9bn, but a net profit of IDR529.5bn after an IDR397.7bn \u201cothers \u2013 net\u201d gain in the real-estate segment that the LK does not break out [S3 p.3]. The balance sheet at 30 September 2026, restated via facts, reports cash of IDR780.0bn, bank and lease debt of IDR577.6bn, non-controlling interests of IDR1,224.9bn, parent equity of IDR3,843.0bn and equity-method investments of IDR1,452.6bn [S3 pp.1,6]. Total assets were IDR7,500.4bn."
+            "text": "The nine-month 2026 unaudited LK shows revenue of IDR1,196.2bn, up only marginally year on year, an operating loss of IDR92.9bn, but a net profit of IDR529.5bn after an IDR397.7bn \u201cothers \u2013 net\u201d gain in the real-estate segment that the LK does not break out [S3 p.3]. The balance sheet at 30 September 2026, restated via facts, reports cash of IDR780.0bn, bank and lease debt of IDR577.6bn, non-controlling interests of IDR1,224.9bn, parent equity of IDR3,843.0bn and equity-method investments of IDR1,452.6bn [S3 pp.1, 6]. Total assets were IDR7,500.4bn."
           },
           {
             "type": "para",
@@ -392,9 +392,16 @@
         "publisher": "investor.id",
         "date": "2026-11-14",
         "kind": "industry"
+      },
+      "S7": {
+        "title": "Indonesia star-hotel occupancy falls in September 2026 (Databoks)",
+        "url": "https://databoks.katadata.co.id/layanan-konsumen-kesehatan/statistik/6ae950f7d75dc/tingkat-hunian-hotel-berbintang-indonesia-menurun-pada-september-2026",
+        "publisher": "databoks.katadata.co.id",
+        "date": "2026-11-03",
+        "kind": "industry"
       }
     },
-    "rendered_at": "2026-11-14T14:40:55+07:00"
+    "rendered_at": "2026-12-25T15:12:55+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -405,6 +412,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -1.38,
+    "split_since_report": null,
     "upside_pct": -1.38,
     "v0": 334.0,
     "tp_base": 386.0,
@@ -701,7 +709,7 @@
         "tp": 386.0,
         "v0": 334.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -712,17 +720,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "SG&A and final tax / revenue"
           }
         ]
       },
@@ -735,17 +746,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "SG&A and final tax / revenue"
           }
         ]
       }
@@ -889,7 +903,8 @@
       "factor": -0.005996,
       "period": "FY2027E",
       "implied_value": 0.044004,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2628,7 +2643,7 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "Investment summary",
-        "challenge": "The valuation bridge contains no asset-backing leg at all (valuation.bridge = [] in fund record; the DCF bridge is only net cash Rp202.4bn, NCI -Rp1,224.9bn and associates +Rp1,452.6bn). No per-share land or property value is computed anywhere, so the 'asset-backed' BUY and the summary's 'small fraction of appraised property value' are assertions, not valuation output; the Rp48 'backed by land' residual cannot be traced to any line.",
+        "challenge": "The valuation bridge contains no asset-backing leg at all (valuation.bridge = [] in the assumptions sheet; the DCF bridge is only net cash Rp202.4bn, NCI -Rp1,224.9bn and associates +Rp1,452.6bn). No per-share land or property value is computed anywhere, so the 'asset-backed' BUY and the summary's 'small fraction of appraised property value' are assertions, not valuation output; the Rp48 'backed by land' residual cannot be traced to any line.",
         "response": "accepted",
         "answer": "Struck the asset-backed claim from the summary, thesis and section 1; the report now says the target is DCF-led with no NAV/SOTP leg and explains the appraisals are corroboration only [S2, S3]."
       },
@@ -2646,7 +2661,7 @@
         "severity": "MATERIAL",
         "category": "assumption_realism",
         "section": "4. Valuation",
-        "challenge": "Terminal economics are internally inconsistent: terminal growth is 3.5% while capex/revenue is held at 4.7% (Rp111bn in FY2035E) against D&A of 11.1% of revenue (Rp262bn). A going concern growing above inflation should reinvest at least its depreciation; the Rp151bn/yr gap inflates terminal FCFF, and the terminal value is 59.7% of enterprise value (PV of TV Rp581.5bn vs PV of explicit FCFF Rp392.6bn, fund record). The report also calls 59.7% a 'moderate share' and says the bulk of value comes from explicit cash flows, which contradicts its own DCF.",
+        "challenge": "Terminal economics are internally inconsistent: terminal growth is 3.5% while capex/revenue is held at 4.7% (Rp111bn in FY2035E) against D&A of 11.1% of revenue (Rp262bn). A going concern growing above inflation should reinvest at least its depreciation; the Rp151bn/yr gap inflates terminal FCFF, and the terminal value is 59.7% of enterprise value (PV of TV Rp581.5bn vs PV of explicit FCFF Rp392.6bn, the company model). The report also calls 59.7% a 'moderate share' and says the bulk of value comes from explicit cash flows, which contradicts its own DCF.",
         "response": "accepted",
         "answer": "Terminal capex is set equal to terminal D&A at 11.1% of revenue and the DCF rerun; the terminal value is 51% of enterprise value and the prose no longer calls that moderate or claims the bulk of value is explicit [S2, S3]."
       },
@@ -2664,7 +2679,7 @@
         "severity": "MATERIAL",
         "category": "assumption_realism",
         "section": "4. Valuation",
-        "challenge": "The report says FY2026E is 'set from the 9M 2026 run-rate', but Rp1,661.2bn is 4.2% above the annualised 9M revenue of Rp1,594.9bn (Rp1,196.2bn x 4/3), implying Q4 2026 revenue of Rp465.0bn, +9.4% yoy against 9M growth of +0.7%. FY2027E/FY2028E growth of 5.0% also exceeds the '3.0% to 4.0% path' the report attributes to the model (fund record sets 5.0/5.0/4.5/4.0).",
+        "challenge": "The report says FY2026E is 'set from the 9M 2026 run-rate', but Rp1,661.2bn is 4.2% above the annualised 9M revenue of Rp1,594.9bn (Rp1,196.2bn x 4/3), implying Q4 2026 revenue of Rp465.0bn, +9.4% yoy against 9M growth of +0.7%. FY2027E/FY2028E growth of 5.0% also exceeds the '3.0% to 4.0% path' the report attributes to the model (the assumptions sheet sets 5.0/5.0/4.5/4.0).",
         "response": "accepted",
         "answer": "Reworded the revenue basis: FY2026E is +3.0% yoy, 4.2% above the annualised 9M run-rate on a seasonally stronger Q4, then 5.0/5.0/4.5/4.0%, not the old 3.0-4.0% path [S3]."
       },
@@ -2718,7 +2733,7 @@
         "severity": "MATERIAL",
         "category": "consistency_with_sector_deck",
         "section": "4. Valuation",
-        "challenge": "The free-float input is 24.46% (IDX registry via the konglo mirror) against the report's own fact that the twenty largest holders own 90.22% (F35), which caps the free float at 9.78%. The 20% liquidity discount (Rp127/share) rests on the 24.46% figure, and the figure is cited to [S0] while the registry source is not in fund record. The thesis also says '0.22x P/BV' while market cap Rp754.6bn over parent equity Rp3,843.0bn is 0.196x.",
+        "challenge": "The free-float input is 24.46% (IDX registry via the konglo mirror) against the report's own fact that the twenty largest holders own 90.22% (F35), which caps the free float at 9.78%. The 20% liquidity discount (Rp127/share) rests on the 24.46% figure, and the figure is cited to [S0] while the registry source is not in the source list. The thesis also says '0.22x P/BV' while market cap Rp754.6bn over parent equity Rp3,843.0bn is 0.196x.",
         "response": "accepted",
         "answer": "P/BV is now the engine's 0.20x; the report discloses that the pack's 24.46% float is inconsistent with the 90.22% top-20 holding and uses it only for the house liquidity rule [S0, S2 p.89]."
       },
@@ -2795,7 +2810,7 @@
       },
       "consistency_with_sector_deck": {
         "status": "issue",
-        "note": "WACC (11.9%) and terminal growth match the leisure deck and peers (ARTA 11.85%, BLTZ 11.92%), but the free-float input of 24.46% contradicts the report's own 90.22% top-20 concentration (which caps float at 9.78%) and is not cited to a source in fund record; the 20% liquidity discount depends on it."
+        "note": "WACC (11.9%) and terminal growth match the leisure deck and peers (ARTA 11.85%, BLTZ 11.92%), but the free-float input of 24.46% contradicts the report's own 90.22% top-20 concentration (which caps float at 9.78%) and is not cited to a source in the source list; the 20% liquidity discount depends on it."
       },
       "conservatism_audit": {
         "status": "issue",
@@ -2863,7 +2878,7 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "judge",
-          "finding": "This round's one capped judge call ran at 2026-11-14T14:34:49 with the packet at 37,824 chars and returned 'unparseable reply (length)' (model kimi-k3.1-pro, finish=length, 16,000 output tokens); the round is consumed and there is no JSON verdict, so no judge issue exists to answer. The PASS rests on the engine gates and the archived sources.",
+          "finding": "The second model check was not available for this version; approval rests on the QC audit. The PASS rests on the engine gates and the archived sources.",
           "response": null,
           "answer": null
         },
@@ -2885,6 +2900,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

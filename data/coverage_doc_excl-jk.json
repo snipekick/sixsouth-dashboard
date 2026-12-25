@@ -15,7 +15,7 @@
       "title": "XLSMART \u2014 the merger's cash engine is priced as a loss",
       "summary": "XLSMART is the merged XL Axiata\u2013Smartfren mobile operator, now the third national challenger with a large spectrum portfolio. The shares trade near book because reported earnings carry a merger-inflated D&A charge. On the company's raised capex guide, a normalised margin held at the 1H2026 level and an ARPU repair already visible in the accounts, the cash flow supports a materially higher value; we initiate at BUY, with the multiple cross-check far below the DCF.",
       "thesis": [
-        "{'The reported FY2025 loss is an accounting event, not a cash event': 'the merger-inflated D&A charge is non-cash, normalised EBITDA was positive and the accruals screen on the interim filing is negative.'}",
+        "The reported FY2025 loss is an accounting event, not a cash event: the merger-inflated D&A charge is non-cash, normalised EBITDA was positive and the accruals screen on the interim filing is negative.",
         "The market pays a mobile-peer multiple on the reported EBITDA base; we build capex from the company's own raised guide and find a DCF well above that multiple because it capitalises the cash conversion and free cash flow that covers the equity from FY2028E.",
         "ARPU repair is already printing \u2014 blended ARPU rose sharply year on year in 1H2026 \u2014 so the forecast is anchored on the run-rate, not the pre-merger blend.",
         "Capex peaks with the 5G build and then normalises, which is the main swing factor in our DCF and the reason the target sits well below it.",
@@ -458,7 +458,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-22T23:00:28+07:00"
+    "rendered_at": "2026-12-25T15:12:48+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -469,6 +469,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": 131.19,
+    "split_since_report": null,
     "upside_pct": 131.19,
     "v0": 2694.0,
     "tp_base": 3175.0,
@@ -765,7 +766,7 @@
         "tp": 3175.0,
         "v0": 2694.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -776,17 +777,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Capex / revenue"
           }
         ]
       },
@@ -799,17 +803,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Capex / revenue"
           }
         ]
       }
@@ -953,7 +960,8 @@
       "factor": -0.042983,
       "period": "FY2027E",
       "implied_value": 0.037017,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2530,7 +2538,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Section 3 says 'we restated D&A from the notes because the data pack understates the merger charge [S18]'. fund record restated contains only revenue FY2024A/FY2025A and dps FY2025A; fund record has no D&A fact; and S18 is the 1H2025 consolidated statements, which cannot state the FY2025 D&A of IDR18,014.1bn. The load-bearing D&A figure is therefore cited only to the data pack while the report claims a filing restatement.",
+        "challenge": "Section 3 says 'we restated D&A from the notes because the data pack understates the merger charge [S18]'. The company model restated contains only revenue FY2024A/FY2025A and dps FY2025A; the fact sheet has no D&A fact; and S18 is the 1H2025 consolidated statements, which cannot state the FY2025 D&A of IDR18,014.1bn. The load-bearing D&A figure is therefore cited only to the data pack while the report claims a filing restatement.",
         "response": "accepted",
         "answer": "The restatement claim is deleted: full-year D&A is now stated as the data pack's, the only full-year statement in the archive [S0]. What the filing does establish is added as facts with page locators: depreciation expense of Rp7,309.7bn in 1H2025 (F33, S18 p.14) and Rp739.4bn of it from shortening useful lives ahead of the low-band return (F34, S18 p.69), so the step-up mechanism is sourced rather than asserted."
       },
@@ -2584,7 +2592,7 @@
         "severity": "MINOR",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "fund record sets cost_of_debt at 7.5% and the model's interest expense uses 7.5% of debt, but valuation.coc kd_pre_tax is 9.45% and section 4 tells the reader 9.4%. The 1.95pp difference is unexplained, so a reader cannot reconcile the 10.9% WACC from the stated inputs.",
+        "challenge": "The assumptions sheet sets cost_of_debt at 7.5% and the model's interest expense uses 7.5% of debt, but valuation.coc kd_pre_tax is 9.45% and section 4 tells the reader 9.4%. The 1.95pp difference is unexplained, so a reader cannot reconcile the 10.9% WACC from the stated inputs.",
         "response": "accepted",
         "answer": "cost_of_debt is raised from 7.5% to 8.6%, the book rate the FY2025 accounts imply on opening debt, and section 4 reconciles it to the 9.45% WACC input as the marginal rate for new debt (7.45% risk-free plus default spread plus lease premium); the gap is the fixed-rate slice and the lease book repricing only at maturity [S0][S19]. The WACC is now reproducible from the stated inputs."
       },
@@ -2593,7 +2601,7 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Section 3 says 'receivables rose faster than revenue in FY2025A because of the merger consolidation, not organic stretch [S0]', but no receivables figure exists in fund record and none is given, so the method card's divergence flag is dismissed without evidence. The accruals test is run on FCFF (post-capex) rather than (NI - CFO) / average assets, so the 'the loss is accounting, not cash' claim has no CFO number behind it.",
+        "challenge": "Section 3 says 'receivables rose faster than revenue in FY2025A because of the merger consolidation, not organic stretch [S0]', but no receivables figure exists in the fact sheet and none is given, so the method card's divergence flag is dismissed without evidence. The accruals test is run on FCFF (post-capex) rather than (NI - CFO) / average assets, so the 'the loss is accounting, not cash' claim has no CFO number behind it.",
         "response": "accepted",
         "answer": "CFO, receivables and total assets facts are added from the 1H2025 statements (S18 pp.12/14/16) and the screens are run with numbers: net loss of Rp1,218.4bn against operating cash flow of Rp8,819.7bn on total assets of Rp113,433.9bn, a negative accruals ratio. The divergence screen shows related-party trade receivables at Rp2,421.3bn against Rp980.4bn at the prior year-end and larger than the third-party book of Rp1,169.4bn, flagged as optics-class at the edge of manipulation-class."
       },
@@ -2622,7 +2630,7 @@
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "The report claims a D&A restatement from the notes [S18] that does not exist in model.restated or fund record, and S18 is the 1H2025 statements. The receivables assertion has no number or fact, and insider 80.2% plus free float 29.4% sums to 109.6%."
+        "note": "The report claims a D&A restatement from the notes [S18] that does not exist in model.restated or the fact sheet, and S18 is the 1H2025 statements. The receivables assertion has no number or fact, and insider 80.2% plus free float 29.4% sums to 109.6%."
       },
       "valuation_method_fit": {
         "status": "issue",
@@ -2717,6 +2725,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2782,186 +2791,186 @@
     {
       "date": "2026-12-22",
       "title": "Komdigi Larang Operator Pungut Biaya Tambahan atas Sisa Kuota Internet",
-      "url": "https://www.idxchannel.com/technology/komdigi-larang-operator-pungut-biaya-tambahan-atas-sisa-kuota-internet",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Komdigi prohibited mobile operators from charging additional fees on unused internet data quotas."
+      "note": "Komdigi prohibited mobile operators from charging additional fees on unused internet data quotas.",
+      "url": "https://www.idxchannel.com/technology/komdigi-larang-operator-pungut-biaya-tambahan-atas-sisa-kuota-internet"
     },
     {
       "date": "2026-12-17",
       "title": "XLSMART: Tarif Internet XL HOME 2027 Ditentukan oleh Dinamika Pasar",
-      "url": "https://teknologi.bisnis.com/read/20261217/101/2030457/xlsmart-tarif-internet-xl-home-2027-ditentukan-oleh-dinamika-pasar",
       "publisher": "teknologi.bisnis.com",
       "materiality": "minor",
-      "note": "XLSMART (EXCL.JK) has not set 2027 XL HOME internet tariffs, focusing on underground cable relocation and service quality."
+      "note": "XLSMART (EXCL.JK) has not set 2027 XL HOME internet tariffs, focusing on underground cable relocation and service quality.",
+      "url": "https://teknologi.bisnis.com/read/20261217/101/2030457/xlsmart-tarif-internet-xl-home-2027-ditentukan-oleh-dinamika-pasar"
     },
     {
       "date": "2026-12-18",
       "title": "Kaspersky perluas perlindungan siber lewat kerja sama dengan XLSMART",
-      "url": "https://www.indotelko.com/read/1797461169/kaspersky-perluas-perlindungan-siber-lewat-kerja-sama-dengan-xlsmart",
       "publisher": "www.indotelko.com",
       "materiality": "minor",
-      "note": "Kaspersky expanded cybersecurity protection through a partnership with XLSMART (EXCL.JK)."
+      "note": "Kaspersky expanded cybersecurity protection through a partnership with XLSMART (EXCL.JK).",
+      "url": "https://www.indotelko.com/read/1797461169/kaspersky-perluas-perlindungan-siber-lewat-kerja-sama-dengan-xlsmart"
     },
     {
       "date": "2026-12-17",
       "title": "Nomor Indonesia Dipakai Sindikat Scam Internasional, Komdigi Ungkap Tiga Jalur",
-      "url": "https://www.msn.com/id-id/berita/other/nomor-indonesia-dipakai-sindikat-scam-internasional-komdigi-ungkap-tiga-jalur/ar-AA2jMgTm",
       "publisher": "www.msn.com",
       "materiality": "minor",
-      "note": "Komdigi identified three channels where Indonesian mobile numbers are exploited by international scam syndicates."
+      "note": "Komdigi identified three channels where Indonesian mobile numbers are exploited by international scam syndicates.",
+      "url": "https://www.msn.com/id-id/berita/other/nomor-indonesia-dipakai-sindikat-scam-internasional-komdigi-ungkap-tiga-jalur/ar-AA2jMgTm"
     },
     {
       "date": "2026-11-26",
       "title": "Komdigi Wajibkan Operator Seluler Blokir Nomor Penipu dalam 24 Jam",
-      "url": "https://tekno.kompas.com/read/2026/11/26/07010067/komdigi-wajibkan-operator-seluler-blokir-nomor-penipu-dalam-24-jam",
       "publisher": "tekno.kompas.com",
       "materiality": "minor",
-      "note": "Komdigi mandated mobile operators to block phone numbers linked to digital fraud within 24 hours."
+      "note": "Komdigi mandated mobile operators to block phone numbers linked to digital fraud within 24 hours.",
+      "url": "https://tekno.kompas.com/read/2026/11/26/07010067/komdigi-wajibkan-operator-seluler-blokir-nomor-penipu-dalam-24-jam"
     },
     {
       "date": "2026-12-20",
       "title": "Hadapi Lonjakan Trafik Saat Nataru, EXCL dan TLKM Perkuat Jaringan",
-      "url": "https://investasi.kontan.co.id/news/hadapi-lonjakan-trafik-saat-nataru-excl-dan-tlkm-perkuat-jaringan",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "EXCL and TLKM are reinforcing network capacity to handle anticipated data traffic surges during the 2026 Christmas and 2027 New Year holiday period."
+      "note": "EXCL and TLKM are reinforcing network capacity to handle anticipated data traffic surges during the 2026 Christmas and 2027 New Year holiday period.",
+      "url": "https://investasi.kontan.co.id/news/hadapi-lonjakan-trafik-saat-nataru-excl-dan-tlkm-perkuat-jaringan"
     },
     {
       "date": "2026-08-15",
       "title": "Layanan 3 Operator Seluler Terdampak Gempa M7,7 di NTT, Komdigi Pantau Pemulihan 200 BTS",
-      "url": "https://news.okezone.com/read/2026/08/15/337/3236434/layanan-3-operator-seluler-terdampak-gempa-m7-7-di-ntt-komdigi-pantau-pemulihan-200-bts?page=2",
       "publisher": "news.okezone.com",
       "materiality": "minor",
-      "note": "M7.7 earthquake in NTT disrupted 200 BTS sites across three mobile operators, with Komdigi monitoring recovery."
+      "note": "M7.7 earthquake in NTT disrupted 200 BTS sites across three mobile operators, with Komdigi monitoring recovery.",
+      "url": "https://news.okezone.com/read/2026/08/15/337/3236434/layanan-3-operator-seluler-terdampak-gempa-m7-7-di-ntt-komdigi-pantau-pemulihan-200-bts?page=2"
     },
     {
       "date": "2026-11-30",
       "title": "Punya 70 juta Pelanggan, XLSMART Fokus Perkuat Kualitas",
-      "url": "https://www.cnbcindonesia.com/market/20261130105338-17-789641/punya-70-juta-pelanggan-xlsmart-fokus-perkuat-kualitas",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "XLSMART Telecom (EXCL) reported 70 million mobile subscribers, 1 million XL HOME subscribers, and 17% YoY revenue growth driven by data and digital services."
+      "note": "XLSMART Telecom (EXCL) reported 70 million mobile subscribers, 1 million XL HOME subscribers, and 17% YoY revenue growth driven by data and digital services.",
+      "url": "https://www.cnbcindonesia.com/market/20261130105338-17-789641/punya-70-juta-pelanggan-xlsmart-fokus-perkuat-kualitas"
     },
     {
       "date": "2026-11-18",
       "title": "Pendapatan XLSMART (EXCL) Tumbuh 17% Jadi Rp 35,77 Triliun, Laba Bersih Melonjak 94%",
-      "url": "https://investasi.kontan.co.id/news/pendapatan-xlsmart-excl-tumbuh-17-jadi-rp-3577-triliun-laba-bersih-melonjak-94",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "XLSMART reports revenue up 17% YoY to Rp 35.77 trillion through September 2026, with net profit up 94%."
+      "note": "XLSMART reports revenue up 17% YoY to Rp 35.77 trillion through September 2026, with net profit up 94%.",
+      "url": "https://investasi.kontan.co.id/news/pendapatan-xlsmart-excl-tumbuh-17-jadi-rp-3577-triliun-laba-bersih-melonjak-94"
     },
     {
       "date": "2026-08-15",
       "title": "Layanan 3 Operator Seluler Terdampak Gempa M7,7 di NTT, Komdigi Pantau Pemulihan 200 BTS",
-      "url": "https://news.okezone.com/read/2026/08/15/337/3236434/layanan-3-operator-seluler-terdampak-gempa-m7-7-di-ntt-komdigi-pantau-pemulihan-200-bts",
       "publisher": "news.okezone.com",
       "materiality": "minor",
-      "note": "Komdigi is monitoring recovery of 200 BTS after the M7.7 earthquake in NTT, which affected services of three cellular operators; no operator named, no outage scale or financial impact given."
+      "note": "Komdigi is monitoring recovery of 200 BTS after the M7.7 earthquake in NTT, which affected services of three cellular operators; no operator named, no outage scale or financial impact given.",
+      "url": "https://news.okezone.com/read/2026/08/15/337/3236434/layanan-3-operator-seluler-terdampak-gempa-m7-7-di-ntt-komdigi-pantau-pemulihan-200-bts"
     },
     {
       "date": "2026-11-13",
       "title": "Punya Nomor HP Tak Dikenal? Komdigi Siapkan Portal untuk Mengecek dan Memblokirnya",
-      "url": "https://koran-jakarta.com/2026-11-13/punya-nomor-hp-tak-dikenal-komdigi-siapkan-portal-untuk-mengecek-dan-memblokirnya",
       "publisher": "koran-jakarta.com",
       "materiality": "minor",
-      "note": "Komdigi is preparing a portal for people to check and block unknown mobile numbers linked to their identity; a SIM-registration enforcement step for operators."
+      "note": "Komdigi is preparing a portal for people to check and block unknown mobile numbers linked to their identity; a SIM-registration enforcement step for operators.",
+      "url": "https://koran-jakarta.com/2026-11-13/punya-nomor-hp-tak-dikenal-komdigi-siapkan-portal-untuk-mengecek-dan-memblokirnya"
     },
     {
       "date": "2026-11-12",
       "title": "NIK Dipakai Daftar Nomor HP Orang Lain? Komdigi Siapkan Aplikasi Pengecekan",
-      "url": "https://www.suara.com/tekno/2026/11/13/130401/nik-dipakai-daftar-nomor-hp-orang-lain-komdigi-siapkan-aplikasi-pengecekan",
       "publisher": "www.suara.com",
       "materiality": "minor",
-      "note": "Komdigi is developing a NIK-based mobile-number checking app to prevent identity misuse, after NIK data was used to register other people's phone numbers."
+      "note": "Komdigi is developing a NIK-based mobile-number checking app to prevent identity misuse, after NIK data was used to register other people's phone numbers.",
+      "url": "https://www.suara.com/tekno/2026/11/13/130401/nik-dipakai-daftar-nomor-hp-orang-lain-komdigi-siapkan-aplikasi-pengecekan"
     },
     {
       "date": "2026-11-13",
       "title": "NIK Dicatut Nomor Seluler Asing, Komdigi Minta Warga Segera Blokir dan Lapor ke Operator",
-      "url": "https://aktual.com/nik-dicatut-nomor-seluler-asing-komdigi-minta-warga-segera-blokir-dan-lapor-ke-operator/",
       "publisher": "aktual.com",
       "materiality": "minor",
-      "note": "Komdigi urges people whose NIK identity numbers are registered to foreign mobile numbers to block them and report to operators."
+      "note": "Komdigi urges people whose NIK identity numbers are registered to foreign mobile numbers to block them and report to operators.",
+      "url": "https://aktual.com/nik-dicatut-nomor-seluler-asing-komdigi-minta-warga-segera-blokir-dan-lapor-ke-operator/"
     },
     {
       "date": "2026-11-13",
       "title": "Komdigi Ungkap 41,49 Juta Pelanggan Seluler Telah Registrasi Biometrik, Lampaui Target Akhir Tahun",
-      "url": "https://www.idxchannel.com/technology/komdigi-ungkap-4149-juta-pelanggan-seluler-telah-registrasi-biometrik-lampaui-target-akhir-tahun",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Komdigi says 41.49 million mobile subscribers had completed biometric registration by October 2026, exceeding the year-end target."
+      "note": "Komdigi says 41.49 million mobile subscribers had completed biometric registration by October 2026, exceeding the year-end target.",
+      "url": "https://www.idxchannel.com/technology/komdigi-ungkap-4149-juta-pelanggan-seluler-telah-registrasi-biometrik-lampaui-target-akhir-tahun"
     },
     {
       "date": "2026-11-11",
       "title": "XLSmart Genjot Ekspansi Jaringan 5G, Mengandalkan Strategi Blanket Coverage",
-      "url": "https://investasi.kontan.co.id/news/xlsmart-genjot-ekspansi-jaringan-5g-mengandalkan-strategi-blanket-coverage",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "XLSmart is expanding its 5G network under a blanket coverage strategy, extending into tourism and creative-economy areas."
+      "note": "XLSmart is expanding its 5G network under a blanket coverage strategy, extending into tourism and creative-economy areas.",
+      "url": "https://investasi.kontan.co.id/news/xlsmart-genjot-ekspansi-jaringan-5g-mengandalkan-strategi-blanket-coverage"
     },
     {
       "date": "2026-10-24",
       "title": "Komdigi: Biometrik Seluler 1 Juli 2026, 28 Juta Telat",
-      "url": "https://feedberry.com/artikel/komdigi-biometrik-seluler-1-juli-2026-28-juta-telat",
       "publisher": "feedberry.com",
       "materiality": "minor",
-      "note": "Komdigi requires biometric registration for new mobile numbers from 1 July 2026; 28 million registrations are outstanding. Rule applies to mobile operators."
+      "note": "Komdigi requires biometric registration for new mobile numbers from 1 July 2026; 28 million registrations are outstanding. Rule applies to mobile operators.",
+      "url": "https://feedberry.com/artikel/komdigi-biometrik-seluler-1-juli-2026-28-juta-telat"
     },
     {
       "date": "2026-07-07",
       "title": "Komdigi Ingatkan Sanksi Operator Seluler yang Tidak Menerapkan Verifikasi Biometrik",
-      "url": "https://nasional.kompas.com/read/2026/07/07/17340001/komdigi-ingatkan-sanksi-operator-seluler-yang-tidak-menerapkan-verifikasi",
       "publisher": "nasional.kompas.com",
       "materiality": "minor",
-      "note": "Komdigi reminded cellular operators to apply biometric face-recognition verification and warned of sanctions for non-compliance."
+      "note": "Komdigi reminded cellular operators to apply biometric face-recognition verification and warned of sanctions for non-compliance.",
+      "url": "https://nasional.kompas.com/read/2026/07/07/17340001/komdigi-ingatkan-sanksi-operator-seluler-yang-tidak-menerapkan-verifikasi"
     },
     {
       "date": "2026-10-08",
       "title": "Komdigi Soroti Paket Internet Belum Taat Putusan MK, Ini Kata Opsel",
-      "url": "https://www.cnnindonesia.com/teknologi/20261008193004-213-1413296/komdigi-soroti-paket-internet-belum-taat-putusan-mk-ini-kata-opsel",
       "publisher": "www.cnnindonesia.com",
       "materiality": "minor",
-      "note": "Komdigi flagged internet packages not yet compliant with a Constitutional Court ruling; Indosat and XLSmart said they will comply on quota protection."
+      "note": "Komdigi flagged internet packages not yet compliant with a Constitutional Court ruling; Indosat and XLSmart said they will comply on quota protection.",
+      "url": "https://www.cnnindonesia.com/teknologi/20261008193004-213-1413296/komdigi-soroti-paket-internet-belum-taat-putusan-mk-ini-kata-opsel"
     },
     {
       "date": "2026-10-21",
       "title": "Bos XLSmart Sebut Syarat Komdigi Hambat Penetrasi Perangkat 5G Indonesia",
-      "url": "https://selular.id/2026/10/bos-xlsmart-sebut-syarat-komdigi-hambat-penetrasi-perangkat-5g-indonesia/",
       "publisher": "selular.id",
       "materiality": "minor",
-      "note": "XLSmart's CEO says Komdigi's device recertification requirement is a main obstacle to 5G device penetration in Indonesia."
+      "note": "XLSmart's CEO says Komdigi's device recertification requirement is a main obstacle to 5G device penetration in Indonesia.",
+      "url": "https://selular.id/2026/10/bos-xlsmart-sebut-syarat-komdigi-hambat-penetrasi-perangkat-5g-indonesia/"
     },
     {
       "date": "2026-09-28",
       "title": "Komdigi Larang Operator Hanguskan Sisa Kuota Internet, Asosiasi Siapkan Solusi",
-      "url": "https://tekno.kompas.com/read/2026/09/28/08030097/komdigi-larang-operator-hanguskan-sisa-kuota-internet-asosiasi-siapkan-solusi",
       "publisher": "tekno.kompas.com",
       "materiality": "material",
-      "note": "Communications ministry barred operators from forfeiting unused internet quota; ATSI said members are drafting a compensation scheme for customers."
+      "note": "Communications ministry barred operators from forfeiting unused internet quota; ATSI said members are drafting a compensation scheme for customers.",
+      "url": "https://tekno.kompas.com/read/2026/09/28/08030097/komdigi-larang-operator-hanguskan-sisa-kuota-internet-asosiasi-siapkan-solusi"
     },
     {
       "date": "2026-10-20",
       "title": "Komdigi Kaji Deregulasi untuk Ringankan Beban Operator Seluler",
-      "url": "https://www.msn.com/id-id/teknologi/umum/komdigi-kaji-deregulasi-untuk-ringankan-beban-operator-seluler/ar-AA2fCVdl",
       "publisher": "www.msn.com",
       "materiality": "minor",
-      "note": "Komdigi is reviewing telecom deregulation to reduce regulatory burden, reported at 14% of cellular operators' revenue."
+      "note": "Komdigi is reviewing telecom deregulation to reduce regulatory burden, reported at 14% of cellular operators' revenue.",
+      "url": "https://www.msn.com/id-id/teknologi/umum/komdigi-kaji-deregulasi-untuk-ringankan-beban-operator-seluler/ar-AA2fCVdl"
     },
     {
       "date": "2026-06-27",
       "title": "Komdigi Tetapkan 3 Operator Lolos Seleksi Spektrum 700 MHz dan 2,6 GHz, Lelang Digelar 7 Juli 2026",
-      "url": "https://www.pikiran-rakyat.com/news/pr-0110297065/komdigi-tetapkan-3-operator-lolos-seleksi-spektrum-700-mhz-dan-26-ghz-lelang-digelar-7-juli-2026",
       "publisher": "www.pikiran-rakyat.com",
       "materiality": "material",
-      "note": "Komdigi designates Telkomsel, Indosat and XLSMART as passing 700MHz/2.6GHz spectrum selection; auction set 7 Jul 2026 (article dated Jun 2026). Licence decision."
+      "note": "Komdigi designates Telkomsel, Indosat and XLSMART as passing 700MHz/2.6GHz spectrum selection; auction set 7 Jul 2026 (article dated Jun 2026). Licence decision.",
+      "url": "https://www.pikiran-rakyat.com/news/pr-0110297065/komdigi-tetapkan-3-operator-lolos-seleksi-spektrum-700-mhz-dan-26-ghz-lelang-digelar-7-juli-2026"
     },
     {
       "date": "2026-10-20",
       "title": "Komdigi Kaji Deregulasi, Pangkas Beban Telkomsel, Indosat, dan XLSmart",
-      "url": "https://www.cnbcindonesia.com/tech/20261020143744-37-777870/komdigi-kaji-deregulasi-pangkas-beban-telkomsel-indosat-dan-xlsmart",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Komdigi studies deregulation to cut regulatory burden worth 13-14% of operator revenue for Telkomsel, Indosat and XLSmart. Study stage, no decision."
+      "note": "Komdigi studies deregulation to cut regulatory burden worth 13-14% of operator revenue for Telkomsel, Indosat and XLSmart. Study stage, no decision.",
+      "url": "https://www.cnbcindonesia.com/tech/20261020143744-37-777870/komdigi-kaji-deregulasi-pangkas-beban-telkomsel-indosat-dan-xlsmart"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

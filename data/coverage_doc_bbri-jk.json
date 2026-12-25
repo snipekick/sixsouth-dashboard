@@ -208,15 +208,11 @@
           },
           {
             "type": "para",
-            "text": "The peer cross-check is less comfortable."
+            "text": "The peer cross-check is less comfortable. Mandiri earned 20.8% on equity at a credit cost of 0.6% and a gross NPL ratio of 1.0% [S11], BBNI cut its gross NPL ratio to 1.9% and its loan-at-risk ratio to 7.8% [S12], and BCA grew loans 12.6% on a gross NPL ratio of 1.8% [S13]. BRI's forward multiple is above Mandiri's while its credit cost is higher and its return lower, so the premium is not earned on relative fundamentals. The BUY is an absolute call and a deliberate exception to the macro desk's cautious stance on rate-sensitive Indonesian banks: balance-of-payments pressure points to a weaker rupiah and a BI rate that may not fall as the deck assumes, and five of the six covered peers are SELL or REDUCE. BRI earns its margin on micro and KUR yields of 12.2% funded by a 67.6% CASA base, not on the corporate spread that moves with the policy rate; the nine-month compression of 6.2% against 6.5% is already the sharpest in the peer set [S15][S4]."
           },
           {
             "type": "block",
             "ref": "table:peers"
-          },
-          {
-            "type": "para",
-            "text": "Mandiri earned 20.8% on equity at a credit cost of 0.6% and a gross NPL ratio of 1.0% [S11], BBNI cut its gross NPL ratio to 1.9% and its loan-at-risk ratio to 7.8% [S12], and BCA grew loans 12.6% on a gross NPL ratio of 1.8% [S13]. BRI's forward multiple is above Mandiri's while its credit cost is higher and its return lower, so the premium is not earned on relative fundamentals. The BUY is an absolute call and a deliberate exception to the macro desk's cautious stance on rate-sensitive Indonesian banks: balance-of-payments pressure points to a weaker rupiah and a BI rate that may not fall as the deck assumes, and five of the six covered peers are SELL or REDUCE. BRI earns its margin on micro and KUR yields of 12.2% funded by a 67.6% CASA base, not on the corporate spread that moves with the policy rate; the nine-month compression of 6.2% against 6.5% is already the sharpest in the peer set [S15][S4]."
           }
         ]
       },
@@ -429,7 +425,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-24T17:27:04+07:00"
+    "rendered_at": "2026-12-25T15:12:36+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -440,6 +436,7 @@
     "suspended": null,
     "price_date": "2026-11-10",
     "tr_pct": 61.52,
+    "split_since_report": null,
     "upside_pct": 48.07,
     "v0": 4305.0,
     "tp_base": 4461.0,
@@ -679,7 +676,7 @@
         "tp": 4461.0,
         "v0": 4305.0,
         "narrative": "Credit cost normalises to 3.2% in FY2026E then 3.35% through the cycle, NIM compresses about 40bp over five years as the micro mix rotates toward KUR, loans grow 10% then 8% before tapering as the capital appetite binds, deposits keep pace and the payout is held at the revealed 92%, so the terminal growth rate is the 1.8% that retention funds at the model's 23.0% terminal return on equity.",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -690,22 +687,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.0125
+            "value": 0.0125,
+            "label": "Credit cost"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Change in share count"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.0025
+            "value": -0.0025,
+            "label": "Net interest margin"
           },
           {
             "target": "val.g",
             "op": "add",
-            "value": -0.006
+            "value": -0.006,
+            "label": "Terminal growth"
           }
         ]
       },
@@ -718,22 +719,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.002
+            "value": -0.002,
+            "label": "Credit cost"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": -0.0025
+            "value": -0.0025,
+            "label": "Change in share count"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.002
+            "value": 0.002,
+            "label": "Net interest margin"
           },
           {
             "target": "val.g",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Terminal growth"
           }
         ]
       }
@@ -873,7 +878,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2256,7 +2262,7 @@
       },
       "value": null,
       "lt": 0.066,
-      "basis": "FY2025 is 7.07% on the data pack's conventional net interest income (Rp136.8tn) over average consolidated earning assets; the company's own NIM is 7.7% in 1H26 against 7.4-7.8% guidance [S4]. Loan yield already fell 83bp YoY to 12.2% because the book is rotating from Kupedes, which fell 20.4% to Rp153.5tn, toward KUR, which grew 10.2% to Rp293.4tn and carries a capped rate [S4]. Cost of funds of 2.4% and a CASA ratio of 67.6% slow the compression [S4]. The 9M26 LK confirms the direction, NIM 6.16% against 6.53% a year earlier [S15]. The deposit-beta arithmetic is explicit - term deposits are about three tenths of funding, so a two-thirds beta on that book passes through only about twenty basis points of a hundred-basis-point policy move to total cost of funds, not sixty-seven. The house macro deck carries the BI rate at {{deck.macro.bi_rate.FY2027E}} in FY2027E, essentially flat against spot, so the funding tailwind is the GWM cut from 9% to 7% phased from 1 November 2026 [S17] and the CASA share held near 70% [S14], not a falling policy rate. On the asset side the 83bp fall in loan yield to 12.2% [S4] is a level shift from the Kupedes-to-KUR rotation already inside the FY2026E starting margin, not a repeat each year - KUR grew 10.2% to Rp293.4tn while Kupedes fell 20.4% to Rp153.5tn [S4], and the 2027 KUR target of Rp325tn [S18] extends that mix at a capped rate rather than accelerating it. We therefore model a 12bp fall in FY2026E on the pack's conventional basis (7.07% to 6.95%, a third of the 9M company-definition pace, because the perimeter and the GWM cut differ) and 5-8bp a year after, about 40bp over five years, rather than extrapolating the 37bp 9M print or holding the margin flat. The deposit beta, CASA/TD mix and BI path are the arithmetic behind the single NIM input; the model does not carry a separate cost-of-funds line.",
+      "basis": "FY2025 is 7.07% on the data pack's conventional net interest income (Rp136.8tn) over average consolidated earning assets; the company's own NIM is 7.7% in 1H26 against 7.4-7.8% guidance [S4]. Loan yield already fell 83bp YoY to 12.2% because the book is rotating from Kupedes, which fell 20.4% to Rp153.5tn, toward KUR, which grew 10.2% to Rp293.4tn and carries a capped rate [S4]. Cost of funds of 2.4% and a CASA ratio of 67.6% slow the compression [S4]. The 9M26 LK confirms the direction, NIM 6.16% against 6.53% a year earlier [S15]. The deposit-beta arithmetic is explicit - term deposits are about three tenths of funding, so a two-thirds beta on that book passes through only about twenty basis points of a hundred-basis-point policy move to total cost of funds, not sixty-seven. The house macro deck carries the BI rate at 5.8% in FY2027E, essentially flat against spot, so the funding tailwind is the GWM cut from 9% to 7% phased from 1 November 2026 [S17] and the CASA share held near 70% [S14], not a falling policy rate. On the asset side the 83bp fall in loan yield to 12.2% [S4] is a level shift from the Kupedes-to-KUR rotation already inside the FY2026E starting margin, not a repeat each year - KUR grew 10.2% to Rp293.4tn while Kupedes fell 20.4% to Rp153.5tn [S4], and the 2027 KUR target of Rp325tn [S18] extends that mix at a capped rate rather than accelerating it. We therefore model a 12bp fall in FY2026E on the pack's conventional basis (7.07% to 6.95%, a third of the 9M company-definition pace, because the perimeter and the GWM cut differ) and 5-8bp a year after, about 40bp over five years, rather than extrapolating the 37bp 9M print or holding the margin flat. The deposit beta, CASA/TD mix and BI path are the arithmetic behind the single NIM input; the model does not carry a separate cost-of-funds line.",
       "sources": [
         "S4",
         "S6",
@@ -2755,6 +2761,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2841,202 +2848,202 @@
     {
       "date": "2026-12-24",
       "title": "Aturan Terbaru Saldo Minimum Bank Mandiri-BRI-BNI, Berlaku 2027",
-      "url": "https://www.cnbcindonesia.com/market/20261224110418-17-797002/aturan-terbaru-saldo-minimum-bank-mandiri-bri-bni-berlaku-2027",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Updated minimum account balance rules for Bank Mandiri, BRI, and BNI taking effect in 2027."
+      "note": "Updated minimum account balance rules for Bank Mandiri, BRI, and BNI taking effect in 2027.",
+      "url": "https://www.cnbcindonesia.com/market/20261224110418-17-797002/aturan-terbaru-saldo-minimum-bank-mandiri-bri-bni-berlaku-2027"
     },
     {
       "date": "2026-12-23",
       "title": "BRI (BBRI) Lepas Entitas Asuransi Umum Syariah Miliknya ke Jasindo",
-      "url": "https://www.cnbcindonesia.com/market/20261223100124-17-796641/bri--bbri--lepas-entitas-asuransi-umum-syariah-miliknya-ke-jasindo",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BBRI divested its sharia general insurance subsidiary to Jasindo."
+      "note": "BBRI divested its sharia general insurance subsidiary to Jasindo.",
+      "url": "https://www.cnbcindonesia.com/market/20261223100124-17-796641/bri--bbri--lepas-entitas-asuransi-umum-syariah-miliknya-ke-jasindo"
     },
     {
       "date": "2026-12-22",
       "title": "Optimalkan Kekuatan Fundamental Bisnis, Pegadaian Jaga Keberlanjutan Pertumbuhan",
-      "url": "https://investasi.kontan.co.id/news/optimalkan-kekuatan-fundamental-bisnis-pegadaian-jaga-keberlanjutan-pertumbuhan",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "PT Pegadaian contributed 21% to BRI's consolidated pre-tax profit in 1H26."
+      "note": "PT Pegadaian contributed 21% to BRI's consolidated pre-tax profit in 1H26.",
+      "url": "https://investasi.kontan.co.id/news/optimalkan-kekuatan-fundamental-bisnis-pegadaian-jaga-keberlanjutan-pertumbuhan"
     },
     {
       "date": "2026-12-21",
       "title": "Adu Laba Bank Jumbo RI November 2026, Siapa Paling Cuan?",
-      "url": "https://www.cnbcindonesia.com/market/20261221144635-17-796013/adu-laba-bank-jumbo-ri-november-2026-siapa-paling-cuan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Major Indonesian banks including Bank Mandiri, BRI, BTN, and CIMB Niaga released their November 2026 financial performance."
+      "note": "Major Indonesian banks including Bank Mandiri, BRI, BTN, and CIMB Niaga released their November 2026 financial performance.",
+      "url": "https://www.cnbcindonesia.com/market/20261221144635-17-796013/adu-laba-bank-jumbo-ri-november-2026-siapa-paling-cuan"
     },
     {
       "date": "2026-12-21",
       "title": "Kado Dividen Interim Emiten Bank Akhir Tahun, Cek Tanggal Cairnya!",
-      "url": "https://www.cnbcindonesia.com/market/20261221081541-17-795840/kado-dividen-interim-emiten-bank-akhir-tahun-cek-tanggal-cairnya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Several Indonesian banks, including BRI (BBRI) and Bank Mandiri (BMRI), announced 2026 interim dividend distributions and payment schedules."
+      "note": "Several Indonesian banks, including BRI (BBRI) and Bank Mandiri (BMRI), announced 2026 interim dividend distributions and payment schedules.",
+      "url": "https://www.cnbcindonesia.com/market/20261221081541-17-795840/kado-dividen-interim-emiten-bank-akhir-tahun-cek-tanggal-cairnya"
     },
     {
       "date": "2026-12-21",
       "title": "&#8203;8 Saham Cum Dividen Akhir Desember 2026, Ada BBRI dan BMRI, Yield Tembus 11,4%",
-      "url": "https://investasi.kontan.co.id/news/8-saham-cum-dividen-akhir-desember-2026-ada-bbri-dan-bmri-yield-tembus-114",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Lists eight IDX stocks with cum-dividend dates between 22 and 30 Dec 2026, including BBRI, BMRI, LPIN, and SRTG, with yields up to 11.4%."
+      "note": "Lists eight IDX stocks with cum-dividend dates between 22 and 30 Dec 2026, including BBRI, BMRI, LPIN, and SRTG, with yields up to 11.4%.",
+      "url": "https://investasi.kontan.co.id/news/8-saham-cum-dividen-akhir-desember-2026-ada-bbri-dan-bmri-yield-tembus-114"
     },
     {
       "date": "2026-12-19",
       "title": "Matangkan Persiapan Akad Massal KUR di Malang, BRI Siapkan Rp1 Triliun",
-      "url": "https://www.cnbcindonesia.com/market/20261219151730-17-795631/matangkan-persiapan-akad-massal-kur-di-malang-bri-siapkan-rp1-triliun",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BRI prepared Rp1 trillion for housing KUR mass signing in Malang on Dec 23, 2026."
+      "note": "BRI prepared Rp1 trillion for housing KUR mass signing in Malang on Dec 23, 2026.",
+      "url": "https://www.cnbcindonesia.com/market/20261219151730-17-795631/matangkan-persiapan-akad-massal-kur-di-malang-bri-siapkan-rp1-triliun"
     },
     {
       "date": "2026-12-18",
       "title": "BRI (BBRI) Bagi Dividen Interim Rp140 Per Saham, Cek Jadwalnya",
-      "url": "https://www.cnbcindonesia.com/market/20261218105054-17-795317/bri--bbri--bagi-dividen-interim-rp140-per-saham-cek-jadwalnya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BBRI agreed to distribute a FY2026 interim dividend of Rp140 per share."
+      "note": "BBRI agreed to distribute a FY2026 interim dividend of Rp140 per share.",
+      "url": "https://www.cnbcindonesia.com/market/20261218105054-17-795317/bri--bbri--bagi-dividen-interim-rp140-per-saham-cek-jadwalnya"
     },
     {
       "date": "2026-12-18",
       "title": "Video: BRI Tetapkan Dividen Interim Rp140 per Saham",
-      "url": "https://www.cnbcindonesia.com/market/20261218133429-19-795405/video-bri-tetapkan-dividen-interim-rp140-per-saham",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BRI declared an interim dividend of Rp 140 per share."
+      "note": "BRI declared an interim dividend of Rp 140 per share.",
+      "url": "https://www.cnbcindonesia.com/market/20261218133429-19-795405/video-bri-tetapkan-dividen-interim-rp140-per-saham"
     },
     {
       "date": "2026-12-14",
       "title": "Pemerintah Tarik SAL Rp82,3 T di Bank BUMN, Sisa Rp200 T per Desember",
-      "url": "https://www.cnbcindonesia.com/news/20261214115816-4-793963/pemerintah-tarik-sal-rp823-t-di-bank-bumn-sisa-rp200-t-per-desember",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Government withdrew Rp82.3T of SAL funds from state-owned banks, leaving Rp200T as of December 2026 with phased withdrawals planned."
+      "note": "Government withdrew Rp82.3T of SAL funds from state-owned banks, leaving Rp200T as of December 2026 with phased withdrawals planned.",
+      "url": "https://www.cnbcindonesia.com/news/20261214115816-4-793963/pemerintah-tarik-sal-rp823-t-di-bank-bumn-sisa-rp200-t-per-desember"
     },
     {
       "date": "2026-12-07",
       "title": "Bukan Hanya UMKM, BRI Juga Bidik Nasabah Tajir",
-      "url": "https://www.cnbcindonesia.com/market/20261207105046-17-791604/bukan-hanya-umkm-bri-juga-bidik-nasabah-tajir",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BRI is expanding penetration in the affluent customer segment with focus on premium and wealth management services."
+      "note": "BRI is expanding penetration in the affluent customer segment with focus on premium and wealth management services.",
+      "url": "https://www.cnbcindonesia.com/market/20261207105046-17-791604/bukan-hanya-umkm-bri-juga-bidik-nasabah-tajir"
     },
     {
       "date": "2026-12-11",
       "title": "BRI Kucurkan KUR Perumahan Rp1 Triliun untuk 4.265 Nasabah",
-      "url": "https://www.cnbcindonesia.com/market/20261211100112-17-793180/bri-kucurkan-kur-perumahan-rp1-triliun-untuk-4265-nasabah",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "PT Bank Rakyat Indonesia (BBRI) will disburse Rp1 trillion in housing KUR to 4,265 borrowers on Dec 23 in Malang."
+      "note": "PT Bank Rakyat Indonesia (BBRI) will disburse Rp1 trillion in housing KUR to 4,265 borrowers on Dec 23 in Malang.",
+      "url": "https://www.cnbcindonesia.com/market/20261211100112-17-793180/bri-kucurkan-kur-perumahan-rp1-triliun-untuk-4265-nasabah"
     },
     {
       "date": "2026-12-10",
       "title": "Perkuat Ekosistem Lokal, BRI (BBRI) Luncurkan Program Mitra BRILiaN",
-      "url": "https://www.idxchannel.com/banking/perkuat-ekosistem-lokal-bri-bbri-luncurkan-program-mitra-brilian",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Bank Rakyat Indonesia (BBRI) launched the Mitra BRILiaN program to strengthen local business ecosystems."
+      "note": "Bank Rakyat Indonesia (BBRI) launched the Mitra BRILiaN program to strengthen local business ecosystems.",
+      "url": "https://www.idxchannel.com/banking/perkuat-ekosistem-lokal-bri-bbri-luncurkan-program-mitra-brilian"
     },
     {
       "date": "2026-12-10",
       "title": "BRI Kebut Kredit hingga Akhir Tahun Diatas 7%, KUR Jadi Andalan",
-      "url": "https://www.cnbcindonesia.com/market/20261210091701-17-792806/bri-kebut-kredit-hingga-akhir-tahun-diatas-7-kur-jadi-andalan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BRI targets 7%-9% loan growth through 2026, driven by MSME lending and nearly Rp200 trillion in KUR quota."
+      "note": "BRI targets 7%-9% loan growth through 2026, driven by MSME lending and nearly Rp200 trillion in KUR quota.",
+      "url": "https://www.cnbcindonesia.com/market/20261210091701-17-792806/bri-kebut-kredit-hingga-akhir-tahun-diatas-7-kur-jadi-andalan"
     },
     {
       "date": "2026-12-09",
       "title": "Era Suku Bunga Tinggi, Bos BRI Ungkap Risiko Bank Rebutan Dana di 2027",
-      "url": "https://www.cnbcindonesia.com/market/20261209172535-17-792567/era-suku-bunga-tinggi-bos-bri-ungkap-risiko-bank-rebutan-dana-di-2027",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BRI CEO Hery Gunardi warned of 2027 banking liquidity and deposit competition risks amid potential Fed rate hikes."
+      "note": "BRI CEO Hery Gunardi warned of 2027 banking liquidity and deposit competition risks amid potential Fed rate hikes.",
+      "url": "https://www.cnbcindonesia.com/market/20261209172535-17-792567/era-suku-bunga-tinggi-bos-bri-ungkap-risiko-bank-rebutan-dana-di-2027"
     },
     {
       "date": "2026-12-09",
       "title": "BRI Tegaskan Komitmen Dukung UMKM di Tengah Tantangan Likuiditas 2027",
-      "url": "https://www.cnbcindonesia.com/market/20261209181432-17-792606/bri-tegaskan-komitmen-dukung-umkm-di-tengah-tantangan-likuiditas-2027",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BRI CEO Hery Gunadi reaffirmed commitment to MSME loan disbursement despite 2027 liquidity challenges."
+      "note": "BRI CEO Hery Gunadi reaffirmed commitment to MSME loan disbursement despite 2027 liquidity challenges.",
+      "url": "https://www.cnbcindonesia.com/market/20261209181432-17-792606/bri-tegaskan-komitmen-dukung-umkm-di-tengah-tantangan-likuiditas-2027"
     },
     {
       "date": "2026-12-07",
       "title": "Video: Hery Gunardi dan Strategi BRI Kelola Kekayaan Nasabah Prioritas",
-      "url": "https://www.cnbcindonesia.com/market/20261207133457-19-791678/video-hery-gunardi-strategi-bri-kelola-kekayaan-nasabah-prioritas",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BRI President Director Hery Gunardi discussed strategy for managing Rp222 trillion in BRI Private and Prioritas client funds."
+      "note": "BRI President Director Hery Gunardi discussed strategy for managing Rp222 trillion in BRI Private and Prioritas client funds.",
+      "url": "https://www.cnbcindonesia.com/market/20261207133457-19-791678/video-hery-gunardi-strategi-bri-kelola-kekayaan-nasabah-prioritas"
     },
     {
       "date": "2026-12-04",
       "title": "Transaksi BRImo Tembus Rp6.439,2 Triliun hingga September 2026",
-      "url": "https://www.idxchannel.com/banking/transaksi-brimo-tembus-rp64392-triliun-hingga-september-2026",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Bank Rakyat Indonesia's BRImo digital transactions reached Rp6,439.2 trillion through September 2026."
+      "note": "Bank Rakyat Indonesia's BRImo digital transactions reached Rp6,439.2 trillion through September 2026.",
+      "url": "https://www.idxchannel.com/banking/transaksi-brimo-tembus-rp64392-triliun-hingga-september-2026"
     },
     {
       "date": "2026-11-30",
       "title": "Asuransi BUMN Digabung, Jasindo Jadi Surviving Entity",
-      "url": "https://www.cnbcindonesia.com/market/20261130091939-17-789587/asuransi-bumn-digabung-jasindo-jadi-surviving-entity",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "IFG announced the merger of SOE insurers Jasindo, BRINS, and JRP with Jasindo as surviving entity and BRI (BBRI) becoming a shareholder."
+      "note": "IFG announced the merger of SOE insurers Jasindo, BRINS, and JRP with Jasindo as surviving entity and BRI (BBRI) becoming a shareholder.",
+      "url": "https://www.cnbcindonesia.com/market/20261130091939-17-789587/asuransi-bumn-digabung-jasindo-jadi-surviving-entity"
     },
     {
       "date": "2026-11-27",
       "title": "Jasindo, BRINS dan Jasaraharja Putera Merger Awal 2027, Begini Skemanya",
-      "url": "https://www.cnbcindonesia.com/market/20261127181126-17-789191/jasindo-brins-jasaraharja-putera-merger-awal-2027-begini-skemanya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "SOE insurers Jasindo, BRI subsidiary BRINS, and Jasaraharja Putera plan merger in early 2027."
+      "note": "SOE insurers Jasindo, BRI subsidiary BRINS, and Jasaraharja Putera plan merger in early 2027.",
+      "url": "https://www.cnbcindonesia.com/market/20261127181126-17-789191/jasindo-brins-jasaraharja-putera-merger-awal-2027-begini-skemanya"
     },
     {
       "date": "2026-11-17",
       "title": "LDR Terjaga di Level 87,8 Persen, BRI Pastikan Likuiditas Memadai untuk Dukung Ekspansi Bisnis",
-      "url": "https://www.idxchannel.com/banking/ldr-terjaga-di-level-878-persen-bri-pastikan-likuiditas-memadai-untuk-dukung-ekspansi-bisnis",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "BRI states loan-to-deposit ratio at 87.8% and says liquidity and capital are adequate to support expansion. Company commentary."
+      "note": "BRI states loan-to-deposit ratio at 87.8% and says liquidity and capital are adequate to support expansion. Company commentary.",
+      "url": "https://www.idxchannel.com/banking/ldr-terjaga-di-level-878-persen-bri-pastikan-likuiditas-memadai-untuk-dukung-ekspansi-bisnis"
     },
     {
       "date": "2026-11-17",
       "title": "Bank Kliring RMB Perkuat Daya Tahan Ekonomi Indonesia, Ini Alasannya!",
-      "url": "https://www.cnbcindonesia.com/news/20261116171131-4-785712/bank-kliring-rmb-perkuat-daya-tahan-ekonomi-indonesia-ini-alasannya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BI launches a renminbi clearing bank to support local transactions between Indonesia and China. Launch reported; banks named in related story."
+      "note": "BI launches a renminbi clearing bank to support local transactions between Indonesia and China. Launch reported; banks named in related story.",
+      "url": "https://www.cnbcindonesia.com/news/20261116171131-4-785712/bank-kliring-rmb-perkuat-daya-tahan-ekonomi-indonesia-ini-alasannya"
     },
     {
       "date": "2026-11-18",
       "title": "BI Siapkan Himbara Jadi Bank Kliring Renminbi, Ini Bocorannya!",
-      "url": "https://www.cnbcindonesia.com/market/20261118151343-17-786339/bi-siapkan-himbara-jadi-bank-kliring-renminbi-ini-bocorannya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Reported leak: BI plans to make Himbara state banks the renminbi clearing banks for direct transactions. Unconfirmed plan, not an official decision."
+      "note": "Reported leak: BI plans to make Himbara state banks the renminbi clearing banks for direct transactions. Unconfirmed plan, not an official decision.",
+      "url": "https://www.cnbcindonesia.com/market/20261118151343-17-786339/bi-siapkan-himbara-jadi-bank-kliring-renminbi-ini-bocorannya"
     },
     {
       "date": "2026-11-15",
       "title": "Ini Lima Saham dengan Bobot Terbesar Usai 383 Saham HSC Terdepak dari IHSG",
-      "url": "https://investasi.kontan.co.id/news/ini-lima-saham-dengan-bobot-terbesar-usai-383-saham-hsc-terdepak-dari-ihsg",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "383 stocks removed from IHSG calculation (HSC); resulting largest weights: BBCA 10.38%, BBRI 9.95%, BMRI 7.82%, ASII 5.49%, TLKM 4.92%."
+      "note": "383 stocks removed from IHSG calculation (HSC); resulting largest weights: BBCA 10.38%, BBRI 9.95%, BMRI 7.82%, ASII 5.49%, TLKM 4.92%.",
+      "url": "https://investasi.kontan.co.id/news/ini-lima-saham-dengan-bobot-terbesar-usai-383-saham-hsc-terdepak-dari-ihsg"
     },
     {
       "date": "2026-11-14",
       "title": "PNM Perluas Akses Pembiayaan 8% bagi Nasabah Mekaar",
-      "url": "https://www.cnbcindonesia.com/news/20261114223551-4-785300/pnm-perluas-akses-pembiayaan-8-bagi-nasabah-mekaar",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "PNM, BRI's ultra-micro subsidiary, launched 8% Mekaar financing for low-income women, targeting 1.7m customers by end-2026, with mentoring and group meetings; KPPS launch planned December 2026."
+      "note": "PNM, BRI's ultra-micro subsidiary, launched 8% Mekaar financing for low-income women, targeting 1.7m customers by end-2026, with mentoring and group meetings; KPPS launch planned December 2026.",
+      "url": "https://www.cnbcindonesia.com/news/20261114223551-4-785300/pnm-perluas-akses-pembiayaan-8-bagi-nasabah-mekaar"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

@@ -415,7 +415,7 @@
         "kind": "company"
       }
     },
-    "rendered_at": "2026-11-14T23:44:35+07:00"
+    "rendered_at": "2026-12-25T15:13:16+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -426,6 +426,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": 39.99,
+    "split_since_report": null,
     "upside_pct": 37.0,
     "v0": 165.0,
     "tp_base": 180.0,
@@ -733,7 +734,7 @@
         "tp": 180.0,
         "v0": 165.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -744,12 +745,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -762,12 +765,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -907,7 +912,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2651,7 +2657,7 @@
         "severity": "MATERIAL",
         "category": "missing_bear_case",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "Both the bear narrative in fund record and section 5 say the Rp196.7bn inventory 'needs a writedown', but the bear shocks are only revenue_growth -3pp and gross_margin -2pp. No writedown is modelled, so the 25%-weighted bear of Rp142 excludes the one risk the report itself calls the largest, and the probability-weighted target is overstated.",
+        "challenge": "Both the bear narrative in the assumptions sheet and section 5 say the Rp196.7bn inventory 'needs a writedown', but the bear shocks are only revenue_growth -3pp and gross_margin -2pp. No writedown is modelled, so the 25%-weighted bear of Rp142 excludes the one risk the report itself calls the largest, and the probability-weighted target is overstated.",
         "response": "accepted",
         "answer": "Accepted, and resolved by removing the claim rather than inventing a shock. The scenario engine can only shock model inputs, so a one-off non-cash writedown cannot be represented without double counting it against the margin path. The bear narrative and section 5 no longer assert the inventory needs a writedown; they state the LK carries a nil allowance, that a write-off hits book value not free cash flow, and that the risk is carried through the bear margin path. The mirrored shock set is unchanged at revenue growth -3pp and gross margin -2pp, so the weighted target is internally consistent."
       },
@@ -2890,7 +2896,7 @@
           "id": "Q17",
           "severity": "FIX",
           "area": "missing_bear_case",
-          "finding": "s5 says the bear case is continued arrival decline plus an unrecovered excise increase and an inventory writedown, but the modelled bear shocks are only revenue_growth -3pp and gross_margin -2pp, and fund record states no writedown is modelled. This repeats the accepted red-team point C2 that was declared removed.",
+          "finding": "s5 says the bear case is continued arrival decline plus an unrecovered excise increase and an inventory writedown, but the modelled bear shocks are only revenue_growth -3pp and gross_margin -2pp, and the assumptions sheet states no writedown is modelled. This repeats the accepted red-team point C2 that was declared removed.",
           "response": null,
           "answer": null
         },
@@ -2928,6 +2934,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [],
       "calibration": {

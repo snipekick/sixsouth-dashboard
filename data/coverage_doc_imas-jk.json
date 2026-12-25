@@ -3,7 +3,7 @@
   "ticker": "IMAS.JK",
   "code": "IMAS",
   "name": "PT Indomobil Sukses Internasional Tbk",
-  "desk": "CONSUMER_CYCLICALS",
+  "desk": "INDUSTRIALS",
   "industry": "CONGLOMERATES",
   "industry_name": "Conglomerates & multi-sector holdings",
   "report": {
@@ -242,7 +242,7 @@
           },
           {
             "type": "para",
-            "text": "**The flows are sized, not asserted.** The shares left the IHSG calculation on 13 November and leave the FTSE global indices at the open on 21 December [S17][S16]. Average daily turnover is IDR250,423,269.8bn against a market capitalisation of IDR2,776,032,272,105.0bn and a float of 7.3% [S0], so the entire free float is worth several years of average daily turnover: a passive holder exiting even a fraction of it cannot be absorbed without a price concession. That is the mechanical reason the base case leaves 25% of the gap unclosed and the bear closes -20% the other way [S0][S16]. The tracker holding is not disclosed; the float arithmetic bounds it from above, and the bound already binds."
+            "text": "**The flows are sized, not asserted.** The shares left the IHSG calculation on 13 November and leave the FTSE global indices at the open on 21 December [S17][S16]. Average daily turnover is IDR0.3bn against a market capitalisation of IDR2,776.0bn and a float of 7.3% [S0], so the entire free float is worth several years of average daily turnover: a passive holder exiting even a fraction of it cannot be absorbed without a price concession. That is the mechanical reason the base case leaves 25% of the gap unclosed and the bear closes -20% the other way [S0][S16]. The tracker holding is not disclosed; the float arithmetic bounds it from above, and the bound already binds."
           },
           {
             "type": "para",
@@ -446,7 +446,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-20T15:09:11+07:00"
+    "rendered_at": "2026-12-25T15:12:52+07:00"
   },
   "meta": {
     "rating": "ADD",
@@ -457,6 +457,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 15.57,
+    "split_since_report": null,
     "upside_pct": 15.57,
     "v0": 1003.0,
     "tp_base": 1123.0,
@@ -622,7 +623,7 @@
         "tp": 1123.0,
         "v0": 1003.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -633,7 +634,8 @@
           {
             "target": "a.holdco_discount",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Holding-company discount to SOTP"
           }
         ]
       },
@@ -646,7 +648,8 @@
           {
             "target": "a.holdco_discount",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Holding-company discount to SOTP"
           }
         ]
       }
@@ -725,7 +728,8 @@
       "factor": 0.18424,
       "period": "FY2027E",
       "implied_value": 0.58424,
-      "method": "sotp"
+      "method": "sotp",
+      "label": "Holding-company discount to SOTP"
     },
     "multiples": {
       "FY2025A": {
@@ -2403,7 +2407,7 @@
       "values": null,
       "value": 0.4,
       "lt": null,
-      "basis": "Held at 40%, the wide end of the 20-40% house band, and argued rather than asserted. The governance file justifies the wide end: Gallant Venture holds 49.49% and the free float is 7.34%, related-party purchases are 4,902.6bn or 22% of cost of revenue, and other receivables from related parties are 3,220.2bn [S8][S3]. The name own history supports the wide end rather than the midpoint: its reported P/B has run 0.27x (FY2024A), 0.42x (FY2023A), 0.29x (FY2022A) and 0.34x (FY2025A), and the 52-week range of the price (high and low in the data pack) brackets 0.40x to 0.21x of book, so the market has never paid anything close to the parts and there is no 5-year episode of a narrow discount to point to [S0]. The house base rate for discount narrowing (data/base_rates.yaml holdco_discount_narrowing) completes only 33% of the time over three years with a +28%/-18% spread, so the discount is not assumed to narrow; it is the base rate and governance is its DNA. The scenario tails run to 55% (bear) and 25% (bull) because the discount is the only channel the scenario layer has into a balance-sheet mark.",
+      "basis": "Held at 40%, the wide end of the 20-40% house band, and argued rather than asserted. The governance file justifies the wide end: Gallant Venture holds 49.49% and the free float is 7.34%, related-party purchases are 4,902.6bn or 22% of cost of revenue, and other receivables from related parties are 3,220.2bn [S8][S3]. The name own history supports the wide end rather than the midpoint: its reported P/B has run 0.27x (FY2024A), 0.42x (FY2023A), 0.29x (FY2022A) and 0.34x (FY2025A), and the 52-week range of the price (high and low in the data pack) brackets 0.40x to 0.21x of book, so the market has never paid anything close to the parts and there is no 5-year episode of a narrow discount to point to [S0]. The house base rate for discount narrowing (the base-rate library holdco_discount_narrowing) completes only 33% of the time over three years with a +28%/-18% spread, so the discount is not assumed to narrow; it is the base rate and governance is its DNA. The scenario tails run to 55% (bear) and 25% (bull) because the discount is the only channel the scenario layer has into a balance-sheet mark.",
       "sources": [
         "S8",
         "S3",
@@ -2519,7 +2523,7 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "4. Valuation",
-        "challenge": "Three citations do not carry the claim: the one-in-three NAV-discount narrowing is the house base rate (data/base_rates.yaml holdco_discount_narrowing), not [S0]; the 7.4% risk-free rate is cited to [S0][S5], neither of which contains a risk-free rate; and ten holder names [S19] is not in S19, which gives only the 95.484% figure.",
+        "challenge": "Three citations do not carry the claim: the one-in-three NAV-discount narrowing is the house base rate (the base-rate library holdco_discount_narrowing), not [S0]; the 7.4% risk-free rate is cited to [S0][S5], neither of which contains a risk-free rate; and ten holder names [S19] is not in S19, which gives only the 95.484% figure.",
         "response": "accepted",
         "answer": "Re-cited: the risk-free rate to the ten-year SBN yield of 7.65% on 10 November 2026 [S21], the one-in-three discount-narrowing base rate to the internal base-rate file by name rather than [S0], and the ten-holder framing dropped for the 95.484% HSC figure the source actually carries [S19]."
       },
@@ -2621,7 +2625,7 @@
           "id": "Q1",
           "severity": "FIX",
           "area": "text",
-          "finding": "Investment summary pairs {{val.konglo.premium_ratio}} (0.88) with {{val.tp_fundamental}} (887): 'The parts are worth Rp887 a share against Rp695, so the shares trade at 0.88 times what the assets justify'. The engine premium_ratio is price over fundamental value TODAY (695 / 792.4 = 0.877), not over the 12-month value; 695 / 887 = 0.78. Section 4 states the mechanics correctly.",
+          "finding": "Investment summary pairs 0.9 (0.88) with Rp887 (887): 'The parts are worth Rp887 a share against Rp695, so the shares trade at 0.88 times what the assets justify'. The engine premium_ratio is price over fundamental value TODAY (695 / 792.4 = 0.877), not over the 12-month value; 695 / 887 = 0.78. Section 4 states the mechanics correctly.",
           "response": null,
           "answer": null
         },
@@ -2699,6 +2703,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2771,50 +2776,50 @@
     {
       "date": "2026-12-14",
       "title": "Amar Bank Kucurkan Rp500 Miliar Ke Anak Usaha Indomobil Untuk Ekspansi EV",
-      "url": "https://www.fortuneidn.com/finance/amar-bank-kucurkan-pembiayaan-rp500-miliar-kepada-indorent-00-5mjpg-bpy3nd",
       "publisher": "www.fortuneidn.com",
       "materiality": "minor",
-      "note": "Amar Bank (AMAR) provided Rp500 billion financing to Indomobil subsidiary Indorent for electric vehicle fleet procurement."
+      "note": "Amar Bank (AMAR) provided Rp500 billion financing to Indomobil subsidiary Indorent for electric vehicle fleet procurement.",
+      "url": "https://www.fortuneidn.com/finance/amar-bank-kucurkan-pembiayaan-rp500-miliar-kepada-indorent-00-5mjpg-bpy3nd"
     },
     {
       "date": "2025-07-09",
       "title": "Indomobil Resmi Jadi Distributor Hongqi di Indonesia",
-      "url": "https://www.tempo.co/ekonomi/indomobil-resmi-jadi-distributor-hongqi-di-indonesia-1945173",
       "publisher": "www.tempo.co",
       "materiality": "minor",
-      "note": "Indomobil (IMAS) appointed official distributor for Hongqi brand vehicles and spare parts in Indonesia, per CEO Jusak Kertowidjojo."
+      "note": "Indomobil (IMAS) appointed official distributor for Hongqi brand vehicles and spare parts in Indonesia, per CEO Jusak Kertowidjojo.",
+      "url": "https://www.tempo.co/ekonomi/indomobil-resmi-jadi-distributor-hongqi-di-indonesia-1945173"
     },
     {
       "date": "2026-12-15",
       "title": "Amar Bank Salurkan Pembiayaan Hijau Perdana Rp 500 Miliar ke Indorent",
-      "url": "https://keuangan.kontan.co.id/news/amar-bank-salurkan-pembiayaan-hijau-perdana-rp-500-miliar-ke-indorent",
       "publisher": "keuangan.kontan.co.id",
       "materiality": "material",
-      "note": "Amar Bank disbursed Rp 500 billion in maiden green financing to Indorent (Indomobil subsidiary) for electric vehicle procurement."
+      "note": "Amar Bank disbursed Rp 500 billion in maiden green financing to Indorent (Indomobil subsidiary) for electric vehicle procurement.",
+      "url": "https://keuangan.kontan.co.id/news/amar-bank-salurkan-pembiayaan-hijau-perdana-rp-500-miliar-ke-indorent"
     },
     {
       "date": "2026-11-14",
       "title": "FTSE Russell Coret 14 Saham RI dari Indeks Global, Ini Daftarnya",
-      "url": "https://www.cnbcindonesia.com/market/20261114103044-17-785206/ftse-russell-coret-14-saham-ri-dari-indeks-global-ini-daftarnya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "FTSE Russell will drop 14 Indonesian stocks from its global indices after the December 2026 review, effective 21 December; BRIS, MTEL, TBIG, MAPI, TKIM and nine micro caps are affected."
+      "note": "FTSE Russell will drop 14 Indonesian stocks from its global indices after the December 2026 review, effective 21 December; BRIS, MTEL, TBIG, MAPI, TKIM and nine micro caps are affected.",
+      "url": "https://www.cnbcindonesia.com/market/20261114103044-17-785206/ftse-russell-coret-14-saham-ri-dari-indeks-global-ini-daftarnya"
     },
     {
       "date": "2026-11-09",
       "title": "Gaikindo Optimistis Penjualan Mobil Tembus 850.000 Unit",
-      "url": "https://koridor.co.id/gaikindo-penjualan-mobil-nasional-2026",
       "publisher": "koridor.co.id",
       "materiality": "material",
-      "note": "National car wholesales reached 760,476 units through October 2026, up 19.7% year-on-year; Gaikindo expects the 850,000-unit 2026 target to be beaten."
+      "note": "National car wholesales reached 760,476 units through October 2026, up 19.7% year-on-year; Gaikindo expects the 850,000-unit 2026 target to be beaten.",
+      "url": "https://koridor.co.id/gaikindo-penjualan-mobil-nasional-2026"
     },
     {
       "date": "2026-11-09",
       "title": "Penjualan mobil tumbuh 19,7%, Gaikindo bidik tambahan transaksi dari GAW 2026",
-      "url": "https://www.msn.com/id-id/otomotif/umum/penjualan-mobil-tumbuh-19-7-gaikindo-bidik-tambahan-transaksi-dari-gaw-2026/ar-AA2h3Lf3",
       "publisher": "www.msn.com",
       "materiality": "material",
-      "note": "Gaikindo: Jan-Oct 2026 wholesales reached 760,476 units, up 19.7% y/y; industry body expects additional transactions from GAW 2026 year-end auto exhibition."
+      "note": "Gaikindo: Jan-Oct 2026 wholesales reached 760,476 units, up 19.7% y/y; industry body expects additional transactions from GAW 2026 year-end auto exhibition.",
+      "url": "https://www.msn.com/id-id/otomotif/umum/penjualan-mobil-tumbuh-19-7-gaikindo-bidik-tambahan-transaksi-dari-gaw-2026/ar-AA2h3Lf3"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

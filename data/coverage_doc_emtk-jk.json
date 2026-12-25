@@ -408,7 +408,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-12T07:53:40+07:00"
+    "rendered_at": "2026-12-25T15:12:48+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -419,6 +419,7 @@
     "suspended": null,
     "price_date": "2026-11-10",
     "tr_pct": 65.54,
+    "split_since_report": null,
     "upside_pct": 64.94,
     "v0": 412.0,
     "tp_base": 468.0,
@@ -431,7 +432,7 @@
       "board": true
     },
     "version": 1,
-    "report_type": "update",
+    "report_type": "initiation",
     "published_at": "2026-11-12",
     "data_asof": "2026-11-12",
     "model_asof": "2026-11-12",
@@ -715,7 +716,7 @@
         "tp": 468.0,
         "v0": 412.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -726,12 +727,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -744,12 +747,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -889,7 +894,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2552,7 +2558,7 @@
         "severity": "MINOR",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The 2 November 2026 sale of 99.998% of Indopay Merchant Services is after the 30 September balance-sheet date and before publication, yet fund record has no valuation.post_bs_review and no bridge item for it, and the forecast revenue base does not appear to remove its revenue; the house card requires a post-balance-sheet review naming what was searched.",
+        "challenge": "The 2 November 2026 sale of 99.998% of Indopay Merchant Services is after the 30 September balance-sheet date and before publication, yet the assumptions sheet has no valuation.post_bs_review and no bridge item for it, and the forecast revenue base does not appear to remove its revenue; the house card requires a post-balance-sheet review naming what was searched.",
         "response": "accepted",
         "answer": "valuation.post_bs_review now records the search from 30 September 2026 to publication, names the 2 November 2026 Indopay sale and states that no consideration was disclosed so no proceeds are bridged, with IMS immaterial against group revenue."
       },
@@ -2563,7 +2569,7 @@
         "section": "4. Valuation",
         "challenge": "The DCF bridge credits the full Rp22,398bn consolidated net cash with a zero Superbank adjustment, while s3 and s4 both state that the bank is consolidated, that its balances sit inside group cash and that its customer deposits sit in group liabilities which the Rp3,669bn debt line does not include. The round-1 answer rejects the Rp10,000bn asset ceiling because it removes the bank's assets without its funding; that is true of the ceiling, but the conclusion drawn from it, zero, is the opposite error, because it credits depositor money as group surplus. The bank is not a footnote: SUPA reported pre-tax profit of Rp385bn for nine months of 2026, up 376% yoy (press, 28-29 Oct 2026), against the Rp269.7bn 'Others' segment result for all of FY2025 and FY2026E group EBIT of Rp1,512.3bn, and its earnings stay inside the DCF's EBIT. Zero is also the maximum-credit end of the range the report states (zero to the Rp163/share ceiling), so the base case has been set at the point most favourable to the rating without a source.",
         "response": "rebutted",
-        "answer": "Rebuttal on evidence: SUPA is an associate, not a consolidated subsidiary, so no depositor money sits in the group cash line. FY2025 consolidated total liabilities are {{fact.F29|money}} [S3 p.7, F29], less than half SUPA's {{fact.F31|money}} of deposits at 30 September 2026 [S8, F31] and far below its {{fact.F30|money}} of assets [S8, F30]; had the bank been inside the consolidation its deposits alone would double group liabilities. The subsidiaries note states associates are not consolidated [S3 p.55] and EMTEK holds SUPA through PT Elang Media Visitama with Grab, Singtel and KakaoBank [S3 p.35]; SUPA's {{fact.F33|money}} nine-month pre-tax profit [S7] reaches EMTK only through the share-of-associates line below operating profit, which the model does not forecast, so EBIT carries none of the bank's earnings to strip out. The Rp10,000bn KBMI-1 asset cap [S3 p.17] is neither bank cash nor carrying value and was never used as a bridge item. Zero deduction is therefore the internally consistent credit, not the top of a range; the round-one premise of consolidation, previously repeated in s3 and s4, was wrong and is corrected in six places in the report."
+        "answer": "Rebuttal on evidence: SUPA is an associate, not a consolidated subsidiary, so no depositor money sits in the group cash line. FY2025 consolidated total liabilities are IDR7,379.0bn [S3 p.7, F29], less than half SUPA's IDR17,600.0bn of deposits at 30 September 2026 [S8, F31] and far below its IDR27,500.0bn of assets [S8, F30]; had the bank been inside the consolidation its deposits alone would double group liabilities. The subsidiaries note states associates are not consolidated [S3 p.55] and EMTEK holds SUPA through PT Elang Media Visitama with Grab, Singtel and KakaoBank [S3 p.35]; SUPA's IDR385.1bn nine-month pre-tax profit [S7] reaches EMTK only through the share-of-associates line below operating profit, which the model does not forecast, so EBIT carries none of the bank's earnings to strip out. The Rp10,000bn KBMI-1 asset cap [S3 p.17] is neither bank cash nor carrying value and was never used as a bridge item. Zero deduction is therefore the internally consistent credit, not the top of a range; the round-one premise of consolidation, previously repeated in s3 and s4, was wrong and is corrected in six places in the report."
       },
       {
         "id": "L2",
@@ -2572,7 +2578,7 @@
         "section": "3. Financial analysis and forecasts",
         "challenge": "QC Q11 is still unanswered in the review record and the model adds back only the Rp584.7bn fixed-asset depreciation while EBIT deducts Rp973.1bn of D&A: ROU depreciation of Rp145.3bn and intangible amortisation of Rp243.2bn sit inside the 20.1% operating-cost ratio, and the amortisation has no cash counterpart anywhere in the model because capex is the Rp816.8bn fixed-asset line only. FCFF = EBIT(1-t) + 584.7 - capex - dNWC therefore omits Rp243.2bn a year of non-cash charge, which is larger than the entire FY2026E FCFF of Rp181.6bn. On the amortisation add-back alone the DCF of Rp390.2 is low by about Rp41/share (DCF ~Rp431, target ~Rp520) and on the full Rp973.1bn add-back it is low by about Rp66/share (DCF ~Rp456, target ~Rp540), which is the QC's own estimate.",
         "response": "accepted",
-        "answer": "Accepted and fixed in the model. da_pct raised from 0.031 to 0.0433 across all forecast years and the terminal year, so the FCFF add-back is fixed-asset depreciation {{fact.F7|money}} plus intangible amortisation {{fact.F25|money}} [S3 p.273, p.272] and equals the non-cash charge EBIT deducts apart from the lease. Amortisation has no cash or capex counterpart because capex is the fixed-asset line [S3 p.273], so adding it back is correct. ROU depreciation {{fact.F8|money}} is deliberately excluded from the add-back and retained inside the operating-cost ratio as the proxy for the cash lease payment, and the lease liability is therefore not treated as debt in the bridge: the two treatments offset and neither is double counted. s3 states all of this explicitly, together with the combined effect with L3. History remains the data pack fixed-depreciation line because the AR publishes no single total-D&A line to key a restatement to; the calibration gap on the forecast basis is 0.38pp and the forecast EBITDA is now on the full add-back basis."
+        "answer": "Accepted and fixed in the model. da_pct raised from 0.031 to 0.0433 across all forecast years and the terminal year, so the FCFF add-back is fixed-asset depreciation IDR584.7bn plus intangible amortisation IDR243.2bn [S3 p.273, p.272] and equals the non-cash charge EBIT deducts apart from the lease. Amortisation has no cash or capex counterpart because capex is the fixed-asset line [S3 p.273], so adding it back is correct. ROU depreciation IDR145.3bn is deliberately excluded from the add-back and retained inside the operating-cost ratio as the proxy for the cash lease payment, and the lease liability is therefore not treated as debt in the bridge: the two treatments offset and neither is double counted. s3 states all of this explicitly, together with the combined effect with L3. History remains the data pack fixed-depreciation line because the AR publishes no single total-D&A line to key a restatement to; the calibration gap on the forecast basis is 0.38pp and the forecast EBITDA is now on the full add-back basis."
       },
       {
         "id": "L3",
@@ -2581,7 +2587,7 @@
         "section": "3. Financial analysis and forecasts",
         "challenge": "QC Q14 is also unanswered. The 20.1% opex ratio is the annual report's Rp4,164.5bn operating-expense total net of a Rp305.7bn FX gain and an Rp8.9bn asset-sale gain, so applying it to forecast revenue books roughly Rp300-315bn a year of non-operating gains as recurring operating income (about 1.6% of revenue and a low fifth of FY2026E EBIT) without saying so, in a report that is careful to strip the Rp3,124bn BUKA gain and Rp3,891bn investment gains. That item is about the same size as, and opposite in sign to, the amortisation error in L2, so the published target is currently right by coincidence, and any later edit to one leg without the other moves the target 7-10%.",
         "response": "accepted",
-        "answer": "Accepted and fixed in the model. The operating-cost ratio is now 21.78%, the gross cost before non-operating gains: selling Rp450.945bn plus general and administrative Rp3,583.649bn plus other operating expense Rp129.931bn, which is Rp4,164.525bn and 21.78% of revenue, before the Rp305.727bn FX gain and Rp8.892bn asset-sale gain the annual report nets to reach the 20.1% narrative figure [S3 p.200, p.92]. Applying 20.1% to a forecast booked about Rp300-315bn a year of non-operating gains as recurring operating income. Recurrence is now stated and sourced rather than implicit: the FX gain is modelled separately as other non-operating income at a flat {{fact.F27|money}} a year, because it was earned in FY2025 and FY2024 ({{fact.F28|money}}) [S3 p.200] and the house macro deck has the rupiah depreciating over the forecast; the asset-sale gain is not modelled at all, and neither are the BUKA and investment gains. The combined effect with L2 is printed in s3: the untaxed amortisation add-back and the after-tax removal of the gains nearly cancel, leaving a couple of rupiah a share, so the round-one target was right about cash flow for the wrong reason."
+        "answer": "Accepted and fixed in the model. The operating-cost ratio is now 21.78%, the gross cost before non-operating gains: selling Rp450.945bn plus general and administrative Rp3,583.649bn plus other operating expense Rp129.931bn, which is Rp4,164.525bn and 21.78% of revenue, before the Rp305.727bn FX gain and Rp8.892bn asset-sale gain the annual report nets to reach the 20.1% narrative figure [S3 p.200, p.92]. Applying 20.1% to a forecast booked about Rp300-315bn a year of non-operating gains as recurring operating income. Recurrence is now stated and sourced rather than implicit: the FX gain is modelled separately as other non-operating income at a flat IDR305.7bn a year, because it was earned in FY2025 and FY2024 (IDR244.1bn) [S3 p.200] and the house macro deck has the rupiah depreciating over the forecast; the asset-sale gain is not modelled at all, and neither are the BUKA and investment gains. The combined effect with L2 is printed in s3: the untaxed amortisation add-back and the after-tax removal of the gains nearly cancel, leaving a couple of rupiah a share, so the round-one target was right about cash flow for the wrong reason."
       },
       {
         "id": "L4",
@@ -2758,12 +2764,13 @@
           "id": "Q8",
           "severity": "NOTE",
           "area": "evidence_and_citations",
-          "finding": "The judge's single FIX says the report still describes Superbank as consolidated. It does not: s4 (rendered) and s6 both state the associate treatment, and the only consolidated-bank wording is the round-1 challenge text preserved in fund record. Answered in judge_response, no action.",
+          "finding": "The judge's single FIX says the report still describes Superbank as consolidated. It does not: s4 (rendered) and s6 both state the associate treatment, and the only consolidated-bank wording is the round-1 challenge text preserved in the review record. Answered in judge_response, no action.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2808,10 +2815,10 @@
     {
       "date": "2026-11-12",
       "title": "AVIA, CTRA, MTEL, EMTK, JSMR, RAJA, WIFI Dikeluarkan dari Global Small Cap Index MSCI",
-      "url": "https://investasi.kontan.co.id/news/avia-ctra-mtel-emtk-jsmr-raja-wifi-dikeluarkan-dari-global-small-cap-index-msci",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "MSCI November 2026 rebalancing removes AVIA, CTRA, MTEL, EMTK, JSMR, RAJA and WIFI from the MSCI Global Small Cap Indexes, announced 12 Nov 2026."
+      "note": "MSCI November 2026 rebalancing removes AVIA, CTRA, MTEL, EMTK, JSMR, RAJA and WIFI from the MSCI Global Small Cap Indexes, announced 12 Nov 2026.",
+      "url": "https://investasi.kontan.co.id/news/avia-ctra-mtel-emtk-jsmr-raja-wifi-dikeluarkan-dari-global-small-cap-index-msci"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

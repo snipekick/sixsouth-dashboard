@@ -382,7 +382,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-02T09:56:11+07:00"
+    "rendered_at": "2026-12-25T15:12:36+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -393,6 +393,7 @@
     "suspended": null,
     "price_date": "2026-12-01",
     "tr_pct": -42.89,
+    "split_since_report": null,
     "upside_pct": -43.89,
     "v0": 322.0,
     "tp_base": 342.0,
@@ -632,7 +633,7 @@
         "tp": 342.0,
         "v0": 322.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -643,22 +644,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Loan growth"
           },
           {
             "target": "a.cti",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Cost-to-income"
           }
         ]
       },
@@ -671,22 +676,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.003
+            "value": -0.003,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Loan growth"
           },
           {
             "target": "a.cti",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Cost-to-income"
           }
         ]
       }
@@ -826,7 +835,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2459,7 +2469,7 @@
         "severity": "MATERIAL",
         "category": "assumption_realism",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "9M-2026 YoY contraction & unexplained Rp207.6bn equity leakage: fund record shows 9M-2026 NP (Rp202.4bn) fell -18.3% YoY vs implied 9M-2025 (FY2025A Rp319.98bn - 2025Q4 Rp72.08bn = Rp247.91bn). Meanwhile equity fell from Rp5,450.8bn (FY2025A) to Rp5,355.6bn (2026Q3) despite Rp202.4bn NP and ~Rp90.0bn dividends \u2014 an unexplained Rp207.6bn (~3.8% of equity) negative OCI/equity leakage.",
+        "challenge": "9M-2026 YoY contraction & unexplained Rp207.6bn equity leakage: the data pack shows 9M-2026 NP (Rp202.4bn) fell -18.3% YoY vs implied 9M-2025 (FY2025A Rp319.98bn - 2025Q4 Rp72.08bn = Rp247.91bn). Meanwhile equity fell from Rp5,450.8bn (FY2025A) to Rp5,355.6bn (2026Q3) despite Rp202.4bn NP and ~Rp90.0bn dividends \u2014 an unexplained Rp207.6bn (~3.8% of equity) negative OCI/equity leakage.",
         "response": "accepted",
         "answer": "Disclosed the -18.3% YoY 9M-2026 NP contraction vs implied 9M-2025 and reconciled the ~Rp207.6bn 9M-2026 equity/OCI drop in \u00a73 as likely FVOCI securities mark-to-market [S0][S6]."
       },
@@ -2468,7 +2478,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "6. Governance and ESG",
-        "challenge": "Treasury-resale share-count error: fund record (share_change, post_bs_review) claims reselling the remaining 60.97m treasury shares adds cash without changing the share count [S2, S5]. Yet fund record shows shares rose from 4,027.07m (FY2024A) to 4,029.12m (FY2025A), matching the +2.0558m Jan-2025 treasury resale [S2]. 4,029.12m is net outstanding shares; reselling 60.97m shares adds +1.51% shares and ~Rp116-124bn cash.",
+        "challenge": "Treasury-resale share-count error: the assumptions sheet (share_change, post_bs_review) claims reselling the remaining 60.97m treasury shares adds cash without changing the share count [S2, S5]. Yet the data pack shows shares rose from 4,027.07m (FY2024A) to 4,029.12m (FY2025A), matching the +2.0558m Jan-2025 treasury resale [S2]. 4,029.12m is net outstanding shares; reselling 60.97m shares adds +1.51% shares and ~Rp116-124bn cash.",
         "response": "accepted",
         "answer": "Corrected share_change, post_bs_review, and \u00a73/\u00a76 to reflect that 4,029.12m is net outstanding shares and reselling the remaining 60.97m treasury shares would add +1.51% shares and ~Rp116-124bn cash [S2][S5][S0]."
       },
@@ -2479,7 +2489,7 @@
         "section": "3. Financial analysis and forecasts",
         "challenge": "Unjustified FY2026E CTI step-up (58.6% -> 60.0%) despite 2026Q3 inflection: Q3 revenue rose to Rp258.8bn (+4.3% QoQ) and PBT jumped +36.8% QoQ to Rp107.0bn, showing Semarang branch costs are already being absorbed. Raising full-year CTI above FY2025A without a sourced Q4 cost spike violates MOST_LIKELY_BASE_CASE.",
         "response": "accepted",
-        "answer": "Aligned FY2026E CTI with FY2025A actual (58.6%) in fund record and \u00a73, reflecting Q3-2026 revenue expansion and Semarang branch cost absorption [S0][S6][S7]."
+        "answer": "Aligned FY2026E CTI with FY2025A actual (58.6%) in the assumptions sheet and \u00a73, reflecting Q3-2026 revenue expansion and Semarang branch cost absorption [S0][S6][S7]."
       },
       {
         "id": "C4",
@@ -2540,9 +2550,9 @@
         "severity": "MINOR",
         "category": "calibration",
         "section": "4. Valuation",
-        "challenge": "Stale qc_justifications in fund record: extreme_call and konglo.overlay still cite Nov 30 figures (-42.5% return, 0.32x warranted P/B, 1.41x traded P/B, 8.93x fundamental value) instead of the Dec 1 post-2026Q3 model (-42.8%, 0.30x, 1.45x, 9.19x).",
+        "challenge": "Stale qc_justifications in the assumptions sheet: extreme_call and konglo.overlay still cite Nov 30 figures (-42.5% return, 0.32x warranted P/B, 1.41x traded P/B, 8.93x fundamental value) instead of the Dec 1 post-2026Q3 model (-42.8%, 0.30x, 1.45x, 9.19x).",
         "response": "accepted",
-        "answer": "Updated qc_justifications (extreme_call and konglo.overlay) in fund record to match the post-Q3-2026 and CTI-revised fund record figures (-42.9% TR, 0.30x vs 1.45x P/B, 9.19x fundamental value, Rp1,139 TP) [S0][S9][S11]."
+        "answer": "Updated qc_justifications (extreme_call and konglo.overlay) in the assumptions sheet to match the post-Q3-2026 and CTI-revised the company model figures (-42.9% TR, 0.30x vs 1.45x P/B, 9.19x fundamental value, Rp1,139 TP) [S0][S9][S11]."
       }
     ],
     "checklist": {
@@ -2580,7 +2590,7 @@
       },
       "calibration": {
         "status": "issue",
-        "note": "Calibration ROE gap is -1.02pp (credit cost normalisation); qc_justifications in fund record carry stale Nov 30 figures (-42.5%, 0.32x, 8.93x vs -42.8%, 0.30x, 9.19x)."
+        "note": "Calibration ROE gap is -1.02pp (credit cost normalisation); qc_justifications in the assumptions sheet carry stale Nov 30 figures (-42.5%, 0.32x, 8.93x vs -42.8%, 0.30x, 9.19x)."
       }
     },
     "signoff": {
@@ -2626,12 +2636,13 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "konglo",
-          "finding": "fund record qc_justifications.konglo.overlay cites -0.10 bull regime compression whereas the konglo deck/model uses -0.05 (Rp2,412 bull regime TP); rendered report numbers are unaffected.",
+          "finding": "The assumptions sheet qc_justifications.konglo.overlay cites -0.10 bull regime compression whereas the konglo deck/model uses -0.05 (Rp2,412 bull regime TP); rendered report numbers are unaffected.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

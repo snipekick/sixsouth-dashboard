@@ -203,7 +203,7 @@
           },
           {
             "type": "para",
-            "text": "**The RNAV, in three pieces.** Land first, and by site, because one national mark for both parcels was the first draft's error. Cikokol is 443,000 sqm on Jalan MH Thamrin inside Tangerang city, of which 215,535 sqm carries HGB title extended to 2057 [S10][S15]; Cibitung is 199,560 sqm inside the industrial estate in Bekasi [S11]. We value only the undeveloped balance, because the land under the standing buildings is capitalised in the second piece and counting it twice would double the estate. The company's own land-to-building ratio from the J&T project leaves roughly three hundred and sixteen thousand sqm undeveloped, split pro-rata between the two sites. Cikokol is struck at 14,824,953 rupiah per sqm, the Cushman & Wakefield average for Tangerang in the second half of 2025, and Cibitung at 10,985,202 rupiah per sqm, the Bekasi average from the same survey, each less the land-bank haircut, at the top of the band the property card requires [S20]. The haircut is not decoration. Those averages are municipal land prices across all uses, not industrial-estate comparables, and every parcel outside the parcel extended to 2057 carries HGB that expires in 2030 [S15]. We no longer use the Rp2,000,000 rupiah per sqm national industrial ceiling: that quotation is a \"sampai dengan\" upper bound for the country as a whole and applying it to an in-city site and to a parcel in an established estate was the stacked conservatism the red team struck [S19]."
+            "text": "**The RNAV, in three pieces.** Land first, and by site, because one national mark for both parcels was the first draft's error. Cikokol is 443,000 sqm on Jalan MH Thamrin inside Tangerang city, of which 215,535 sqm carries HGB title extended to 2057 [S10][S15]; Cibitung is 199,560 sqm inside the industrial estate in Bekasi [S11]. We value only the undeveloped balance, because the land under the standing buildings is capitalised in the second piece and counting it twice would double the estate. The company's own land-to-building ratio from the J&T project leaves roughly three hundred and sixteen thousand sqm undeveloped, split pro-rata between the two sites. Cikokol is struck at 14,824,953 rupiah per sqm, the Cushman & Wakefield average for Tangerang in the second half of 2025, and Cibitung at 10,985,202 rupiah per sqm, the Bekasi average from the same survey, each less the land-bank haircut, at the top of the band the property card requires [S20]. The haircut is not decoration. Those averages are municipal land prices across all uses, not industrial-estate comparables, and every parcel outside the parcel extended to 2057 carries HGB that expires in 2030 [S15]. We no longer use the Rp2,000,000 per sqm national industrial ceiling: that quotation is a \"sampai dengan\" upper bound for the country as a whole and applying it to an in-city site and to a parcel in an established estate was the stacked conservatism the red team struck [S19]."
           },
           {
             "type": "para",
@@ -357,6 +357,13 @@
         "date": "2026-11-14",
         "kind": "company"
       },
+      "S8": {
+        "title": "Argo Pantes IDR 133bn financing facility (May 2026)",
+        "url": "https://www.argopantes.com/news/press-release-2026-secures-idr-133-billion-financing-facility-to-strengthen-logistics-infrastructure.",
+        "publisher": "www.argopantes.com",
+        "date": "2026-11-14",
+        "kind": "company"
+      },
       "S10": {
         "title": "Argo Pantes Tangerang facility",
         "url": "https://www.argopantes.com/facilities/argopantes_tangerang",
@@ -414,7 +421,7 @@
         "kind": "industry"
       }
     },
-    "rendered_at": "2026-11-14T23:44:32+07:00"
+    "rendered_at": "2026-12-25T15:12:34+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -425,6 +432,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": -70.45,
+    "split_since_report": null,
     "upside_pct": -70.45,
     "v0": 349.0,
     "tp_base": 394.0,
@@ -614,7 +622,7 @@
         "tp": 394.0,
         "v0": 349.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -625,22 +633,26 @@
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 0.7
+            "value": 0.7,
+            "label": "Landbank value"
           },
           {
             "target": "a.recurring_growth",
             "op": "add",
-            "value": -0.06
+            "value": -0.06,
+            "label": "Recurring revenue growth"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Target discount to RNAV"
           }
         ]
       },
@@ -653,22 +665,26 @@
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 1.43
+            "value": 1.43,
+            "label": "Landbank value"
           },
           {
             "target": "a.recurring_growth",
             "op": "add",
-            "value": 0.06
+            "value": 0.06,
+            "label": "Recurring revenue growth"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Target discount to RNAV"
           }
         ]
       }
@@ -743,7 +759,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2844,7 +2861,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "Section 4 says \"Net debt and the IDR136.9bn of rent received in advance are deducted\". The RNAV does not deduct it. In fund record the RNAV deducts only net debt 614.7 (610.0 + 731.5 - 614.7 = 726.8, /3.174bn = Rp229/share, 35% discount = Rp149); the -136.9 bridge item is applied to the DCF and the P/E/P/BV legs but not to m_rnav. Deducting it as claimed gives 589.9, Rp185.8, and Rp120.8 - 19% below the advertised Rp149 - and would cut the target to ~Rp127. Net debt is also the 30 June 2026 datapack figure (debt 687.2, cash 72.5 = 614.7), not the 30 September 2026 LK (695.0 - 74.6 = 620.4), and the ~Rp172.5bn negative working capital the analyst computes is ignored in the asset bridge.",
+        "challenge": "Section 4 says \"Net debt and the IDR136.9bn of rent received in advance are deducted\". The RNAV does not deduct it. In the company model the RNAV deducts only net debt 614.7 (610.0 + 731.5 - 614.7 = 726.8, /3.174bn = Rp229/share, 35% discount = Rp149); the -136.9 bridge item is applied to the DCF and the P/E/P/BV legs but not to m_rnav. Deducting it as claimed gives 589.9, Rp185.8, and Rp120.8 - 19% below the advertised Rp149 - and would cut the target to ~Rp127. Net debt is also the 30 June 2026 datapack figure (debt 687.2, cash 72.5 = 614.7), not the 30 September 2026 LK (695.0 - 74.6 = 620.4), and the ~Rp172.5bn negative working capital the analyst computes is ignored in the asset bridge.",
         "response": "accepted",
         "answer": "Section 4 no longer claims the advance is deducted in the RNAV. The bridge item is deleted, the RNAV deducts balance-sheet net debt only, and the paragraph states that netting the unearned rent would cut the leg by roughly a sixth [S15]. Code path and prose now agree in one line."
       },
@@ -3053,6 +3070,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

@@ -45,12 +45,12 @@
         },
         {
           "date": "2027-05",
-          "event": "Annual general meeting: we expect no dividend on a loss-making FY2026, after {{fact.F25|px}} a share on FY2024 and none on FY2025",
+          "event": "Annual general meeting: we expect no dividend on a loss-making FY2026, after Rp7 a share on FY2024 and none on FY2025",
           "source": "S17"
         },
         {
           "date": "2029-03",
-          "event": "Deadline for the exchange's {{fact.F40|num0}}% minimum free float for companies below Rp{{fact.F41|num0}}bn of market capitalisation at 31 March 2026: placement, reclassification or tender decisions by the controlling holders",
+          "event": "Deadline for the exchange's 15% minimum free float for companies below Rp5,000bn of market capitalisation at 31 March 2026: placement, reclassification or tender decisions by the controlling holders",
           "source": "S18"
         }
       ],
@@ -221,7 +221,7 @@
           },
           {
             "type": "para",
-            "text": "Cost of capital."
+            "text": "Cost of capital. The cost of equity is built in one formula: the rupiah ten-year government yield less Indonesia's sovereign default spread, plus the relevered beta times the sum of the mature-market equity premium and the country-risk premium, plus a governance premium. The inputs are a government yield of 7.4% (investor.id yield quote of 25 October 2026, carried in the macro deck), a default spread of 1.6%, a mature-market equity premium of 4.2% and a country-risk premium of 2.5% (Damodaran, as held in the macro deck of 18 November 2026), and a governance premium of 0.5%. The industry's unlevered beta of 0.80 relevers to 1.33 at a market debt-to-equity ratio of 0.85, which is high only because the market capitalisation is a fraction of book. The default spread comes off the yield because the country-risk premium already prices the same sovereign risk, and the beta applies to both premiums, as in Damodaran's method; the sum is therefore 7.4% less 1.6%, plus 1.33 times (4.2% plus 2.5%), plus 0.5%, which is 15.2% (the engine carries the inputs at full precision, so the sum of the rounded inputs shown can differ from the result in the last digit). A reader who adds the yield, the beta times the equity premium alone, the country premium and the governance premium, without the spread and without the beta on the country premium, would reach a figure about eight tenths of a point higher; that is not the engine's formula and not our number. The WACC is 11.6%, weighting equity at 54.1% and debt at 45.9%, with a pre-tax cost of debt of 9.4% and a tax rate of 22.0% [S0, S17]. The WACC lies inside the house rupiah band; the cost of equity is above the band because of the mechanically high relevered beta and the governance premium, and we do not lower it, because a cheaper equity cost would be arguing the price up from a leverage artefact. The engine applies a separate 30.0% liquidity discount to the final target for the 61,522,635 rupiah of daily value traded, so the premium is not also used for illiquidity [S0]."
           },
           {
             "type": "block",
@@ -229,11 +229,7 @@
           },
           {
             "type": "para",
-            "text": "The cost of equity is built in one formula: the rupiah ten-year government yield less Indonesia's sovereign default spread, plus the relevered beta times the sum of the mature-market equity premium and the country-risk premium, plus a governance premium. The inputs are a government yield of 7.4% (investor.id yield quote of 25 October 2026, carried in the macro deck), a default spread of 1.6%, a mature-market equity premium of 4.2% and a country-risk premium of 2.5% (Damodaran, as held in the macro deck of 18 November 2026), and a governance premium of 0.5%. The industry's unlevered beta of 0.80 relevers to 1.33 at a market debt-to-equity ratio of 0.85, which is high only because the market capitalisation is a fraction of book. The default spread comes off the yield because the country-risk premium already prices the same sovereign risk, and the beta applies to both premiums, as in Damodaran's method; the sum is therefore 7.4% less 1.6%, plus 1.33 times (4.2% plus 2.5%), plus 0.5%, which is 15.2% (the engine carries the inputs at full precision, so the sum of the rounded inputs shown can differ from the result in the last digit). A reader who adds the yield, the beta times the equity premium alone, the country premium and the governance premium, without the spread and without the beta on the country premium, would reach a figure about eight tenths of a point higher; that is not the engine's formula and not our number. The WACC is 11.6%, weighting equity at 54.1% and debt at 45.9%, with a pre-tax cost of debt of 9.4% and a tax rate of 22.0% [S0, S17]. The WACC lies inside the house rupiah band; the cost of equity is above the band because of the mechanically high relevered beta and the governance premium, and we do not lower it, because a cheaper equity cost would be arguing the price up from a leverage artefact. The engine applies a separate 30.0% liquidity discount to the final target for the 61,522,635 rupiah of daily value traded, so the premium is not also used for illiquidity [S0]."
-          },
-          {
-            "type": "para",
-            "text": "Primary method."
+            "text": "Primary method. The explicit forecast runs ten years to FY2035E with the long-run gross margin of 21.0%, depreciation of 7.0% and capex of 8.0% of revenue and working capital at 28.5%; free cash flow is negative in FY2026E and FY2027E, so the terminal value is 66.5% of enterprise value, and the enterprise value of IDR1,302.1bn less net debt gives an equity value of Rp98 a share in the base case [S0]. That is a low number for a company with IDR5,397.8bn of book equity, and the reason is the return on capital: in the terminal year EBIT is IDR366.0bn on revenue of IDR5,462.5bn, which is 6.7%, and the model's return on equity is only 4.1% even then, below the WACC. The reinvestment rate is capex of IDR437.0bn less depreciation of IDR382.4bn plus a working-capital increase of IDR59.9bn, about two-fifths of after-tax operating profit, and the implied return on incremental capital at the terminal growth rate of 4.0% is only about ten per cent, below the cost of capital, so growth in the terminal period creates no value. Sensitivity to the depreciation basis: if depreciation is set to the FY2025 fixed-asset roll-forward ratio (just under five per cent of revenue) with capex left unchanged at 8.0%, enterprise value falls below net debt and the base equity value per share drops from Rp98 to zero, while terminal net reinvestment rises to about four-fifths of after-tax operating profit (implying an incremental return of only about five per cent to fund 4.0% terminal growth). The Sector Lead is signing the paired 7.5% to 7.0% depreciation and 8.0% terminal capex basis, which reflects the higher nine-month 2026 depreciation run-rate and keeps net plant growing in step with terminal revenue [S0]. The fade is therefore in the opposite direction to the usual quality-franchise case: returns sit below the cost of capital and recover toward it only as far as capacity is absorbed; we recover only about three-tenths of the gap between the FY2025 and FY2022 margins and stop there [S0, S3]."
           },
           {
             "type": "block",
@@ -241,11 +237,7 @@
           },
           {
             "type": "para",
-            "text": "The explicit forecast runs ten years to FY2035E with the long-run gross margin of 21.0%, depreciation of 7.0% and capex of 8.0% of revenue and working capital at 28.5%; free cash flow is negative in FY2026E and FY2027E, so the terminal value is 66.5% of enterprise value, and the enterprise value of IDR1,302.1bn less net debt gives an equity value of Rp98 a share in the base case [S0]. That is a low number for a company with IDR5,397.8bn of book equity, and the reason is the return on capital: in the terminal year EBIT is IDR366.0bn on revenue of IDR5,462.5bn, which is 6.7%, and the model's return on equity is only 4.1% even then, below the WACC. The reinvestment rate is capex of IDR437.0bn less depreciation of IDR382.4bn plus a working-capital increase of IDR59.9bn, about two-fifths of after-tax operating profit, and the implied return on incremental capital at the terminal growth rate of 4.0% is only about ten per cent, below the cost of capital, so growth in the terminal period creates no value. Sensitivity to the depreciation basis: if depreciation is set to the FY2025 fixed-asset roll-forward ratio (just under five per cent of revenue) with capex left unchanged at 8.0%, enterprise value falls below net debt and the base equity value per share drops from Rp98 to zero, while terminal net reinvestment rises to about four-fifths of after-tax operating profit (implying an incremental return of only about five per cent to fund 4.0% terminal growth). The Sector Lead is signing the paired 7.5% to 7.0% depreciation and 8.0% terminal capex basis, which reflects the higher nine-month 2026 depreciation run-rate and keeps net plant growing in step with terminal revenue [S0]. The fade is therefore in the opposite direction to the usual quality-franchise case: returns sit below the cost of capital and recover toward it only as far as capacity is absorbed; we recover only about three-tenths of the gap between the FY2025 and FY2022 margins and stop there [S0, S3]."
-          },
-          {
-            "type": "para",
-            "text": "Cross-checks and divergences."
+            "text": "Cross-checks and divergences. Only the DCF produces a value. P/E is not meaningful on a loss. The engine's EV/EBITDA multiples of 6.2x on FY2027E and 5.6x on FY2028E use year-end net debt of the forecast year against today's market capitalisation, which mixes dates; on current net debt of about two thirds of a trillion rupiah the market's enterprise value is the market capitalisation of 1,031,940,000,000 rupiah plus that debt, about six times our FY2027E EBITDA of IDR300.8bn, against about four times for our own DCF enterprise value of IDR1,302.1bn, so on today's balance sheet the market is paying a little more than our DCF for the recovery [S0]. The stock is at 0.2x book, which is the standard value-trap reading: a deeply discounted book value on assets earning below their cost of capital is a statement about returns, not a margin of safety. The book value includes IDR4,906.2bn of fixed assets we cannot value independently (the LK note on any revaluation was not retrievable, and the house rule is to use pre-revaluation book), so we do not use book as a floor."
           },
           {
             "type": "block",
@@ -253,23 +245,15 @@
           },
           {
             "type": "para",
-            "text": "Only the DCF produces a value. P/E is not meaningful on a loss. The engine's EV/EBITDA multiples of 6.2x on FY2027E and 5.6x on FY2028E use year-end net debt of the forecast year against today's market capitalisation, which mixes dates; on current net debt of about two thirds of a trillion rupiah the market's enterprise value is the market capitalisation of 1,031,940,000,000 rupiah plus that debt, about six times our FY2027E EBITDA of IDR300.8bn, against about four times for our own DCF enterprise value of IDR1,302.1bn, so on today's balance sheet the market is paying a little more than our DCF for the recovery [S0]. The stock is at 0.2x book, which is the standard value-trap reading: a deeply discounted book value on assets earning below their cost of capital is a statement about returns, not a margin of safety. The book value includes IDR4,906.2bn of fixed assets we cannot value independently (the LK note on any revaluation was not retrievable, and the house rule is to use pre-revaluation book), so we do not use book as a floor."
-          },
-          {
-            "type": "para",
             "text": "Peer bridge to Asahimas Flat Glass (AMFG), our other sheet-glass name, whose house view is a BUY with a first-forecast-year gross margin roughly ten points above ours, opex about three points of revenue lower, depreciation restated from its LK at about two fifths more of revenue than ours, working capital slightly below ours and capex of nine per cent of revenue. The bridge, line by line. Gross margin: AMFG's 2026 quarters are above its 2025 ones, ours are below, so the first-year gap is the 2026 actuals and not our assumption; on the long run both houses anchor on the FY2023-FY2025 average, ours at 21.0% and AMFG's close to a fifth. Mix and gas: about a third of MLIA's revenue is container glass with the same gas problem, and MLIA is the producer whose gas allocation was cut and whose furnace is leaving service, which is why its 2026 margin is the lower [S6, S13, S2]. Utilisation: national sheet-glass utilisation is 67% for both, so it does not explain the gap. Opex: AMFG's rupiah opex is only about a tenth above ours on about two fifths more revenue, which is the fixed-cost evidence behind our opex path and why our ratio is higher [S0]. Depreciation and capex: AMFG restates depreciation from its LK; ours is estimated from two pack checks at a lower ratio because MLIA's plant base is about one and a fifth times revenue and includes land and buildings, against about nine tenths for AMFG, and capex follows depreciation in both houses [S0]. Working capital: ours falls from 33.5% to 28.5%, ending below AMFG's, because MLIA's stock build was larger in 2026 and is the one we expect to clear as a furnace leaves service; that is the item most open to challenge and the bear case moves it. After the bridge the remaining difference is the 2026 actual margin and the cost base, both sourced to the pack, not a different view of the industry."
           },
           {
             "type": "para",
-            "text": "Sensitivity."
+            "text": "Sensitivity. The inputs that carry most of the value are the long-run gross margin, working capital, the terminal growth rate and the WACC; of these the gross margin dominates, because it is the difference between a free cash flow of almost nothing and one that supports an equity value, and each point of it is worth tens of rupiah a share because the equity is a thin slice of enterprise value after net debt. Our scenario test shows the scale: a four-point lower margin with three more points of working capital takes the equity to Rp0, the mirror image takes it to Rp368. One quirk is visible in the second grid: higher revenue growth at a constant margin lowers the value, because in this template capex and working capital scale with revenue while the margin is a ratio, so growth adds investment without adding margin; we therefore do not shock growth in the scenarios (see the risks section) [S0]."
           },
           {
             "type": "block",
             "ref": "table:sensitivity"
-          },
-          {
-            "type": "para",
-            "text": "The inputs that carry most of the value are the long-run gross margin, working capital, the terminal growth rate and the WACC; of these the gross margin dominates, because it is the difference between a free cash flow of almost nothing and one that supports an equity value, and each point of it is worth tens of rupiah a share because the equity is a thin slice of enterprise value after net debt. Our scenario test shows the scale: a four-point lower margin with three more points of working capital takes the equity to Rp0, the mirror image takes it to Rp368. One quirk is visible in the second grid: higher revenue growth at a constant margin lowers the value, because in this template capex and working capital scale with revenue while the margin is a ratio, so growth adds investment without adding margin; we therefore do not shock growth in the scenarios (see the risks section) [S0]."
           },
           {
             "type": "para",
@@ -428,6 +412,13 @@
         "date": "2026/11/12",
         "kind": "news"
       },
+      "S11": {
+        "title": "Pengumuman Terbaru FTSE: Saham-saham Ini Keluar",
+        "url": "https://investor.id/market/440160/pengumuman-terbaru-ftse-sahamsaham-ini-keluar",
+        "publisher": "investor.id",
+        "date": "2026-11-18",
+        "kind": "news"
+      },
       "S12": {
         "title": "Industri Kaca Kelebihan Pasokan",
         "url": "https://insight.kontan.co.id/news/industri-kaca-kelebihan-pasokan",
@@ -477,6 +468,13 @@
         "date": "2025-09-27",
         "kind": "news"
       },
+      "S21": {
+        "title": "Saint-Gobain Indonesia dan Muliaglass Bentuk Joint Venture di Bisnis Coated Glass - Marketing.co.id",
+        "url": "https://marketing.co.id/saint-gobain-indonesia-dan-muliaglass-bentuk-joint-venture-di-bisnis-coated-glass/",
+        "publisher": "www.marketing.co.id",
+        "date": "2025-09-25",
+        "kind": "news"
+      },
       "S22": {
         "title": "BEI Keluarkan 92 Saham dari Papan Pemantauan Khusus dan FCA, Ini Daftarnya",
         "url": "https://money.kompas.com/read/2026/09/29/102000126/bei-keluarkan-92-saham-dari-papan-pemantauan-khusus-dan-fca-ini-daftarnya",
@@ -485,7 +483,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-22T23:00:30+07:00"
+    "rendered_at": "2026-12-25T15:13:01+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -496,6 +494,7 @@
     "suspended": null,
     "price_date": "2026-12-21",
     "tr_pct": -27.18,
+    "split_since_report": null,
     "upside_pct": -27.18,
     "v0": 98.0,
     "tp_base": 112.0,
@@ -781,7 +780,7 @@
         "tp": 112.0,
         "v0": 98.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -792,12 +791,14 @@
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Operating working capital / revenue"
           }
         ]
       },
@@ -810,12 +811,14 @@
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Operating working capital / revenue"
           }
         ]
       }
@@ -955,7 +958,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2687,7 +2691,7 @@
         "severity": "MATERIAL",
         "category": "missing_bull_case",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "Free-float regime: the registry (cov_konglo show) records free float 4.51% vs a 15% minimum with the final deadline 31 Mar 2029 (gap 10.49pp, about Rp118bn at today's price). The report calls any float decision undated and cites no deadline. A sell-down or placement by the 87% holders, or a tender at a premium for a 0.22x book stock, is the largest dated upside path to a market price re-rating and carries no probability in any scenario.",
+        "challenge": "Free-float regime: the registry (the conglomerate lens) records free float 4.51% vs a 15% minimum with the final deadline 31 Mar 2029 (gap 10.49pp, about Rp118bn at today's price). The report calls any float decision undated and cites no deadline. A sell-down or placement by the 87% holders, or a tender at a premium for a 0.22x book stock, is the largest dated upside path to a market price re-rating and carries no probability in any scenario.",
         "response": "accepted",
         "answer": "Cited the 15% minimum and the 31 March 2029 deadline for companies under Rp5tn (new facts F40, F41 from S18); options, likely price vs book and our value set out; a premium tender is judged unlikely and left out of the target with reasons; re-rating path named as the dated risk to the SELL."
       },
@@ -2815,6 +2819,7 @@
       ],
       "findings": []
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

@@ -166,8 +166,44 @@
             "text": "Earnings quality is the section the red team was right to press, and we now run the full screen rather than describing it [S0]."
           },
           {
-            "type": "para",
-            "text": "| Screen | Reading | Classification | |---|---|---| | Accruals ratio, FY2025 | net profit of about six hundred billion less an operating cash outflow of about one and a half trillion, over average total assets of about fifty-two trillion: about four per cent [S0] | below the ten per cent threshold: no accruals flag | | Accruals trend, FY2023-FY2025 | minus three per cent, plus thirty-three per cent, plus four per cent on the same definition [S0] | FY2024 is an artefact, not a finding: the eighteen trillion rupiah deconsolidation gain never passed through cash, and adjusting it out turns the ratio negative. FY2025 is clean at about four per cent | | Cash conversion FY2025 | free cash flow of IDR-1,032.6bn against net profit of IDR572.5bn [S0] | optics class: the gap is a rundown of customer advances and payables, disclosed and explained, not a receivables build | | Nine-month 2026 cash flow | operating cash outflow of about a third of a trillion rupiah and a falling cash balance [S0][S14] | watch: the third-quarter gain did not bring cash | | IDX board and notation | no special monitoring-board or notation flag; the high-shareholding-concentration regime that took effect in November 2026 is an index-transparency measure, not a finding of wrongdoing, and does not list LPKR in our registry data | none found - checked [S16] | | Related-party flows | revenue and purchases are not disclosed in any source we can archive as at 15 November 2026 [S0] | open, recorded as a kill criterion: to be closed with the FY2026 annual report, due March 2027, and a refusal to disclose would itself be a red flag |"
+            "type": "table",
+            "head": [
+              "Screen",
+              "Reading",
+              "Classification"
+            ],
+            "rows": [
+              [
+                "Accruals ratio, FY2025",
+                "net profit of about six hundred billion less an operating cash outflow of about one and a half trillion, over average total assets of about fifty-two trillion: about four per cent [S0]",
+                "below the ten per cent threshold: no accruals flag"
+              ],
+              [
+                "Accruals trend, FY2023-FY2025",
+                "minus three per cent, plus thirty-three per cent, plus four per cent on the same definition [S0]",
+                "FY2024 is an artefact, not a finding: the eighteen trillion rupiah deconsolidation gain never passed through cash, and adjusting it out turns the ratio negative. FY2025 is clean at about four per cent"
+              ],
+              [
+                "Cash conversion FY2025",
+                "free cash flow of IDR-1,032.6bn against net profit of IDR572.5bn [S0]",
+                "optics class: the gap is a rundown of customer advances and payables, disclosed and explained, not a receivables build"
+              ],
+              [
+                "Nine-month 2026 cash flow",
+                "operating cash outflow of about a third of a trillion rupiah and a falling cash balance [S0][S14]",
+                "watch: the third-quarter gain did not bring cash"
+              ],
+              [
+                "IDX board and notation",
+                "no special monitoring-board or notation flag; the high-shareholding-concentration regime that took effect in November 2026 is an index-transparency measure, not a finding of wrongdoing, and does not list LPKR in our registry data",
+                "none found - checked [S16]"
+              ],
+              [
+                "Related-party flows",
+                "revenue and purchases are not disclosed in any source we can archive as at 15 November 2026 [S0]",
+                "open, recorded as a kill criterion: to be closed with the FY2026 annual report, due March 2027, and a refusal to disclose would itself be a red flag"
+              ]
+            ]
           },
           {
             "type": "para",
@@ -360,7 +396,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-21T21:32:31+07:00"
+    "rendered_at": "2026-12-25T15:12:57+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -371,6 +407,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 129.53,
+    "split_since_report": null,
     "upside_pct": 129.53,
     "v0": 105.0,
     "tp_base": 127.0,
@@ -560,7 +597,7 @@
         "tp": 127.0,
         "v0": 105.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.5,
@@ -571,17 +608,20 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Cap rate for investment property (RNAV)"
           }
         ]
       },
@@ -594,17 +634,20 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Cap rate for investment property (RNAV)"
           }
         ]
       }
@@ -679,7 +722,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2632,6 +2676,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2690,18 +2735,18 @@
     {
       "date": "2026-12-21",
       "title": "Lippo Karawaci (LPKR) Resmi Hapus 20,7 Juta Saham Treasuri, Jumlah Saham Berkurang",
-      "url": "https://investasi.kontan.co.id/news/lippo-karawaci-lpkr-resmi-hapus-207-juta-saham-treasuri-jumlah-saham-berkurang",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Lippo Karawaci (LPKR) cancelled 20.7 million treasury shares on the IDX following AGM and exchange approval, reducing total shares."
+      "note": "Lippo Karawaci (LPKR) cancelled 20.7 million treasury shares on the IDX following AGM and exchange approval, reducing total shares.",
+      "url": "https://investasi.kontan.co.id/news/lippo-karawaci-lpkr-resmi-hapus-207-juta-saham-treasuri-jumlah-saham-berkurang"
     },
     {
       "date": "2026-11-05",
       "title": "Lippo Karawaci (LPKR) Kantongi Laba Bersih Rp1,24 Triliun hingga September 2026",
-      "url": "https://www.idxchannel.com/market-news/lippo-karawaci-lpkr-kantongi-laba-bersih-rp124-triliun-hingga-september-2026",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Lippo Karawaci (LPKR) posts net profit after tax of Rp1.24 trillion for the first nine months of 2026."
+      "note": "Lippo Karawaci (LPKR) posts net profit after tax of Rp1.24 trillion for the first nine months of 2026.",
+      "url": "https://www.idxchannel.com/market-news/lippo-karawaci-lpkr-kantongi-laba-bersih-rp124-triliun-hingga-september-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

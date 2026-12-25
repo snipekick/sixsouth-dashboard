@@ -130,7 +130,7 @@
           },
           {
             "type": "para",
-            "text": "External influences are the coal price, the rupiah and policy. Revenue behaves like a dollar stream and costs are largely rupiah, so a weaker rupiah helps margins; our macro deck carries the rupiah at 18,435 to the dollar spot and 18,350 in the forecast year [S0]. Policy risk is asymmetric: a higher royalty or a lower quota takes value away, while there is no policy that can raise the coal price for one producer. The macro desk's thermal coal view is neutral, not favouring, and we do not add a cycle call on top of the company view [S0]."
+            "text": "External influences are the coal price, the rupiah and policy. Revenue behaves like a dollar stream and costs are largely rupiah, so a weaker rupiah helps margins; our macro deck carries the rupiah at 18,228 to the dollar spot and 18,350 in the forecast year [S0]. Policy risk is asymmetric: a higher royalty or a lower quota takes value away, while there is no policy that can raise the coal price for one producer. The macro desk's thermal coal view is neutral, not favouring, and we do not add a cycle call on top of the company view [S0]."
           }
         ]
       },
@@ -262,7 +262,7 @@
           },
           {
             "type": "para",
-            "text": "A note on the cycle and on the price path. Coal equities should be valued at a through-cycle price, not at spot, and the difference between the two is the cycle position rather than the value. Our realised price is the last actual blended revenue per tonne, Rp681 thousand rupiah a tonne on FY2025 revenue and production, carried flat in real terms and escalated only with Indonesian CPI from the house macro deck, so the nominal path rises and the real path does not [S2]. We do not select a USD thermal-coal deck series for this name because the archive does not state the calorific grade of the product, and the deck series are defined by grade; picking one would import an assumption we cannot source, and calibrating a realisation ratio against the wrong grade's marker would carry that grade's cycle into the long run. Holding the actual price in real terms is the neutral choice: it assumes neither recovery nor decay. Reconciled to the dollar deck, the gap is small: the macro deck carries the rupiah broadly flat at 18,350 in FY2027E against 18,435 spot, so an IDR price held flat in real terms implies a dollar price drifting up only by the inflation differential between the two currencies, well under one per cent a year in real dollar terms and immaterial against a coal price that has moved by multiples over the same horizon [S0]. Wiring the USD deck path instead would substitute an unsourced grade calibration for a sourced actual, which is the trade we are not making. The sensitivity table does not move the price line directly, because revenue is modelled as a growth series: it shocks the revenue growth rate and the gross margin, which is how a price move reaches this model \u2014 a lower realised price cuts revenue and, through the royalty base and unit costs, compresses the margin at the same time. The first grid moves WACC against terminal growth, and with no terminal value the terminal axis does nothing; read the WACC row for the discount-rate effect and the second grid for the operating effect. Because the company sells a discount product, the pass-through of an index move to revenue is close to one for one, while royalty is levied on the reference price [S2][S3], which is why the downside sensitivity is steeper than the upside."
+            "text": "A note on the cycle and on the price path. Coal equities should be valued at a through-cycle price, not at spot, and the difference between the two is the cycle position rather than the value. Our realised price is the last actual blended revenue per tonne, Rp681 thousand rupiah a tonne on FY2025 revenue and production, carried flat in real terms and escalated only with Indonesian CPI from the house macro deck, so the nominal path rises and the real path does not [S2]. We do not select a USD thermal-coal deck series for this name because the archive does not state the calorific grade of the product, and the deck series are defined by grade; picking one would import an assumption we cannot source, and calibrating a realisation ratio against the wrong grade's marker would carry that grade's cycle into the long run. Holding the actual price in real terms is the neutral choice: it assumes neither recovery nor decay. Reconciled to the dollar deck, the gap is small: the macro deck carries the rupiah broadly flat at 18,350 in FY2027E against 18,228 spot, so an IDR price held flat in real terms implies a dollar price drifting up only by the inflation differential between the two currencies, well under one per cent a year in real dollar terms and immaterial against a coal price that has moved by multiples over the same horizon [S0]. Wiring the USD deck path instead would substitute an unsourced grade calibration for a sourced actual, which is the trade we are not making. The sensitivity table does not move the price line directly, because revenue is modelled as a growth series: it shocks the revenue growth rate and the gross margin, which is how a price move reaches this model \u2014 a lower realised price cuts revenue and, through the royalty base and unit costs, compresses the margin at the same time. The first grid moves WACC against terminal growth, and with no terminal value the terminal axis does nothing; read the WACC row for the discount-rate effect and the second grid for the operating effect. Because the company sells a discount product, the pass-through of an index move to revenue is close to one for one, while royalty is levied on the reference price [S2][S3], which is why the downside sensitivity is steeper than the upside."
           }
         ]
       },
@@ -397,7 +397,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-23T11:56:55+07:00"
+    "rendered_at": "2026-12-25T15:13:04+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -408,6 +408,7 @@
     "suspended": null,
     "price_date": "2026-11-11",
     "tr_pct": -72.22,
+    "split_since_report": null,
     "upside_pct": -72.22,
     "v0": 1439.0,
     "tp_base": 1630.0,
@@ -741,7 +742,7 @@
         "tp": 1630.0,
         "v0": 1439.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -752,12 +753,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -770,12 +773,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -919,7 +924,8 @@
       "factor": 0.144143,
       "period": "FY2027E",
       "implied_value": 0.644143,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2807,7 +2813,7 @@
         "severity": "MATERIAL",
         "category": "consistency_with_sector_deck",
         "section": "2. Industry overview / 4. Valuation",
-        "challenge": "model.drivers_used is empty: no coal-deck variable enters the valuation. \u00a72 correctly quotes the deck (ICI-4 spot 65.06, lt 46.0; NEWC spot 150.35), but revenue is one blended price held flat in real terms, while fund record has ICI-4 at 62.0 FY2026E, 52.5 FY2027E, 48.0 FY2028E, 46.0 lt. A flat real realised price is therefore ABOVE the house path, not 'no uplift to the index'. No realised US$/t and no realisation ratio against ICI-4 is ever stated (Q1 implies Rp741k/t, about US$40.6), contrary to method card item 4.",
+        "challenge": "model.drivers_used is empty: no coal-deck variable enters the valuation. \u00a72 correctly quotes the deck (ICI-4 spot 65.06, lt 46.0; NEWC spot 150.35), but revenue is one blended price held flat in real terms, while the house coal deck has ICI-4 at 62.0 FY2026E, 52.5 FY2027E, 48.0 FY2028E, 46.0 lt. A flat real realised price is therefore ABOVE the house path, not 'no uplift to the index'. No realised US$/t and no realisation ratio against ICI-4 is ever stated (Q1 implies Rp741k/t, about US$40.6), contrary to method card item 4.",
         "response": "rebutted",
         "answer": "No deck variable can enter a CONSTRUCTION-template revenue chain because the config fixes revenue_mode growth and no price_driver; the realised price is disclosed and a flat real price sits above the deck ICI-4 path, so wiring it would lower, not raise, the target [S0][S2]."
       },
@@ -2861,7 +2867,7 @@
         "severity": "MINOR",
         "category": "valuation_method_fit",
         "section": "Investment summary / 7. Catalysts",
-        "challenge": "The Rp1,787 target and the Rp6,825 price are pre-split while the 1:10 split is BEI-approved and trades from 29 December 2026 (S6); after it the quoted price is ~Rp683, so the published target will read as +160% upside within seven weeks of publication. Also {{fact.F2}} Mt (report line 49) renders as '3.0 Mt Mt' because F2 already carries its unit.",
+        "challenge": "The Rp1,787 target and the Rp6,825 price are pre-split while the 1:10 split is BEI-approved and trades from 29 December 2026 (S6); after it the quoted price is ~Rp683, so the published target will read as +160% upside within seven weeks of publication. Also 3 Mt (report line 49) renders as '3.0 Mt Mt' because F2 already carries its unit.",
         "response": "accepted",
         "answer": "The target and price are labelled pre-split with the one-tenth post-split equivalent and the split timing; the duplicated Mt after F2 is removed by using the num1 format [S6]."
       },
@@ -2956,7 +2962,7 @@
       },
       "consistency_with_sector_deck": {
         "status": "issue",
-        "note": "Not consistent. model.drivers_used is empty: no coal-deck variable enters the valuation. The prose quotes the right levels (ICI-4 spot 65.06, lt 46.0; NEWC spot 150.35 - they match fund record), but revenue is one blended price held flat in real terms, so a flat price is above the deck's 2027-29 path rather than 'no uplift'. Macro tilt (coal NEUTRAL, IDR 18,350) is read correctly in the text."
+        "note": "Not consistent. model.drivers_used is empty: no coal-deck variable enters the valuation. The prose quotes the right levels (ICI-4 spot 65.06, lt 46.0; NEWC spot 150.35 - they match the house coal deck), but revenue is one blended price held flat in real terms, so a flat price is above the deck's 2027-29 path rather than 'no uplift'. Macro tilt (coal NEUTRAL, IDR 18,350) is read correctly in the text."
       },
       "conservatism_audit": {
         "status": "issue",
@@ -3055,6 +3061,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -3120,66 +3127,66 @@
     {
       "date": "2026-12-23",
       "title": "Catat Jadwal Stock Split Paragon Karya (PKPK) 1:10",
-      "url": "https://www.idxchannel.com/market-news/catat-jadwal-stock-split-paragon-karya-pkpk-110",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Paragon Karya Perkasa (PKPK) announced the schedule for its 1-for-10 stock split."
+      "note": "Paragon Karya Perkasa (PKPK) announced the schedule for its 1-for-10 stock split.",
+      "url": "https://www.idxchannel.com/market-news/catat-jadwal-stock-split-paragon-karya-pkpk-110"
     },
     {
       "date": "2026-12-17",
       "title": "Laba Paragon Karya (PKPK) Diproyeksi Melonjak 1.000% pada 2026, Ini Penopangnya",
-      "url": "https://industri.kontan.co.id/news/laba-paragon-karya-pkpk-diproyeksi-melonjak-1000-pada-2026-ini-penopangnya",
       "publisher": "industri.kontan.co.id",
       "materiality": "material",
-      "note": "PKPK projects 2026 net profit near Rp 500 billion, supported by its coal business and contribution from the DPAL acquisition."
+      "note": "PKPK projects 2026 net profit near Rp 500 billion, supported by its coal business and contribution from the DPAL acquisition.",
+      "url": "https://industri.kontan.co.id/news/laba-paragon-karya-pkpk-diproyeksi-melonjak-1000-pada-2026-ini-penopangnya"
     },
     {
       "date": "2026-12-17",
       "title": "Laba Diproyeksi Tumbuh 1.000%, PKPK Buka Peluang Bagi Dividen",
-      "url": "https://market.bisnis.com/read/20261217/192/2030551/laba-diproyeksi-tumbuh-1000-pkpk-buka-peluang-bagi-dividen",
       "publisher": "market.bisnis.com",
       "materiality": "material",
-      "note": "PKPK projects 2026 net profit growth of 1,000% and indicated potential dividend distribution in 2027."
+      "note": "PKPK projects 2026 net profit growth of 1,000% and indicated potential dividend distribution in 2027.",
+      "url": "https://market.bisnis.com/read/20261217/192/2030551/laba-diproyeksi-tumbuh-1000-pkpk-buka-peluang-bagi-dividen"
     },
     {
       "date": "2026-12-14",
       "title": "Paragon Karya Perkasa (PKPK) Setujui Stock Split, Nominal Saham Jadi Rp 20",
-      "url": "https://investasi.kontan.co.id/news/paragon-karya-perkasa-pkpk-setujui-stock-split-nominal-saham-jadi-rp-20",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "PT Paragon Karya Perkasa Tbk (PKPK) approved a 1:10 stock split, reducing nominal share value to Rp 20."
+      "note": "PT Paragon Karya Perkasa Tbk (PKPK) approved a 1:10 stock split, reducing nominal share value to Rp 20.",
+      "url": "https://investasi.kontan.co.id/news/paragon-karya-perkasa-pkpk-setujui-stock-split-nominal-saham-jadi-rp-20"
     },
     {
       "date": "2026-12-12",
       "title": "PKPK Siapkan Rp722 Miliar Kuasai 99,99 Persen Saham DPAL",
-      "url": "https://www.idxchannel.com/market-news/pkpk-siapkan-rp722-miliar-kuasai-9999-persen-saham-dpal",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "PKPK prepares Rp722 billion to acquire 99.99% stake in DPAL."
+      "note": "PKPK prepares Rp722 billion to acquire 99.99% stake in DPAL.",
+      "url": "https://www.idxchannel.com/market-news/pkpk-siapkan-rp722-miliar-kuasai-9999-persen-saham-dpal"
     },
     {
       "date": "2026-12-10",
       "title": "Harga Naik 354%, Saham Jasa Migas & Batubara Ini Akan Stock Split 1:10",
-      "url": "https://investasi.kontan.co.id/news/harga-naik-354-saham-jasa-migas-batubara-ini-akan-stock-split-110",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Paragon Karya Perkasa (PKPK) plans a 1:10 stock split, bringing shares to 12 billion at Rp 20 nominal value per share."
+      "note": "Paragon Karya Perkasa (PKPK) plans a 1:10 stock split, bringing shares to 12 billion at Rp 20 nominal value per share.",
+      "url": "https://investasi.kontan.co.id/news/harga-naik-354-saham-jasa-migas-batubara-ini-akan-stock-split-110"
     },
     {
       "date": "2026-11-04",
       "title": "Paragon Karya Perkasa (PKPK) Stock Split 1:10, Ini Alasannya",
-      "url": "https://investasi.kontan.co.id/news/paragon-karya-perkasa-pkpk-stock-split-110-ini-alasannya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "PT Paragon Karya Perkasa (PKPK) plans a stock split at a 1:10 ratio."
+      "note": "PT Paragon Karya Perkasa (PKPK) plans a stock split at a 1:10 ratio.",
+      "url": "https://investasi.kontan.co.id/news/paragon-karya-perkasa-pkpk-stock-split-110-ini-alasannya"
     },
     {
       "date": "2026-11-04",
       "title": "Paragon Karya Perkasa Mau Pecah Saham 1:10, Harga PKPK Jadi Rp 20",
-      "url": "https://www.cnbcindonesia.com/market/20261104111936-17-782171/paragon-karya-perkasa-mau-pecah-saham-110-harga-pkpk-jadi-rp-20",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "PT Paragon Karya Perkasa (PKPK) plans a 1:10 stock split, taking the share price to Rp20, citing liquidity and retail accessibility."
+      "note": "PT Paragon Karya Perkasa (PKPK) plans a 1:10 stock split, taking the share price to Rp20, citing liquidity and retail accessibility.",
+      "url": "https://www.cnbcindonesia.com/market/20261104111936-17-782171/paragon-karya-perkasa-mau-pecah-saham-110-harga-pkpk-jadi-rp-20"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

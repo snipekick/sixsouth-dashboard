@@ -19,7 +19,7 @@
         "Presales fell to IDR9,500bn in FY2025 and the FY2026 target is the same IDR9,500bn, so reported earnings describe handovers from the prior two years rather than a recovery; we underwrite the flat target, not a rebound.",
         "The recurring book - hospitals, malls, hotels and leased offices - produced IDR2,357bn of FY2025 revenue and grew to IDR1,831bn in 9M26 while development revenue fell; it covers the cash interest bill but not the whole LK finance-cost line.",
         "The group is still in net cash after paying the Rp36 dividend, but the cushion narrowed during 2026 and the SGD notes that carried the FX exposure were repaid by 30 September 2026 [S3].",
-        "{'We assume no narrowing': 'the 55.0% target discount is the midpoint of the standing band, slightly wider than the discount the restated RNAV implies, so the 30.2% return is the twelve-month roll at the cost of equity, not a re-rating.'}"
+        "We assume no narrowing: the 55.0% target discount is the midpoint of the standing band, slightly wider than the discount the restated RNAV implies, so the 30.2% return is the twelve-month roll at the cost of equity, not a re-rating."
       ],
       "catalysts": [
         {
@@ -291,8 +291,7 @@
           {
             "type": "list",
             "items": [
-              "**FY2026 marketing sales versus the company's own target**, reported with the FY2026 results and in the quarterly updates: the first hard test of whether the flat target is a floor or a ceiling [S5].",
-              "The rate move we named in the first draft was undated and outside the forecast, and we no longer present it as a catalyst for the target: if BI eases, the benefit is in the bull case, not in the base [house macro deck].",
+              "**FY2026 marketing sales versus the company's own target**, reported with the FY2026 results and in the quarterly updates: the first hard test of whether the flat target is a floor or a ceiling [S5]. The rate move we named in the first draft was undated and outside the forecast, and we no longer present it as a catalyst for the target: if BI eases, the benefit is in the bull case, not in the base [house macro deck].",
               "**FY2026 results**, which carry the Q4 handover season: the test of our revenue build and of the advance balance [S3]."
             ]
           },
@@ -344,7 +343,7 @@
         "kind": "company"
       }
     },
-    "rendered_at": "2026-11-12T07:53:40+07:00"
+    "rendered_at": "2026-12-25T15:12:45+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -355,6 +354,7 @@
     "suspended": null,
     "price_date": "2026-11-10",
     "tr_pct": 30.18,
+    "split_since_report": null,
     "upside_pct": 22.98,
     "v0": 563.0,
     "tp_base": 617.0,
@@ -555,7 +555,7 @@
         "tp": 617.0,
         "v0": 563.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -566,22 +566,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Landbank value"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Total finance cost rate (on opening debt)"
           }
         ]
       },
@@ -594,22 +598,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Landbank value"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Total finance cost rate (on opening debt)"
           }
         ]
       }
@@ -684,7 +692,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2518,7 +2527,7 @@
       "values": null,
       "value": 0.55,
       "lt": null,
-      "basis": "We take the midpoint of the standing 40-70% band the house base-rate card documents for IDX developers (data/base_rates.yaml property_nav_discount_narrowing) and give no credit for narrowing. The card's own trigger for mean reversion is a presales inflection or a BI cut (base_up 45% when it fires); neither is in this forecast - presales are flat at the company's own Rp9.5trn target for 2026 (S5) and the house macro deck holds BI at 5.75% through FY2027 - and no CTRA-specific discount-to-RNAV series exists in the archived record, so a claim that today's discount is wide against its own history cannot be sourced. The 6.5pp narrowing in the prior draft is withdrawn: at the restated RNAV the shares trade at about a 52% discount, i.e. already tighter than the band midpoint, so the target now sits below the price.",
+      "basis": "We take the midpoint of the standing 40-70% band the house base-rate card documents for IDX developers (the base-rate library property_nav_discount_narrowing) and give no credit for narrowing. The card's own trigger for mean reversion is a presales inflection or a BI cut (base_up 45% when it fires); neither is in this forecast - presales are flat at the company's own Rp9.5trn target for 2026 (S5) and the house macro deck holds BI at 5.75% through FY2027 - and no CTRA-specific discount-to-RNAV series exists in the archived record, so a claim that today's discount is wide against its own history cannot be sourced. The 6.5pp narrowing in the prior draft is withdrawn: at the restated RNAV the shares trade at about a 52% discount, i.e. already tighter than the band midpoint, so the target now sits below the price.",
       "sources": [
         "S5"
       ],
@@ -2763,7 +2772,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The entire 43% return is the 6.5pp discount narrowing from 66.5% today (Rp570 on RNAV 1,699) to 60%; at the current discount the target is about Rp625 (+10%). data/base_rates.yaml property_nav_discount_narrowing triggers narrowing only on a presales inflection or BI cuts (base_up 45%, base_down -25%, 2.5y), and S5 shows presales flat at Rp9,500bn for two years while the deck holds BI at 5.75% with no cut. No CTRA-specific discount series exists in the model (own_history has four annual P/E/PBV points, no RNAV discount) and the named BI catalyst is undated and outside the forecast. Required: value at the current discount or provide a sourced own-5y discount series and a dated catalyst, and state the house prior base rate and horizon if the narrowing is kept.",
+        "challenge": "The entire 43% return is the 6.5pp discount narrowing from 66.5% today (Rp570 on RNAV 1,699) to 60%; at the current discount the target is about Rp625 (+10%). The base-rate library property_nav_discount_narrowing triggers narrowing only on a presales inflection or BI cuts (base_up 45%, base_down -25%, 2.5y), and S5 shows presales flat at Rp9,500bn for two years while the deck holds BI at 5.75% with no cut. No CTRA-specific discount series exists in the model (own_history has four annual P/E/PBV points, no RNAV discount) and the named BI catalyst is undated and outside the forecast. Required: value at the current discount or provide a sourced own-5y discount series and a dated catalyst, and state the house prior base rate and horizon if the narrowing is kept.",
         "response": "accepted",
         "answer": "Narrowing withdrawn. Target discount is 55%, the midpoint of the standing band, with no mean-reversion credit: no CTRA discount-to-RNAV series exists in the archived record and neither trigger (presales inflection, BI cut) is present [S5, S3]. At the restated RNAV the discounted value is 536 versus a 570 price, so the 14.9% return is the twelve-month roll at the 15.4% cost of equity, not re-rating. The undated BI catalyst is removed; the dated catalysts are FY2026 marketing sales and FY2026 results."
       },
@@ -2986,6 +2995,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -3023,18 +3033,18 @@
     {
       "date": "2026-11-12",
       "title": "AVIA, CTRA, MTEL, EMTK, JSMR, RAJA, WIFI Dikeluarkan dari Global Small Cap Index MSCI",
-      "url": "https://investasi.kontan.co.id/news/avia-ctra-mtel-emtk-jsmr-raja-wifi-dikeluarkan-dari-global-small-cap-index-msci",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "MSCI November 2026 rebalancing removes AVIA, CTRA, MTEL, EMTK, JSMR, RAJA and WIFI from the MSCI Global Small Cap Indexes, announced 12 Nov 2026."
+      "note": "MSCI November 2026 rebalancing removes AVIA, CTRA, MTEL, EMTK, JSMR, RAJA and WIFI from the MSCI Global Small Cap Indexes, announced 12 Nov 2026.",
+      "url": "https://investasi.kontan.co.id/news/avia-ctra-mtel-emtk-jsmr-raja-wifi-dikeluarkan-dari-global-small-cap-index-msci"
     },
     {
       "date": "2026-11-01",
       "title": "Laba Ciputra Development (CTRA) Susut Jadi Rp 1,32 Triliun&#8203; di Kuartal III-2026",
-      "url": "https://investasi.kontan.co.id/news/laba-ciputra-development-ctra-susut-jadi-rp-132-triliun-di-kuartal-iii-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Ciputra Development (CTRA) booked lower nine-month 2026 performance, with net profit down to Rp 1.32 trillion in Q3-2026."
+      "note": "Ciputra Development (CTRA) booked lower nine-month 2026 performance, with net profit down to Rp 1.32 trillion in Q3-2026.",
+      "url": "https://investasi.kontan.co.id/news/laba-ciputra-development-ctra-susut-jadi-rp-132-triliun-di-kuartal-iii-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

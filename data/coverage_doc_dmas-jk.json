@@ -390,7 +390,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-10T03:25:28+07:00"
+    "rendered_at": "2026-12-25T15:12:46+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -401,6 +401,7 @@
     "suspended": null,
     "price_date": "2026-12-08",
     "tr_pct": 8.95,
+    "split_since_report": null,
     "upside_pct": 8.09,
     "v0": 157.0,
     "tp_base": 175.0,
@@ -590,7 +591,7 @@
         "tp": 175.0,
         "v0": 157.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -601,22 +602,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Presales growth"
           },
           {
             "target": "a.dev_gross_margin",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Development gross margin"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 0.857
+            "value": 0.857,
+            "label": "Landbank value"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.132
+            "value": 0.132,
+            "label": "Target discount to RNAV"
           }
         ]
       },
@@ -629,22 +634,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Presales growth"
           },
           {
             "target": "a.dev_gross_margin",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Development gross margin"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 1.143
+            "value": 1.143,
+            "label": "Landbank value"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.132
+            "value": -0.132,
+            "label": "Target discount to RNAV"
           }
         ]
       }
@@ -719,7 +728,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2537,9 +2547,9 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "Scenario text contradicts the engine: fund record s6 and the bear/bull narratives in fund record say bear is weighted above bull, but probabilities are 25/50/25; bear narrative cites 54.8% as the discount step where the model uses 53.4% (QC Q20 FIX, unanswered).",
+        "challenge": "Scenario text contradicts the engine: the report s6 and the bear/bull narratives in the assumptions sheet say bear is weighted above bull, but probabilities are 25/50/25; bear narrative cites 54.8% as the discount step where the model uses 53.4% (QC Q20 FIX, unanswered).",
         "response": "accepted",
-        "answer": "Deleted the stale bear-above-bull weighting sentences from fund record \u00a75 and both scenario narratives in fund record so prose matches the 25/50/25 mirrored engine probabilities, and clarified 53.4% as the bear discount step vs 54.8% as the 52-week-low implied discount [S0]."
+        "answer": "Deleted the stale bear-above-bull weighting sentences from the report \u00a75 and both scenario narratives in the assumptions sheet so prose matches the 25/50/25 mirrored engine probabilities, and clarified 53.4% as the bear discount step vs 54.8% as the 52-week-low implied discount [S0]."
       }
     ],
     "checklist": {
@@ -2584,7 +2594,7 @@
       "by": "SECTOR_LEAD_PROPERTIES_REAL_ESTATE",
       "at": "2026-12-10T03:18:58+07:00",
       "verdict": "APPROVED",
-      "notes": "Round-3 signoff: check PASS, QC PASS, all 13 challenges and QC Q20 resolved (s5 and fund record scenario narratives now match 25/50/25 probabilities and mirrored steps). HOLD at Rp176 (+9.0% ETR) is consistent with INDUSTRIAL_ESTATES peers (debt-free COE 11.85%, trading at 1.06x P/BV and 40.2% RNAV discount with no dated catalyst vs deep-discount BUY peers KIJA/BEST)."
+      "notes": "Round-3 signoff: check PASS, QC PASS, all 13 challenges and QC Q20 resolved (s5 and the assumptions sheet scenario narratives now match 25/50/25 probabilities and mirrored steps). HOLD at Rp176 (+9.0% ETR) is consistent with INDUSTRIAL_ESTATES peers (debt-free COE 11.85%, trading at 1.06x P/BV and 40.2% RNAV discount with no dated catalyst vs deep-discount BUY peers KIJA/BEST)."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2620,6 +2630,7 @@
       ],
       "findings": []
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2692,42 +2703,42 @@
     {
       "date": "2026-11-08",
       "title": "Kinerja Emiten Kawasan Industri Melesat, DMAS dan SSIA Catat Lonjakan Laba",
-      "url": "https://investasi.kontan.co.id/news/kinerja-emiten-kawasan-industri-melesat-dmas-dan-ssia-catat-lonjakan-laba",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Industrial estate issuers reported nine-month 2026 earnings: DMAS and SSIA posted sharp profit jumps, while BEST and KIJA results varied."
+      "note": "Industrial estate issuers reported nine-month 2026 earnings: DMAS and SSIA posted sharp profit jumps, while BEST and KIJA results varied.",
+      "url": "https://investasi.kontan.co.id/news/kinerja-emiten-kawasan-industri-melesat-dmas-dan-ssia-catat-lonjakan-laba"
     },
     {
       "date": "2026-11-06",
       "title": "Kinerja Emiten Kawasan Industri Beda Arah, DMAS dan SSIA Jadi Andalan",
-      "url": "https://investasi.kontan.co.id/news/kinerja-emiten-kawasan-industri-beda-arah-dmas-dan-ssia-jadi-andalan",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Industrial estate issuers reported divergent results; DMAS and SSIA cited as relying on land sales, mainly for data centres."
+      "note": "Industrial estate issuers reported divergent results; DMAS and SSIA cited as relying on land sales, mainly for data centres.",
+      "url": "https://investasi.kontan.co.id/news/kinerja-emiten-kawasan-industri-beda-arah-dmas-dan-ssia-jadi-andalan"
     },
     {
       "date": "2026-10-29",
       "title": "Catat Jadwal Dividen Interim Puradelta (DMAS) Rp1,4 Triliun",
-      "url": "https://www.idxchannel.com/market-news/catat-jadwal-dividen-interim-puradelta-dmas-rp14-triliun",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Puradelta Lestari (DMAS) interim dividend of Rp1.4 trillion; item sets out the dividend schedule."
+      "note": "Puradelta Lestari (DMAS) interim dividend of Rp1.4 trillion; item sets out the dividend schedule.",
+      "url": "https://www.idxchannel.com/market-news/catat-jadwal-dividen-interim-puradelta-dmas-rp14-triliun"
     },
     {
       "date": "2026-10-27",
       "title": "5 Saham Pembayar Dividen Masuk Cum Date Mulai Hari Ini, Yield Tembus 13%",
-      "url": "https://investasi.kontan.co.id/news/5-saham-pembayar-dividen-masuk-cum-date-mulai-hari-ini-yield-tembus-13",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "SCMA, DMAS, AXIO, TSPC and SIDO dividends reach cum date from today (27 Oct to early Nov 2026); roundup cites yields up to 13%."
+      "note": "SCMA, DMAS, AXIO, TSPC and SIDO dividends reach cum date from today (27 Oct to early Nov 2026); roundup cites yields up to 13%.",
+      "url": "https://investasi.kontan.co.id/news/5-saham-pembayar-dividen-masuk-cum-date-mulai-hari-ini-yield-tembus-13"
     },
     {
       "date": "2026-10-26",
       "title": "5 Saham Tebar Dividen Akhir Oktober 2026, Mana yang Paling Menarik?",
-      "url": "https://investasi.kontan.co.id/news/5-saham-tebar-dividen-akhir-oktober-2026-mana-yang-paling-menarik",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Kontan roundup: SCMA, DMAS, AXIO, TSPC and SIDO are listed as paying dividends in late October 2026; article gives the schedule, dividend values and investment strategy."
+      "note": "Kontan roundup: SCMA, DMAS, AXIO, TSPC and SIDO are listed as paying dividends in late October 2026; article gives the schedule, dividend values and investment strategy.",
+      "url": "https://investasi.kontan.co.id/news/5-saham-tebar-dividen-akhir-oktober-2026-mana-yang-paling-menarik"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

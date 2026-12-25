@@ -354,7 +354,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-15T08:09:27+07:00"
+    "rendered_at": "2026-12-25T15:13:04+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -365,6 +365,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -48.09,
+    "split_since_report": null,
     "upside_pct": -48.09,
     "v0": 589.0,
     "tp_base": 658.0,
@@ -565,7 +566,7 @@
         "tp": 658.0,
         "v0": 589.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -576,22 +577,26 @@
           {
             "target": "a.recurring_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Recurring revenue growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Target discount to RNAV (land-appraisal component only)"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 0.8757
+            "value": 0.8757,
+            "label": "Landbank value"
           }
         ]
       },
@@ -604,22 +609,26 @@
           {
             "target": "a.recurring_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Recurring revenue growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Target discount to RNAV (land-appraisal component only)"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 1.1243
+            "value": 1.1243,
+            "label": "Landbank value"
           }
         ]
       }
@@ -694,7 +703,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2521,7 +2531,7 @@
       "values": null,
       "value": 0.42,
       "lt": null,
-      "basis": "This is the land-appraisal haircut the asset base requires, not an illiquidity charge. The method card puts the raw-kavling land-bank haircut band at 25-50%: the Bali parcels at Antap and Ubud (1.50m sqm) and the Bukit Tiara inventory are carried at unappraised historical cost and nothing in the filings gives a sale price (S7, S8), so 42% sits inside that band and just below the 0.45 median RNAV discount across the 23 PROPERTY_DEVELOPERS names in cov_publish comps (0.435 excluding OMRE; 0.485 across the six core developers), which is where the desk's peer discounts actually sit. It is applied to the whole RNAV, including the non-land bridge carried at book or cash, so it overstates rather than understates the haircut. Illiquidity is carried only by the separate 30% house marketability haircut below; the two components are disjoint and together remove 59.4% of the RNAV leg (0.58 x 0.70), so the same cost is not counted twice.",
+      "basis": "This is the land-appraisal haircut the asset base requires, not an illiquidity charge. The method card puts the raw-kavling land-bank haircut band at 25-50%: the Bali parcels at Antap and Ubud (1.50m sqm) and the Bukit Tiara inventory are carried at unappraised historical cost and nothing in the filings gives a sale price (S7, S8), so 42% sits inside that band and just below the 0.45 median RNAV discount across the 23 PROPERTY_DEVELOPERS names in the publishing check (0.435 excluding OMRE; 0.485 across the six core developers), which is where the desk's peer discounts actually sit. It is applied to the whole RNAV, including the non-land bridge carried at book or cash, so it overstates rather than understates the haircut. Illiquidity is carried only by the separate 30% house marketability haircut below; the two components are disjoint and together remove 59.4% of the RNAV leg (0.58 x 0.70), so the same cost is not counted twice.",
       "sources": [
         "S7",
         "S8"
@@ -2832,7 +2842,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The stated COE build-up does not reproduce 11.9%: 7.4% + 0.90 x 4.2% + 2.5% = 13.5-13.7%. The engine actually computes coe = rf - default_spread + beta x (erp + crp) = 7.45% - 1.62% + 0.90 x 6.69% = 11.86%, a -1.62% sovereign default-spread deduction the note never mentions. \u00a74 also quotes a 9.4% pre-tax cost of debt while fund record derives 7.6% (Rp2.754bn / Rp36.448bn).",
+        "challenge": "The stated COE build-up does not reproduce 11.9%: 7.4% + 0.90 x 4.2% + 2.5% = 13.5-13.7%. The engine actually computes coe = rf - default_spread + beta x (erp + crp) = 7.45% - 1.62% + 0.90 x 6.69% = 11.86%, a -1.62% sovereign default-spread deduction the note never mentions. \u00a74 also quotes a 9.4% pre-tax cost of debt while the assumptions sheet derives 7.6% (Rp2.754bn / Rp36.448bn).",
         "response": "accepted",
         "answer": "Section 4 now states the engine build as computed, including the sovereign default-spread deduction: rf 7.45% less 1.62% plus beta 0.90 times the sum of the 4.23% mature premium and the 2.46% country risk premium, which reproduces the 11.86% cost of equity [S0]. The 9.4% pre-tax cost of debt in the WACC table is the house benchmark, while the 7.6% derived in the assumptions file from the FY2025 finance-cost note is the rate the company pays; with debt a fraction of one percent of capital the difference does not move the target [S7]."
       },
@@ -2841,7 +2851,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "4. Valuation",
-        "challenge": "The engine reverse DCF is unavailable (fund record reverse_dcf: price not bracketed), yet \u00a74 asserts that in reverse-DCF terms the price requires either a higher appraisal or a return to profitability, and the extreme_call BLOCK justification substitutes a 26% RNAV-discount calculation. The gate asked what today's price implies; that number has not been computed.",
+        "challenge": "The engine reverse DCF is unavailable (the company model reverse_dcf: price not bracketed), yet \u00a74 asserts that in reverse-DCF terms the price requires either a higher appraisal or a return to profitability, and the extreme_call BLOCK justification substitutes a 26% RNAV-discount calculation. The gate asked what today's price implies; that number has not been computed.",
         "response": "accepted",
         "answer": "The reverse DCF is unavailable by construction: the property template solves on presales growth and development revenue is a rounding error against an asset base carried at cost, so no value brackets the price [S0][S7]. Section 4 now says so and reports the implied measure instead: at Rp895 the market sits above every point of the RNAV-discount sensitivity grid, so the price implies a discount tighter than the tight end of the house band."
       },
@@ -2886,9 +2896,9 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "The 55.0% RNAV discount - called 'the most important judgement in the report' and carrying 75% of the target - is attributed to 'the desk peer median'. It is not. cov_publish comps puts the industry median at 0.42 across 23 names (ARGO 0.40, CBDK 0.42, JRPT 0.40, RDTX 0.15, PWON 0.72; 0.55 sits around the 70th percentile), and the five names section 4 itself lists have a median of 0.42. The red team's C6 asked for 0.55 on the same false premise and the revision adopted it. Section 4 then uses the resulting -4.1% agreement with the P/BV cross-check as evidence that the RNAV is validated, which is circular: the discount was set to produce the agreement.",
+        "challenge": "The 55.0% RNAV discount - called 'the most important judgement in the report' and carrying 75% of the target - is attributed to 'the desk peer median'. It is not. The publishing check puts the industry median at 0.42 across 23 names (ARGO 0.40, CBDK 0.42, JRPT 0.40, RDTX 0.15, PWON 0.72; 0.55 sits around the 70th percentile), and the five names section 4 itself lists have a median of 0.42. The red team's C6 asked for 0.55 on the same false premise and the revision adopted it. Section 4 then uses the resulting -4.1% agreement with the P/BV cross-check as evidence that the RNAV is validated, which is circular: the discount was set to produce the agreement.",
         "response": "accepted",
-        "answer": "Discount restated at 0.42 from the land-appraisal band (method card quarter-to-a-half), not from any peer median; a fresh cov_publish comps pull gives 0.45 across 23 names (0.435 excluding OMRE) and we no longer claim the median. Target is now Rp465 and section 4 reports the -25.6% P/BV divergence instead of an agreement [S7][S8]."
+        "answer": "Discount restated at 0.42 from the land-appraisal band (method card quarter-to-a-half), not from any peer median; a fresh the publishing check pull gives 0.45 across 23 names (0.435 excluding OMRE) and we no longer claim the median. Target is now Rp465 and section 4 reports the -25.6% P/BV divergence instead of an agreement [S7][S8]."
       },
       {
         "id": "L2",
@@ -2951,7 +2961,7 @@
       "round": 1,
       "bias": {
         "direction": "neutral",
-        "note": "Base FY2026E revenue Rp42.75bn is flat on FY2025A Rp42.83bn and 9M2026 up 0.4% (S8); G&A is held at the audited 3.39x revenue (S7 note 28); land is carried at unappraised cost, no revaluation (S7 note 9b). The 42% discount sits at or below the median RNAV discount across the desk (0.45 across 27 names, 0.475 ex-OMRE, cov_publish comps) and 42% plus 30% marketability = 59.4% total, inside the 40-70% band of the method card. Scenarios mirror the same four drivers (plus or minus 3pp growth, 15pp discount, 1.5pp cap rate, 10% land) with base 50%. The conservative direction is the blanket-NAV discount (effective land haircut about 65%); the offsetting aggressive one is the 11.9% COE roll-forward in the target; the P/BV cross-check at the own four-year 0.43x mean is harsher than the RNAV leg. Net neutral."
+        "note": "Base FY2026E revenue Rp42.75bn is flat on FY2025A Rp42.83bn and 9M2026 up 0.4% (S8); G&A is held at the audited 3.39x revenue (S7 note 28); land is carried at unappraised cost, no revaluation (S7 note 9b). The 42% discount sits at or below the median RNAV discount across the desk (0.45 across 27 names, 0.475 ex-OMRE, the publishing check) and 42% plus 30% marketability = 59.4% total, inside the 40-70% band of the method card. Scenarios mirror the same four drivers (plus or minus 3pp growth, 15pp discount, 1.5pp cap rate, 10% land) with base 50%. The conservative direction is the blanket-NAV discount (effective land haircut about 65%); the offsetting aggressive one is the 11.9% COE roll-forward in the target; the P/BV cross-check at the own four-year 0.43x mean is harsher than the RNAV leg. Net neutral."
       },
       "recomputed": [
         {
@@ -3026,7 +3036,7 @@
           "id": "Q4",
           "severity": "NOTE",
           "area": "valuation",
-          "finding": "The comps statistic behind the discount no longer reproduces: a fresh cov_publish comps pull has 27 PROPERTY_DEVELOPERS names with a 0.45 median RNAV discount including OMRE and 0.475 excluding it, not 23 names and 0.435 excluding OMRE. 42% remains below either median.",
+          "finding": "The comps statistic behind the discount no longer reproduces: a fresh the publishing check pull has 27 PROPERTY_DEVELOPERS names with a 0.45 median RNAV discount including OMRE and 0.475 excluding it, not 23 names and 0.435 excluding OMRE. 42% remains below either median.",
           "response": null,
           "answer": null
         },
@@ -3040,6 +3050,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

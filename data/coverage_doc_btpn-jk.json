@@ -151,7 +151,7 @@
           },
           {
             "type": "para",
-            "text": "External influences carried in the model: the rupiah, which sat near 18,440 against the dollar at the last review with a weaker projected path [S3]; the policy rate above; and the capital and float rules, which set both the ceiling on growth and the behaviour of the share price."
+            "text": "External influences carried in the model: the rupiah, which sat near 18,431 against the dollar at the last review with a weaker projected path [S3]; the policy rate above; and the capital and float rules, which set both the ceiling on growth and the behaviour of the share price."
           },
           {
             "type": "background",
@@ -297,7 +297,7 @@
           },
           {
             "type": "para",
-            "text": "**Margin and the rate cycle - medium likelihood, medium impact.** Under the house balance-of-payments-pressure macro regime, the policy rate sits at 5.8% with USD/IDR at 18,440 and the funding base carries a 141.5% LDR and IDR41.91tn of wholesale borrowings [S3]. Higher-for-longer BI rates at 5.8% could prevent our modelled twenty-five-basis-point FY2027E NIM rebound (4.3% to 4.6%), holding NIM flat at roughly 4.3% (about three fifths of our forty-basis-point Bear NIM shock). In parallel, the jump in gross NPL from 2.6% to 3.5% at the half-year [S6] represents roughly one and seven tenths trillion rupiah of incremental gross non-performing loans on IDR185.30tn of loans; if catch-up provisioning is required, the extra annual CKPN is captured by our Bear case's one-hundred-basis-point credit-cost shock (roughly one and nine tenths trillion rupiah per year)."
+            "text": "**Margin and the rate cycle - medium likelihood, medium impact.** Under the house balance-of-payments-pressure macro regime, the policy rate sits at 5.8% with USD/IDR at 18,431 and the funding base carries a 141.5% LDR and IDR41.91tn of wholesale borrowings [S3]. Higher-for-longer BI rates at 5.8% could prevent our modelled twenty-five-basis-point FY2027E NIM rebound (4.3% to 4.6%), holding NIM flat at roughly 4.3% (about three fifths of our forty-basis-point Bear NIM shock). In parallel, the jump in gross NPL from 2.6% to 3.5% at the half-year [S6] represents roughly one and seven tenths trillion rupiah of incremental gross non-performing loans on IDR185.30tn of loans; if catch-up provisioning is required, the extra annual CKPN is captured by our Bear case's one-hundred-basis-point credit-cost shock (roughly one and nine tenths trillion rupiah per year)."
           },
           {
             "type": "para",
@@ -508,7 +508,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-22T21:30:59+07:00"
+    "rendered_at": "2026-12-25T15:12:41+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -519,6 +519,7 @@
     "suspended": null,
     "price_date": "2026-11-30",
     "tr_pct": -21.29,
+    "split_since_report": null,
     "upside_pct": -23.36,
     "v0": 969.0,
     "tp_base": 1035.0,
@@ -758,7 +759,7 @@
         "tp": 1035.0,
         "v0": 969.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -769,22 +770,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           },
           {
             "target": "val.g",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Terminal growth"
           }
         ]
       },
@@ -797,22 +802,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           },
           {
             "target": "val.g",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Terminal growth"
           }
         ]
       }
@@ -956,7 +965,8 @@
       "factor": -0.009148,
       "period": "FY2027E",
       "implied_value": 0.011852,
-      "method": "justified_pbv"
+      "method": "justified_pbv",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2586,7 +2596,7 @@
         "section": "4. Valuation",
         "challenge": "Rating REDUCE with target Rp1,793 (-21.3% vs Rp2,340 pre-suspension price) assigns 0% quantitative probability to SMBC's formally disclosed Rp4,500 (+92.3%) voluntary delisting tender offer [S21][S22] (RUPSLB 6 Jan 2027, offer 10 Feb-11 Mar 2027, delisting 27 May 2027), contradicting both MOST_LIKELY_BASE_CASE and VAL_KONGLO_REGIME s4 (treat a pending change of control as a dated catalyst with a probability).",
         "response": "accepted",
-        "answer": "Added explicit probability-weighted valuation framing in Investment summary and s4 between Rp4,500 tender offer [S21][S22] and Rp1,793 continuing-listed anchor, explaining that cov_engine bank template has no tender-offer override and recommending fund record status/override review."
+        "answer": "Added explicit probability-weighted valuation framing in Investment summary and s4 between Rp4,500 tender offer [S21][S22] and Rp1,793 continuing-listed anchor, explaining that the valuation engine bank template has no tender-offer override and recommending the IDX company list status/override review."
       },
       {
         "id": "C2",
@@ -2595,7 +2605,7 @@
         "section": "4. Valuation",
         "challenge": "Applying a 20.0% liquidity discount (Rp1,174 -> Rp939) before the konglo lens double-counts thin-float/HSC illiquidity (already captured in the 40% konglo-lens gap closure) and mechanically inflates price/fundamental value from 1.99x to 2.68x.",
         "response": "rebutted",
-        "answer": "The 20% liquidity discount is applied deterministically by cov_engine from fund record ADTV tiers, not an analyst choice; accepted transparency by showing pre-discount Rp1,174 and post-discount Rp939 plus the ~Rp260/sh sensitivity without double-counting in s4 [S0]."
+        "answer": "The 20% liquidity discount is applied deterministically by the valuation engine from the fund rules ADTV tiers, not an analyst choice; accepted transparency by showing pre-discount Rp1,174 and post-discount Rp939 plus the ~Rp260/sh sensitivity without double-counting in s4 [S0]."
       },
       {
         "id": "C3",
@@ -2665,9 +2675,9 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Q1 and Q2 2026 LK PDFs are image-only (1H26 figures rely on press releases S6/S7), Q3 2026 LK is not yet parsed as of 3 Dec 2026, and fund record frontmatter lists report_type: update rather than adhoc.",
+        "challenge": "Q1 and Q2 2026 LK PDFs are image-only (1H26 figures rely on press releases S6/S7), Q3 2026 LK is not yet parsed as of 3 Dec 2026, and the report frontmatter lists report_type: update rather than adhoc.",
         "response": "accepted",
-        "answer": "Noted Q3 2026 LK ingestion as an open evidence item in s3 [S6]; retained report_type: update in frontmatter because fund record lint only permits initiation/update/results/refresh (adhoc is the queue trigger)."
+        "answer": "Noted Q3 2026 LK ingestion as an open evidence item in s3 [S6]; retained report_type: update in frontmatter because the report check lint only permits initiation/update/results/refresh (adhoc is the queue trigger)."
       }
     ],
     "checklist": {
@@ -2705,14 +2715,14 @@
       },
       "calibration": {
         "status": "no_issue",
-        "note": "fund record qc passes with zero blocking flags; FY2025A ROE calibration gap (4.23pp: 1.06% actual vs 5.29% FY26E) is properly sourced to the one-off Rp8.05tn OTO Group CKPN charge [S3][S7]."
+        "note": "The valuation engine qc passes with zero blocking flags; FY2025A ROE calibration gap (4.23pp: 1.06% actual vs 5.29% FY26E) is properly sourced to the one-off Rp8.05tn OTO Group CKPN charge [S3][S7]."
       }
     },
     "signoff": {
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-12-04T11:34:00+07:00",
       "verdict": "APPROVED",
-      "notes": "Approved for publication as an adhoc update (voluntary delisting tender offer at Rp4,500 and BTN CLATA settlement at Rp7.47tn). All 10 Red Team challenges (C1-C10) and QC audit (PASS) are addressed on substance, facts/lint pass, and engine QC has zero blocking flags. Note for Director/publication: because fund record bank template has no tender-offer override, the headline engine output (REDUCE, Rp1,793, -21.3%) represents the continuing-listed deal-break value if the 6 Jan 2027 RUPSLB or OJK rejects delisting; the report transparently frames the active Rp4,500 tender offer (+92.3% premium, 10 Feb-11 Mar 2027) as the >50%-likely base exit (~Rp3,960 expected value at 80% completion). Open items for next scheduled update: trim 8,551-word length toward the 500-3,500 update range and ingest Q3 2026 LK once parsed."
+      "notes": "Approved for publication as an adhoc update (voluntary delisting tender offer at Rp4,500 and BTN CLATA settlement at Rp7.47tn). All 10 Red Team challenges (C1-C10) and QC audit (PASS) are addressed on substance, facts/lint pass, and engine QC has zero blocking flags. Note for Director/publication: because the valuation engine bank template has no tender-offer override, the headline engine output (REDUCE, Rp1,793, -21.3%) represents the continuing-listed deal-break value if the 6 Jan 2027 RUPSLB or OJK rejects delisting; the report transparently frames the active Rp4,500 tender offer (+92.3% premium, 10 Feb-11 Mar 2027) as the >50%-likely base exit (~Rp3,960 expected value at 80% completion). Open items for next scheduled update: trim 8,551-word length toward the 500-3,500 update range and ingest Q3 2026 LK once parsed."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2757,6 +2767,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2808,90 +2819,90 @@
     {
       "date": "2026-12-18",
       "title": "SMBC Indonesia Bukukan Laba Rp 1,99 Triliun hingga September 2026, Tumbuh 35 Persen",
-      "url": "https://money.kompas.com/read/2026/12/18/214217326/smbc-indonesia-bukukan-laba-rp-199-triliun-hingga-september-2026-tumbuh-35",
       "publisher": "money.kompas.com",
       "materiality": "material",
-      "note": "PT Bank SMBC Indonesia Tbk (BTPN) posted 9M26 consolidated net profit of Rp1.99 trillion, up 35% YoY."
+      "note": "PT Bank SMBC Indonesia Tbk (BTPN) posted 9M26 consolidated net profit of Rp1.99 trillion, up 35% YoY.",
+      "url": "https://money.kompas.com/read/2026/12/18/214217326/smbc-indonesia-bukukan-laba-rp-199-triliun-hingga-september-2026-tumbuh-35"
     },
     {
       "date": "2026-12-22",
       "title": "SMBC Indonesia Integrasikan Layanan Perbankan untuk Kebutuhan Eksportir",
-      "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8809530/smbc-indonesia-integrasikan-layanan-perbankan-untuk-kebutuhan-eksportir",
       "publisher": "finance.detik.com",
       "materiality": "minor",
-      "note": "PT Bank SMBC Indonesia Tbk (BTPN) launched integrated banking services for exporters, covering FX management and financing."
+      "note": "PT Bank SMBC Indonesia Tbk (BTPN) launched integrated banking services for exporters, covering FX management and financing.",
+      "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8809530/smbc-indonesia-integrasikan-layanan-perbankan-untuk-kebutuhan-eksportir"
     },
     {
       "date": "2026-12-21",
       "title": "Solusi Tunas (SUPR) dan Afiliasi Dapat Pinjaman Rp 2 Triliun dari SMBC Indonesia",
-      "url": "https://investasi.kontan.co.id/news/solusi-tunas-supr-dan-afiliasi-dapat-pinjaman-rp-2-triliun-dari-smbc-indonesia",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Solusi Tunas Pratama (SUPR) and affiliates received a Rp 2 trillion loan facility amendment from PT Bank SMBC Indonesia (BTPN)."
+      "note": "Solusi Tunas Pratama (SUPR) and affiliates received a Rp 2 trillion loan facility amendment from PT Bank SMBC Indonesia (BTPN).",
+      "url": "https://investasi.kontan.co.id/news/solusi-tunas-supr-dan-afiliasi-dapat-pinjaman-rp-2-triliun-dari-smbc-indonesia"
     },
     {
       "date": "2026-12-03",
       "title": "SMBC Indonesia Bayar Bunga Obligasi Seri A dan B, Total Rp12,48 Miliar",
-      "url": "https://www.idxchannel.com/market-news/smbc-indonesia-bayar-bunga-obligasi-seri-a-dan-b-total-rp1248-miliar",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Bank SMBC Indonesia paid Rp 12.48 billion in Series A and Series B bond interest."
+      "note": "Bank SMBC Indonesia paid Rp 12.48 billion in Series A and Series B bond interest.",
+      "url": "https://www.idxchannel.com/market-news/smbc-indonesia-bayar-bunga-obligasi-seri-a-dan-b-total-rp1248-miliar"
     },
     {
       "date": "2026-12-06",
       "title": "Bank-Bank RI Ini Terdepak dari BEI, Terbaru Akan Menyusul SMBC",
-      "url": "https://www.cnbcindonesia.com/market/20261206164523-17-791496/bank-bank-ri-ini-terdepak-dari-bei-terbaru-akan-menyusul-smbc",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "PT Bank SMBC Indonesia (BTPN) plans to delist from IDX and go private following an evaluation of its share condition."
+      "note": "PT Bank SMBC Indonesia (BTPN) plans to delist from IDX and go private following an evaluation of its share condition.",
+      "url": "https://www.cnbcindonesia.com/market/20261206164523-17-791496/bank-bank-ri-ini-terdepak-dari-bei-terbaru-akan-menyusul-smbc"
     },
     {
       "date": "2026-12-03",
       "title": "Umumkan Rencana Go Private, SMBC Berencana Hengkang dari BEI",
-      "url": "https://www.cnbcindonesia.com/market/20261203132908-19-790849/umumkan-rencana-go-private-smbc-berencana-hengkang-dari-bei",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "SMBC Indonesia announced plans to go private and delist from the Indonesia Stock Exchange."
+      "note": "SMBC Indonesia announced plans to go private and delist from the Indonesia Stock Exchange.",
+      "url": "https://www.cnbcindonesia.com/market/20261203132908-19-790849/umumkan-rencana-go-private-smbc-berencana-hengkang-dari-bei"
     },
     {
       "date": "2026-12-02",
       "title": "SMBC (BTPN) Siap Delisting, Ini Daftar Bank yang Hengkang dari Bursa",
-      "url": "https://www.cnbcindonesia.com/market/20261202141249-17-790496/smbc--btpn--siap-delisting-ini-daftar-bank-yang-hengkang-dari-bursa",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "PT Bank SMBC Indonesia (BTPN) announced plans to delist from the IDX and go private."
+      "note": "PT Bank SMBC Indonesia (BTPN) announced plans to delist from the IDX and go private.",
+      "url": "https://www.cnbcindonesia.com/market/20261202141249-17-790496/smbc--btpn--siap-delisting-ini-daftar-bank-yang-hengkang-dari-bursa"
     },
     {
       "date": "2026-12-01",
       "title": "BTPN Berencana Voluntary Delisting, Cek Profil dan Harga Tender Offer Sahamnya",
-      "url": "https://investasi.kontan.co.id/news/btpn-berencana-voluntary-delisting-cek-profil-dan-harga-tender-offer-sahamnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "BTPN berencana melakukan voluntary delisting dan tender offer go private melalui persetujuan RUPSLB pada awal 2027."
+      "note": "BTPN berencana melakukan voluntary delisting dan tender offer go private melalui persetujuan RUPSLB pada awal 2027.",
+      "url": "https://investasi.kontan.co.id/news/btpn-berencana-voluntary-delisting-cek-profil-dan-harga-tender-offer-sahamnya"
     },
     {
       "date": "2026-12-01",
       "title": "Bakal Delisting, SMBC Indonesia Siapkan Tender Offer Rp4.500 per Saham",
-      "url": "https://www.cnbcindonesia.com/market/20261201065927-17-789893/bakal-delisting-smbc-indonesia-siapkan-tender-offer-rp4500-per-saham",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "PT Bank SMBC Indonesia (BTPN) plans to go private and delist from IDX, preparing a tender offer at Rp4,500 per share."
+      "note": "PT Bank SMBC Indonesia (BTPN) plans to go private and delist from IDX, preparing a tender offer at Rp4,500 per share.",
+      "url": "https://www.cnbcindonesia.com/market/20261201065927-17-789893/bakal-delisting-smbc-indonesia-siapkan-tender-offer-rp4500-per-saham"
     },
     {
       "date": "2026-11-27",
       "title": "Mau Delisting, Bos SMBC (BTPN) Ungkap Dampaknya ke Dana Bank",
-      "url": "https://www.cnbcindonesia.com/market/20261127072053-17-788914/mau-delisting-bos-smbc--btpn--ungkap-dampaknya-ke-dana-bank",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank SMBC Indonesia announces plan to delist from IDX and go private, stating no impact on liquidity."
+      "note": "Bank SMBC Indonesia announces plan to delist from IDX and go private, stating no impact on liquidity.",
+      "url": "https://www.cnbcindonesia.com/market/20261127072053-17-788914/mau-delisting-bos-smbc--btpn--ungkap-dampaknya-ke-dana-bank"
     },
     {
       "date": "2026-11-27",
       "title": "Kolaborasi Ajaib Group dan SMBC Indonesia Kembangkan Ekosistem Perbankan",
-      "url": "https://www.cnbcindonesia.com/market/20261127151531-17-789115/kolaborasi-ajaib-group-smbc-indonesia-kembangkan-ekosistem-perbankan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Ajaib Group and Bank SMBC Indonesia sign MoU to collaborate on banking and investment services."
+      "note": "Ajaib Group and Bank SMBC Indonesia sign MoU to collaborate on banking and investment services.",
+      "url": "https://www.cnbcindonesia.com/market/20261127151531-17-789115/kolaborasi-ajaib-group-smbc-indonesia-kembangkan-ekosistem-perbankan"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

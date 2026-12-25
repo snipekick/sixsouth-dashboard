@@ -157,7 +157,7 @@
           },
           {
             "type": "para",
-            "text": "Two external variables sit on top of the commodity. The first is the rupiah: the deck runs the dollar from 17,570 in FY2026E to 18,350 in FY2027E and 19,000 in the long run against a spot of 18,405 [S0]. Because revenue is dollar-linked and much of the cost base is rupiah, a weaker rupiah flatters the margin, and the deck already assumes depreciation. The second is energy: the ferronickel smelters buy power from PLN under a long-term agreement signed for the Kolaka plant, so coal prices pass through with a lag rather than directly, which is why we set the fuel share of the mining cost at 15% rather than the template default [S11]."
+            "text": "Two external variables sit on top of the commodity. The first is the rupiah: the deck runs the dollar from 17,570 in FY2026E to 18,350 in FY2027E and 19,000 in the long run against a spot of 18,103 [S0]. Because revenue is dollar-linked and much of the cost base is rupiah, a weaker rupiah flatters the margin, and the deck already assumes depreciation. The second is energy: the ferronickel smelters buy power from PLN under a long-term agreement signed for the Kolaka plant, so coal prices pass through with a lag rather than directly, which is why we set the fuel share of the mining cost at 15% rather than the template default [S11]."
           }
         ]
       },
@@ -175,7 +175,7 @@
           },
           {
             "type": "para",
-            "text": "The reported D&A line in the data pack is wrong and the model corrects it in the forecast. The pack carries FY2025 D&A of IDR168.1bn for a group with three ferronickel smelters, an alumina refinery and a gold mine \u2014 an implausibly small charge for that asset base. The company's own release gives the true size without needing an estimate: the gap between nine-month EBITDA of IDR13,480.0bn and operating profit of IDR12,050.0bn is the depreciation and amortisation charged in the income statement, and annualising that charge gives IDR1,900.0bn a year [S9, F14, F15]. We apply that charge in every forecast year through the per-unit input, so forecast EBITDA and cash flow are internally consistent, but the historical EBITDA line in the table inherits the pack's understatement and should be read as a floor rather than a level [S0]."
+            "text": "The reported D&A line in the data pack is wrong and the model corrects it in the forecast. The pack carries FY2025 D&A of IDR168.1bn for a group with three ferronickel smelters, an alumina refinery and a gold mine \u2014 an implausibly small charge for that asset base. The company's own release gives the true size without needing an estimate: the gap between nine-month EBITDA of IDR13,480.0bn and operating profit of IDR12,050.0bn is the depreciation and amortisation charged in the income statement, and annualising that charge gives IDR1,900.0bn a year [S9]. We apply that charge in every forecast year through the per-unit input, so forecast EBITDA and cash flow are internally consistent, but the historical EBITDA line in the table inherits the pack's understatement and should be read as a floor rather than a level [S0]."
           },
           {
             "type": "para",
@@ -187,7 +187,7 @@
           },
           {
             "type": "para",
-            "text": "The forecast is a five-line build. Volume is 14,300kt of ore sold in FY2026E, the nine-month sales annualised with an ordinary fourth quarter; from FY2027E sales rise to 16,200kt, the nine-month production run-rate, because the company produced more ore than it sold in 2026 and the stock must clear [S9, F1, F2], and then decline at eight per cent a year to 7,649kt as the reserve life runs out [S17]. The realisation is 0.43% of the LME price per tonne of ore sold, a grade and payability ratio rather than a discount: ore is priced on contained metal at the government's HPM reference, and a tonne of ore carries a fraction of a tonne of nickel [S9]. Unit cash cost is US$37.1 a tonne, of which mining is 27 dollars and the haul, port and processing residual 8 dollars, with a fuel share of 15% [S9, S11]. The non-nickel businesses \u2014 gold, bauxite and alumina \u2014 start at IDR95,330.0bn of revenue and a 16.1% gross margin, and that block then follows the house gold deck and the rupiah path year by year rather than being frozen \u2014 the template reads one price driver, so the deck path is bound into the revenue values with the arithmetic shown in the valuation section and flexed in the scenarios rather than read live by the engine [S9, S0]. Operating working capital is held at 10.0% of revenue, the FY2025 gross ratio, so the cash flow carries the working-capital absorption the nine-month accounts actually show [S0, S9]."
+            "text": "The forecast is a five-line build. Volume is 14,300kt of ore sold in FY2026E, the nine-month sales annualised with an ordinary fourth quarter; from FY2027E sales rise to 16,200kt, the nine-month production run-rate, because the company produced more ore than it sold in 2026 and the stock must clear [S9], and then decline at eight per cent a year to 7,649kt as the reserve life runs out [S17]. The realisation is 0.43% of the LME price per tonne of ore sold, a grade and payability ratio rather than a discount: ore is priced on contained metal at the government's HPM reference, and a tonne of ore carries a fraction of a tonne of nickel [S9]. Unit cash cost is US$37.1 a tonne, of which mining is 27 dollars and the haul, port and processing residual 8 dollars, with a fuel share of 15% [S9, S11]. The non-nickel businesses \u2014 gold, bauxite and alumina \u2014 start at IDR95,330.0bn of revenue and a 16.1% gross margin, and that block then follows the house gold deck and the rupiah path year by year rather than being frozen \u2014 the template reads one price driver, so the deck path is bound into the revenue values with the arithmetic shown in the valuation section and flexed in the scenarios rather than read live by the engine [S9, S0]. Operating working capital is held at 10.0% of revenue, the FY2025 gross ratio, so the cash flow carries the working-capital absorption the nine-month accounts actually show [S0, S9]."
           },
           {
             "type": "para",
@@ -199,7 +199,7 @@
           },
           {
             "type": "para",
-            "text": "Cash conversion is the weakest line in the accounts and the model now carries it. Nine-month operating cash flow of IDR5,060.0bn against EBITDA of IDR13,480.0bn is a conversion rate well below one, and the bridge is explicit: operating cash flow is EBITDA less cash tax, less the working-capital build, plus net interest [S9, F14, F20]. The build is the dominant term: inventory and receivables rise with the gold trading business, and the company has been stockpiling ore while selling ferronickel out of inventory [S9]. Our model holds operating working capital at 10.0% of revenue \u2014 the FY2025 gross ratio of inventory plus receivables less payables \u2014 which implies a build of IDR7,169.6bn in FY2026E and free cash flow of IDR5,790.7bn against EBITDA of IDR17,406.5bn [S0]. That is the same order of conversion the nine-month accounts show; the residual difference is the tax and interest timing inside operating cash flow and the fourth-quarter collection season, for which no archived source supports a release. The gap is the price of growth in a trading-heavy revenue mix, and it is why the DCF value is below what an EBITDA multiple would suggest if working capital were ignored."
+            "text": "Cash conversion is the weakest line in the accounts and the model now carries it. Nine-month operating cash flow of IDR5,060.0bn against EBITDA of IDR13,480.0bn is a conversion rate well below one, and the bridge is explicit: operating cash flow is EBITDA less cash tax, less the working-capital build, plus net interest [S9]. The build is the dominant term: inventory and receivables rise with the gold trading business, and the company has been stockpiling ore while selling ferronickel out of inventory [S9]. Our model holds operating working capital at 10.0% of revenue \u2014 the FY2025 gross ratio of inventory plus receivables less payables \u2014 which implies a build of IDR7,169.6bn in FY2026E and free cash flow of IDR5,790.7bn against EBITDA of IDR17,406.5bn [S0]. That is the same order of conversion the nine-month accounts show; the residual difference is the tax and interest timing inside operating cash flow and the fourth-quarter collection season, for which no archived source supports a release. The gap is the price of growth in a trading-heavy revenue mix, and it is why the DCF value is below what an EBITDA multiple would suggest if working capital were ignored."
           },
           {
             "type": "para",
@@ -207,7 +207,7 @@
           },
           {
             "type": "para",
-            "text": "The balance sheet has no leverage problem. Net debt was IDR-6,155.0bn at the FY2025 year end and the model carries net cash of IDR-6,677.1bn by the FY2026E year end as cash accumulates, with gross debt held flat at IDR4,556.9bn because no refinancing or new facility is disclosed [S0, S2]. Return on equity is 30.4% in FY2026E and stays above twenty per cent through the forecast, which for a commodity producer at deck prices is the clearest statement that the business earns its cost of capital with room to spare [S0]. The DCF is struck on the 30 September balance sheet, not the June one: the pack's latest balance sheet is dated 30 June, and the third quarter's net cash build is carried as an explicit bridge item, cash of 10,540 IDR bn against gross debt last disclosed at 5,740 IDR bn taking net cash above the pack's June figure [S0, S9, S2]."
+            "text": "The balance sheet has no leverage problem. Net debt was IDR-6,155.0bn at the FY2025 year end and the model carries net cash of IDR-6,677.1bn by the FY2026E year end as cash accumulates, with gross debt held flat at IDR4,556.9bn because no refinancing or new facility is disclosed [S0, S2]. Return on equity is 30.4% in FY2026E and stays above twenty per cent through the forecast, which for a commodity producer at deck prices is the clearest statement that the business earns its cost of capital with room to spare [S0]. The DCF is struck on the 30 September balance sheet, not the June one: the pack's latest balance sheet is dated 30 June, and the third quarter's net cash build is carried as an explicit bridge item, cash of IDR10,540bn against gross debt last disclosed at IDR5,740bn taking net cash above the pack's June figure [S0, S9, S2]."
           },
           {
             "type": "para",
@@ -236,8 +236,57 @@
             "text": "The DCF produces an enterprise value of IDR92,826.8bn and, after net cash rolled to 30 September, minorities and the non-operating investment balance, an equity value of Rp4,427 per share [S0, S9]. There is no terminal value at all, so the value is not a growth assumption in disguise [S0]. Three choices drive the number. The first is volume, and it is now bounded by the reserve evidence rather than held flat: ore sales step from 14,300kt in FY2026E to 16,200kt, the production run-rate, then decline at eight per cent a year to 7,649kt and stop \u2014 ten years of production, which is the only reserve life the record supports, since the regulator puts national saprolite reserves under ten years [S17] and Antam publishes no reserve statement we could archive, its site refusing automated fetches. The engine's comparison to the FY2025 actual cannot be run because the pack carries no volume series, so the profile is anchored on the 9M2026 production and sales data instead [S9]. The shorter life is the bear case (volume at three quarters, about seven and a half years) and the longer life the bull (volume at one and a quarter times, about twelve and a half years), so the reserve-life axis is tested in the distribution rather than assumed away. The second choice is the gold block, which supplies four fifths of FY2026E revenue and most of the group's gross profit, and here the template's limit has to be stated rather than glossed: the commodity template carries one price driver, so there is no live gold line in the engine. The block is instead reconstructed from the disclosed segments and carried on the house gold deck and the rupiah path year by year, and the table below is the reconciliation a reader needs to check it: block revenue is the FY2026E annualised non-nickel sales of IDR95,330.0bn, weighted ninety-five per cent to gold (the share F9 and F11 actually show) and five per cent to bauxite/alumina, multiplied by the gold deck ratio and the rupiah ratio each year."
           },
           {
-            "type": "para",
-            "text": "| Year | Gold deck (US$/oz) | USD/IDR | Block revenue (IDR bn) | Block cost of sales (IDR bn) | Block margin | |---|---|---|---|---|---| | FY2026E | US$4,494 | 17,570 | 95,330 | 80,010 | 16.1% | | FY2027E | US$4,300 | 18,350 | 95,485 | 80,141 | 16.1% | | FY2028E | US$4,300 | 18,600 | 96,778 | 81,226 | 16.1% | | FY2029E | US$4,300 | 18,850 | 98,079 | 82,318 | 16.1% | | FY2030E | US$4,300 | 19,000 | 98,867 | 82,979 | 16.1% |"
+            "type": "table",
+            "head": [
+              "Year",
+              "Gold deck (US$/oz)",
+              "USD/IDR",
+              "Block revenue (IDR bn)",
+              "Block cost of sales (IDR bn)",
+              "Block margin"
+            ],
+            "rows": [
+              [
+                "FY2026E",
+                "US$4,494",
+                "17,570",
+                "95,330",
+                "80,010",
+                "16.1%"
+              ],
+              [
+                "FY2027E",
+                "US$4,300",
+                "18,350",
+                "95,485",
+                "80,141",
+                "16.1%"
+              ],
+              [
+                "FY2028E",
+                "US$4,300",
+                "18,600",
+                "96,778",
+                "81,226",
+                "16.1%"
+              ],
+              [
+                "FY2029E",
+                "US$4,300",
+                "18,850",
+                "98,079",
+                "82,318",
+                "16.1%"
+              ],
+              [
+                "FY2030E",
+                "US$4,300",
+                "19,000",
+                "98,867",
+                "82,979",
+                "16.1%"
+              ]
+            ]
           },
           {
             "type": "para",
@@ -261,7 +310,7 @@
           },
           {
             "type": "para",
-            "text": "The forward multiples show what the price is actually paying. On our FY2026E numbers the shares trade at a mid-single-digit multiple of earnings, at 1.6x our forecast year-end book value of Rp1,747 per share, which is struck on forecast FY2026E equity over 24,031 million shares, and at a dividend yield of roughly one eighth [S0, S9]. The ratio is not struck on the 30 September balance sheet: that equity of IDR41,220.0bn is a lower numerator because a quarter of retained profit is still to come, and a reader who prefers to mark the stock on the reported book should re-derive the multiple from it rather than mixing the two [S9, F24]. On FY2027E the earnings multiple falls further because profit grows and the share count does not [S0]. Those are not multiples that a net-cash, thirty-per-cent-return, state-backed miner usually commands, and the discount is the whole investment case: the market is not disputing the earnings, it is refusing to pay for them."
+            "text": "The forward multiples show what the price is actually paying. On our FY2026E numbers the shares trade at a mid-single-digit multiple of earnings, at 1.6x our forecast year-end book value of Rp1,747 per share, which is struck on forecast FY2026E equity over 24,031 million shares, and at a dividend yield of roughly one eighth [S0, S9]. The ratio is not struck on the 30 September balance sheet: that equity of IDR41,220.0bn is a lower numerator because a quarter of retained profit is still to come, and a reader who prefers to mark the stock on the reported book should re-derive the multiple from it rather than mixing the two [S9]. On FY2027E the earnings multiple falls further because profit grows and the share count does not [S0]. Those are not multiples that a net-cash, thirty-per-cent-return, state-backed miner usually commands, and the discount is the whole investment case: the market is not disputing the earnings, it is refusing to pay for them."
           },
           {
             "type": "block",
@@ -389,6 +438,13 @@
         "date": "2026-10-28",
         "kind": "news"
       },
+      "S10": {
+        "title": "Laba ANTAM Naik 47,9 Persen, Emas Masih Jadi Penopang Utama",
+        "url": "https://www.fortuneidn.com/market/laba-antam-naik-47-9-persen-emas-masih-jadi-penopang-utama-00-3dhnm-zy99gy",
+        "publisher": "www.fortuneidn.com",
+        "date": "2026-11-08",
+        "kind": "news"
+      },
       "S11": {
         "title": "Harga Nikel Melonjak, Saham ANTM Panas",
         "url": "https://investor.id/market/459744/harga-nikel-melonjak-saham-antm-panas",
@@ -432,7 +488,7 @@
         "kind": "industry"
       }
     },
-    "rendered_at": "2026-12-20T21:43:15+07:00"
+    "rendered_at": "2026-12-25T15:12:33+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -443,6 +499,7 @@
     "suspended": null,
     "price_date": "2026-11-05",
     "tr_pct": 89.69,
+    "split_since_report": null,
     "upside_pct": 77.3,
     "v0": 4427.0,
     "tp_base": 4758.0,
@@ -455,7 +512,7 @@
       "board": true
     },
     "version": 1,
-    "report_type": "update",
+    "report_type": "initiation",
     "published_at": "2026-11-08",
     "data_asof": "2026-11-05",
     "model_asof": "2026-11-08",
@@ -821,7 +878,7 @@
         "tp": 4758.0,
         "v0": 4427.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -832,22 +889,26 @@
           {
             "target": "d.metals.nickel",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Nickel (LME)"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 0.75
+            "value": 0.75,
+            "label": "Sales volume plan"
           },
           {
             "target": "a.other_revenue",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Other revenue"
           },
           {
             "target": "a.nwc_pct",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Operating working capital / revenue"
           }
         ]
       },
@@ -860,22 +921,26 @@
           {
             "target": "d.metals.nickel",
             "op": "mult",
-            "value": 1.25
+            "value": 1.25,
+            "label": "Nickel (LME)"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 1.25
+            "value": 1.25,
+            "label": "Sales volume plan"
           },
           {
             "target": "a.other_revenue",
             "op": "mult",
-            "value": 1.25
+            "value": 1.25,
+            "label": "Other revenue"
           },
           {
             "target": "a.nwc_pct",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Operating working capital / revenue"
           }
         ]
       }
@@ -1019,7 +1084,8 @@
       "factor": 0.445099,
       "period": "FY2027E",
       "implied_value": 7789.229704,
-      "method": "dcf_life"
+      "method": "dcf_life",
+      "label": "Nickel (LME)"
     },
     "multiples": {
       "FY2025A": {
@@ -3787,7 +3853,7 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "Section 4 states the gold block follows the house gold deck and the rupiah path rather than being frozen, but the model reads only d.metals.nickel, d.coal.ici4 and m.usd_idr, and fund record says the gold and alumina block in a.other_revenue is held flat in nominal rupiah at a constant 16.1% margin. Gold/bauxite is about Rp97trn of FY2026E revenue of Rp115.5trn and the nickel line only about Rp17trn, so the revenue stream that carries the model is not price-driven at all and the +110% expected return is untested on it.",
+        "challenge": "Section 4 states the gold block follows the house gold deck and the rupiah path rather than being frozen, but the model reads only d.metals.nickel, d.coal.ici4 and m.usd_idr, and the assumptions sheet says the gold and alumina block in a.other_revenue is held flat in nominal rupiah at a constant 16.1% margin. Gold/bauxite is about Rp97trn of FY2026E revenue of Rp115.5trn and the nickel line only about Rp17trn, so the revenue stream that carries the model is not price-driven at all and the +110% expected return is untested on it.",
         "response": "accepted",
         "answer": "Template limit stated explicitly in assumptions params_basis and in sections 3, 4 and 5: commodity_producer carries one price driver, so gold cannot be a live deck-read line. The non-nickel block is bound to the house gold deck by construction: each year is the FY2026E run-rate at the FY2026E deck gold price and usd_idr 17,570, times the gold share (70.5%, F9/F11/S9) times the gold deck ratio times the usd_idr ratio plus the non-gold share times the usd_idr ratio, which is why it grows ~1.3% while rupiah depreciates 4.4%. What the engine can flex is now a real 20% gold move: the bear shocks a.other_revenue x0.8 and the bull x1.2 on unchanged volumes, replacing the margin proxy, so the +109% return is tested on the driver that carries four fifths of revenue. Rerun target moved from 5,456 to 5,433 with the new shocks [S9, S10, F9, F11]."
       },
@@ -3934,6 +4000,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -3981,202 +4048,202 @@
     {
       "date": "2026-12-20",
       "title": "Pasar Emas Tertekan Tahun Ini, Antam Optimistis Kinerja Tetap Prospektif di 2027",
-      "url": "https://www.idxchannel.com/market-news/pasar-emas-tertekan-tahun-ini-antam-optimistis-kinerja-tetap-prospektif-di-2027",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "ANTM stated optimism that its 2027 performance will remain prospective despite gold market pressure this year."
+      "note": "ANTM stated optimism that its 2027 performance will remain prospective despite gold market pressure this year.",
+      "url": "https://www.idxchannel.com/market-news/pasar-emas-tertekan-tahun-ini-antam-optimistis-kinerja-tetap-prospektif-di-2027"
     },
     {
       "date": "2026-12-17",
       "title": "Babak Baru Hilirisasi Nikel, Hulu Tambang Perkuat Pasokan Baterai",
-      "url": "https://ekonomi.bisnis.com/read/20261217/257/2030544/babak-baru-hilirisasi-nikel-hulu-tambang-perkuat-pasokan-baterai",
       "publisher": "ekonomi.bisnis.com",
       "materiality": "minor",
-      "note": "Antam is strengthening nickel output for domestic batteries, targeting its Halmahera HPAL project to operate in 2028."
+      "note": "Antam is strengthening nickel output for domestic batteries, targeting its Halmahera HPAL project to operate in 2028.",
+      "url": "https://ekonomi.bisnis.com/read/20261217/257/2030544/babak-baru-hilirisasi-nikel-hulu-tambang-perkuat-pasokan-baterai"
     },
     {
       "date": "2026-12-18",
       "title": "Video: Antam Hapus Potongan Harga Emas, Kenyamanan Pelanggan No 1",
-      "url": "https://www.cnbcindonesia.com/news/20261217184734-8-795190/video-antam-hapus-potongan-harga-emas-kenyamanan-pelanggan-no-1",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Antam removed gold price discounts, citing customer convenience."
+      "note": "Antam removed gold price discounts, citing customer convenience.",
+      "url": "https://www.cnbcindonesia.com/news/20261217184734-8-795190/video-antam-hapus-potongan-harga-emas-kenyamanan-pelanggan-no-1"
     },
     {
       "date": "2026-12-12",
       "title": "Harga Emas Antam Naik Rp 10.000 Jadi Rp 2.495.000 Per Gram, Sabtu (12/12)",
-      "url": "https://investasi.kontan.co.id/news/harga-emas-antam-naik-rp-10000-jadi-rp-2495000-per-gram-sabtu-1212",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Antam Logam Mulia certified gold bar price rose Rp 10,000 to Rp 2,495,000 per gram on 12 Dec 2026."
+      "note": "Antam Logam Mulia certified gold bar price rose Rp 10,000 to Rp 2,495,000 per gram on 12 Dec 2026.",
+      "url": "https://investasi.kontan.co.id/news/harga-emas-antam-naik-rp-10000-jadi-rp-2495000-per-gram-sabtu-1212"
     },
     {
       "date": "2026-12-07",
       "title": "Melejit 76%, Cadangan Bauksit Antam Tembus 213,9 Juta Ton",
-      "url": "https://www.cnbcindonesia.com/news/20261207135847-4-791686/melejit-76-cadangan-bauksit-antam-tembus-2139-juta-ton",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Antam's bauxite reserves increased 76% to 213.9 million tons as of end-2026."
+      "note": "Antam's bauxite reserves increased 76% to 213.9 million tons as of end-2026.",
+      "url": "https://www.cnbcindonesia.com/news/20261207135847-4-791686/melejit-76-cadangan-bauksit-antam-tembus-2139-juta-ton"
     },
     {
       "date": "2026-12-02",
       "title": "APNI Ingatkan Dampak Pembatasan Produksi Nikel terhadap Penambang Lokal",
-      "url": "https://www.msn.com/id-id/berita/other/apni-ingatkan-dampak-pembatasan-produksi-nikel-terhadap-penambang-lokal/ar-AA2iFZZK",
       "publisher": "www.msn.com",
       "materiality": "minor",
-      "note": "Indonesian Nickel Miners Association (APNI) warned that the proposed 225-250 million ton 2027 domestic nickel ore quota is insufficient for domestic demand."
+      "note": "Indonesian Nickel Miners Association (APNI) warned that the proposed 225-250 million ton 2027 domestic nickel ore quota is insufficient for domestic demand.",
+      "url": "https://www.msn.com/id-id/berita/other/apni-ingatkan-dampak-pembatasan-produksi-nikel-terhadap-penambang-lokal/ar-AA2iFZZK"
     },
     {
       "date": "2026-12-02",
       "title": "ESDM Proyeksikan Kuota Produksi Nikel dan Batu Bara Turun pada 2027",
-      "url": "https://www.stapo.id/news/proyeksi-kuota-produksi-nikel-batu-bara-2027/",
       "publisher": "www.stapo.id",
       "materiality": "material",
-      "note": "ESDM projects lower 2027 production quotas for nickel and coal to maintain global mining commodity price stability."
+      "note": "ESDM projects lower 2027 production quotas for nickel and coal to maintain global mining commodity price stability.",
+      "url": "https://www.stapo.id/news/proyeksi-kuota-produksi-nikel-batu-bara-2027/"
     },
     {
       "date": "2026-12-03",
       "title": "FINI Dukung Pengetatan Produksi 2027, Jaga Pasokan Bijih Nikel RI",
-      "url": "https://www.msn.com/id-id/berita/other/fini-dukung-pengetatan-produksi-2027-jaga-pasokan-bijih-nikel-ri/ar-AA2iKv2B",
       "publisher": "www.msn.com",
       "materiality": "minor",
-      "note": "Indonesia Nickel Industry Forum (FINI) expressed support for tightening 2027 nickel ore production to 225-250 million tons to balance global supply and prices."
+      "note": "Indonesia Nickel Industry Forum (FINI) expressed support for tightening 2027 nickel ore production to 225-250 million tons to balance global supply and prices.",
+      "url": "https://www.msn.com/id-id/berita/other/fini-dukung-pengetatan-produksi-2027-jaga-pasokan-bijih-nikel-ri/ar-AA2iKv2B"
     },
     {
       "date": "2026-12-02",
       "title": "Harga Nikel Naik! HMA Nikel US$15.596,88/Ton & LME Tembus US$16.072",
-      "url": "https://journalarta.com/news/2026/12/02/harga-nikel-hma-15596-lme-16072/",
       "publisher": "journalarta.com",
       "materiality": "minor",
-      "note": "Nickel benchmark HMA rose to US$15,596.88/ton and LME topped US$16,072/ton, while ore prices remained stagnant amid surplus concerns."
+      "note": "Nickel benchmark HMA rose to US$15,596.88/ton and LME topped US$16,072/ton, while ore prices remained stagnant amid surplus concerns.",
+      "url": "https://journalarta.com/news/2026/12/02/harga-nikel-hma-15596-lme-16072/"
     },
     {
       "date": "2026-11-16",
       "title": "Dirkeu Antam Blak-blakan Soal Lonjakan Laba 46% Jadi Rp9,7 Triliun",
-      "url": "https://www.cnbcindonesia.com/market/20261116093914-17-785472/dirkeu-antam-blak-blakan-soal-lonjakan-laba-46-jadi-rp97-triliun",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Antam (ANTM) reports consolidated net profit of Rp 9.7 trillion through Q3 2026, up 46% per headline. CFO interview quoted."
+      "note": "Antam (ANTM) reports consolidated net profit of Rp 9.7 trillion through Q3 2026, up 46% per headline. CFO interview quoted.",
+      "url": "https://www.cnbcindonesia.com/market/20261116093914-17-785472/dirkeu-antam-blak-blakan-soal-lonjakan-laba-46-jadi-rp97-triliun"
     },
     {
       "date": "2025-09-29",
       "title": "Antam Hadapi Tantangan Regulasi dalam Penjualan Nikel dan Bauksit",
-      "url": "https://finance.detik.com/energi/d-8135404/antam-hadapi-tantangan-regulasi-dalam-penjualan-nikel-dan-bauksit",
       "publisher": "finance.detik.com",
       "materiality": "minor",
-      "note": "Antam CEO says nickel and bauxite sales hampered by differing readings of a ministerial decision. Item dated 2025-09-29, stale."
+      "note": "Antam CEO says nickel and bauxite sales hampered by differing readings of a ministerial decision. Item dated 2025-09-29, stale.",
+      "url": "https://finance.detik.com/energi/d-8135404/antam-hadapi-tantangan-regulasi-dalam-penjualan-nikel-dan-bauksit"
     },
     {
       "date": "2026-11-17",
       "title": "SMM: RKAB 2027 Diperketat, Pasokan Bijih Nikel Indonesia Jadi Penentu Pasar",
-      "url": "https://nikel.co.id/2026/11/17/smm-rkab-2027-diperketat-pasokan-bijih-nikel-indonesia-jadi-penentu-pasar/",
       "publisher": "nikel.co.id",
       "materiality": "minor",
-      "note": "SMM analysis: tighter 2027 RKAB quotas could make Indonesian nickel ore supply structurally tight. Agency commentary, not a decision."
+      "note": "SMM analysis: tighter 2027 RKAB quotas could make Indonesian nickel ore supply structurally tight. Agency commentary, not a decision.",
+      "url": "https://nikel.co.id/2026/11/17/smm-rkab-2027-diperketat-pasokan-bijih-nikel-indonesia-jadi-penentu-pasar/"
     },
     {
       "date": "2026-11-17",
       "title": "HMA Nikel November Periode II Naik US$118,21, HPM Bijih Justru Turun di Seluruh Kadar",
-      "url": "https://nikel.co.id/2026/11/17/hma-nikel-november-periode-ii-naik-us11821-hpm-bijih-justru-turun-di-seluruh-kadar/",
       "publisher": "nikel.co.id",
       "materiality": "material",
-      "note": "Nickel ore HPM for November period II fell across all ore grades, per the industry association release. Ore pricing basis for royalty and sales."
+      "note": "Nickel ore HPM for November period II fell across all ore grades, per the industry association release. Ore pricing basis for royalty and sales.",
+      "url": "https://nikel.co.id/2026/11/17/hma-nikel-november-periode-ii-naik-us11821-hpm-bijih-justru-turun-di-seluruh-kadar/"
     },
     {
       "date": "2026-11-17",
       "title": "Harga mineral acuan nikel naik jadi 15.596 dolar AS per ton",
-      "url": "https://ambon.antaranews.com/berita/353815/harga-mineral-acuan-nikel-naik-jadi-15596-dolar-as-per-ton",
       "publisher": "ambon.antaranews.com",
       "materiality": "material",
-      "note": "ESDM set nickel benchmark price (HMA) at USD15,596.88/t for 15-30 Nov 2026, up USD118.21 (0.76%) from the first half of November."
+      "note": "ESDM set nickel benchmark price (HMA) at USD15,596.88/t for 15-30 Nov 2026, up USD118.21 (0.76%) from the first half of November.",
+      "url": "https://ambon.antaranews.com/berita/353815/harga-mineral-acuan-nikel-naik-jadi-15596-dolar-as-per-ton"
     },
     {
       "date": "2026-11-15",
       "title": "Antam (ANTM) Bukukan Laba Bersih Rp9,7 Triliun hingga September 2026, Penjualan Emas Naik 17 Persen",
-      "url": "https://www.idxchannel.com/economics/antam-antm-bukukan-laba-bersih-rp97-triliun-hingga-september-2026-penjualan-emas-naik-17-persen",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Antam booked Rp9.7trn net profit for Jan-Sep 2026, with gold sales up 17% year on year, per the company report."
+      "note": "Antam booked Rp9.7trn net profit for Jan-Sep 2026, with gold sales up 17% year on year, per the company report.",
+      "url": "https://www.idxchannel.com/economics/antam-antm-bukukan-laba-bersih-rp97-triliun-hingga-september-2026-penjualan-emas-naik-17-persen"
     },
     {
       "date": "2026-11-14",
       "title": "HPE Emas Turun 2,02 Persen Jadi USD130.075 per Kg di Periode Kedua November 2026",
-      "url": "https://www.idxchannel.com/economics/hpe-emas-turun-202-persen-jadi-usd130075-per-kg-di-periode-kedua-november-2026",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "The government's gold export reference price (HPE) fell 2.02% to US$130,075 per kg for the second period of November 2026."
+      "note": "The government's gold export reference price (HPE) fell 2.02% to US$130,075 per kg for the second period of November 2026.",
+      "url": "https://www.idxchannel.com/economics/hpe-emas-turun-202-persen-jadi-usd130075-per-kg-di-periode-kedua-november-2026"
     },
     {
       "date": "2026-11-13",
       "title": "Produksi Bijih Nikel Antam Tembus 12,16 Juta Ton per September 2026",
-      "url": "https://www.cnbcindonesia.com/news/20261113103523-4-784932/produksi-bijih-nikel-antam-tembus-1216-juta-ton-per-september-2026",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Antam nickel ore production reached 12.16 million tonnes as of September 2026."
+      "note": "Antam nickel ore production reached 12.16 million tonnes as of September 2026.",
+      "url": "https://www.cnbcindonesia.com/news/20261113103523-4-784932/produksi-bijih-nikel-antam-tembus-1216-juta-ton-per-september-2026"
     },
     {
       "date": "2026-11-13",
       "title": "Penjualan Nikel Antam Melesat 52%, Tembus Rp16,98 T per September 2026",
-      "url": "https://www.cnbcindonesia.com/news/20261113122849-4-784971/penjualan-nikel-antam-melesat-52-tembus-rp1698-t-per-september-2026",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Antam nickel sales rose 52% year-on-year to Rp16.98 trillion for the period to September 2026."
+      "note": "Antam nickel sales rose 52% year-on-year to Rp16.98 trillion for the period to September 2026.",
+      "url": "https://www.cnbcindonesia.com/news/20261113122849-4-784971/penjualan-nikel-antam-melesat-52-tembus-rp1698-t-per-september-2026"
     },
     {
       "date": "2026-09-16",
       "title": "[SMM Analisis] Indonesia Merevisi HPM Bijih Nikel Sekali Lagi, Menarik Harga Limonit Mendekati Level Pasar",
-      "url": "https://news.metal.com/id/newscontent/104117798-smm-analisis-indonesia-merevisi-hpm-bijih-nikel-sekali-lagi-menarik-harga-limonit-mendekati-level-pasar",
       "publisher": "news.metal.com",
       "materiality": "material",
-      "note": "Energy and Mineral Resources Ministry revised the nickel ore benchmark price (HPM) formula by ministerial decree, bringing limonite ore prices closer to market levels. Applies to Indonesian nickel ore sales."
+      "note": "Energy and Mineral Resources Ministry revised the nickel ore benchmark price (HPM) formula by ministerial decree, bringing limonite ore prices closer to market levels. Applies to Indonesian nickel ore sales.",
+      "url": "https://news.metal.com/id/newscontent/104117798-smm-analisis-indonesia-merevisi-hpm-bijih-nikel-sekali-lagi-menarik-harga-limonit-mendekati-level-pasar"
     },
     {
       "date": "2026-03-26",
       "title": "Harga Patokan Nikel Bakal Naik demi Genjot Setoran ke Negara",
-      "url": "https://finance.detik.com/energi/d-8416316/harga-patokan-nikel-bakal-naik-demi-genjot-setoran-ke-negara",
       "publisher": "finance.detik.com",
       "materiality": "minor",
-      "note": "Energy and Mineral Resources Minister Bahlil Lahadalia said the government plans to raise the nickel Mineral Reference Price (HPM) soon, to increase state revenue."
+      "note": "Energy and Mineral Resources Minister Bahlil Lahadalia said the government plans to raise the nickel Mineral Reference Price (HPM) soon, to increase state revenue.",
+      "url": "https://finance.detik.com/energi/d-8416316/harga-patokan-nikel-bakal-naik-demi-genjot-setoran-ke-negara"
     },
     {
       "date": "2026-04-15",
       "title": "Rumus Baru Harga Patokan Mineral Resmi Berlaku, ESDM Ubah Formula Nikel dan Bauksit Mulai 15 April 2026",
-      "url": "https://www.pikiran-rakyat.com/ekonomi/pr-0110142020/rumus-baru-harga-patokan-mineral-resmi-berlaku-esdm-ubah-formula-nikel-dan-bauksit-mulai-15-april-2026?page=3",
       "publisher": "www.pikiran-rakyat.com",
       "materiality": "material",
-      "note": "ESDM's revised benchmark mineral price formula took effect 15 April 2026, changing nickel and bauxite formulas and switching prices from USD per dry metric ton to USD per wet metric ton."
+      "note": "ESDM's revised benchmark mineral price formula took effect 15 April 2026, changing nickel and bauxite formulas and switching prices from USD per dry metric ton to USD per wet metric ton.",
+      "url": "https://www.pikiran-rakyat.com/ekonomi/pr-0110142020/rumus-baru-harga-patokan-mineral-resmi-berlaku-esdm-ubah-formula-nikel-dan-bauksit-mulai-15-april-2026?page=3"
     },
     {
       "date": "2026-09-02",
       "title": "[Patokan Harga Bijih Nikel Domestik Indonesia] HMA nikel Indonesia kembali turun pada paruh pertama September.",
-      "url": "https://news.metal.com/id/newscontent/104092813-patokan-harga-bijih-nikel-domestik-indonesia-hma-nikel-indonesia-kembali-turun-pada-paruh-pertama-september",
       "publisher": "news.metal.com",
       "materiality": "minor",
-      "note": "ESDM published the H1 September 2026 Mineral Reference Price (HMA); the nickel ore benchmark declined from the prior period. Benchmark pricing context for nickel producers."
+      "note": "ESDM published the H1 September 2026 Mineral Reference Price (HMA); the nickel ore benchmark declined from the prior period. Benchmark pricing context for nickel producers.",
+      "url": "https://news.metal.com/id/newscontent/104092813-patokan-harga-bijih-nikel-domestik-indonesia-hma-nikel-indonesia-kembali-turun-pada-paruh-pertama-september"
     },
     {
       "date": "2026-11-05",
       "title": "Harga Nikel Ngacir ke Level Tertinggi 5 Pekan, Indonesia Jadi Pemicu",
-      "url": "https://investor.id/market/460915/harga-nikel-ngacir-ke-level-tertinggi-5-pekan-indonesia-jadi-pemicu",
       "publisher": "investor.id",
       "materiality": "material",
-      "note": "Nickel prices jumped to a five-week high after Indonesia tightened enforcement of nickel ore trading."
+      "note": "Nickel prices jumped to a five-week high after Indonesia tightened enforcement of nickel ore trading.",
+      "url": "https://investor.id/market/460915/harga-nikel-ngacir-ke-level-tertinggi-5-pekan-indonesia-jadi-pemicu"
     },
     {
       "date": "2026-11-05",
       "title": "Harga Nikel Dunia Melonjak 3%, Penertiban Tambang di Indonesia Jadi Pemicunya",
-      "url": "https://internasional.kontan.co.id/news/harga-nikel-dunia-melonjak-3-penertiban-tambang-di-indonesia-jadi-pemicunya",
       "publisher": "internasional.kontan.co.id",
       "materiality": "material",
-      "note": "World nickel price rose 3% to a more than five-week high on Thursday, driven by market concerns that Indonesia's mining crackdown will tighten supply."
+      "note": "World nickel price rose 3% to a more than five-week high on Thursday, driven by market concerns that Indonesia's mining crackdown will tighten supply.",
+      "url": "https://internasional.kontan.co.id/news/harga-nikel-dunia-melonjak-3-penertiban-tambang-di-indonesia-jadi-pemicunya"
     },
     {
       "date": "2026-11-04",
       "title": "Harga Nikel Tertekan, Bahlil Siapkan Pembatasan Produksi Lewat RKAB",
-      "url": "https://www.msn.com/id-id/ekonomi/ekonomi/harga-nikel-tertekan-bahlil-siapkan-pembatasan-produksi-lewat-rkab/ar-AA2gI14R",
       "publisher": "www.msn.com",
       "materiality": "material",
-      "note": "Nickel price fell to around US$15,800 per ton on oversupply; government plans to control production through RKAB to support prices."
+      "note": "Nickel price fell to around US$15,800 per ton on oversupply; government plans to control production through RKAB to support prices.",
+      "url": "https://www.msn.com/id-id/ekonomi/ekonomi/harga-nikel-tertekan-bahlil-siapkan-pembatasan-produksi-lewat-rkab/ar-AA2gI14R"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

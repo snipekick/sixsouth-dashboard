@@ -87,7 +87,7 @@
           },
           {
             "type": "para",
-            "text": "**Strategy.** Management's stated plan is two greenfield hospitals a year, supplemented by acquisitions of hospitals that already have positive operating performance. The CEO has been explicit that the group does not want to be financially burdened by acquisitions, and that greenfield remains the primary route [S3]. Funding for the current slate comes from internal cash, the dividend stream and a treasury capital injection of Rp1,000 IDR bn that closed the buyback overhang [S3]."
+            "text": "**Strategy.** Management's stated plan is two greenfield hospitals a year, supplemented by acquisitions of hospitals that already have positive operating performance. The CEO has been explicit that the group does not want to be financially burdened by acquisitions, and that greenfield remains the primary route [S3]. Funding for the current slate comes from internal cash, the dividend stream and a treasury capital injection of IDR1,000bn that closed the buyback overhang [S3]."
           },
           {
             "type": "para",
@@ -155,7 +155,7 @@
           },
           {
             "type": "para",
-            "text": "**The D&A restatement \u2014 read this before using any multiple.** The data pack reports D&A of IDR279.3bn on revenue of IDR7,133.5bn [S0]. That number is inconsistent with the pack's own balance sheet: property, plant and equipment rose from IDR8,162.7bn at FY2024A to IDR9,131.4bn at FY2025A on capex of IDR1,750.0bn, which leaves depreciation of roughly 11.2% of revenue as the only item that closes the roll-forward [S0]. The company's disclosure agrees: it reported an EBITDA margin of 25.1% and an EBIT margin of 13.8% for the first nine months of 2025, and EBITDA of Rp1,300 IDR bn on revenue of Rp5,300 IDR bn, each of which implies a D&A charge near a tenth of revenue including PSAK 73 right-of-use depreciation [S3]. We model 11.2%, which restates EBITDA up by the difference and is why our EBITDA margin (17.1% in the pack, 23.2% in our forecast) looks discontinuous against history. The discontinuity is a data artefact, not an operating improvement. Note what the restatement does and does not do: EBIT is charged the full all-in opex line, so D&A is a split of EBIT and the FCFF add-back, not an extra cash item. If a reader rejects the restatement and uses the pack's D&A, EBIT is unchanged but the add-back falls by the whole difference, which would cut the DCF by more than half \u2014 that is how much the restatement is worth, and it rests on the roll-forward above. Every multiple computed on the pack's EBITDA is treated with suspicion for the same reason."
+            "text": "**The D&A restatement \u2014 read this before using any multiple.** The data pack reports D&A of IDR279.3bn on revenue of IDR7,133.5bn [S0]. That number is inconsistent with the pack's own balance sheet: property, plant and equipment rose from IDR8,162.7bn at FY2024A to IDR9,131.4bn at FY2025A on capex of IDR1,750.0bn, which leaves depreciation of roughly 11.2% of revenue as the only item that closes the roll-forward [S0]. The company's disclosure agrees: it reported an EBITDA margin of 25.1% and an EBIT margin of 13.8% for the first nine months of 2025, and EBITDA of IDR1,300bn on revenue of IDR5,300bn, each of which implies a D&A charge near a tenth of revenue including PSAK 73 right-of-use depreciation [S3]. We model 11.2%, which restates EBITDA up by the difference and is why our EBITDA margin (17.1% in the pack, 23.2% in our forecast) looks discontinuous against history. The discontinuity is a data artefact, not an operating improvement. Note what the restatement does and does not do: EBIT is charged the full all-in opex line, so D&A is a split of EBIT and the FCFF add-back, not an extra cash item. If a reader rejects the restatement and uses the pack's D&A, EBIT is unchanged but the add-back falls by the whole difference, which would cut the DCF by more than half \u2014 that is how much the restatement is worth, and it rests on the roll-forward above. Every multiple computed on the pack's EBITDA is treated with suspicion for the same reason."
           },
           {
             "type": "para",
@@ -364,7 +364,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-20T16:35:43+07:00"
+    "rendered_at": "2026-12-25T15:12:51+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -375,6 +375,7 @@
     "suspended": null,
     "price_date": "2026-11-10",
     "tr_pct": -44.61,
+    "split_since_report": null,
     "upside_pct": -47.17,
     "v0": 221.0,
     "tp_base": 236.0,
@@ -671,7 +672,7 @@
         "tp": 236.0,
         "v0": 221.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -682,17 +683,20 @@
           {
             "op": "add",
             "target": "a.revenue_growth",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "op": "add",
             "target": "a.gross_margin",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "op": "add",
             "target": "a.nwc_pct",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Operating working capital / revenue"
           }
         ]
       },
@@ -705,17 +709,20 @@
           {
             "op": "add",
             "target": "a.revenue_growth",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "op": "add",
             "target": "a.gross_margin",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "op": "add",
             "target": "a.nwc_pct",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Operating working capital / revenue"
           }
         ]
       }
@@ -859,7 +866,8 @@
       "factor": 0.073207,
       "period": "FY2027E",
       "implied_value": 0.163207,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2562,7 +2570,7 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "3. Financial analysis and forecasts",
-        "challenge": "The FY2026E extreme-call justification in fund record still reads FCF 11.1 on EBITDA 2,224; the engine FY2026E EBITDA is 1,737.7bn and model FCFF is 11.1. 2,224 is a transposition of the restated FY2025A figure. QC Q3 unactioned.",
+        "challenge": "The FY2026E extreme-call justification in the assumptions sheet still reads FCF 11.1 on EBITDA 2,224; the engine FY2026E EBITDA is 1,737.7bn and model FCFF is 11.1. 2,224 is a transposition of the restated FY2025A figure. QC Q3 unactioned.",
         "response": "accepted",
         "answer": "FY2026E qc_justification now cites the engine EBITDA of 1,737.7bn against FCFF of 11.1, replacing the transposed 2,224 restated-FY2025A figure."
       },
@@ -2704,12 +2712,13 @@
           "id": "Q6",
           "severity": "NOTE",
           "area": "evidence_and_citations",
-          "finding": "S5 in fund record is a broker recommendation (title Analis Rekomendasikan Buy, consensus_sentences_removed: 7) and is cited nowhere in the report, assumptions or model inputs. No broker rating, target or consensus figure reached the report, so there is no contamination - but the registry entry is a standing hazard.",
+          "finding": "S5 in the source list is a broker recommendation (title Analis Rekomendasikan Buy, consensus_sentences_removed: 7) and is cited nowhere in the report, assumptions or model inputs. No broker rating, target or consensus figure reached the report, so there is no contamination - but the registry entry is a standing hazard.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2761,10 +2770,10 @@
     {
       "date": "2026-12-16",
       "title": "BPJS Kesehatan Terbaru, Iuran Dipastikan Tak Naik 2027, Ini Tarif dan Kabar 17 RS Putus Kerja Sama",
-      "url": "https://journalarta.com/news/2026/12/16/bpjs-kesehatan-terbaru-iuran-tak-naik-2027/",
       "publisher": "journalarta.com",
       "materiality": "material",
-      "note": "Health Minister confirmed BPJS Kesehatan premiums will remain unchanged in 2027, while 17 hospitals ended cooperation and Rp3.8 trillion in JKN funds were saved."
+      "note": "Health Minister confirmed BPJS Kesehatan premiums will remain unchanged in 2027, while 17 hospitals ended cooperation and Rp3.8 trillion in JKN funds were saved.",
+      "url": "https://journalarta.com/news/2026/12/16/bpjs-kesehatan-terbaru-iuran-tak-naik-2027/"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

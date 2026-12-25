@@ -87,7 +87,7 @@
           },
           {
             "type": "para",
-            "text": "The group employed **111.0** people at the last count [S0]. For a company with revenue as small as this, that establishment is the core of the problem: a cost base sized for a diversified financial group against a boutique's revenue."
+            "text": "The group employed **111** people at the last count [S0]. For a company with revenue as small as this, that establishment is the core of the problem: a cost base sized for a diversified financial group against a boutique's revenue."
           },
           {
             "type": "para",
@@ -171,7 +171,7 @@
           },
           {
             "type": "para",
-            "text": "**Capital allocation.** With no free cash flow and no dividend, the allocative decisions are which subsidiaries to keep or sell and whether to accept more capital from the controller. The third-quarter changes (deconsolidation and minority buy-in) are the visible decision. Proceeds, terms and counterparties are not disclosed in anything we could register [S0]. **Group transactions, dated.** We registered press-feed headlines, not the IDX disclosures or article texts (idx.co.id refuses scripts and the feeds return titles only) [S13][S15]. They show: a March 2026 report that the company is selling **2.0 count** subsidiaries; an 18 August 2026 report that a group company is to take over a **52.0%** stake in PT DPI, that SFAN is to transfer all shares of Mitra Usaha Indofund, and that a subsidiary is to hold nearly all of Bursa Akselerasi Indonesia (the lending licence holder) [S13]. All three dates precede 30 September 2026. The headlines read as an intra-group reshuffle plus two disposals; the consideration, counterparties and completion dates are not evidenced. Completion within the third quarter is what the 30 September balance sheet looks like: the minority line is nil and total assets and current liabilities fell sharply [S0]. We therefore treat any cash received as already in the Q3 book, which the peer-book leg values through reported equity, and bridge nothing; adding a sale price would double-count. A consideration figure circulated in an earlier internal review is not in any registered source and is not used. Should a later disclosure show proceeds received after 30 September, they go into the valuation bridge with that source and the target is re-run."
+            "text": "**Capital allocation.** With no free cash flow and no dividend, the allocative decisions are which subsidiaries to keep or sell and whether to accept more capital from the controller. The third-quarter changes (deconsolidation and minority buy-in) are the visible decision. Proceeds, terms and counterparties are not disclosed in anything we could register [S0]. **Group transactions, dated.** We registered press-feed headlines, not the IDX disclosures or article texts (idx.co.id refuses scripts and the feeds return titles only) [S13][S15]. They show: a March 2026 report that the company is selling **2 count** subsidiaries; an 18 August 2026 report that a group company is to take over a **52.0%** stake in PT DPI, that SFAN is to transfer all shares of Mitra Usaha Indofund, and that a subsidiary is to hold nearly all of Bursa Akselerasi Indonesia (the lending licence holder) [S13]. All three dates precede 30 September 2026. The headlines read as an intra-group reshuffle plus two disposals; the consideration, counterparties and completion dates are not evidenced. Completion within the third quarter is what the 30 September balance sheet looks like: the minority line is nil and total assets and current liabilities fell sharply [S0]. We therefore treat any cash received as already in the Q3 book, which the peer-book leg values through reported equity, and bridge nothing; adding a sale price would double-count. A consideration figure circulated in an earlier internal review is not in any registered source and is not used. Should a later disclosure show proceeds received after 30 September, they go into the valuation bridge with that source and the target is re-run."
           },
           {
             "type": "para",
@@ -447,7 +447,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-18T23:00:51+07:00"
+    "rendered_at": "2026-12-25T15:13:09+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -458,6 +458,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -94.46,
+    "split_since_report": null,
     "upside_pct": -94.46,
     "v0": 138.0,
     "tp_base": 154.0,
@@ -634,7 +635,7 @@
         "tp": 154.0,
         "v0": 138.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -645,7 +646,8 @@
           {
             "target": "a.roe",
             "op": "add",
-            "value": -0.06
+            "value": -0.06,
+            "label": "ROE on opening equity"
           }
         ]
       },
@@ -658,7 +660,8 @@
           {
             "target": "a.roe",
             "op": "add",
-            "value": 0.06
+            "value": 0.06,
+            "label": "ROE on opening equity"
           }
         ]
       }
@@ -733,7 +736,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.roe",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "ROE on opening equity"
     },
     "multiples": {
       "FY2024A": {
@@ -1557,16 +1561,16 @@
         "section": "4. Valuation",
         "challenge": "Target stack: peer P/B Rp145 x (0.5 weight on nonzero legs, 0.5 on floored nil justified-P/B and nil DDM) x (1+COE) x (1-0.30) = Rp58. Half the peer value is deleted by weights the analyst justifies only by the leg being nil, then a further 30% is taken. A nil leg is a method-fit failure, not a probability-weighted value. Net cash per share is Rp58.6, so the target is below cash.",
         "response": "accepted",
-        "answer": "Weights renormalised onto the usable leg: peer P/B 95%, justified P/B 5% (the lint needs the primary in the table), DDM dropped. Target now Rp108 = 138 x 1.1185 x 0.7 vs net cash Rp58.6/share (79.74/1,359.9m) and book Rp92.6; the sub-cash target is withdrawn. The 30% liquidity discount is the fund record rule for ADTV < Rp100m (here Rp90.9m), shown separately with the pre-discount Rp154. No sourced NAV leg exists in the financial_equity template (adjusted_book is asset_based only), so a sourced burn-adjusted NAV is stated in prose, not blended."
+        "answer": "Weights renormalised onto the usable leg: peer P/B 95%, justified P/B 5% (the lint needs the primary in the table), DDM dropped. Target now Rp108 = 138 x 1.1185 x 0.7 vs net cash Rp58.6/share (79.74/1,359.9m) and book Rp92.6; the sub-cash target is withdrawn. The 30% liquidity discount is the fund rules rule for ADTV < Rp100m (here Rp90.9m), shown separately with the pre-discount Rp154. No sourced NAV leg exists in the financial_equity template (adjusted_book is asset_based only), so a sourced burn-adjusted NAV is stated in prose, not blended."
       },
       {
         "id": "C2",
         "severity": "MATERIAL",
         "category": "consistency_with_sector_deck",
         "section": "4. Valuation",
-        "challenge": "Peer P/B median stated as 1.57x (Rp145). cov_publish comps for FINANCIAL_HOLDCOS gives 14 ex-SFAN P/Bs with median 1.83x (Rp169). The statement that dropping CASA/DNET/SMMA cuts the median 'well over half' is wrong: 1.13x, -38%.",
+        "challenge": "Peer P/B median stated as 1.57x (Rp145). The publishing check for FINANCIAL_HOLDCOS gives 14 ex-SFAN P/Bs with median 1.83x (Rp169). The statement that dropping CASA/DNET/SMMA cuts the median 'well over half' is wrong: 1.13x, -38%.",
         "response": "accepted",
-        "answer": "Both numbers reproduce on different bases: the engine median 1.57x is trailing price / reported latest parent book over 14 ex-SFAN peers (APIC 1.40, BCAP 0.20, BPII 2.73, CASA 12.33, COIN 3.89, DNET 8.92, GSMF 0.43, LPPS 0.21, PALM 0.61, PEGE 1.74, SMMA 5.15, SRTG 0.38, STAR 2.29, VICO 0.55); cov_publish comps uses first-forecast-year multiples (median 1.83x). Report now prints table:peers, states both bases and the 1.83x effect (target about a sixth higher), and corrects the sentence: ex-CASA/DNET/SMMA cuts the trailing median to 0.61x (-61%) and the forecast-basis median by 38%."
+        "answer": "Both numbers reproduce on different bases: the engine median 1.57x is trailing price / reported latest parent book over 14 ex-SFAN peers (APIC 1.40, BCAP 0.20, BPII 2.73, CASA 12.33, COIN 3.89, DNET 8.92, GSMF 0.43, LPPS 0.21, PALM 0.61, PEGE 1.74, SMMA 5.15, SRTG 0.38, STAR 2.29, VICO 0.55); the publishing check uses first-forecast-year multiples (median 1.83x). Report now prints table:peers, states both bases and the 1.83x effect (target about a sixth higher), and corrects the sentence: ex-CASA/DNET/SMMA cuts the trailing median to 0.61x (-61%) and the forecast-basis median by 38%."
       },
       {
         "id": "C3",
@@ -1602,7 +1606,7 @@
         "section": "5. Investment risks and scenario analysis",
         "challenge": "The only value given to licences and the listed shell is inside a peer multiple that is then halved and discounted. Not argued: backdoor-listing scarcity, the Q3 deconsolidation and minority buy-in as a possible asset-injection prelude, Q3 revenue +5.96 with the parent loss narrowing from -9.4 to -3.4, and 73.7% insider ownership with a tape pinned at 1,900-2,050 for a year (no price convergence in 12 months).",
         "response": "accepted",
-        "answer": "Section 5 now has a bull value path (control event or asset injection following the Q3 deconsolidation and minority buy-in; net cash plus injected business plus listing premium), the Q3 revenue and parent-loss narrowing reading (narrowing is the minority share vanishing; total loss Q2 6.12, Q3 6.71), the 73.7% insider and pinned-tape point, and why the target is fundamental value and not a tape forecast (SFAN is neither konglo nor HSC per cov_konglo, so no regime overlay). Reverse DCF: (ROE-g)/(COE-g)=21 needs ROE of about 170%; engine reports price not bracketed; written into extreme_call and section 4."
+        "answer": "Section 5 now has a bull value path (control event or asset injection following the Q3 deconsolidation and minority buy-in; net cash plus injected business plus listing premium), the Q3 revenue and parent-loss narrowing reading (narrowing is the minority share vanishing; total loss Q2 6.12, Q3 6.71), the 73.7% insider and pinned-tape point, and why the target is fundamental value and not a tape forecast (SFAN is neither konglo nor HSC per the conglomerate lens, so no regime overlay). Reverse DCF: (ROE-g)/(COE-g)=21 needs ROE of about 170%; engine reports price not bracketed; written into extreme_call and section 4."
       },
       {
         "id": "C7",
@@ -1611,7 +1615,7 @@
         "section": "4. Valuation",
         "challenge": "Unsourced departures all pointing down: 40% weight on a nil leg; 30% discount applied to a 63%-cash book; beta 1.15 vs 0.9 default (COE 13.5% vs peer 11.85%) with no fitted source; Q4 2026 revenue below Q3; 30/20 bear/bull probabilities. Offsetting up: flat -19% ROE ignoring a -21% minority-nil run-rate. None carries a sourced justification beyond [S0].",
         "response": "accepted",
-        "answer": "Reverted/sourced each item: beta back to the 0.9 default (COE 11.85%, in line with peers); the 40% nil-leg weight removed; ROE basis corrected both ways (FY2026E -22% is the minority-nil last actual; the earlier -19% understated it); Q4 2026 revenue now at the 9M quarterly average (1.32) instead of 0.66, and the unsourced one-off fee wording is withdrawn; probabilities mirrored 25/50/25. The 30% liquidity discount is fund record and not discretionary; the pre-discount target is shown. Under all industry defaults the blend is nil (P/E and DDM unavailable, justified floored), so the stack is the removal of a mechanical zero."
+        "answer": "Reverted/sourced each item: beta back to the 0.9 default (COE 11.85%, in line with peers); the 40% nil-leg weight removed; ROE basis corrected both ways (FY2026E -22% is the minority-nil last actual; the earlier -19% understated it); Q4 2026 revenue now at the 9M quarterly average (1.32) instead of 0.66, and the unsourced one-off fee wording is withdrawn; probabilities mirrored 25/50/25. The 30% liquidity discount is the fund rules and not discretionary; the pre-discount target is shown. Under all industry defaults the blend is nil (P/E and DDM unavailable, justified floored), so the stack is the removal of a mechanical zero."
       },
       {
         "id": "C8",
@@ -1771,6 +1775,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

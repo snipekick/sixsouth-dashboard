@@ -197,7 +197,7 @@
           },
           {
             "type": "para",
-            "text": "Two data notes, both of which a reader rebuilding this from the filings will meet. First, the market data pack carries a net interest income and non-interest income split that differs from the audited LK: for FY2025 the pack shows NII of IDR712.6bn and the LK shows IDR696.3bn, with non-interest income IDR172.8bn against IDR167.2bn [S0][S8]. The engine restates loans, deposits, provisions, operating expenses, equity and the balance sheet from the facts, but its restatement list does not cover the two revenue lines, so the pack supplies that history. The difference is small and does not change the trend, the ROE path or the valuation, but it is disclosed rather than smoothed. Second, the LK states 24,740 mm shares [S8][S11] against the pack's much lower count; the restated count is used for EPS and book value per share throughout, while the pack's market-capitalisation field of 1,147,644,741,810.0 still uses its own count. On the LK count the market capitalisation is Rp105 times 24,740 mm shares \u2014 a reader should use that figure, not the pack's, and we use the corrected figure wherever market capitalisation matters."
+            "text": "Two data notes, both of which a reader rebuilding this from the filings will meet. First, the market data pack carries a net interest income and non-interest income split that differs from the audited LK: for FY2025 the pack shows NII of IDR712.6bn and the LK shows IDR696.3bn, with non-interest income IDR172.8bn against IDR167.2bn [S0][S8]. The engine restates loans, deposits, provisions, operating expenses, equity and the balance sheet from the facts, but its restatement list does not cover the two revenue lines, so the pack supplies that history. The difference is small and does not change the trend, the ROE path or the valuation, but it is disclosed rather than smoothed. Second, the LK states 24,740 mm shares [S8][S11] against the pack's much lower count; the restated count is used for EPS and book value per share throughout, while the pack's market-capitalisation field of IDR1,147.6bn still uses its own count. On the LK count the market capitalisation is Rp105 times 24,740 mm shares \u2014 a reader should use that figure, not the pack's, and we use the corrected figure wherever market capitalisation matters."
           }
         ]
       },
@@ -255,7 +255,7 @@
           },
           {
             "type": "para",
-            "text": "The target is a price a minority holder could not trade at size. The construction is explicit: the justified-P/BV leg at 9.95 a share, weighted 65%, and the residual-income leg \u2014 floored at zero \u2014 weighted 35% give a blended value of 6.47, rolled forward at the cost of equity to the base target of 7.30. The probability-weighted scenario value is 10.33, and the engine applies a 10% liquidity discount, taking it to 9.29. The model also fails the house liquidity test, with average daily traded value of 849,443,657.1 rupiah and an investable flag of false [S0]. We disclose both rather than adjusting them away: a -91.1% call on a stock that trades this thinly is a statement about fundamental value, not a trade recommendation at size, and any position would have to be built and exited over weeks."
+            "text": "The target is a price a minority holder could not trade at size. The construction is explicit: the justified-P/BV leg at 9.95 a share, weighted 65%, and the residual-income leg \u2014 floored at zero \u2014 weighted 35% give a blended value of 6.47, rolled forward at the cost of equity to the base target of 7.30. The probability-weighted scenario value is 10.33, and the engine applies a 10% liquidity discount, taking it to 9.29. The model also fails the house liquidity test, with average daily traded value of IDR849.4m and an investable flag of false [S0]. We disclose both rather than adjusting them away: a -91.1% call on a stock that trades this thinly is a statement about fundamental value, not a trade recommendation at size, and any position would have to be built and exited over weeks."
           }
         ]
       },
@@ -289,7 +289,7 @@
           },
           {
             "type": "para",
-            "text": "The supply risk is specific and dated. IDX has raised the minimum free float to fifteen per cent for listed companies, with a deadline in 2029 for issuers of this market capitalisation [S13]. The float here is about 12.9% [S0], so the controlling shareholder must place roughly two per cent of the share count, and the sale would land on a stock whose average daily traded value is 849,443,657.1 rupiah [S0]. We have not modelled it as a price shock, because we cannot know the placing price or the buyer, but it is a supply overhang with a date on it and it belongs in the bear case. It also cuts the other way on governance: a wider float improves liquidity and minority influence, and a strategic buyer taking the placing would be a positive."
+            "text": "The supply risk is specific and dated. IDX has raised the minimum free float to fifteen per cent for listed companies, with a deadline in 2029 for issuers of this market capitalisation [S13]. The float here is about 12.9% [S0], so the controlling shareholder must place roughly two per cent of the share count, and the sale would land on a stock whose average daily traded value is IDR849.4m [S0]. We have not modelled it as a price shock, because we cannot know the placing price or the buyer, but it is a supply overhang with a date on it and it belongs in the bear case. It also cuts the other way on governance: a wider float improves liquidity and minority influence, and a strategic buyer taking the placing would be a positive."
           },
           {
             "type": "block",
@@ -429,7 +429,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-13T04:17:56+07:00"
+    "rendered_at": "2026-12-25T15:12:32+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -440,6 +440,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -91.15,
+    "split_since_report": null,
     "upside_pct": -91.15,
     "v0": 6.0,
     "tp_base": 7.0,
@@ -464,12 +465,12 @@
     "director": "Laras"
   },
   "key_data": {
-    "mcap_idr": 1147644741810.0,
+    "mcap_idr": 2597751900870.0,
     "adtv_3m_idr": 849443657.0,
     "free_float_pct": 12.94,
     "w52_high": 254.0,
     "w52_low": 103.0,
-    "shares_m": 10929.95,
+    "shares_m": 24740.49,
     "insider_pct": 90.33,
     "institution_pct": 0.25,
     "board": "",
@@ -668,7 +669,7 @@
         "tp": 7.0,
         "v0": 6.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -679,22 +680,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.noii_growth",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Non-interest income growth"
           },
           {
             "target": "val.coe",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Cost of equity"
           }
         ]
       },
@@ -707,22 +712,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.006
+            "value": -0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.noii_growth",
             "op": "add",
-            "value": 0.08
+            "value": 0.08,
+            "label": "Non-interest income growth"
           },
           {
             "target": "val.coe",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Cost of equity"
           }
         ]
       }
@@ -862,7 +871,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2437,7 +2447,7 @@
         "severity": "MATERIAL",
         "category": "missing_bull_case",
         "section": "4. Valuation",
-        "challenge": "The bull contains neither the re-rating nor the capital return \u00a74 says it contains. \u00a74 says the surplus-capital case 'is the bull case', and the bull narrative says ROE reaches 7% and the market re-rates to 0.3x book, but roe_sustainable is the fixed override 0.058 (fund record:209), so justified P/B stays 0.2011x in the bull; at 7% ROE the card's formula gives 0.335x BVPS = Rp39.8. The bull narrative itself says the capital return is 'the upside option we do not put in the numbers'. 'Even the bull case is below today's price' is therefore not established.",
+        "challenge": "The bull contains neither the re-rating nor the capital return \u00a74 says it contains. \u00a74 says the surplus-capital case 'is the bull case', and the bull narrative says ROE reaches 7% and the market re-rates to 0.3x book, but roe_sustainable is the fixed override 0.058 (the assumptions sheet), so justified P/B stays 0.2011x in the bull; at 7% ROE the card's formula gives 0.335x BVPS = Rp39.8. The bull narrative itself says the capital return is 'the upside option we do not put in the numbers'. 'Even the bull case is below today's price' is therefore not established.",
         "response": "accepted",
         "answer": "The bull now carries a persisted recovery stream and a 100bp lower required return, and section 5 states plainly that the re-rating and the capital return are NOT in the numbers and why: the engine's scenario override accepts only val.coe/g/wacc and a bridge item does not reach a bank method. The Rp89/share figure is corrected to about Rp49-77 at a 15-25% target CAR. [S7][S13]"
       },
@@ -2554,7 +2564,7 @@
         "severity": "MINOR",
         "category": "missing_bear_case",
         "section": "6. Governance and ESG",
-        "challenge": "The free float is 12.94% against an IDX minimum of 15% with a 2029 deadline (model konglo registry block: min_pct 15.0, compliant false, next_step_by 2029-03-31, source 'S25'), yet fund record has no S25 and the report never mentions the minimum. A forced float increase is unmodelled supply.",
+        "challenge": "The free float is 12.94% against an IDX minimum of 15% with a 2029 deadline (model konglo registry block: min_pct 15.0, compliant false, next_step_by 2029-03-31, source 'S25'), yet the source list has no S25 and the report never mentions the minimum. A forced float increase is unmodelled supply.",
         "response": "accepted",
         "answer": "The 15% free-float minimum and the 2029 deadline are cited to the registered S13, the supply overhang is in the bear narrative and in section 5 as a dated risk on a float of about 13%, and no S25 reference remains. [S13][S0]"
       },
@@ -2673,7 +2683,7 @@
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-11-13T03:58:06+07:00",
       "verdict": "APPROVED",
-      "notes": "Approved on signoff round 2. The five round-1 items are fixed and checkable in the files: the blend is stated as the 65% weight on the justified-P/B leg (0.0838x on 4.75% sustainable ROE, COE 12.95%, g 4.0% = Rp9.95, weighted 0.65 -> Rp6.47, rolled at COE to the Rp7.30 base; weighted scenarios 10.33 less the 10% liquidity discount = Rp9.29 -> Rp9); the bull is the operating franchise only with no capital action; the FY2026E articulation plug is disclosed as an asset-proxy artefact with its nil effect on NII, equity, ROE and book; the -16.2% YTD loan move is sourced as levels (Rp7,715.3bn -> Rp6,468.8bn) and -17.0% is labelled the FY2026E forecast input; the peer paragraph names BBYB, BACA and BABP and concedes ARTO and BANK. Batch bias check: the BANKS book is mixed (BUY/ADD on BBYB, BJTM, BNGA, BBNI, BBRI, BBCA, BTPS, NISP), so a two-name all-SELL batch is not a shared-input tilt; both are sub-scale books earning 3-5% ROE against a 12.9-13.0% COE, the same warranted-multiple call already published on BACA, BCIC and BGTG. Residual FIX/NOTE items accepted without blocking, with reasons: Q10 the price-implied ROE sentence is wrong by the report's own numbers (0.88x book at g 4.0% and COE 12.95% implies about 11.9%, just below COE and 2.5x rather than 2x the 4.8% modelled) but the error runs against the report's own bearish thrust and moves no input, target or rating; Q11 the digital-competition paragraph carries no source tag yet quotes no vendor or consensus number; Q12 the FY2026E NII gap of about Rp45bn to the 9M annualised rate is disclosed in direction, its channel is a book 16% smaller carried into Q4, and it cannot flip a Rp9 target against a Rp105 price; Q13 valuation.post_bs_review is absent from fund record but the review record's own post-balance-sheet search (October 2026 RUPSLB management change, no dividend, rights issue, buyback or new debt) leaves nothing for the bridge or the valuation, so the omission is bookkeeping. These four are referred to the Director for a copy-edit; none is a ground to park a call the arithmetic supports. Terminal growth of 4.0% is the house nominal default and the report itself shows it is the generous treatment (a zero-payout-consistent g would be lower), so there is no unsourced cautious drift."
+      "notes": "Approved on signoff round 2. The five round-1 items are fixed and checkable in the files: the blend is stated as the 65% weight on the justified-P/B leg (0.0838x on 4.75% sustainable ROE, COE 12.95%, g 4.0% = Rp9.95, weighted 0.65 -> Rp6.47, rolled at COE to the Rp7.30 base; weighted scenarios 10.33 less the 10% liquidity discount = Rp9.29 -> Rp9); the bull is the operating franchise only with no capital action; the FY2026E articulation plug is disclosed as an asset-proxy artefact with its nil effect on NII, equity, ROE and book; the -16.2% YTD loan move is sourced as levels (Rp7,715.3bn -> Rp6,468.8bn) and -17.0% is labelled the FY2026E forecast input; the peer paragraph names BBYB, BACA and BABP and concedes ARTO and BANK. Batch bias check: the BANKS book is mixed (BUY/ADD on BBYB, BJTM, BNGA, BBNI, BBRI, BBCA, BTPS, NISP), so a two-name all-SELL batch is not a shared-input tilt; both are sub-scale books earning 3-5% ROE against a 12.9-13.0% COE, the same warranted-multiple call already published on BACA, BCIC and BGTG. Residual FIX/NOTE items accepted without blocking, with reasons: Q10 the price-implied ROE sentence is wrong by the report's own numbers (0.88x book at g 4.0% and COE 12.95% implies about 11.9%, just below COE and 2.5x rather than 2x the 4.8% modelled) but the error runs against the report's own bearish thrust and moves no input, target or rating; Q11 the digital-competition paragraph carries no source tag yet quotes no vendor or consensus number; Q12 the FY2026E NII gap of about Rp45bn to the 9M annualised rate is disclosed in direction, its channel is a book 16% smaller carried into Q4, and it cannot flip a Rp9 target against a Rp105 price; Q13 valuation.post_bs_review is absent from the assumptions sheet but the review record's own post-balance-sheet search (October 2026 RUPSLB management change, no dividend, rights issue, buyback or new debt) leaves nothing for the bridge or the valuation, so the omission is bookkeeping. These four are referred to the Director for a copy-edit; none is a ground to park a call the arithmetic supports. Terminal growth of 4.0% is the house nominal default and the report itself shows it is the generous treatment (a zero-payout-consistent g would be lower), so there is no unsourced cautious drift."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2796,6 +2806,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2847,10 +2858,10 @@
     {
       "date": "2026-10-30",
       "title": "Kuartal III-2026, Laba Bank Raya Rp21 Miliar, Kredit Digital Naik 20%",
-      "url": "https://www.cnbcindonesia.com/market/20261030091230-17-780825/kuartal-iii-2026-laba-bank-raya-rp21-miliar-kredit-digital-naik-20",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Raya Indonesia (AGRO) reported Q3 2026 net profit of Rp21 billion; digital lending grew 20%."
+      "note": "Bank Raya Indonesia (AGRO) reported Q3 2026 net profit of Rp21 billion; digital lending grew 20%.",
+      "url": "https://www.cnbcindonesia.com/market/20261030091230-17-780825/kuartal-iii-2026-laba-bank-raya-rp21-miliar-kredit-digital-naik-20"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

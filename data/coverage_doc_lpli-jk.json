@@ -110,7 +110,7 @@
           },
           {
             "type": "para",
-            "text": "The macro backdrop does not help a rupiah asset with no income distribution. The house deck holds a balance-of-payments-pressure regime with the policy rate at 5.8 rate per cent, CPI at 3.3 rate per cent and real growth at 5.3 rate per cent [S4]. For a company whose earnings are fair-value marks, that combination means the discount rate applied to the marks stays high and the marks themselves stay volatile; there is no rate-driven re-rating to wait for. The property desk's sector stance is AVOID, and nothing in this name argues against it: the operating business has no pricing power and no development pipeline to benefit from a rate cycle."
+            "text": "The macro backdrop does not help a rupiah asset with no income distribution. The house deck holds a balance-of-payments-pressure regime with the policy rate at 5.8%, CPI at 3.3% and real growth at 5.3% [S4]. For a company whose earnings are fair-value marks, that combination means the discount rate applied to the marks stays high and the marks themselves stay volatile; there is no rate-driven re-rating to wait for. The property desk's sector stance is AVOID, and nothing in this name argues against it: the operating business has no pricing power and no development pipeline to benefit from a rate cycle."
           },
           {
             "type": "para",
@@ -379,7 +379,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-15T05:57:23+07:00"
+    "rendered_at": "2026-12-25T15:12:57+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -390,6 +390,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -18.18,
+    "split_since_report": null,
     "upside_pct": -18.18,
     "v0": 196.0,
     "tp_base": 220.0,
@@ -579,7 +580,7 @@
         "tp": 220.0,
         "v0": 196.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -590,12 +591,14 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Target discount to RNAV"
           }
         ]
       },
@@ -608,12 +611,14 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Target discount to RNAV"
           }
         ]
       }
@@ -688,7 +693,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2869,7 +2875,7 @@
         "section": "4. Valuation",
         "challenge": "The model's market block reports mcap_rep of 3,191.9bn because it multiplies the 188 price by 16,978.4m shares - the authorised count the analyst's own share_change basis correctly rejects - against 1,170.4m issued; true market cap is 220.0bn, a 14.5x error. The 83%/83%/86% year-end discount series is also cited to S2/S3, which contain no prices; the figures do check out (P/BV 0.1695, 0.1697, 0.1374 in the datapack, i.e. 83.0%, 83.0%, 86.3%).",
         "response": "accepted",
-        "answer": "The historical discount series is now cited to S0 rather than to the filings, and the report no longer quotes a market capitalisation, so the 14.5x error never reaches the page. The error is an engine defect, not a file we may edit: cov_engine.market() computes mcap_rep from the pack's balance-sheet share count before applying the restated bs_shares fact, so it prints 3,191.9bn on 16,978.4m shares instead of the 1,170.4m issued. Reported to OPS; multiples and per-share values are unaffected because they use the restated count. [S3 note 17]"
+        "answer": "The historical discount series is now cited to S0 rather than to the filings, and the report no longer quotes a market capitalisation, so the 14.5x error never reaches the page. The error is an engine defect, not a file we may edit: the valuation engine computes mcap_rep from the pack's balance-sheet share count before applying the restated bs_shares fact, so it prints 3,191.9bn on 16,978.4m shares instead of the 1,170.4m issued. Reported to OPS; multiples and per-share values are unaffected because they use the restated count. [S3 note 17]"
       },
       {
         "id": "C13",
@@ -2999,6 +3005,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

@@ -115,6 +115,7 @@
       "role": "JUDGE"
     }
   ],
+  "kill_reason": "At the planned entry price the expected return was only 14.9% over 3 years, too little for the risk.",
   "kill_outcome": {
     "thesis_id": "T-INDO-JSMR-002",
     "ticker": "JSMR.JK",
@@ -124,7 +125,10 @@
     "reason": "other",
     "px_now": 2800.0,
     "px_asof": "2026-12-23",
-    "move_pct": 10.2
+    "px_stale": false,
+    "move_pct": 10.2,
+    "bench_pct": -13.0,
+    "rel_pct": 23.2
   },
   "entry_status": null,
   "sections": [
@@ -136,7 +140,7 @@
     {
       "heading": "Market state & EV \u2014 Phase 2",
       "detail": null,
-      "markdown": "Price 2,540 = 52-wk LOW (2,530), \u221239% from 4,180 high; mcap Rp18.43tn (7.26B sh); float 23.7%; ADV ~Rp25bn/d; flows STALE (fund record empty). 10y FR 7.16% (2026-10-02, TradingEconomics; \u221210bp vs 7.26% at prior kill). Net debt ~63tn (55.4 press / 71.0 yfinance); EV \u2248 74-89tn.\n\n**Gate re-run \u2014 the dispositive question:** base AFFO 6.7tn / EV 74-89tn = **7.5-9.1%** vs 10y FR 7.16% \u2192 clears by +0.3 to +1.9pp (press-debt end). Stress AFFO 5.4 / same EV = 6.0-7.3% \u2192 **fails \u22121.2pp at yfinance-debt end, +0.2pp marginal at press end**. At BI 6% (marginal debt ~8%) the base spread erodes to ~+0.6pp. Verdict: **gap narrowed from clean-fail (prior 5.4-7.2% vs 7.26% at a 1.5-2.0x-debt EV heuristic) to a thin base-case pass hostage to the debt figure and rate path** \u2014 the floating-debt-vs-2y-lagged-escalator mismatch is unchanged, merely smaller at this price.\n\n**EV math:** 0.55 reg \u2192 0.35: \u221210pp rate regime unchanged (BI 5.75 held, 6% chatter; Fed +25bp 09-15/16 12-0; DXY 101.92 at 52w-high); \u22125pp debt gap (25% of one debt figure unverified \u2014 stress trips gate); \u22125pp JTT NCI (holder AFFO diluted ~35% vs consolidated optics). Symmetry up/|down| = 26/11.4 = 2.28 vs library 1.75 \u2014 richer, no defect. Own-Kelly 6.5% vs library-Kelly 29.3% \u2014 the deviation is the sizing haircut. Expected +17.9%/3y \u2248 **+5.6%/yr < FR 7.16% and far under house ~11% equity hurdle \u2192 sub-hurdle long.**"
+      "markdown": "Price 2,540 = 52-wk LOW (2,530), \u221239% from 4,180 high; mcap Rp18.43tn (7.26B sh); float 23.7%; ADV ~Rp25bn/d; flows STALE (the foreign-flow feed empty). 10y FR 7.16% (2026-10-02, TradingEconomics; \u221210bp vs 7.26% at prior kill). Net debt ~63tn (55.4 press / 71.0 yfinance); EV \u2248 74-89tn.\n\n**Gate re-run \u2014 the dispositive question:** base AFFO 6.7tn / EV 74-89tn = **7.5-9.1%** vs 10y FR 7.16% \u2192 clears by +0.3 to +1.9pp (press-debt end). Stress AFFO 5.4 / same EV = 6.0-7.3% \u2192 **fails \u22121.2pp at yfinance-debt end, +0.2pp marginal at press end**. At BI 6% (marginal debt ~8%) the base spread erodes to ~+0.6pp. Verdict: **gap narrowed from clean-fail (prior 5.4-7.2% vs 7.26% at a 1.5-2.0x-debt EV heuristic) to a thin base-case pass hostage to the debt figure and rate path** \u2014 the floating-debt-vs-2y-lagged-escalator mismatch is unchanged, merely smaller at this price.\n\n**EV math:** 0.55 reg \u2192 0.35: \u221210pp rate regime unchanged (BI 5.75 held, 6% chatter; Fed +25bp 09-15/16 12-0; DXY 101.92 at 52w-high); \u22125pp debt gap (25% of one debt figure unverified \u2014 stress trips gate); \u22125pp JTT NCI (holder AFFO diluted ~35% vs consolidated optics). Symmetry up/|down| = 26/11.4 = 2.28 vs library 1.75 \u2014 richer, no defect. Own-Kelly 6.5% vs library-Kelly 29.3% \u2014 the deviation is the sizing haircut. Expected +17.9%/3y \u2248 **+5.6%/yr < FR 7.16% and far under house ~11% equity hurdle \u2192 sub-hurdle long.**"
     },
     {
       "heading": "New evidence",

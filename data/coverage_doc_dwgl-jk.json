@@ -247,8 +247,63 @@
             "text": "The bull case is the mirror: the coal price eases back toward the through-cycle path, the spread widens toward the FY2025 peak, non-PLN volumes grow, and the market closes part of the governance discount through a lower cost of capital. It gives Rp755. Both branches use the same three levers \u2014 revenue growth, gross margin and the cost of capital \u2014 but the downside revenue shock is larger than the upside because the largest customer is a third of sales and its loss is a step, while the upside is gradual non-PLN growth; the asymmetry is sourced by the concentration disclosure, not by temperament [S2]. Probabilities are 25.0% bear, 50.0% base and 25.0% bull."
           },
           {
-            "type": "para",
-            "text": "| Risk | Likelihood | Impact | What we watch | |---|---|---|---| | Customer concentration \u2014 a handful of PLN group and IPP buyers | High | High | Contract renewals; the FY2026 volume target against delivery [S2] | | Spread compression as the coal cost runs ahead of contracted prices | High | Medium | Quarterly gross margin against the coal deck [S2, S4] | | Related-party and governance \u2014 the 2023 suit against the controlling shareholder and related entities, resolved by withdrawal | Medium | High | Any new related-party receivable, guarantee or affiliate purchase [S3] | | Liquid assets held in mutual funds while borrowing at a fixed coupon | Medium | Medium | The mutual-fund note and the interest line each half [S3] | | Working capital \u2014 the book is financed by supplier credit | Medium | Medium | Trade payables against receivables in each quarterly filing [S3] | | Regulation \u2014 domestic market obligation, price caps and quota decisions | Medium | Medium | Annual quota decisions and any change to the domestic price regime | | Liquidity \u2014 thin free float and a concentrated controlling stake | High | Medium | Free float, traded value and any exchange announcement on the shares [S0, S3] | | Coal demand erosion from the energy transition | Low within the horizon | High beyond it | PLN generation mix and plant retirement schedule |"
+            "type": "table",
+            "head": [
+              "Risk",
+              "Likelihood",
+              "Impact",
+              "What we watch"
+            ],
+            "rows": [
+              [
+                "Customer concentration \u2014 a handful of PLN group and IPP buyers",
+                "High",
+                "High",
+                "Contract renewals; the FY2026 volume target against delivery [S2]"
+              ],
+              [
+                "Spread compression as the coal cost runs ahead of contracted prices",
+                "High",
+                "Medium",
+                "Quarterly gross margin against the coal deck [S2, S4]"
+              ],
+              [
+                "Related-party and governance \u2014 the 2023 suit against the controlling shareholder and related entities, resolved by withdrawal",
+                "Medium",
+                "High",
+                "Any new related-party receivable, guarantee or affiliate purchase [S3]"
+              ],
+              [
+                "Liquid assets held in mutual funds while borrowing at a fixed coupon",
+                "Medium",
+                "Medium",
+                "The mutual-fund note and the interest line each half [S3]"
+              ],
+              [
+                "Working capital \u2014 the book is financed by supplier credit",
+                "Medium",
+                "Medium",
+                "Trade payables against receivables in each quarterly filing [S3]"
+              ],
+              [
+                "Regulation \u2014 domestic market obligation, price caps and quota decisions",
+                "Medium",
+                "Medium",
+                "Annual quota decisions and any change to the domestic price regime"
+              ],
+              [
+                "Liquidity \u2014 thin free float and a concentrated controlling stake",
+                "High",
+                "Medium",
+                "Free float, traded value and any exchange announcement on the shares [S0, S3]"
+              ],
+              [
+                "Coal demand erosion from the energy transition",
+                "Low within the horizon",
+                "High beyond it",
+                "PLN generation mix and plant retirement schedule"
+              ]
+            ]
           },
           {
             "type": "para",
@@ -335,7 +390,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-10-30T07:57:04+07:00"
+    "rendered_at": "2026-12-25T15:12:47+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -346,6 +401,7 @@
     "suspended": null,
     "price_date": "2026-10-29",
     "tr_pct": 166.06,
+    "split_since_report": null,
     "upside_pct": 166.06,
     "v0": 406.0,
     "tp_base": 461.0,
@@ -653,7 +709,7 @@
         "tp": 461.0,
         "v0": 406.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -664,17 +720,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "WACC"
           }
         ]
       },
@@ -687,17 +746,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "WACC"
           }
         ]
       }
@@ -841,7 +903,8 @@
       "factor": -0.143378,
       "period": "FY2027E",
       "implied_value": -0.103378,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2644,7 +2707,7 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "5. Investment risks / 6. Governance and ESG",
-        "challenge": "The IDX regime history (\"unusual market activity\", \"suspended trading\") is cited to S0, Yahoo price data, and the report never states the current board or notation status. EARNINGS_QUALITY_FLAGS item 3 requires the board/notation check first, from an IDX source. Separately, the rendered report still contains the unresolved token {{mkt.mcap_idr|idrb|money}} in the investment summary, and \u00a75's \"188.1% below our target\" misstates the return.",
+        "challenge": "The IDX regime history (\"unusual market activity\", \"suspended trading\") is cited to S0, Yahoo price data, and the report never states the current board or notation status. EARNINGS_QUALITY_FLAGS item 3 requires the board/notation check first, from an IDX source. Separately, the rendered report still contains the unresolved token mkt.mcap_idr|idrb|money in the investment summary, and \u00a75's \"188.1% below our target\" misstates the return.",
         "response": "accepted",
         "answer": "Resolved the mcap token and reworded the return to say the target sits above the close. Removed the unsourced IDX surveillance/suspension assertion from section 3 and the risk table, because no IDX announcement is in the registry and we could not fetch one in this window; the board is now cited to S2 and the report states we make no board/notation claim beyond the filings. FLAG FOR OPS: register an IDX announcement source to support any future surveillance statement."
       }
@@ -2744,7 +2807,7 @@
           "id": "Q1",
           "severity": "FIX",
           "area": "valuation_mechanics",
-          "finding": "\u00a74 states \"We do not apply a separate liquidity haircut: traded value is above the house floor\", but the engine applies the house 10% liquidity discount (ADTV Rp1.749bn is below the Rp2bn tier in fund rules) and the target is 428 = probability-weighted 475.9 x 0.90. The report's own target construction therefore contradicts its prose, and the 10% is the difference between Rp428 and Rp476.",
+          "finding": "\u00a74 states \"We do not apply a separate liquidity haircut: traded value is above the house floor\", but the engine applies the house 10% liquidity discount (ADTV Rp1.749bn is below the Rp2bn tier in the fund rules) and the target is 428 = probability-weighted 475.9 x 0.90. The report's own target construction therefore contradicts its prose, and the 10% is the difference between Rp428 and Rp476.",
           "response": null,
           "answer": null
         },
@@ -2800,7 +2863,7 @@
           "id": "Q8",
           "severity": "NOTE",
           "area": "dividend_anchor",
-          "finding": "VAL_COMMODITY_CYCLICAL requires a dividend-capacity yield statement against NAV. The report correctly says no dividend is paid, but does not give the capacity: the model shows an FY2026E FCFE yield of 15.4% (fund record multiples), which is the relevant anchor for an IDX coal name with net financial assets.",
+          "finding": "VAL_COMMODITY_CYCLICAL requires a dividend-capacity yield statement against NAV. The report correctly says no dividend is paid, but does not give the capacity: the model shows an FY2026E FCFE yield of 15.4% (the company model multiples), which is the relevant anchor for an IDX coal name with net financial assets.",
           "response": null,
           "answer": null
         },
@@ -2830,6 +2893,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

@@ -107,7 +107,7 @@
           },
           {
             "type": "para",
-            "text": "The house macro stance is a conflict we state rather than bury. The deck regime is balance-of-payments pressure and it marks rate-sensitive Indonesian banks, this one included, as avoid, while our rating is BUY [S0]. The policy rate in that deck is 5.8%, held through FY2027E, not the higher figure the sector narrative sometimes carries [S0]. It carries the rupiah at 18,350 by FY2027E against 18,425 spot, with real growth near 5.3% and inflation near 3.3% [S0]. Our cost of equity already carries a 0.95% premium for that policy and country risk, and if it never compresses the bull converges on the base at Rp6,200 [S0]."
+            "text": "The house macro stance is a conflict we state rather than bury. The deck regime is balance-of-payments pressure and it marks rate-sensitive Indonesian banks, this one included, as avoid, while our rating is BUY [S0]. The policy rate in that deck is 5.8%, held through FY2027E, not the higher figure the sector narrative sometimes carries [S0]. It carries the rupiah at 18,350 by FY2027E against 18,039 spot, with real growth near 5.3% and inflation near 3.3% [S0]. Our cost of equity already carries a 0.95% premium for that policy and country risk, and if it never compresses the bull converges on the base at Rp6,200 [S0]."
           },
           {
             "type": "para",
@@ -233,7 +233,7 @@
           },
           {
             "type": "para",
-            "text": "**Liquidity and index risk are second order for the equity and first order for the tape.** Three-month turnover of IDR651.1bn a day is deep enough at scale, and the shares sit near the bottom of their year range, Rp3,360 against Rp5,375 [S0]. The rupiah transmits, lifting the sovereign yield, the cost of equity and funding pressure together, with the deck at 18,425 [S0]."
+            "text": "**Liquidity and index risk are second order for the equity and first order for the tape.** Three-month turnover of IDR651.1bn a day is deep enough at scale, and the shares sit near the bottom of their year range, Rp3,360 against Rp5,375 [S0]. The rupiah transmits, lifting the sovereign yield, the cost of equity and funding pressure together, with the deck at 18,039 [S0]."
           },
           {
             "type": "block",
@@ -343,7 +343,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-24T17:27:04+07:00"
+    "rendered_at": "2026-12-25T15:12:38+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -354,6 +354,7 @@
     "suspended": null,
     "price_date": "2026-11-05",
     "tr_pct": 70.77,
+    "split_since_report": null,
     "upside_pct": 57.06,
     "v0": 5935.0,
     "tp_base": 6200.0,
@@ -593,7 +594,7 @@
         "tp": 6200.0,
         "v0": 5935.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -604,22 +605,26 @@
           {
             "target": "val.coe",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Cost of equity"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.008
+            "value": -0.008,
+            "label": "Net interest margin"
           },
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.008
+            "value": 0.008,
+            "label": "Credit cost"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.0645
+            "value": 0.0645,
+            "label": "Change in share count"
           }
         ]
       },
@@ -632,22 +637,26 @@
           {
             "target": "val.coe",
             "op": "add",
-            "value": -0.0035
+            "value": -0.0035,
+            "label": "Cost of equity"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.0017
+            "value": 0.0017,
+            "label": "Net interest margin"
           },
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.0006
+            "value": -0.0006,
+            "label": "Credit cost"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.0
+            "value": 0.0,
+            "label": "Change in share count"
           }
         ]
       }
@@ -787,7 +796,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2470,7 +2480,7 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "Sources",
-        "challenge": "CONTAMINATION (partial, disclosed): S3 p.50 reproduces a sell-side page \u2014 Verdhana, BUY, Rp6,000 target, 17 November 2025 \u2014 whose deconsolidation conclusion matches the report's central thesis and sits within 5% of the house target. The analyst discloses and excludes it in fund record, and F9-F19 do verify to S3 pp.39-40, so no input is contaminated; but the report itself is silent and the page remains in the delivered archive.",
+        "challenge": "CONTAMINATION (partial, disclosed): S3 p.50 reproduces a sell-side page \u2014 Verdhana, BUY, Rp6,000 target, 17 November 2025 \u2014 whose deconsolidation conclusion matches the report's central thesis and sits within 5% of the house target. The analyst discloses and excludes it in the source list, and F9-F19 do verify to S3 pp.39-40, so no input is contaminated; but the report itself is silent and the page remains in the delivered archive.",
         "response": "accepted",
         "answer": "Executed: the sell-side page is excised from the archived S3 text, the source register sha256 is updated with an exclusion note, and section 3 records that the page is excluded and supports no number [S3]. No assumption basis or fact was drafted from it; the deconsolidation reasoning rests on S4 Note 1g and the operating metrics on S2 [S4][S2]."
       }
@@ -2490,11 +2500,11 @@
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "Five spot-checks verified in S12 (46.52tn, 19.64%, 0.55%, 244.5%), S2 p11/p20 (CoC path, NII 69,812), S4 p11 (total equity 302,797.4, NCI 8,755.9), S10 (44.47tn book-year 2025, 6.16tn interim) and S11 (IHSG 5,057, 16.7%, Rp16.88tn, MSCI rationale). Gaps: the BVPS of Rp3,150.44 behind the 50%-weighted method is uncited (it reproduces 9M26 parent equity 294.04tn / 93.33bn shares), no bank-only to consolidated perimeter bridge is given, and the S3 p.50 broker page is disclosed only in fund record."
+        "note": "Five spot-checks verified in S12 (46.52tn, 19.64%, 0.55%, 244.5%), S2 p11/p20 (CoC path, NII 69,812), S4 p11 (total equity 302,797.4, NCI 8,755.9), S10 (44.47tn book-year 2025, 6.16tn interim) and S11 (IHSG 5,057, 16.7%, Rp16.88tn, MSCI rationale). Gaps: the BVPS of Rp3,150.44 behind the 50%-weighted method is uncited (it reproduces 9M26 parent equity 294.04tn / 93.33bn shares), no bank-only to consolidated perimeter bridge is given, and the S3 p.50 broker page is disclosed only in the source list."
       },
       "valuation_method_fit": {
         "status": "issue",
-        "note": "Method set and weights (P/B 50 / RI 30 / DDM 20) match operating configuration and the warranted multiple reconciles (1.796 = (19.65% - 4.2%) / (12.8% - 4.2%) against 1.12x traded), and the target reproduces exactly. But the bull is capital-inconsistent, terminal growth of 4.2% is 7bp above the model's own ROE x (1 - payout) bound of 4.13%, and the packet's bridge (net debt -27.8tn, minorities 8.8tn, associates 29.9tn) is displayed but not applied and would double-count if it were."
+        "note": "Method set and weights (P/B 50 / RI 30 / DDM 20) match the house industry table and the warranted multiple reconciles (1.796 = (19.65% - 4.2%) / (12.8% - 4.2%) against 1.12x traded), and the target reproduces exactly. But the bull is capital-inconsistent, terminal growth of 4.2% is 7bp above the model's own ROE x (1 - payout) bound of 4.13%, and the packet's bridge (net debt -27.8tn, minorities 8.8tn, associates 29.9tn) is displayed but not applied and would double-count if it were."
       },
       "bias_and_tone": {
         "status": "issue",
@@ -2586,6 +2596,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2658,202 +2669,202 @@
     {
       "date": "2026-12-24",
       "title": "Aturan Terbaru Saldo Minimum Bank Mandiri-BRI-BNI, Berlaku 2027",
-      "url": "https://www.cnbcindonesia.com/market/20261224110418-17-797002/aturan-terbaru-saldo-minimum-bank-mandiri-bri-bni-berlaku-2027",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Updated minimum account balance rules for Bank Mandiri, BRI, and BNI taking effect in 2027."
+      "note": "Updated minimum account balance rules for Bank Mandiri, BRI, and BNI taking effect in 2027.",
+      "url": "https://www.cnbcindonesia.com/market/20261224110418-17-797002/aturan-terbaru-saldo-minimum-bank-mandiri-bri-bni-berlaku-2027"
     },
     {
       "date": "2026-12-22",
       "title": "Konsumsi Masyarakat Terjaga, Transaksi Mandiri Kartu Kredit Tumbuh 18 Persen",
-      "url": "https://www.idxchannel.com/banking/konsumsi-masyarakat-terjaga-transaksi-mandiri-kartu-kredit-tumbuh-18-persen",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Bank Mandiri (BMRI) recorded 18% growth in credit card transaction volume."
+      "note": "Bank Mandiri (BMRI) recorded 18% growth in credit card transaction volume.",
+      "url": "https://www.idxchannel.com/banking/konsumsi-masyarakat-terjaga-transaksi-mandiri-kartu-kredit-tumbuh-18-persen"
     },
     {
       "date": "2026-12-22",
       "title": "Ketemu Direksi Bank Mandiri (BMRI), Bos Danantara Kasih Pesan Ini",
-      "url": "https://www.cnbcindonesia.com/market/20261222144610-17-796380/ketemu-direksi-bank-mandiri--bmri--bos-danantara-kasih-pesan-ini",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BP BUMN head and Danantara COO Dony Oskaria met Bank Mandiri (BMRI) directors, advising them not to be complacent."
+      "note": "BP BUMN head and Danantara COO Dony Oskaria met Bank Mandiri (BMRI) directors, advising them not to be complacent.",
+      "url": "https://www.cnbcindonesia.com/market/20261222144610-17-796380/ketemu-direksi-bank-mandiri--bmri--bos-danantara-kasih-pesan-ini"
     },
     {
       "date": "2026-12-21",
       "title": "Adu Laba Bank Jumbo RI November 2026, Siapa Paling Cuan?",
-      "url": "https://www.cnbcindonesia.com/market/20261221144635-17-796013/adu-laba-bank-jumbo-ri-november-2026-siapa-paling-cuan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Major Indonesian banks including Bank Mandiri, BRI, BTN, and CIMB Niaga released their November 2026 financial performance."
+      "note": "Major Indonesian banks including Bank Mandiri, BRI, BTN, and CIMB Niaga released their November 2026 financial performance.",
+      "url": "https://www.cnbcindonesia.com/market/20261221144635-17-796013/adu-laba-bank-jumbo-ri-november-2026-siapa-paling-cuan"
     },
     {
       "date": "2026-12-21",
       "title": "Kado Dividen Interim Emiten Bank Akhir Tahun, Cek Tanggal Cairnya!",
-      "url": "https://www.cnbcindonesia.com/market/20261221081541-17-795840/kado-dividen-interim-emiten-bank-akhir-tahun-cek-tanggal-cairnya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Several Indonesian banks, including BRI (BBRI) and Bank Mandiri (BMRI), announced 2026 interim dividend distributions and payment schedules."
+      "note": "Several Indonesian banks, including BRI (BBRI) and Bank Mandiri (BMRI), announced 2026 interim dividend distributions and payment schedules.",
+      "url": "https://www.cnbcindonesia.com/market/20261221081541-17-795840/kado-dividen-interim-emiten-bank-akhir-tahun-cek-tanggal-cairnya"
     },
     {
       "date": "2026-12-21",
       "title": "&#8203;8 Saham Cum Dividen Akhir Desember 2026, Ada BBRI dan BMRI, Yield Tembus 11,4%",
-      "url": "https://investasi.kontan.co.id/news/8-saham-cum-dividen-akhir-desember-2026-ada-bbri-dan-bmri-yield-tembus-114",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Lists eight IDX stocks with cum-dividend dates between 22 and 30 Dec 2026, including BBRI, BMRI, LPIN, and SRTG, with yields up to 11.4%."
+      "note": "Lists eight IDX stocks with cum-dividend dates between 22 and 30 Dec 2026, including BBRI, BMRI, LPIN, and SRTG, with yields up to 11.4%.",
+      "url": "https://investasi.kontan.co.id/news/8-saham-cum-dividen-akhir-desember-2026-ada-bbri-dan-bmri-yield-tembus-114"
     },
     {
       "date": "2026-12-19",
       "title": "Jelang Libur Nataru, Deretan Emiten Ini Mau Bagi-Bagi Dividen",
-      "url": "https://www.cnbcindonesia.com/market/20261219061447-17-795576/jelang-libur-nataru-deretan-emiten-ini-mau-bagi-bagi-dividen",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "IDX issuers announced cash dividends ahead of year-end holidays, with Bank Mandiri preparing Rp12 trillion."
+      "note": "IDX issuers announced cash dividends ahead of year-end holidays, with Bank Mandiri preparing Rp12 trillion.",
+      "url": "https://www.cnbcindonesia.com/market/20261219061447-17-795576/jelang-libur-nataru-deretan-emiten-ini-mau-bagi-bagi-dividen"
     },
     {
       "date": "2026-12-17",
       "title": "Sambut Libur Nataru, Bank Mandiri Siapkan Uang Tunai Rp26,8 Triliun",
-      "url": "https://www.cnbcindonesia.com/market/20261217120953-17-795050/sambut-libur-nataru-bank-mandiri-siapkan-uang-tunai-rp268-triliun",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank Mandiri prepared Rp26.8 trillion in cash for the 2027 Christmas and New Year holiday period."
+      "note": "Bank Mandiri prepared Rp26.8 trillion in cash for the 2027 Christmas and New Year holiday period.",
+      "url": "https://www.cnbcindonesia.com/market/20261217120953-17-795050/sambut-libur-nataru-bank-mandiri-siapkan-uang-tunai-rp268-triliun"
     },
     {
       "date": "2026-12-17",
       "title": "Top! Bank Mandiri Raih MSCI ESG Rating \"AAA\", Tertinggi di RI",
-      "url": "https://www.cnbcindonesia.com/market/20261217160552-17-795150/top-bank-mandiri-raih-msci-esg-rating-aaa-tertinggi-di-ri",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank Mandiri received an MSCI ESG Rating of 'AAA', the highest in Indonesia."
+      "note": "Bank Mandiri received an MSCI ESG Rating of 'AAA', the highest in Indonesia.",
+      "url": "https://www.cnbcindonesia.com/market/20261217160552-17-795150/top-bank-mandiri-raih-msci-esg-rating-aaa-tertinggi-di-ri"
     },
     {
       "date": "2026-12-18",
       "title": "Bos Mandiri (BMRI) Borong 302.200 Saham, Rogoh Kantong Rp1,18 Miliar",
-      "url": "https://www.cnbcindonesia.com/market/20261217214126-17-795215/bos-mandiri--bmri--borong-302200-saham-rogoh-kantong-rp118-miliar",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank Mandiri CEO Riduan purchased 302,200 BMRI shares for Rp1.18 billion, raising his stake to 15 million shares."
+      "note": "Bank Mandiri CEO Riduan purchased 302,200 BMRI shares for Rp1.18 billion, raising his stake to 15 million shares.",
+      "url": "https://www.cnbcindonesia.com/market/20261217214126-17-795215/bos-mandiri--bmri--borong-302200-saham-rogoh-kantong-rp118-miliar"
     },
     {
       "date": "2026-12-18",
       "title": "Kado Akhir Tahun Bank Mandiri, Tebar Dividen Kedua Tahun Buku 2026",
-      "url": "https://www.cnbcindonesia.com/market/20261218154113-17-795437/kado-akhir-tahun-bank-mandiri-tebar-dividen-kedua-tahun-buku-2026",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Mandiri announced a second 2026 interim dividend of Rp129/share, bringing total 2026 interim dividend to Rp195/share (+95% YoY)."
+      "note": "Bank Mandiri announced a second 2026 interim dividend of Rp129/share, bringing total 2026 interim dividend to Rp195/share (+95% YoY).",
+      "url": "https://www.cnbcindonesia.com/market/20261218154113-17-795437/kado-akhir-tahun-bank-mandiri-tebar-dividen-kedua-tahun-buku-2026"
     },
     {
       "date": "2026-12-15",
       "title": "Wamen ESDM Yuliot Borong Saham Bank Mandiri (BMRI) di Harga Rp3.830",
-      "url": "https://www.cnbcindonesia.com/market/20261215101434-17-794230/wamen-esdm-yuliot-borong-saham-bank-mandiri--bmri--di-harga-rp3830",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank Mandiri commissioner Yuliot bought 15,000 BMRI shares at Rp3,830 per share."
+      "note": "Bank Mandiri commissioner Yuliot bought 15,000 BMRI shares at Rp3,830 per share.",
+      "url": "https://www.cnbcindonesia.com/market/20261215101434-17-794230/wamen-esdm-yuliot-borong-saham-bank-mandiri--bmri--di-harga-rp3830"
     },
     {
       "date": "2026-12-14",
       "title": "Pemerintah Tarik SAL Rp82,3 T di Bank BUMN, Sisa Rp200 T per Desember",
-      "url": "https://www.cnbcindonesia.com/news/20261214115816-4-793963/pemerintah-tarik-sal-rp823-t-di-bank-bumn-sisa-rp200-t-per-desember",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Government withdrew Rp82.3T of SAL funds from state-owned banks, leaving Rp200T as of December 2026 with phased withdrawals planned."
+      "note": "Government withdrew Rp82.3T of SAL funds from state-owned banks, leaving Rp200T as of December 2026 with phased withdrawals planned.",
+      "url": "https://www.cnbcindonesia.com/news/20261214115816-4-793963/pemerintah-tarik-sal-rp823-t-di-bank-bumn-sisa-rp200-t-per-desember"
     },
     {
       "date": "2026-11-27",
       "title": "BMRI Salurkan KUR ke 193.000 Debitur Baru, Produksi jadi Prioritas",
-      "url": "https://www.cnbcindonesia.com/market/20261127150120-17-789112/bmri-salurkan-kur-ke-193000-debitur-baru-produksi-jadi-prioritas",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank Mandiri disbursed KUR microloans to 193,000 new debtors through October 2026."
+      "note": "Bank Mandiri disbursed KUR microloans to 193,000 new debtors through October 2026.",
+      "url": "https://www.cnbcindonesia.com/market/20261127150120-17-789112/bmri-salurkan-kur-ke-193000-debitur-baru-produksi-jadi-prioritas"
     },
     {
       "date": "2026-11-17",
       "title": "Bank Kliring RMB Perkuat Daya Tahan Ekonomi Indonesia, Ini Alasannya!",
-      "url": "https://www.cnbcindonesia.com/news/20261116171131-4-785712/bank-kliring-rmb-perkuat-daya-tahan-ekonomi-indonesia-ini-alasannya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BI launches a renminbi clearing bank to support local transactions between Indonesia and China. Launch reported; banks named in related story."
+      "note": "BI launches a renminbi clearing bank to support local transactions between Indonesia and China. Launch reported; banks named in related story.",
+      "url": "https://www.cnbcindonesia.com/news/20261116171131-4-785712/bank-kliring-rmb-perkuat-daya-tahan-ekonomi-indonesia-ini-alasannya"
     },
     {
       "date": "2026-11-18",
       "title": "BI Siapkan Himbara Jadi Bank Kliring Renminbi, Ini Bocorannya!",
-      "url": "https://www.cnbcindonesia.com/market/20261118151343-17-786339/bi-siapkan-himbara-jadi-bank-kliring-renminbi-ini-bocorannya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Reported leak: BI plans to make Himbara state banks the renminbi clearing banks for direct transactions. Unconfirmed plan, not an official decision."
+      "note": "Reported leak: BI plans to make Himbara state banks the renminbi clearing banks for direct transactions. Unconfirmed plan, not an official decision.",
+      "url": "https://www.cnbcindonesia.com/market/20261118151343-17-786339/bi-siapkan-himbara-jadi-bank-kliring-renminbi-ini-bocorannya"
     },
     {
       "date": "2026-11-15",
       "title": "Ini Lima Saham dengan Bobot Terbesar Usai 383 Saham HSC Terdepak dari IHSG",
-      "url": "https://investasi.kontan.co.id/news/ini-lima-saham-dengan-bobot-terbesar-usai-383-saham-hsc-terdepak-dari-ihsg",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "383 stocks removed from IHSG calculation (HSC); resulting largest weights: BBCA 10.38%, BBRI 9.95%, BMRI 7.82%, ASII 5.49%, TLKM 4.92%."
+      "note": "383 stocks removed from IHSG calculation (HSC); resulting largest weights: BBCA 10.38%, BBRI 9.95%, BMRI 7.82%, ASII 5.49%, TLKM 4.92%.",
+      "url": "https://investasi.kontan.co.id/news/ini-lima-saham-dengan-bobot-terbesar-usai-383-saham-hsc-terdepak-dari-ihsg"
     },
     {
       "date": "2026-11-12",
       "title": "Kredit Murah Sisa Rp36,6 T Tahun Ini, 2027 Naik Jadi Rp386,9 T",
-      "url": "https://www.cnbcindonesia.com/news/20261112084409-4-784509/kredit-murah-sisa-rp366-t-tahun-ini-2027-naik-jadi-rp3869-t",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Government raised the 2027 subsidised credit programme ceiling to Rp386.9tn, with Rp36.6tn remaining for 2026. State banks are the main channel for programme loans."
+      "note": "Government raised the 2027 subsidised credit programme ceiling to Rp386.9tn, with Rp36.6tn remaining for 2026. State banks are the main channel for programme loans.",
+      "url": "https://www.cnbcindonesia.com/news/20261112084409-4-784509/kredit-murah-sisa-rp366-t-tahun-ini-2027-naik-jadi-rp3869-t"
     },
     {
       "date": "2026-11-12",
       "title": "KUR Digenjot Rp325 T, Korban Gempa Bisa Dapat Bunga 0%",
-      "url": "https://www.cnbcindonesia.com/market/20261112090146-17-784513/kur-digenjot-rp325-t-korban-gempa-bisa-dapat-bunga-0",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Government targets Rp325 trillion of KUR microcredit disbursement in 2026, with 0% interest relief for NTT earthquake-affected borrowers."
+      "note": "Government targets Rp325 trillion of KUR microcredit disbursement in 2026, with 0% interest relief for NTT earthquake-affected borrowers.",
+      "url": "https://www.cnbcindonesia.com/market/20261112090146-17-784513/kur-digenjot-rp325-t-korban-gempa-bisa-dapat-bunga-0"
     },
     {
       "date": "2026-11-09",
       "title": "Laba Bank Mandiri (BMRI) Oktober 2026 Tembus Rp46,52 Triliun",
-      "url": "https://www.cnbcindonesia.com/market/20261109134348-17-783560/laba-bank-mandiri--bmri--oktober-2026-tembus-rp4652-triliun",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Mandiri booked bank-only net profit of Rp46.52 trillion in October 2026, up 19.64% year on year."
+      "note": "Bank Mandiri booked bank-only net profit of Rp46.52 trillion in October 2026, up 19.64% year on year.",
+      "url": "https://www.cnbcindonesia.com/market/20261109134348-17-783560/laba-bank-mandiri--bmri--oktober-2026-tembus-rp4652-triliun"
     },
     {
       "date": "2026-11-06",
       "title": "OJK Sebut Gadai Saham Emiten Haji Isam ke Bank Mandiri Sesuai Aturan",
-      "url": "https://www.cnbcindonesia.com/market/20261106201237-17-783123/ojk-sebut-gadai-saham-emiten-haji-isam-ke-bank-mandiri-sesuai-aturan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "OJK said the pledging of Haji Isam's listed-company shares to PT Bank Mandiri (BMRI) complied with applicable rules."
+      "note": "OJK said the pledging of Haji Isam's listed-company shares to PT Bank Mandiri (BMRI) complied with applicable rules.",
+      "url": "https://www.cnbcindonesia.com/market/20261106201237-17-783123/ojk-sebut-gadai-saham-emiten-haji-isam-ke-bank-mandiri-sesuai-aturan"
     },
     {
       "date": "2026-11-06",
       "title": "BMRI Catat Laba Rp 46,5 T, Kualitas Aset Sehat dan Bisnis Digital Kuat",
-      "url": "https://www.cnbcindonesia.com/market/20261106215051-17-783127/bmri-catat-laba-rp-465-t-kualitas-aset-sehat-dan-bisnis-digital-kuat",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Mandiri (BMRI) recorded net profit of Rp46.5 trillion through October 2026, supported by 16.5% credit growth and digital services that strengthened funding."
+      "note": "Bank Mandiri (BMRI) recorded net profit of Rp46.5 trillion through October 2026, supported by 16.5% credit growth and digital services that strengthened funding.",
+      "url": "https://www.cnbcindonesia.com/market/20261106215051-17-783127/bmri-catat-laba-rp-465-t-kualitas-aset-sehat-dan-bisnis-digital-kuat"
     },
     {
       "date": "2026-10-29",
       "title": "Mandiri (BMRI) Jual Saham Inhealth ke IFG Life Senilai Rp570 Miliar",
-      "url": "https://www.cnbcindonesia.com/market/20261029053321-17-780395/mandiri--bmri--jual-saham-inhealth-ke-ifg-life-senilai-rp570-miliar",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank Mandiri divested 200,000 Inhealth Indonesia shares, equal to 20%, to IFG Life for Rp570 billion; the item gives no book value, gain or use of proceeds."
+      "note": "Bank Mandiri divested 200,000 Inhealth Indonesia shares, equal to 20%, to IFG Life for Rp570 billion; the item gives no book value, gain or use of proceeds.",
+      "url": "https://www.cnbcindonesia.com/market/20261029053321-17-780395/mandiri--bmri--jual-saham-inhealth-ke-ifg-life-senilai-rp570-miliar"
     },
     {
       "date": "2026-10-28",
       "title": "Bos Himbara Kompak Sambut Pelonggaran GWM, Kredit Siap Ngebut",
-      "url": "https://www.cnbcindonesia.com/market/20261028153953-17-780258/bos-himbara-kompak-sambut-pelonggaran-gwm-kredit-siap-ngebut",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Directors of the four Himbara state banks welcomed Bank Indonesia's relaxation of the rupiah GWM and said they are ready to accelerate credit expansion."
+      "note": "Directors of the four Himbara state banks welcomed Bank Indonesia's relaxation of the rupiah GWM and said they are ready to accelerate credit expansion.",
+      "url": "https://www.cnbcindonesia.com/market/20261028153953-17-780258/bos-himbara-kompak-sambut-pelonggaran-gwm-kredit-siap-ngebut"
     },
     {
       "date": "2026-10-26",
       "title": "BEI Minta Klarifikasi BMRI Soal Agunan Saham JARR-PGUN, Ini Jawaban Manajemen",
-      "url": "https://www.idxchannel.com/market-news/bei-minta-klarifikasi-bmri-soal-agunan-saham-jarr-pgun-ini-jawaban-manajemen",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "BEI asked Bank Mandiri (BMRI) to clarify share collateral linked to JARR and PGUN; management gave its answer."
+      "note": "BEI asked Bank Mandiri (BMRI) to clarify share collateral linked to JARR and PGUN; management gave its answer.",
+      "url": "https://www.idxchannel.com/market-news/bei-minta-klarifikasi-bmri-soal-agunan-saham-jarr-pgun-ini-jawaban-manajemen"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

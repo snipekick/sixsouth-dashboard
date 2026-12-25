@@ -90,7 +90,7 @@
           },
           {
             "type": "para",
-            "text": "The franchise is small on every measure. Gross loans were IDR11,610.0bn at the end of 2025 and IDR12,020.0bn at September 2026 [S13][S3], against a banking system loan book of 9,081 trillion in June 2026 [S20], which is a fraction of one per cent of system credit. Third-party funds were IDR14,690.0bn at end-2025 [S13] and IDR11,320.0bn at September [S3], funding a balance sheet of IDR20,272.6bn at the last year end [S0]. The bank employed 1,002.0 people at the last count and reports four segments \u2014 business, consumer, treasury and other \u2014 with business banking, in the form of working-capital and investment credit, carrying most of the book [S0]."
+            "text": "The franchise is small on every measure. Gross loans were IDR11,610.0bn at the end of 2025 and IDR12,020.0bn at September 2026 [S13][S3], against a banking system loan book of 9,081 trillion in June 2026 [S20], which is a fraction of one per cent of system credit. Third-party funds were IDR14,690.0bn at end-2025 [S13] and IDR11,320.0bn at September [S3], funding a balance sheet of IDR20,272.6bn at the last year end [S0]. The bank employed 1,002 people at the last count and reports four segments \u2014 business, consumer, treasury and other \u2014 with business banking, in the form of working-capital and investment credit, carrying most of the book [S0]."
           },
           {
             "type": "para",
@@ -220,7 +220,7 @@
           },
           {
             "type": "para",
-            "text": "The run-off cross-check. The residual-income model floors at zero because a bank that never distributes and never earns its cost of equity is worth nothing to a minority, and the floor is a limited-liability convention rather than an estimate. The alternative floor is realisable book: marking the allowance up from IDR242.2bn to full coverage of the impaired stock would consume the reserve gap and still leave equity near IDR3,810.1bn and above the core-capital floor [S14][F22], so the balance sheet itself is worth several times the traded price - but only to a buyer of the whole bank, or on a liquidation that requires a shareholder resolution, regulatory approval and a purchaser of the loan book. A minority cannot realise it, which is exactly why the shares trade where they do. We treat the run-off value as the reason the downside is asset-backed, not as the base-case value, and say so rather than pretending the two are the same number."
+            "text": "The run-off cross-check. The residual-income model floors at zero because a bank that never distributes and never earns its cost of equity is worth nothing to a minority, and the floor is a limited-liability convention rather than an estimate. The alternative floor is realisable book: marking the allowance up from IDR242.2bn to full coverage of the impaired stock would consume the reserve gap and still leave equity near IDR3,810.1bn and above the core-capital floor [S14][S17], so the balance sheet itself is worth several times the traded price - but only to a buyer of the whole bank, or on a liquidation that requires a shareholder resolution, regulatory approval and a purchaser of the loan book. A minority cannot realise it, which is exactly why the shares trade where they do. We treat the run-off value as the reason the downside is asset-backed, not as the base-case value, and say so rather than pretending the two are the same number."
           },
           {
             "type": "para",
@@ -335,18 +335,11 @@
           {
             "type": "list",
             "items": [
-              "**End of December 2026.** The monthly publication and the FY2026 statements: whether deposits hold near the",
-              "  September level and whether the loan book is run down in the fourth quarter. This is the first hard evidence",
-              "  on whether the run has stopped [S3][S8].",
-              "**February and March 2027.** The audited FY2026 results: the provisioning charge, the coverage ratio and the",
-              "  size of the fourth-quarter profit. Coverage of the impaired stock, which the September balance sheet puts well under half [S14], is what this",
-              "  report [S2].",
-              "**Any date.** A rights issue, a shareholder injection, a strategic investor or a merger. The regulator has",
-              "  named all four options publicly; the terms, not the event, decide the value [S16].",
-              "**June 2027.** The annual general meeting: whether FY2026 profit is retained again and whether the accumulated",
-              "  deficit is falling [S6][S13].",
-              "**Monthly.** OJK banking statistics: system loan and deposit growth against this bank's own contraction. A",
-              "  widening gap is the clearest signal that the franchise is losing share irreversibly [S20]."
+              "**End of December 2026.** The monthly publication and the FY2026 statements: whether deposits hold near the September level and whether the loan book is run down in the fourth quarter. This is the first hard evidence on whether the run has stopped [S3][S8].",
+              "**February and March 2027.** The audited FY2026 results: the provisioning charge, the coverage ratio and the size of the fourth-quarter profit. Coverage of the impaired stock, which the September balance sheet puts well under half [S14], is what this report [S2].",
+              "**Any date.** A rights issue, a shareholder injection, a strategic investor or a merger. The regulator has named all four options publicly; the terms, not the event, decide the value [S16].",
+              "**June 2027.** The annual general meeting: whether FY2026 profit is retained again and whether the accumulated deficit is falling [S6][S13].",
+              "**Monthly.** OJK banking statistics: system loan and deposit growth against this bank's own contraction. A widening gap is the clearest signal that the franchise is losing share irreversibly [S20]."
             ]
           },
           {
@@ -512,7 +505,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-15T11:09:16+07:00"
+    "rendered_at": "2026-12-25T15:12:35+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -523,6 +516,7 @@
     "suspended": null,
     "price_date": "2026-12-01",
     "tr_pct": -92.63,
+    "split_since_report": null,
     "upside_pct": -92.63,
     "v0": 1.0,
     "tp_base": 2.0,
@@ -762,7 +756,7 @@
         "tp": 2.0,
         "v0": 1.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -773,22 +767,26 @@
           {
             "target": "a.credit_cost",
             "op": "mult",
-            "value": 1.7
+            "value": 1.7,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Deposit growth"
           }
         ]
       },
@@ -801,22 +799,26 @@
           {
             "target": "a.credit_cost",
             "op": "mult",
-            "value": 0.6
+            "value": 0.6,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Deposit growth"
           }
         ]
       }
@@ -960,7 +962,8 @@
       "factor": -0.012168,
       "period": "FY2027E",
       "implied_value": -0.006168,
-      "method": "justified_pbv"
+      "method": "justified_pbv",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2545,7 +2548,7 @@
         "severity": "MATERIAL",
         "category": "missing_bear_case",
         "section": "5. Scenarios / 6. Governance",
-        "challenge": "fund record flags BABP's 12.76% free float as non-compliant with IDX's 15.0% minimum free-float requirement (2.24pp gap, deadline 2029-03-31). The report cites 12.8% float [S0] for liquidity but omits the regulatory compliance gap and forced sell-down/issuance overhang.",
+        "challenge": "An internal file flags BABP's 12.76% free float as non-compliant with IDX's 15.0% minimum free-float requirement (2.24pp gap, deadline 2029-03-31). The report cites 12.8% float [S0] for liquidity but omits the regulatory compliance gap and forced sell-down/issuance overhang.",
         "response": "accepted",
         "answer": "Disclosed the 12.76% free float vs IDX 15.0% minimum requirement (>2pp gap, March 2029 deadline) in Sections 5 and 6, and how closing it via sell-down or rights issue interacts with the KBMI-1 capital need [S0][S16][S17]."
       },
@@ -2563,7 +2566,7 @@
         "severity": "MATERIAL",
         "category": "assumption_realism",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Credit cost jumps 6-7x from 0.10% in FY2026E to 0.60%-0.70% in FY2027E-FY2030E, crushing np_parent to Rp14.9bn-18.5bn and justified_pbv sustainable ROE to 0.80%. Yet historical provisions (FY2022A-FY2025A) are null in fund record (fact:provisions missing), leaving 60-70bps unanchored to a multi-year historical CoR series.",
+        "challenge": "Credit cost jumps 6-7x from 0.10% in FY2026E to 0.60%-0.70% in FY2027E-FY2030E, crushing np_parent to Rp14.9bn-18.5bn and justified_pbv sustainable ROE to 0.80%. Yet historical provisions (FY2022A-FY2025A) are null in the company model (fact:provisions missing), leaving 60-70bps unanchored to a multi-year historical CoR series.",
         "response": "accepted",
         "answer": "Extracted historical FY2022A-FY2025A loan-loss provisions (F48-F51) from S24 to anchor the 60-70bps through-cycle credit cost to the 0.64% multi-year average and added 30-40bps sensitivity in Section 3 [S24]."
       },
@@ -2572,9 +2575,9 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "fund record justifies terminal_growth of 0.5% using 'long-run ROE of about 1% at a 55% payout (g = ROE x (1 - payout))', which directly contradicts a.payout lt = 0.20 (20%) and the report's core thesis that the -Rp489.7bn accumulated deficit bars dividends inside the horizon.",
+        "challenge": "The assumptions sheet justifies terminal_growth of 0.5% using 'long-run ROE of about 1% at a 55% payout (g = ROE x (1 - payout))', which directly contradicts a.payout lt = 0.20 (20%) and the report's core thesis that the -Rp489.7bn accumulated deficit bars dividends inside the horizon.",
         "response": "accepted",
-        "answer": "Reconciled terminal_growth (0.5%) in fund record and Section 4 with a.payout lt = 20% and ~0.6-0.8% long-run ROE (g = ROE x (1 - payout)), removing the contradictory 55% payout reference [S17]."
+        "answer": "Reconciled terminal_growth (0.5%) in the assumptions sheet and Section 4 with a.payout lt = 20% and ~0.6-0.8% long-run ROE (g = ROE x (1 - payout)), removing the contradictory 55% payout reference [S17]."
       },
       {
         "id": "C6",
@@ -2599,16 +2602,16 @@
         "severity": "MINOR",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "fund record qc flags WARN weights.changed (0.60/0.30/0.10 vs default 0.50/0.30/0.20) with justified: false in qc_justifications, even though Section 4 explains the 10% DDM weight.",
+        "challenge": "The valuation engine qc flags WARN weights.changed (0.60/0.30/0.10 vs default 0.50/0.30/0.20) with justified: false in qc_justifications, even though Section 4 explains the 10% DDM weight.",
         "response": "accepted",
-        "answer": "Added weights.changed justification in fund record qc_justifications citing the Rp489.7bn deficit and zero FY2025 dividend; fund record qc now shows justified: true [S13][S14]."
+        "answer": "Added weights.changed justification in the assumptions sheet qc_justifications citing the Rp489.7bn deficit and zero FY2025 dividend; the valuation engine qc now shows justified: true [S13][S14]."
       },
       {
         "id": "C9",
         "severity": "MINOR",
         "category": "evidence_and_citations",
-        "section": "fund record / qc_justifications",
-        "challenge": "fund record line 213 (share_change basis) cites '28.1bn shares in FY2022' whereas fund record and fund record state 31,907m; qc_justifications.extreme_call (line 322) cites a stale share price of 'Rp24, or 0.28x FY2026E book' vs current Rp22 (0.26x book).",
+        "section": "The assumptions sheet / qc_justifications",
+        "challenge": "The assumptions sheet (share_change basis) cites '28.1bn shares in FY2022' whereas the company model and the report state 31,907m; qc_justifications.extreme_call (line 322) cites a stale share price of 'Rp24, or 0.28x FY2026E book' vs current Rp22 (0.26x book).",
         "response": "accepted",
         "answer": "Corrected FY2022 share count to 31.9bn in share_change basis and refreshed the share price reference in qc_justifications.extreme_call to Rp22 (0.26x FY2026E book) [S0][S15]."
       },
@@ -2619,7 +2622,7 @@
         "section": "3. Financial analysis and forecasts",
         "challenge": "Fee income grew +56.59% YoY to Rp100.3bn in 9M2026 [F20][S2] via MotionBank/ecosystem traction, yet the report models FY2026E total NOII at -30% (driven by Q3 trading-gain drop) and modest +6-8% medium-term NOII growth without separating recurring fee momentum from volatile trading gains.",
         "response": "accepted",
-        "answer": "Extracted FY2024A-FY2025A investment gains and other NOII (F52-F54) from S24 and added the disaggregated NOII bridge in fund record and Section 3 separating +56.6% recurring fee growth from volatile trading gains [S2][S24]."
+        "answer": "Extracted FY2024A-FY2025A investment gains and other NOII (F52-F54) from S24 and added the disaggregated NOII bridge in the assumptions sheet and Section 3 separating +56.6% recurring fee growth from volatile trading gains [S2][S24]."
       }
     ],
     "checklist": {
@@ -2633,15 +2636,15 @@
       },
       "assumption_realism": {
         "status": "issue",
-        "note": "Credit cost jumps 6-7x from 0.10% (FY2026E) to 0.60%-0.70% (FY2027E-30E), driving sustainable ROE down to 0.80%, yet FY2022A-FY2025A provisions are null in fund record (no sourced historical CoR series). FY2026E loan_growth of 0.0% forces a -3.4% QoQ contraction in Q4-2026."
+        "note": "Credit cost jumps 6-7x from 0.10% (FY2026E) to 0.60%-0.70% (FY2027E-30E), driving sustainable ROE down to 0.80%, yet FY2022A-FY2025A provisions are null in the company model (no sourced historical CoR series). FY2026E loan_growth of 0.0% forces a -3.4% QoQ contraction in Q4-2026."
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "Load-bearing 9M2026 numbers in S2, S3, S14, S16, S17, S22 verify cleanly. However, audited LK, related-party % of loans/deposits, auditor opinion, and board composition are missing (S5 website down). Minor stale/inconsistent figures: fund record cites 28.1bn FY2022 shares vs 31,907m in model/report, and extreme_call cites stale Rp24 price vs Rp22."
+        "note": "Load-bearing 9M2026 numbers in S2, S3, S14, S16, S17, S22 verify cleanly. However, audited LK, related-party % of loans/deposits, auditor opinion, and board composition are missing (S5 website down). Minor stale/inconsistent figures: the assumptions sheet cites 28.1bn FY2022 shares vs 31,907m in model/report, and extreme_call cites stale Rp24 price vs Rp22."
       },
       "valuation_method_fit": {
         "status": "issue",
-        "note": "terminal_growth (0.5%) basis in fund record assumes a 55% payout (g = ROE*(1-p)), contradicting a.payout lt of 20% and the report's thesis that dividends are legally barred inside the horizon. weights.changed WARN (0.6/0.3/0.1) lacks a qc_justifications entry, and DDM (-58% vs primary) relies on unpayable post-2030 dividends."
+        "note": "terminal_growth (0.5%) basis in the assumptions sheet assumes a 55% payout (g = ROE*(1-p)), contradicting a.payout lt of 20% and the report's thesis that dividends are legally barred inside the horizon. weights.changed WARN (0.6/0.3/0.1) lacks a qc_justifications entry, and DDM (-58% vs primary) relies on unpayable post-2030 dividends."
       },
       "bias_and_tone": {
         "status": "issue",
@@ -2649,7 +2652,7 @@
       },
       "consistency_with_sector_deck": {
         "status": "no_issue",
-        "note": "Valued in IDR at IDR rates (10y SUN 7.45% less 1.62% spread, beta 0.9, IDR ERP) consistent with fund record and peers (NOBU/PNBN at 12.45%, AGRS/BACA/SDRA at 11.85%). Macro BoP pressure / CAUTIOUS stance and BI 5.75% rate path are properly integrated."
+        "note": "Valued in IDR at IDR rates (10y SUN 7.45% less 1.62% spread, beta 0.9, IDR ERP) consistent with the method card and peers (NOBU/PNBN at 12.45%, AGRS/BACA/SDRA at 11.85%). Macro BoP pressure / CAUTIOUS stance and BI 5.75% rate path are properly integrated."
       },
       "conservatism_audit": {
         "status": "issue",
@@ -2657,7 +2660,7 @@
       },
       "calibration": {
         "status": "no_issue",
-        "note": "fund record qc shows zero unaddressed BLOCK flags (drift.payout and extreme_call justified); FY2025A ROE 2.21% vs FY2026E 1.51% (-0.69pp gap) is explained by the 9M2026 deposit run and NII squeeze. Only weights.changed WARN and stale Rp24 text in extreme_call need cleanup."
+        "note": "The valuation engine qc shows zero unaddressed BLOCK flags (drift.payout and extreme_call justified); FY2025A ROE 2.21% vs FY2026E 1.51% (-0.69pp gap) is explained by the 9M2026 deposit run and NII squeeze. Only weights.changed WARN and stale Rp24 text in extreme_call need cleanup."
       }
     },
     "signoff": {
@@ -2710,12 +2713,13 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "qc_justifications",
-          "finding": "qc_justifications.drift.payout states cumulative FY2026E-FY2035E net profit is ~Rp452bn leaving ~Rp37bn of the Rp489.7bn deficit open; post-Q3 cut, fund record sums to Rp344.4bn leaving ~Rp145bn open.",
+          "finding": "qc_justifications.drift.payout states cumulative FY2026E-FY2035E net profit is ~Rp452bn leaving ~Rp37bn of the Rp489.7bn deficit open; post-Q3 cut, the company model sums to Rp344.4bn leaving ~Rp145bn open.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2774,106 +2778,106 @@
     {
       "date": "2026-12-15",
       "title": "Rasio Likuiditas MNC Bank di Bawah Standar, OJK Turun Tangan",
-      "url": "https://www.cnbcindonesia.com/market/20261215073347-17-794178/rasio-likuiditas-mnc-bank-di-bawah-standar-ojk-turun-tangan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "MNC Bank's liquidity ratios fell below OJK standards (LCR 81.09%, NSFR 91.76%), prompting OJK supervisory intervention."
+      "note": "MNC Bank's liquidity ratios fell below OJK standards (LCR 81.09%, NSFR 91.76%), prompting OJK supervisory intervention.",
+      "url": "https://www.cnbcindonesia.com/market/20261215073347-17-794178/rasio-likuiditas-mnc-bank-di-bawah-standar-ojk-turun-tangan"
     },
     {
       "date": "2026-12-08",
       "title": "Video: OJK-BEI Soroti Bank MNC, Ini Penjelasan Manajemen",
-      "url": "https://www.cnbcindonesia.com/market/20261208132519-19-792011/video-ojk-bei-soroti-bank-mnc-ini-penjelasan-manajemen",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "OJK and IDX scrutinized Bank MNC Internasional (BABP.JK); management provided an explanation."
+      "note": "OJK and IDX scrutinized Bank MNC Internasional (BABP.JK); management provided an explanation.",
+      "url": "https://www.cnbcindonesia.com/market/20261208132519-19-792011/video-ojk-bei-soroti-bank-mnc-ini-penjelasan-manajemen"
     },
     {
       "date": "2026-12-08",
       "title": "MNC Bank Batasi Tarik Tunai Nasabah, OJK Bilang Gini",
-      "url": "https://www.cnbcindonesia.com/market/20261208092852-17-791890/mnc-bank-batasi-tarik-tunai-nasabah-ojk-bilang-gini",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "OJK continues supervising MNC Bank (BABP) over its Rp2 million daily cash withdrawal limit and states the bank's liquidity remains maintained."
+      "note": "OJK continues supervising MNC Bank (BABP) over its Rp2 million daily cash withdrawal limit and states the bank's liquidity remains maintained.",
+      "url": "https://www.cnbcindonesia.com/market/20261208092852-17-791890/mnc-bank-batasi-tarik-tunai-nasabah-ojk-bilang-gini"
     },
     {
       "date": "2026-12-08",
       "title": "BEI Soroti Defisit Rp4,78 Triliun, Begini Penjelasan MNC Bank (BABP)",
-      "url": "https://www.cnbcindonesia.com/market/20261208104412-17-791906/bei-soroti-defisit-rp478-triliun-begini-penjelasan-mnc-bank--babp-",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "IDX requested explanation from MNC Bank (BABP) regarding a Rp4.78 trillion deficit and a Rp2 million daily cash withdrawal limit per customer."
+      "note": "IDX requested explanation from MNC Bank (BABP) regarding a Rp4.78 trillion deficit and a Rp2 million daily cash withdrawal limit per customer.",
+      "url": "https://www.cnbcindonesia.com/market/20261208104412-17-791906/bei-soroti-defisit-rp478-triliun-begini-penjelasan-mnc-bank--babp-"
     },
     {
       "date": "2026-12-07",
       "title": "Kronologi Masalah Nasabah MNC Bank, Susah Tarik Dana-Dibatasi Rp2 Juta",
-      "url": "https://www.cnbcindonesia.com/market/20261207084556-17-791558/kronologi-masalah-nasabah-mnc-bank-susah-tarik-dana-dibatasi-rp2-juta",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "IDX requested clarification from MNC Bank over a Rp2 million cash withdrawal cap while OJK monitors the bank's liquidity."
+      "note": "IDX requested clarification from MNC Bank over a Rp2 million cash withdrawal cap while OJK monitors the bank's liquidity.",
+      "url": "https://www.cnbcindonesia.com/market/20261207084556-17-791558/kronologi-masalah-nasabah-mnc-bank-susah-tarik-dana-dibatasi-rp2-juta"
     },
     {
       "date": "2026-12-04",
       "title": "Tarik Tunai Dibatasi Rp2 Juta per Nasabah, MNC Bank (BABP) Buka Suara",
-      "url": "https://www.cnbcindonesia.com/market/20261204140927-17-791188/tarik-tunai-dibatasi-rp2-juta-per-nasabah-mnc-bank--babp--buka-suara",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank MNC Internasional (BABP) set a daily cash withdrawal limit of Rp2 million per customer."
+      "note": "Bank MNC Internasional (BABP) set a daily cash withdrawal limit of Rp2 million per customer.",
+      "url": "https://www.cnbcindonesia.com/market/20261204140927-17-791188/tarik-tunai-dibatasi-rp2-juta-per-nasabah-mnc-bank--babp--buka-suara"
     },
     {
       "date": "2026-12-01",
       "title": "Batal Merger dengan MNC Bank, NOBU Siapkan Opsi Perkuat Modal",
-      "url": "https://www.cnbcindonesia.com/market/20261201164430-17-790193/batal-merger-dengan-mnc-bank-nobu-siapkan-opsi-perkuat-modal",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Nationalnobu (NOBU) is open to new corporate actions to strengthen capital after its planned merger with Bank MNC (BABP) was cancelled."
+      "note": "Bank Nationalnobu (NOBU) is open to new corporate actions to strengthen capital after its planned merger with Bank MNC (BABP) was cancelled.",
+      "url": "https://www.cnbcindonesia.com/market/20261201164430-17-790193/batal-merger-dengan-mnc-bank-nobu-siapkan-opsi-perkuat-modal"
     },
     {
       "date": "2026-11-08",
       "title": "Kronologi Nasabah MNC Bank Sulit Tarik Dana hingga Disorot OJK-BEI",
-      "url": "https://www.cnbcindonesia.com/market/20261108180830-17-783310/kronologi-nasabah-mnc-bank-sulit-tarik-dana-hingga-disorot-ojk-bei",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Reported customer complaints of blocked transfers and restricted withdrawals at MNC Bank, traced to a Threads post; case drew attention from OJK and IDX. No figures or formal regulatory action disclosed."
+      "note": "Reported customer complaints of blocked transfers and restricted withdrawals at MNC Bank, traced to a Threads post; case drew attention from OJK and IDX. No figures or formal regulatory action disclosed.",
+      "url": "https://www.cnbcindonesia.com/market/20261108180830-17-783310/kronologi-nasabah-mnc-bank-sulit-tarik-dana-hingga-disorot-ojk-bei"
     },
     {
       "date": "2026-11-05",
       "title": "OJK Minta MNC Bank (BABP) Segera Bereskan Masalah Nasabah",
-      "url": "https://www.cnbcindonesia.com/market/20261105153336-17-782672/ojk-minta-mnc-bank--babp--segera-bereskan-masalah-nasabah",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "OJK asked MNC Bank (BABP) management to promptly settle customer claims after reports of withdrawal difficulties; deposits fell Rp2.7 trillion and Q3 profit was 22% lower, while OJK still assesses the bank as sound."
+      "note": "OJK asked MNC Bank (BABP) management to promptly settle customer claims after reports of withdrawal difficulties; deposits fell Rp2.7 trillion and Q3 profit was 22% lower, while OJK still assesses the bank as sound.",
+      "url": "https://www.cnbcindonesia.com/market/20261105153336-17-782672/ojk-minta-mnc-bank--babp--segera-bereskan-masalah-nasabah"
     },
     {
       "date": "2026-11-03",
       "title": "Kuartal III-2026, Laba MNC Bank Anjlok 22%, Simpanan Susut 17%",
-      "url": "https://www.cnbcindonesia.com/market/20261103102908-17-781808/kuartal-iii-2026-laba-mnc-bank-anjlok-22-simpanan-susut-17",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "MNC Bank (BABP) posted Q3-2026 net profit of Rp46.63 billion, down 22.78% year-on-year; deposits fell 17%."
+      "note": "MNC Bank (BABP) posted Q3-2026 net profit of Rp46.63 billion, down 22.78% year-on-year; deposits fell 17%.",
+      "url": "https://www.cnbcindonesia.com/market/20261103102908-17-781808/kuartal-iii-2026-laba-mnc-bank-anjlok-22-simpanan-susut-17"
     },
     {
       "date": "2026-11-03",
       "title": "OJK Ungkap Kondisi MNC Bank Usai Muncul Rumor Bangkrut",
-      "url": "https://www.cnbcindonesia.com/market/20261103205755-17-782065/ojk-ungkap-kondisi-mnc-bank-usai-muncul-rumor-bangkrut",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "OJK said MNC Bank has no serious problems after bankruptcy rumours circulated; it asked customers to stay calm and contact the bank."
+      "note": "OJK said MNC Bank has no serious problems after bankruptcy rumours circulated; it asked customers to stay calm and contact the bank.",
+      "url": "https://www.cnbcindonesia.com/market/20261103205755-17-782065/ojk-ungkap-kondisi-mnc-bank-usai-muncul-rumor-bangkrut"
     },
     {
       "date": "2026-11-04",
       "title": "Dicecar BEI soal Nasabah Sulit Tarik Dana, MNC Bank Buka Suara",
-      "url": "https://www.cnbcindonesia.com/market/20261103232104-17-782070/dicecar-bei-soal-nasabah-sulit-tarik-dana-mnc-bank-buka-suara",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BEI questioned MNC Bank (BABP) over customers difficulty withdrawing funds; the bank clarified the transaction issue."
+      "note": "BEI questioned MNC Bank (BABP) over customers difficulty withdrawing funds; the bank clarified the transaction issue.",
+      "url": "https://www.cnbcindonesia.com/market/20261103232104-17-782070/dicecar-bei-soal-nasabah-sulit-tarik-dana-mnc-bank-buka-suara"
     },
     {
       "date": "2026-11-04",
       "title": "Deposito MNC Bank (BABP) Menguap Rp2,7 Triliun dalam Setahun",
-      "url": "https://www.cnbcindonesia.com/market/20261104104800-17-782162/deposito-mnc-bank--babp--menguap-rp27-triliun-dalam-setahun",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "MNC Bank (BABP) third-party funds, mainly deposits, fell in Q3-2026; deposits declined Rp2.7 trillion over the year."
+      "note": "MNC Bank (BABP) third-party funds, mainly deposits, fell in Q3-2026; deposits declined Rp2.7 trillion over the year.",
+      "url": "https://www.cnbcindonesia.com/market/20261104104800-17-782162/deposito-mnc-bank--babp--menguap-rp27-triliun-dalam-setahun"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

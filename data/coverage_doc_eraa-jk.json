@@ -87,7 +87,7 @@
           },
           {
             "type": "para",
-            "text": "**Footprint and position.** The store estate is still concentrated in Java, with most Erajaya Digital stores there and the balance outside, which management frames as the expansion runway into eastern Indonesia [S6]. The group employed 21,125.0 people at the last count [S6][S0]. It is the leader in specialist device retail and the largest single handset distribution entity; its main competitive set is the brand-owned stores of Samsung, Xiaomi and Huawei, the operator channels, and general electronics retailers rather than another distributor of comparable reach [S6]."
+            "text": "**Footprint and position.** The store estate is still concentrated in Java, with most Erajaya Digital stores there and the balance outside, which management frames as the expansion runway into eastern Indonesia [S6]. The group employed 21,125 people at the last count [S6][S0]. It is the leader in specialist device retail and the largest single handset distribution entity; its main competitive set is the brand-owned stores of Samsung, Xiaomi and Huawei, the operator channels, and general electronics retailers rather than another distributor of comparable reach [S6]."
           },
           {
             "type": "para",
@@ -316,7 +316,7 @@
         "kind": "company"
       },
       "S7": {
-        "title": "https://erajaya.com/annual-fund report",
+        "title": "https://erajaya.com/annual-reports/download/152",
         "url": "https://erajaya.com/files/uploads/report/file/2026/Apr/30/69f379fdbb85c/ji-eraa-ar-30-04.pdf",
         "publisher": "erajaya.com",
         "date": "2026-11-14",
@@ -330,7 +330,7 @@
         "kind": "news"
       },
       "S9": {
-        "title": "https://erajaya.com/annual-fund report",
+        "title": "https://erajaya.com/annual-reports/download/136",
         "url": "https://erajaya.com/files/uploads/report/file/2025/May/02/68147af8b38b3/fa-ar-erajaya-2024-hires-2.pdf",
         "publisher": "erajaya.com",
         "date": "2026-11-14",
@@ -358,7 +358,7 @@
         "kind": "internal"
       }
     },
-    "rendered_at": "2026-12-20T21:43:17+07:00"
+    "rendered_at": "2026-12-25T15:12:48+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -369,6 +369,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 135.73,
+    "split_since_report": null,
     "upside_pct": 129.38,
     "v0": 960.0,
     "tp_base": 1089.0,
@@ -676,7 +677,7 @@
         "tp": 1089.0,
         "v0": 960.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -687,22 +688,26 @@
           {
             "target": "a.revenue_growth",
             "op": "mult",
-            "value": 0.65
+            "value": 0.65,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.018
+            "value": -0.018,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "mult",
-            "value": 1.3
+            "value": 1.3,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "WACC"
           }
         ]
       },
@@ -715,22 +720,26 @@
           {
             "target": "a.revenue_growth",
             "op": "mult",
-            "value": 1.35
+            "value": 1.35,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.018
+            "value": 0.018,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "mult",
-            "value": 0.769
+            "value": 0.769,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "WACC"
           }
         ]
       }
@@ -870,7 +879,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2638,7 +2648,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "Investment summary",
-        "challenge": "The summary declares T-INDO-ERAA-001 superseded, but fund record still reads status live, PASS_REDUCED, entry 560, target 960, kill 420; the coverage report never reconciles Rp1,224 with the thesis's Rp960, nor the 560 entry/420 kill with the Rp510 price, and the cash-conversion claim cites S6 (no cash-flow statement). Prose supersession leaves two live views on one name.",
+        "challenge": "The summary declares T-INDO-ERAA-001 superseded, but T-INDO-ERAA-001 still reads status live, PASS_REDUCED, entry 560, target 960, kill 420; the coverage report never reconciles Rp1,224 with the thesis's Rp960, nor the 560 entry/420 kill with the Rp510 price, and the cash-conversion claim cites S6 (no cash-flow statement). Prose supersession leaves two live views on one name.",
         "response": "accepted",
         "answer": "The investment summary now states that this coverage view governs the position, with its own target and rating, and that the thesis kill is only crossed below the current price; the thesis file sits with the INDO desk and is not ours to edit."
       },
@@ -2685,7 +2695,7 @@
         "section": "4. Valuation",
         "challenge": "Section 4 claims the DCF can carry the majority weight without assuming a re-rating. Terminal value is IDR36,683bn = 3.97x FY2035E EBITDA of 9,248.5 against a 3.0x entry (model FY2026E EV/EBITDA 2.998x): about 32 percent embedded multiple expansion, the exact directional bet the sentence denies. The same paragraph says the exit is a little under four times while treating entry as 3.0x, so it contains both the fact and its contradiction.",
         "response": "accepted",
-        "answer": "The claim is deleted. Section 4 now states that the terminal value capitalises FY2035E EBITDA at a little under four times, against 3.0x on our year-end forecast and just under three and a half times on the September balance sheet the DCF deducts: a required re-rating of about a third against the forecast multiple and about a seventh against today's balance sheet [S0]. It also says the terminal multiple is the perpetuity arithmetic (3% growth, 12% WACC, reinvestment at cost of capital) and sits below the 4.5x market benchmark, and that recutting at the entry multiple cuts the DCF by about a sixth (forecast basis) or a tenth (September basis). The weight_basis in fund record carries the same correction, with the arithmetic [S0]."
+        "answer": "The claim is deleted. Section 4 now states that the terminal value capitalises FY2035E EBITDA at a little under four times, against 3.0x on our year-end forecast and just under three and a half times on the September balance sheet the DCF deducts: a required re-rating of about a third against the forecast multiple and about a seventh against today's balance sheet [S0]. It also says the terminal multiple is the perpetuity arithmetic (3% growth, 12% WACC, reinvestment at cost of capital) and sits below the 4.5x market benchmark, and that recutting at the entry multiple cuts the DCF by about a sixth (forecast basis) or a tenth (September basis). The weight_basis in the assumptions sheet carries the same correction, with the arithmetic [S0]."
       },
       {
         "id": "L4",
@@ -2694,7 +2704,7 @@
         "section": "4. Valuation",
         "challenge": "Per-share values divide by 15,809.2m, the FY2025 audited outstanding count (140.8m treasury, 0.88 percent [S7]). The completed September 2026 buyback leaves 601.588m treasury against 15,950m issued [S11], i.e. 15,348.4m outstanding. The report notes this but only calls the larger count if anything conservative without sizing it: the DCF becomes about Rp1,262 and the target about Rp1,206 (+3 percent). market.mcap_rep is also still 510 x 15,208.8m (vendor count) while market.shares_m is 15,809.2m (round-1 Q8 unfixed).",
         "response": "accepted",
-        "answer": "One count is now stated and used: the audited IDR15,809.2m outstanding count every per-share figure divides by [S7]. Section 3 shows the post-buyback arithmetic (15,950.0m issued less 601.59m treasury [S11]) and section 4 has a dedicated share-count paragraph sizing the effect at about three percent on the DCF, the multiple legs and the target, labelled a conservative bias rather than waved through. The market-capitalisation display is engine-derived from the vendor count (15,208.8m) before the restated count is applied; setting it needs an engine change outside this desk's remit (fund record and fund record are read-only), it enters no per-share value and moves the EV/EBITDA cross-check by a fraction of a turn, so it is disclosed and flagged to OPS rather than silently left inconsistent [S7][S11]."
+        "answer": "One count is now stated and used: the audited IDR15,809.2m outstanding count every per-share figure divides by [S7]. Section 3 shows the post-buyback arithmetic (15,950.0m issued less 601.59m treasury [S11]) and section 4 has a dedicated share-count paragraph sizing the effect at about three percent on the DCF, the multiple legs and the target, labelled a conservative bias rather than waved through. The market-capitalisation display is engine-derived from the vendor count (15,208.8m) before the restated count is applied; setting it needs an engine change outside this desk's remit (the company model and the data pack are read-only), it enters no per-share value and moves the EV/EBITDA cross-check by a fraction of a turn, so it is disclosed and flagged to OPS rather than silently left inconsistent [S7][S11]."
       },
       {
         "id": "L5",
@@ -2856,6 +2866,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2893,50 +2904,50 @@
     {
       "date": "2026-12-20",
       "title": "ERAA Gandeng CDH Investments, Berikut Katalis dan Risiko yang Perlu Dicermati.",
-      "url": "https://investasi.kontan.co.id/news/eraa-gandeng-cdh-investments-berikut-katalis-dan-risiko-yang-perlu-dicermati",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Erajaya Swasembada (ERAA) partnered with CDH Investments to support the expansion of its Erablue business."
+      "note": "Erajaya Swasembada (ERAA) partnered with CDH Investments to support the expansion of its Erablue business.",
+      "url": "https://investasi.kontan.co.id/news/eraa-gandeng-cdh-investments-berikut-katalis-dan-risiko-yang-perlu-dicermati"
     },
     {
       "date": "2026-12-08",
       "title": "ERAA Tuntaskan Buyback 674 Juta Saham Senilai Rp 366,10 Miliar, Harga Saham Mendaki",
-      "url": "https://investasi.kontan.co.id/news/eraa-tuntaskan-buyback-674-juta-saham-senilai-rp-36610-miliar-harga-saham-mendaki",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Erajaya (ERAA) completed its share buyback of 674.38 million shares worth Rp 366.10 billion at an average purchase price of Rp 542.22 per share."
+      "note": "Erajaya (ERAA) completed its share buyback of 674.38 million shares worth Rp 366.10 billion at an average purchase price of Rp 542.22 per share.",
+      "url": "https://investasi.kontan.co.id/news/eraa-tuntaskan-buyback-674-juta-saham-senilai-rp-36610-miliar-harga-saham-mendaki"
     },
     {
       "date": "2026-11-16",
       "title": "Intip Prospek Saham Erajaya Swasembada (ERAA) Usai Masuk Indeks LQ45",
-      "url": "https://investasi.kontan.co.id/news/intip-prospek-saham-erajaya-swasembada-eraa-usai-masuk-indeks-lq45",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Erajaya Swasembada (ERAA) has entered the LQ45 index, per Kontan. Index membership fact."
+      "note": "Erajaya Swasembada (ERAA) has entered the LQ45 index, per Kontan. Index membership fact.",
+      "url": "https://investasi.kontan.co.id/news/intip-prospek-saham-erajaya-swasembada-eraa-usai-masuk-indeks-lq45"
     },
     {
       "date": "2026-11-12",
       "title": "Masuk HSC, 3 Saham Dikeluarkan dari Indeks LQ45, Berlaku 18 Nov 2026, Cek Daftarnya",
-      "url": "https://investasi.kontan.co.id/news/masuk-hsc-3-saham-dikeluarkan-dari-indeks-lq45-berlaku-18-nov-2026-cek-daftarnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "IDX replaced MAPI, NCKL and PGEO with ERAA, GGRM and PWON in the LQ45 index, effective 18 Nov 2026."
+      "note": "IDX replaced MAPI, NCKL and PGEO with ERAA, GGRM and PWON in the LQ45 index, effective 18 Nov 2026.",
+      "url": "https://investasi.kontan.co.id/news/masuk-hsc-3-saham-dikeluarkan-dari-indeks-lq45-berlaku-18-nov-2026-cek-daftarnya"
     },
     {
       "date": "2026-11-04",
       "title": "Emiten Ritel Kompak Catat Rapor Hijau hingga September 2026, Begini Prospek Sahamnya",
-      "url": "https://investasi.kontan.co.id/news/emiten-ritel-kompak-catat-rapor-hijau-hingga-september-2026-begini-prospek-sahamnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Retail issuers ERAA, AMRT, ACES, MAPI, MAPA and MIDI reported performance growth through September 2026 amid weak purchasing power, according to the article."
+      "note": "Retail issuers ERAA, AMRT, ACES, MAPI, MAPA and MIDI reported performance growth through September 2026 amid weak purchasing power, according to the article.",
+      "url": "https://investasi.kontan.co.id/news/emiten-ritel-kompak-catat-rapor-hijau-hingga-september-2026-begini-prospek-sahamnya"
     },
     {
       "date": "2026-11-02",
       "title": "Emiten Grup Erajaya: ERAA dan ERAL Raup Kinerja Solid, Cermati Prospeknya",
-      "url": "https://investasi.kontan.co.id/news/emiten-grup-erajaya-eraa-dan-eral-raup-kinerja-solid-cermati-prospeknya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "ERAA posted revenue of Rp63.97tn (+22.16% yoy) and net profit Rp1.08tn (+38.5%); ERAL posted revenue Rp6.21tn (+44.76%) and net profit Rp193.84bn (+55.08%)."
+      "note": "ERAA posted revenue of Rp63.97tn (+22.16% yoy) and net profit Rp1.08tn (+38.5%); ERAL posted revenue Rp6.21tn (+44.76%) and net profit Rp193.84bn (+55.08%).",
+      "url": "https://investasi.kontan.co.id/news/emiten-grup-erajaya-eraa-dan-eral-raup-kinerja-solid-cermati-prospeknya"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

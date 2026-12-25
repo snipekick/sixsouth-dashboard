@@ -16,10 +16,10 @@
       "summary": "Superbank is growing loans and deposits faster than any listed Indonesian digital bank, and it still earns less on its book than its cost of equity while paying no dividend. We rate it SELL with a target of Rp179, -44.8% against the last price: the shares discount a return the bank has not reached and a payout it has not started.",
       "thesis": [
         "Growth is real but not the constraint on value \u2014 the loan book grew 52.6% in the year to September 2026 and deposits 79.3%.",
-        "{'The franchise still earns below its cost of equity': 'pre-tax ROE was 6.2% for nine months 2026 against an estimated cost of equity of 13.5%.'}",
+        "The franchise still earns below its cost of equity: pre-tax ROE was 6.2% for nine months 2026 against an estimated cost of equity of 13.5%.",
         "Net profit is retained in full through FY2030E \u2014 no dividend was declared for FY2025 [S9] \u2014 so book value compounds at a sub-cost return; a payout only begins in FY2031E, outside the period that matters for today's valuation.",
         "The shares trade at 1.3x our FY2026E book, a multiple that needs a sustainable ROE above the cost of equity to be worth paying.",
-        "{'Our bear case is a credit cycle, not a growth stall': 'unsecured consumer vintages are untested and the bank discloses no current NPL ratio in the sources we hold.'}"
+        "Our bear case is a credit cycle, not a growth stall: unsecured consumer vintages are untested and the bank discloses no current NPL ratio in the sources we hold."
       ],
       "catalysts": [
         {
@@ -377,7 +377,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-10T00:56:10+07:00"
+    "rendered_at": "2026-12-25T15:13:12+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -388,6 +388,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -44.84,
+    "split_since_report": null,
     "upside_pct": -44.84,
     "v0": 138.0,
     "tp_base": 156.0,
@@ -627,7 +628,7 @@
         "tp": 156.0,
         "v0": 138.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -638,17 +639,20 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Loan growth"
           }
         ]
       },
@@ -661,17 +665,20 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Loan growth"
           }
         ]
       }
@@ -811,7 +818,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2441,6 +2449,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

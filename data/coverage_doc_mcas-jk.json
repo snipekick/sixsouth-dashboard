@@ -388,7 +388,7 @@
         "kind": "industry"
       }
     },
-    "rendered_at": "2026-11-14T20:35:42+07:00"
+    "rendered_at": "2026-12-25T15:12:59+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -399,6 +399,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 6.92,
+    "split_since_report": null,
     "upside_pct": 6.92,
     "v0": 178.0,
     "tp_base": 225.0,
@@ -695,7 +696,7 @@
         "tp": 225.0,
         "v0": 178.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -706,17 +707,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "SG&A / revenue"
           }
         ]
       },
@@ -729,17 +733,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "SG&A / revenue"
           }
         ]
       }
@@ -879,7 +886,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2729,12 +2737,13 @@
           "id": "F7",
           "severity": "NOTE",
           "area": "process",
-          "finding": "The house judgment layer was skipped this round: fund record returned 'daily cap of 80 judge calls reached' at 2026-11-14T19:58 WIB, so no judge verdict exists for this revision. The audit recorded here is COVERAGE_QC's own.",
+          "finding": "The second model check was not available for this version; approval rests on the QC audit. The audit recorded here is COVERAGE_QC's own.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

@@ -160,7 +160,7 @@
           },
           {
             "type": "para",
-            "text": "Two adjustments to reported data drive our numbers. First, depreciation and amortisation. The data pack's D&A line is materially below the audited segment note; we cannot print the pack figure because the pack has no archived text, but the LK governs and its segment note reconciles FY2025 D&A to IDR488.1bn and nine-month 2026 D&A to IDR324.9bn [S3]. We use the LK figure, which is the one that lowers EBITDA and deepens the reported operating loss relative to the pack. Second, equity and minorities. The pack's parent equity omits the transaction-with-NCI component the LK carries, and its minority balance is a positive asset where the LK shows a negative liability; both are corrected in our balance sheet, so equity attributable to owners is IDR2,885.7bn and minority interest is IDR-100.9bn [F10, F27, F28] [S3]. Parent-attributable profit is likewise not the group figure: nine-month 2026 shows IDR-62.0bn to the parent and a positive IDR49.1bn to minorities, and the group loss of IDR13.0bn is their sum [S3]."
+            "text": "Two adjustments to reported data drive our numbers. First, depreciation and amortisation. The data pack's D&A line is materially below the audited segment note; we cannot print the pack figure because the pack has no archived text, but the LK governs and its segment note reconciles FY2025 D&A to IDR488.1bn and nine-month 2026 D&A to IDR324.9bn [S3]. We use the LK figure, which is the one that lowers EBITDA and deepens the reported operating loss relative to the pack. Second, equity and minorities. The pack's parent equity omits the transaction-with-NCI component the LK carries, and its minority balance is a positive asset where the LK shows a negative liability; both are corrected in our balance sheet, so equity attributable to owners is IDR2,885.7bn and minority interest is IDR-100.9bn [S3] [S3]. Parent-attributable profit is likewise not the group figure: nine-month 2026 shows IDR-62.0bn to the parent and a positive IDR49.1bn to minorities, and the group loss of IDR13.0bn is their sum [S3]."
           },
           {
             "type": "para",
@@ -346,6 +346,13 @@
         "date": "2026-11-11",
         "kind": "news"
       },
+      "S5": {
+        "title": "Detik: Kimia Farma Rp846bn loan Jan 2026",
+        "url": "https://finance.detik.com/bursa-dan-valas/d-8294158/kimia-farma-terima-utang-rp-846-m-tanah-bangunan-jadi-jaminan",
+        "publisher": "finance.detik.com",
+        "date": "2026-01-06",
+        "kind": "news"
+      },
       "S7": {
         "title": "Detik: Kimia Farma on exit from pharma holding",
         "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8516883/mau-dikeluarkan-dari-holding-bumn-farmasi-kimia-farma-buka-suara",
@@ -366,9 +373,16 @@
         "publisher": "www.kimiafarma.co.id",
         "date": "2026-11-11",
         "kind": "company"
+      },
+      "S25": {
+        "title": null,
+        "url": null,
+        "publisher": null,
+        "date": "",
+        "kind": null
       }
     },
-    "rendered_at": "2026-12-22T04:30:29+07:00"
+    "rendered_at": "2026-12-25T15:12:56+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -379,6 +393,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": -41.25,
+    "split_since_report": null,
     "upside_pct": -41.25,
     "v0": 23.0,
     "tp_base": 28.0,
@@ -664,7 +679,7 @@
         "tp": 28.0,
         "v0": 23.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -675,22 +690,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       },
@@ -703,22 +722,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       }
@@ -862,7 +885,8 @@
       "factor": 0.045258,
       "period": "FY2027E",
       "implied_value": 0.095258,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2459,7 +2483,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The rendered \u00a74 (fund record line 105) says the DCF carries '0.5% of that value in the terminal period'; fund record dcf_fcff.tv_share is 0.538621, i.e. 53.9% of the Rp5,906bn EV (pv_sum 2,724.9 + pv_tv 3,181.1). This is a 100x unit error in the one sentence that tells the reader what the valuation depends on, and it is contradicted by the same section's sensitivity claim. A template using |pctv on a fraction caused it.",
+        "challenge": "The rendered \u00a74 (the report) says the DCF carries '0.5% of that value in the terminal period'; the company model dcf_fcff.tv_share is 0.538621, i.e. 53.9% of the Rp5,906bn EV (pv_sum 2,724.9 + pv_tv 3,181.1). This is a 100x unit error in the one sentence that tells the reader what the valuation depends on, and it is contradicted by the same section's sensitivity claim. A template using |pctv on a fraction caused it.",
         "response": "accepted",
         "answer": "Changed the filter from pctv to pct so tv_share prints 51.9%, not 0.5%. Added the multiple-survival test: terminal value capitalised on FY2035E EBITDA implies an exit multiple above the entry multiple on the same EBITDA (multiple expansion, not fade), terminal margin above the audited record, and terminal ROIC only clearing WACC if capex stays below depreciation. Stated plainly that half the EV is a perpetuity. [S3, S0]"
       },
@@ -2495,9 +2519,9 @@
         "severity": "MATERIAL",
         "category": "missing_bear_case",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "The house registry profile in fund record says free float 10.18% against a 15.0% exchange minimum, compliant false, next step 2029-03-31 (gap 4.82pp, source S25), but \u00a75's liquidity risk mentions only thin trading. A forced Bio Farma sell-down is about 268m shares (roughly 85 days of the stated Rp1.1bn ADTV) and delisting is the alternative; the report's central thin-float argument is incomplete without it.",
+        "challenge": "The house registry profile in the company model says free float 10.18% against a 15.0% exchange minimum, compliant false, next step 2029-03-31 (gap 4.82pp, source S25), but \u00a75's liquidity risk mentions only thin trading. A forced Bio Farma sell-down is about 268m shares (roughly 85 days of the stated Rp1.1bn ADTV) and delisting is the alternative; the report's central thin-float argument is incomplete without it.",
         "response": "accepted",
-        "answer": "Free float is 10.18% against the exchange minimum with a 31-March-2029 compliance deadline (house registry profile); section 5 now says the gap means a state sell-down of hundreds of millions of shares, many months of ADTV, with delisting the alternative, and the overhang is in the bear case and the liquidity discount rationale. The registry source S25 is not in fund record, so the text cites the registry through S0 and the float figure from S0. [S0, S9]"
+        "answer": "Free float is 10.18% against the exchange minimum with a 31-March-2029 compliance deadline (house registry profile); section 5 now says the gap means a state sell-down of hundreds of millions of shares, many months of ADTV, with delisting the alternative, and the overhang is in the bear case and the liquidity discount rationale. The registry source S25 is not in the source list, so the text cites the registry through S0 and the float figure from S0. [S0, S9]"
       },
       {
         "id": "C6",
@@ -2641,7 +2665,7 @@
       "by": "SECTOR_LEAD_HEALTHCARE",
       "at": "2026-11-12T01:10:04+07:00",
       "verdict": "APPROVED",
-      "notes": "Round-1 return items all fixed on substance. (1) The bridge paragraph now reads plainly and the discount is applied to the weighted value, not the base: TP = Rp228 x (1 - 10%) = Rp206, with base Rp28 and bull Rp1,412 undiscounted, and s4 shows the rating survives a bull weight near a quarter (Q2/Q4). (2) Net debt in s4 is dated 30 Sep 2026 (gross 7,071.1 less cash 467.6) and the FY2025 figure is labelled where it appears (L3/Q1). (3) C1 fixed: terminal share is 51.9%, consistent with fund record, with the implied exit multiple against entry disclosed and the terminal-ROIC fade test applied. (4) WACC 11.5% sits inside the house 11-13% band and the COE-to-WACC reconciliation is arithmetic: 0.333 x 19.8% + 0.667 x 9.4% x 0.78 = 11.5%; the 9.4% pre-tax kd versus the 6.9% embedded rate is stated as a conservative choice, and a higher WACC only deepens the SELL. C2/C3 resolved. (5) C6/C7: the parent-attributable 9M loss, the NCI swing and the negative-NCI add are reconciled, and the NCI is explained as a reversal rather than cash; investment properties are taken at full carrying value with the missing minority deduction disclosed as further downside, and held-for-sale is cut to half because the sale has stalled since Dec-2025. Both are generosity the model keeps against the rating, not towards it. (6) C8/C9/C13 D&A and interest figures are corrected to the 9M-2026 run-rate. Lint's single-method warning is justified in prose: loss-making history and a floored trough-EBITDA multiple make the two cross-checks unusable, and that is disclosed rather than buried in a weighting. C11 is rebutted as MINOR and the D&A fact still reconciles from the four segment lines, so it does not block. SELL with base Rp28, weighted Rp228 and target Rp206 against Rp350 is the most likely path: the price requires 9.5% FY2027E growth, above anything in the audited series, and the state-support option is carried at 15% rather than assumed. No default haircut: the 10% discount is the house scale for a thin tape, and the half-weight on held-for-sale is sourced to the stalled disposal. The batch is mixed (SELL/HOLD/BUY), so there is no shared-input tilt to test."
+      "notes": "Round-1 return items all fixed on substance. (1) The bridge paragraph now reads plainly and the discount is applied to the weighted value, not the base: TP = Rp228 x (1 - 10%) = Rp206, with base Rp28 and bull Rp1,412 undiscounted, and s4 shows the rating survives a bull weight near a quarter (Q2/Q4). (2) Net debt in s4 is dated 30 Sep 2026 (gross 7,071.1 less cash 467.6) and the FY2025 figure is labelled where it appears (L3/Q1). (3) C1 fixed: terminal share is 51.9%, consistent with the company model, with the implied exit multiple against entry disclosed and the terminal-ROIC fade test applied. (4) WACC 11.5% sits inside the house 11-13% band and the COE-to-WACC reconciliation is arithmetic: 0.333 x 19.8% + 0.667 x 9.4% x 0.78 = 11.5%; the 9.4% pre-tax kd versus the 6.9% embedded rate is stated as a conservative choice, and a higher WACC only deepens the SELL. C2/C3 resolved. (5) C6/C7: the parent-attributable 9M loss, the NCI swing and the negative-NCI add are reconciled, and the NCI is explained as a reversal rather than cash; investment properties are taken at full carrying value with the missing minority deduction disclosed as further downside, and held-for-sale is cut to half because the sale has stalled since Dec-2025. Both are generosity the model keeps against the rating, not towards it. (6) C8/C9/C13 D&A and interest figures are corrected to the 9M-2026 run-rate. Lint's single-method warning is justified in prose: loss-making history and a floored trough-EBITDA multiple make the two cross-checks unusable, and that is disclosed rather than buried in a weighting. C11 is rebutted as MINOR and the D&A fact still reconciles from the four segment lines, so it does not block. SELL with base Rp28, weighted Rp228 and target Rp206 against Rp350 is the most likely path: the price requires 9.5% FY2027E growth, above anything in the audited series, and the state-support option is carried at 15% rather than assumed. No default haircut: the 10% discount is the house scale for a thin tape, and the half-weight on held-for-sale is sourced to the stalled disposal. The batch is mixed (SELL/HOLD/BUY), so there is no shared-input tilt to test."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2724,6 +2748,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2796,34 +2821,34 @@
     {
       "date": "2026-12-18",
       "title": "Percepat Hilirisasi Riset Kesehatan, BRIN Gandeng Kimia Farma",
-      "url": "https://www.idntimes.com/news/indonesia/percepat-hilirisasi-riset-kesehatan-brin-gandeng-kimia-farma-00-7cdnt-46nzls",
       "publisher": "www.idntimes.com",
       "materiality": "minor",
-      "note": "Kimia Farma partnered with BRIN to develop and commercialize health research, including pharmaceutical raw materials, radiopharmaceuticals, and AI technology for tuberculosis."
+      "note": "Kimia Farma partnered with BRIN to develop and commercialize health research, including pharmaceutical raw materials, radiopharmaceuticals, and AI technology for tuberculosis.",
+      "url": "https://www.idntimes.com/news/indonesia/percepat-hilirisasi-riset-kesehatan-brin-gandeng-kimia-farma-00-7cdnt-46nzls"
     },
     {
       "date": "2026-12-18",
       "title": "Kimia Farma (KAEF) Perluas Bisnis Wellness, Luncurkan Merek Suplemen Live",
-      "url": "https://investasi.kontan.co.id/news/kimia-farma-kaef-perluas-bisnis-wellness-luncurkan-merek-suplemen-live",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "PT Kimia Farma Tbk (KAEF) expands into the wellness and fitness segment by launching the Live by Kimia Farma supplement brand."
+      "note": "PT Kimia Farma Tbk (KAEF) expands into the wellness and fitness segment by launching the Live by Kimia Farma supplement brand.",
+      "url": "https://investasi.kontan.co.id/news/kimia-farma-kaef-perluas-bisnis-wellness-luncurkan-merek-suplemen-live"
     },
     {
       "date": "2026-11-02",
       "title": "Phapros catat kenaikan laba bersih 311,58 persen pada kuartal III 2026",
-      "url": "https://www.antaranews.com/berita/5826863/phapros-catat-kenaikan-laba-bersih-31158-persen-pada-kuartal-iii-2026",
       "publisher": "www.antaranews.com",
       "materiality": "material",
-      "note": "Phapros Q3 2026 net profit Rp31.60bn, up 311.58% yoy; revenue Rp786.57bn (+15.07%); EBITDA Rp117.66bn (+30.26%); generic-drug sales Rp423.20bn vs Rp358.03bn. Management said it expects the positive trend to continue to year-end."
+      "note": "Phapros Q3 2026 net profit Rp31.60bn, up 311.58% yoy; revenue Rp786.57bn (+15.07%); EBITDA Rp117.66bn (+30.26%); generic-drug sales Rp423.20bn vs Rp358.03bn. Management said it expects the positive trend to continue to year-end.",
+      "url": "https://www.antaranews.com/berita/5826863/phapros-catat-kenaikan-laba-bersih-31158-persen-pada-kuartal-iii-2026"
     },
     {
       "date": "2026-11-02",
       "title": "Rugi Bersih Kimia Farma (KAEF) Susut 94,49%, Laba Usaha Melonjak 129%",
-      "url": "https://investasi.kontan.co.id/news/rugi-bersih-kimia-farma-kaef-susut-9449-laba-usaha-melonjak-129",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "9M 2026 net loss Rp13bn vs Rp234bn YoY (-94.49%); operating profit Rp227bn, +129.31%; revenue Rp7tn; EBITDA Rp503bn, +32.04%. Company cites turnaround and efficiency measures."
+      "note": "9M 2026 net loss Rp13bn vs Rp234bn YoY (-94.49%); operating profit Rp227bn, +129.31%; revenue Rp7tn; EBITDA Rp503bn, +32.04%. Company cites turnaround and efficiency measures.",
+      "url": "https://investasi.kontan.co.id/news/rugi-bersih-kimia-farma-kaef-susut-9449-laba-usaha-melonjak-129"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

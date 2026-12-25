@@ -211,7 +211,7 @@
           },
           {
             "type": "para",
-            "text": "The scenario set is a pure operating mirror, and it can fail. The bear reproduces the weakest quarter the company printed this year \u2014 the second, whose realised gross margin sits well below the nine-month average \u2014 and holds it: corn above the deck's forward curve the base already charges from FY2026E while broiler and chick prices set daily do not follow it up, and soymeal imported at a weaker rupiah [S0, S2, F3, F6]. Growth is slower, working-capital intensity higher and the cost of debt higher, each by the same step as the bull's opposite [S0]. The bull mirrors each of the four one for one, holding the best quarter's margin and reversing the working-capital build [S0]. The values are not mirrored even though the shocks are, because overhead, capex and working capital do not scale with the margin: a point of margin lost costs more than a point gained adds, so the bear at Rp2,186 is well below the Rp2,450 price while the bull at Rp6,121 is well above it [S0]. Named and not modelled: price realisation, with bird and chick prices set daily in a spot market the group does not clear [S3]; currency through imported soymeal; and biological risk, unquantified [S0]. The SPHP programme is too small to offset any of it [S8, F31]."
+            "text": "The scenario set is a pure operating mirror, and it can fail. The bear reproduces the weakest quarter the company printed this year \u2014 the second, whose realised gross margin sits well below the nine-month average \u2014 and holds it: corn above the deck's forward curve the base already charges from FY2026E while broiler and chick prices set daily do not follow it up, and soymeal imported at a weaker rupiah [S0, S2]. Growth is slower, working-capital intensity higher and the cost of debt higher, each by the same step as the bull's opposite [S0]. The bull mirrors each of the four one for one, holding the best quarter's margin and reversing the working-capital build [S0]. The values are not mirrored even though the shocks are, because overhead, capex and working capital do not scale with the margin: a point of margin lost costs more than a point gained adds, so the bear at Rp2,186 is well below the Rp2,450 price while the bull at Rp6,121 is well above it [S0]. Named and not modelled: price realisation, with bird and chick prices set daily in a spot market the group does not clear [S3]; currency through imported soymeal; and biological risk, unquantified [S0]. The SPHP programme is too small to offset any of it [S8]."
           },
           {
             "type": "para",
@@ -337,9 +337,16 @@
         "publisher": "insight.kontan.co.id",
         "date": "2026-11-11",
         "kind": "news"
+      },
+      "S15": {
+        "title": "Laba Bersih Charoen Pokphand Indonesia Naik 53,82% Jadi Rp5,18 Triliun - SWA.co.id",
+        "url": "https://swa.co.id/read/479598/laba-bersih-charoen-pokphand-indonesia-naik-5382-jadi-rp518-triliun",
+        "publisher": "swa.co.id",
+        "date": "2026-11-12",
+        "kind": "news"
       }
     },
-    "rendered_at": "2026-11-15T16:14:03+07:00"
+    "rendered_at": "2026-12-25T15:12:45+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -350,6 +357,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 70.44,
+    "split_since_report": null,
     "upside_pct": 61.03,
     "v0": 3505.0,
     "tp_base": 3737.0,
@@ -657,7 +665,7 @@
         "tp": 3737.0,
         "v0": 3505.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -668,22 +676,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.048
+            "value": -0.048,
+            "label": "Gross margin at base input costs (calibrated residual, pre-cost-link)"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       },
@@ -696,22 +708,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.048
+            "value": 0.048,
+            "label": "Gross margin at base input costs (calibrated residual, pre-cost-link)"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       }
@@ -851,7 +867,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2724,7 +2741,7 @@
       "by": "SECTOR_LEAD_CONSUMER_NON_CYCLICALS",
       "at": "2026-11-15T16:10:21+07:00",
       "verdict": "APPROVED",
-      "notes": "My three MATERIAL points are answered on substance. L1: section 4 now labels 7.118x as the FY2025A multiple and moves the comparison onto the basis the legs use; the section 5 de-rating sentence is rebuilt to the arithmetic - the base multiple is already the peer median, so no further de-rating to the sectors current level is left to take, and a sector-multiple valuation gives Rp2,398 on the P/E leg (about two-thirds of the Rp3,737 base) and Rp2,665 on EBITDA; the below-the-market framing is gone. L2: the new reconciliation paragraph ties every leg - prior target Rp5,240, prior multiples about 14.7x and 10.4x, earlier DCF Rp4,382, then DCF Rp4,505, legs Rp2,398 and Rp2,665, blend Rp3,505, twelve-month roll Rp3,737, scenario weighting Rp3,945 - and the body summary attributes the quarter cut to the multiple level, not the earnings basis, which is the correct driver. L3: both prints pair probability with value (50pct base Rp3,737, 25pct bear Rp2,186, 25pct bull Rp6,121), checked against the model. Rating logic holds: BUY at Rp3,945, TR 70.4pct, rests on the sourced cash-flow case with the multiple legs bracketing the Rp2,450 price; the extreme_call BLOCK is justified with sourced drivers; the terminal-survival failure, the 9.45pct house debt cost against the 7.86pct witnessed, and the COE overshoot above the band are disclosed rather than massaged; the four scenario shocks are mirrored off witnessed quarters and the bear at Rp2,186 is below the price, so the call can fail; the accruals flag is run on the nine-month data, classified optics-class, with the escalation signpost stated. Comps across POULTRY_FEED are coherent (WACC about 11.9pct and terminal growth 4.0pct at both names; ratings split BUY and SELL, no shared-input tilt). Non-blocking items for the next revision: state the LTM multiples at the price (5.38x P/E against the 5.27x median, 4.54x EV/EBITDA against the 4.88x median) and drop the not-above-it phrasing; call the prior multiples the peer and own-history average they were (14.6x, not fourteen and seven-tenths) in section 4 and the summary; convert the spelled-out prior figures to digits; trim the two new paragraphs back inside the 3,500-word band. House judgment model not run this cycle (daily cap reached) - the verdict rests on the desk audit."
+      "notes": "My three MATERIAL points are answered on substance. L1: section 4 now labels 7.118x as the FY2025A multiple and moves the comparison onto the basis the legs use; the section 5 de-rating sentence is rebuilt to the arithmetic - the base multiple is already the peer median, so no further de-rating to the sectors current level is left to take, and a sector-multiple valuation gives Rp2,398 on the P/E leg (about two-thirds of the Rp3,737 base) and Rp2,665 on EBITDA; the below-the-market framing is gone. L2: the new reconciliation paragraph ties every leg - prior target Rp5,240, prior multiples about 14.7x and 10.4x, earlier DCF Rp4,382, then DCF Rp4,505, legs Rp2,398 and Rp2,665, blend Rp3,505, twelve-month roll Rp3,737, scenario weighting Rp3,945 - and the body summary attributes the quarter cut to the multiple level, not the earnings basis, which is the correct driver. L3: both prints pair probability with value (50pct base Rp3,737, 25pct bear Rp2,186, 25pct bull Rp6,121), checked against the model. Rating logic holds: BUY at Rp3,945, TR 70.4pct, rests on the sourced cash-flow case with the multiple legs bracketing the Rp2,450 price; the extreme_call BLOCK is justified with sourced drivers; the terminal-survival failure, the 9.45pct house debt cost against the 7.86pct witnessed, and the COE overshoot above the band are disclosed rather than massaged; the four scenario shocks are mirrored off witnessed quarters and the bear at Rp2,186 is below the price, so the call can fail; the accruals flag is run on the nine-month data, classified optics-class, with the escalation signpost stated. Comps across POULTRY_FEED are coherent (WACC about 11.9pct and terminal growth 4.0pct at both names; ratings split BUY and SELL, no shared-input tilt). Non-blocking items for the next revision: state the LTM multiples at the price (5.38x P/E against the 5.27x median, 4.54x EV/EBITDA against the 4.88x median) and drop the not-above-it phrasing; call the prior multiples the peer and own-history average they were (14.6x, not fourteen and seven-tenths) in section 4 and the summary; convert the spelled-out prior figures to digits; trim the two new paragraphs back inside the 3,500-word band. The second model check was not available for this version; approval rests on the QC audit."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2809,12 +2826,13 @@
           "id": "Q5",
           "severity": "NOTE",
           "area": "process",
-          "finding": "House judgment model not run: fund record returned the daily cap of 80 calls reached at 16:01 on 2026-11-15. The verdict below rests on the desk audit alone: no engine BLOCK flag is unresolved (extreme_call justified with sourced drivers, calibration gap justified and re-added by hand), facts carry quotes, every claim is cited, scenarios are mirrored and the bear can fail.",
+          "finding": "The second model check was not available for this version; approval rests on the QC audit. The verdict below rests on the desk audit alone: no engine BLOCK flag is unresolved (extreme_call justified with sourced drivers, calibration gap justified and re-added by hand), facts carry quotes, every claim is cited, scenarios are mirrored and the bear can fail.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2873,18 +2891,18 @@
     {
       "date": "2026-11-11",
       "title": "Charoen (CPIN) Raih Laba Rp 5,18 Triliun per Kuartal III-2026, Ini Pendorongnya",
-      "url": "https://investasi.kontan.co.id/news/charoen-cpin-raih-laba-rp-518-triliun-per-kuartal-iii-2026-ini-pendorongnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Charoen Pokphand Indonesia (CPIN) reported 9M-2026 revenue of Rp60.2 trillion, up 18.9% year on year, and net profit of Rp5.18 trillion, up 54%."
+      "note": "Charoen Pokphand Indonesia (CPIN) reported 9M-2026 revenue of Rp60.2 trillion, up 18.9% year on year, and net profit of Rp5.18 trillion, up 54%.",
+      "url": "https://investasi.kontan.co.id/news/charoen-cpin-raih-laba-rp-518-triliun-per-kuartal-iii-2026-ini-pendorongnya"
     },
     {
       "date": "2026-11-10",
       "title": "Amran Ubah Batas Harga Bibit Ayam, Kini Maksimal Rp7.000/Ekor",
-      "url": "https://www.cnbcindonesia.com/news/20261110204423-4-784059/amran-ubah-batas-harga-bibit-ayam-kini-maksimal-rp7000-ekor",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "The national food agency Bapanas changed the price ceiling for broiler day-old chicks to a maximum of Rp7,000 per bird, within a Rp6,500-7,000 band."
+      "note": "The national food agency Bapanas changed the price ceiling for broiler day-old chicks to a maximum of Rp7,000 per bird, within a Rp6,500-7,000 band.",
+      "url": "https://www.cnbcindonesia.com/news/20261110204423-4-784059/amran-ubah-batas-harga-bibit-ayam-kini-maksimal-rp7000-ekor"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

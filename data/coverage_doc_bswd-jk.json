@@ -412,7 +412,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-03T17:38:40+07:00"
+    "rendered_at": "2026-12-25T15:12:40+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -423,6 +423,7 @@
     "suspended": null,
     "price_date": "2026-12-01",
     "tr_pct": -55.07,
+    "split_since_report": null,
     "upside_pct": -55.07,
     "v0": 33.0,
     "tp_base": 38.0,
@@ -662,7 +663,7 @@
         "tp": 38.0,
         "v0": 33.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -673,22 +674,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.013
+            "value": 0.013,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Loan growth"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.0861
+            "value": 0.0861,
+            "label": "Change in share count"
           }
         ]
       },
@@ -701,22 +706,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.013
+            "value": -0.013,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Loan growth"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.0
+            "value": 0.0,
+            "label": "Change in share count"
           }
         ]
       }
@@ -856,7 +865,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2528,18 +2538,18 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "Report \u00a75 prints 'adds a discounted rights issue of about 0.0% of the share count with no proceeds' because it binds {{in.share_change.FY2027E|pct}} (base case 0.0%) instead of the bear-case +8.61% shock.",
+        "challenge": "Report \u00a75 prints 'adds a discounted rights issue of about 0.0% of the share count with no proceeds' because it binds 0.0% (base case 0.0%) instead of the bear-case +8.61% shock.",
         "response": "accepted",
-        "answer": "Removed the broken {{in.share_change.FY2027E|pct}} binding in \u00a75 that printed 0.0% and replaced it with accurate prose matching the bear-case rights-issue shock to lift public float from 7.68% to 15.0% [S12][S25]."
+        "answer": "Removed the broken 0.0% binding in \u00a75 that printed 0.0% and replaced it with accurate prose matching the bear-case rights-issue shock to lift public float from 7.68% to 15.0% [S12][S25]."
       },
       {
         "id": "C6",
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "4. Valuation & QC justifications",
-        "challenge": "Stale and inconsistent metadata: fund record extreme_call cites Rp4,560 (4.7x book, 170.7x EPS) vs current Rp4,300 (4.4x book, 161.0x EPS); params_basis cites Rp112.7m/day ADTV vs Rp139.7m/day in datapack/report; S8-S10 carry 'Loading...' titles.",
+        "challenge": "Stale and inconsistent metadata: the assumptions sheet extreme_call cites Rp4,560 (4.7x book, 170.7x EPS) vs current Rp4,300 (4.4x book, 161.0x EPS); params_basis cites Rp112.7m/day ADTV vs Rp139.7m/day in datapack/report; S8-S10 carry 'Loading...' titles.",
         "response": "accepted",
-        "answer": "Refreshed fund record extreme_call (Rp4,300, 4.4x book, 161.0x EPS), params_basis (Rp139.7m/day ADTV), and konglo.overlay (55% below price), and cleaned S8-S10 source titles in fund record [S2][S8][S9][S10][S12]."
+        "answer": "Refreshed the assumptions sheet extreme_call (Rp4,300, 4.4x book, 161.0x EPS), params_basis (Rp139.7m/day ADTV), and konglo.overlay (55% below price), and cleaned S8-S10 source titles in the source list [S2][S8][S9][S10][S12]."
       },
       {
         "id": "C7",
@@ -2620,7 +2630,7 @@
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-12-03T17:36:49+07:00",
       "verdict": "APPROVED",
-      "notes": "Sign-off APPROVED for BSWD.JK (SELL, Rp1,932 target vs Rp4,300 price, -55.1% expected return; fundamental 12m value Rp46). All 10 Round-1 red-team challenges (C1-C10) were resolved on substance and passed QC with zero blocking gates. Fundamental model complies with fund record and fund record: terminal credit_cost normalized to 2.40% through-cycle (8M26 0.60% used for FY26E with Q4 audit true-up risk flagged), deposit growth moderated to +7% from FY27E at 19% CASA and 144% LDR (capping NIM at 3.90%), payout 0% through FY29E due to Rp253.7bn retained-earnings deficit then 80% from FY30E, COE 12.52% (5.07pp ERP over IDR yield, beta 1.00 argued), and pre-revaluation BVPS tested. Konglo lens complies with fund record: {{table:konglo}} in s6, 104.7x spot premium and 40% base log-gap closure argued name-specifically in s4, business vs regime scenarios separated in s5, and dated regime catalysts (13 Nov 2026 IHSG exclusion S26, 31 Mar 2027 float step S25, 30 Jun 2027 MSCI decision S27) in s5/s7/frontmatter. Target move (-41% vs v1 Rp3,374) is driven by the -44.9% market price drop (Rp7,800 -> Rp4,300) inside the konglo lens, partially offset by higher fundamental value (Rp46 vs Rp14.5)."
+      "notes": "Sign-off APPROVED for BSWD.JK (SELL, Rp1,932 target vs Rp4,300 price, -55.1% expected return; fundamental 12m value Rp46). All 10 Round-1 red-team challenges (C1-C10) were resolved on substance and passed QC with zero blocking gates. Fundamental model complies with the method card and an internal file: terminal credit_cost normalized to 2.40% through-cycle (8M26 0.60% used for FY26E with Q4 audit true-up risk flagged), deposit growth moderated to +7% from FY27E at 19% CASA and 144% LDR (capping NIM at 3.90%), payout 0% through FY29E due to Rp253.7bn retained-earnings deficit then 80% from FY30E, COE 12.52% (5.07pp ERP over IDR yield, beta 1.00 argued), and pre-revaluation BVPS tested. Konglo lens complies with the method card: the konglo table in s6, 104.7x spot premium and 40% base log-gap closure argued name-specifically in s4, business vs regime scenarios separated in s5, and dated regime catalysts (13 Nov 2026 IHSG exclusion S26, 31 Mar 2027 float step S25, 30 Jun 2027 MSCI decision S27) in s5/s7/frontmatter. Target move (-41% vs v1 Rp3,374) is driven by the -44.9% market price drop (Rp7,800 -> Rp4,300) inside the konglo lens, partially offset by higher fundamental value (Rp46 vs Rp14.5)."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2659,7 +2669,7 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "assumptions",
-          "finding": "Orphan justification drift.cti remains in fund record qc_justifications.",
+          "finding": "Orphan justification drift.cti remains in the assumptions sheet qc_justifications.",
           "response": null,
           "answer": null
         },
@@ -2673,6 +2683,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

@@ -2,7 +2,7 @@
   "schema": 1,
   "ticker": "FILM.JK",
   "code": "FILM",
-  "name": "fund record Entertainment Tbk",
+  "name": "PT.MD Entertainment Tbk",
   "desk": "CONSUMER_CYCLICALS",
   "industry": "MEDIA_ENTERTAINMENT",
   "industry_name": "Media, broadcasting & entertainment",
@@ -88,7 +88,7 @@
           },
           {
             "type": "para",
-            "text": "The company is a challenger, not a leader, in both businesses. In film it is one of a handful of Indonesian studios with a consistent release slate and a valuable library; in free-to-air television MDTV is a sub-scale entrant against the established networks. That combination \u2014 a strong niche studio bolted onto a weak broadcaster \u2014 is the central fact of the investment case. The employee base is small at 437.0 people [S0], which underlines how much of the cost base is content and contracted production rather than fixed payroll."
+            "text": "The company is a challenger, not a leader, in both businesses. In film it is one of a handful of Indonesian studios with a consistent release slate and a valuable library; in free-to-air television MDTV is a sub-scale entrant against the established networks. That combination \u2014 a strong niche studio bolted onto a weak broadcaster \u2014 is the central fact of the investment case. The employee base is small at 437 people [S0], which underlines how much of the cost base is content and contracted production rather than fixed payroll."
           },
           {
             "type": "para",
@@ -365,7 +365,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-15T23:41:55+07:00"
+    "rendered_at": "2026-12-25T15:12:48+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -376,6 +376,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -38.93,
+    "split_since_report": null,
     "upside_pct": -38.93,
     "v0": 17.0,
     "tp_base": 19.0,
@@ -661,7 +662,7 @@
         "tp": 19.0,
         "v0": 17.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -672,17 +673,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "SG&A / revenue"
           }
         ]
       },
@@ -695,17 +699,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "SG&A / revenue"
           }
         ]
       }
@@ -845,7 +852,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2772,6 +2780,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2837,34 +2846,34 @@
     {
       "date": "2026-11-01",
       "title": "Catat! Saham HSC Resmi Keluar dari Perhitungan IHSG Mulai Senin (2/11)",
-      "url": "https://investasi.kontan.co.id/news/catat-saham-hsc-resmi-keluar-dari-perhitungan-ihsg-mulai-senin-211",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "HSC-designated shares leave the IHSG calculation from Monday 2 November 2026; IDX president director said the change does not affect the IHSG level."
+      "note": "HSC-designated shares leave the IHSG calculation from Monday 2 November 2026; IDX president director said the change does not affect the IHSG level.",
+      "url": "https://investasi.kontan.co.id/news/catat-saham-hsc-resmi-keluar-dari-perhitungan-ihsg-mulai-senin-211"
     },
     {
       "date": "2026-10-31",
       "title": "OJK Rilis Daftar Sanksi Pasar Modal: Ada FILM, KIOS, SHID",
-      "url": "https://www.cnbcindonesia.com/market/20261031154228-17-781151/ojk-rilis-daftar-sanksi-pasar-modal-ada-film-kios-shid",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "OJK published its 2026 capital-market sanctions list, including fines on FILM, KIOS and SHID for share-trading violations."
+      "note": "OJK published its 2026 capital-market sanctions list, including fines on FILM, KIOS and SHID for share-trading violations.",
+      "url": "https://www.cnbcindonesia.com/market/20261031154228-17-781151/ojk-rilis-daftar-sanksi-pasar-modal-ada-film-kios-shid"
     },
     {
       "date": "2026-10-29",
       "title": "Anjlok Drastis, Bursa Awasi Ketat Saham FILM dan COIN",
-      "url": "https://www.cnbcindonesia.com/market/20261029103630-17-780493/anjlok-drastis-bursa-awasi-ketat-saham-film-dan-coin",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "IDX placed COIN and FILM on unusual market activity status after significant share price declines; the exchange is monitoring both stocks."
+      "note": "IDX placed COIN and FILM on unusual market activity status after significant share price declines; the exchange is monitoring both stocks.",
+      "url": "https://www.cnbcindonesia.com/market/20261029103630-17-780493/anjlok-drastis-bursa-awasi-ketat-saham-film-dan-coin"
     },
     {
       "date": "2026-10-23",
       "title": "BEI Kembali Kategorikan FILM Sebagai Saham HSC",
-      "url": "https://www.cnbcindonesia.com/market/20261023054300-17-778731/bei-kembali-kategorikan-film-sebagai-saham-hsc",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BEI and KSEI again classify FILM (MD Entertainment) as a high-concentration (HSC) stock; one holder controls 92.98% of shares."
+      "note": "BEI and KSEI again classify FILM (MD Entertainment) as a high-concentration (HSC) stock; one holder controls 92.98% of shares.",
+      "url": "https://www.cnbcindonesia.com/market/20261023054300-17-778731/bei-kembali-kategorikan-film-sebagai-saham-hsc"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

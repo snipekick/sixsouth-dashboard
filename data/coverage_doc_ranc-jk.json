@@ -414,7 +414,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-11T18:47:41+07:00"
+    "rendered_at": "2026-12-25T15:13:07+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -425,6 +425,7 @@
     "suspended": null,
     "price_date": "2026-11-10",
     "tr_pct": -77.77,
+    "split_since_report": null,
     "upside_pct": -77.77,
     "v0": 82.0,
     "tp_base": 93.0,
@@ -732,7 +733,7 @@
         "tp": 93.0,
         "v0": 82.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.4,
@@ -743,22 +744,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "Capex / revenue"
           }
         ]
       },
@@ -771,22 +776,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "Capex / revenue"
           }
         ]
       }
@@ -926,7 +935,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2598,7 +2608,7 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "The DCF charges the lease twice, so the zero equity value behind the extreme_call is an accounting artifact. Lease liabilities of ~IDR302bn (IDR301.7bn at 31 Dec 2025: IDR76.5bn current + IDR225.2bn non-current, inside gross debt of IDR401.7bn) sit in the net-debt bridge, while right-of-use additions are also deducted as capex (IDR100.2bn in FY2025; the FY2026E capex line of IDR173.1bn at 5.4% of revenue is lease-inclusive, per the capex_pct basis in fund record). The FCFF is therefore already post-rent, and deducting the lease liability again is double counting: removing the liability from the bridge alone lifts the DCF equity from Rp0 to about Rp76/share (EV 186.6 - net debt ex-lease 66.6 - minorities 1.4 = IDR118.6bn / 1.5645bn shares), and re-levering the WACC to the ex-lease capital structure would leave roughly Rp50-76/share. That is the whole distance between the published base value of Rp9 and the target of Rp67, and it invalidates the extreme_call justification. It also inverts the method set: because the DCF floors at zero, the two 1%-weighted cross-checks (P/BV 415, EV/sales 495) supply 100% of the base value although they are described as display-only.",
+        "challenge": "The DCF charges the lease twice, so the zero equity value behind the extreme_call is an accounting artifact. Lease liabilities of ~IDR302bn (IDR301.7bn at 31 Dec 2025: IDR76.5bn current + IDR225.2bn non-current, inside gross debt of IDR401.7bn) sit in the net-debt bridge, while right-of-use additions are also deducted as capex (IDR100.2bn in FY2025; the FY2026E capex line of IDR173.1bn at 5.4% of revenue is lease-inclusive, per the capex_pct basis in the assumptions sheet). The FCFF is therefore already post-rent, and deducting the lease liability again is double counting: removing the liability from the bridge alone lifts the DCF equity from Rp0 to about Rp76/share (EV 186.6 - net debt ex-lease 66.6 - minorities 1.4 = IDR118.6bn / 1.5645bn shares), and re-levering the WACC to the ex-lease capital structure would leave roughly Rp50-76/share. That is the whole distance between the published base value of Rp9 and the target of Rp67, and it invalidates the extreme_call justification. It also inverts the method set: because the DCF floors at zero, the two 1%-weighted cross-checks (P/BV 415, EV/sales 495) supply 100% of the base value although they are described as display-only.",
         "response": "accepted",
         "answer": "One convention now runs through the whole valuation: leases are operating. The right-of-use renewals of IDR100.23bn (F32) stay in capex, so FCFF is post-rent, and the lease liability of IDR301.69bn (F39: current plus non-current at 31 Dec 2025) is added back as a fully weighted bridge item, so the rent is charged once [S4][S0]. The DCF equity is now IDR113.39bn, or IDR72/share, not zero. The alternative convention (lease liabilities as debt, right-of-use additions out of capex) is set out in Section 4 with its own facts [S4]. The one engine-bound part is the WACC re-levering: the debt-to-equity input is the reported gross debt and the 30 September 2026 interim LK is a scanned image with no machine-readable lease split (S5 carries page markers only), so the engine cannot re-seed the ex-lease capital structure. Removing the lease claim lowers the levered beta and the debt weight together, and the WACC is unchanged to the nearest basis point of the published figure, so no different discount rate is asserted. Base, bear and bull were all rebuilt by the engine on the new convention."
       },
@@ -2753,6 +2763,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

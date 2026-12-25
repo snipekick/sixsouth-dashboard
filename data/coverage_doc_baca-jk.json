@@ -344,7 +344,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-12-02T09:56:11+07:00"
+    "rendered_at": "2026-12-25T15:12:35+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -355,6 +355,7 @@
     "suspended": null,
     "price_date": "2026-12-01",
     "tr_pct": -66.49,
+    "split_since_report": null,
     "upside_pct": -66.49,
     "v0": 29.0,
     "tp_base": 33.0,
@@ -583,7 +584,7 @@
         "tp": 33.0,
         "v0": 29.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -594,22 +595,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Loan growth"
           },
           {
             "target": "a.cti",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Cost-to-income"
           }
         ]
       },
@@ -622,22 +627,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Loan growth"
           },
           {
             "target": "a.cti",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Cost-to-income"
           }
         ]
       }
@@ -777,7 +786,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2182,7 +2192,7 @@
         "section": "4. Valuation",
         "challenge": "The Rp270.1bn equity bridge (valuation.bridge) for the Rp3,000bn Dana setoran modal conversion is not deducted by the bank template target-price formula (tp_base Rp30.02 = v0 Rp26.84 x 1.11851; tp Rp29 = Rp36.45 x 0.80). Thus Rp29 values 100% of reported equity (including the Rp3.0tn advance) across only 19.953bn existing shares. Meanwhile qc_justifications.extreme_call cites the Rp270.1bn transfer as a driver of the -67% return, and -270.1bn does not reconcile to 58.9% of v0 equity value (Rp315.4bn).",
         "response": "accepted",
-        "answer": "Removed unused valuation.bridge from fund record so the engine target (Rp30) is consistently undiluted pre-conversion across 19,953.0m shares; updated post_bs_review, extreme_call justification, and fund record \u00a74/\u00a75 to treat conversion dilution (58.9% expected value transfer on 28.6bn weighted new shares) as additional downside [S2, S6]."
+        "answer": "Removed unused valuation.bridge from the assumptions sheet so the engine target (Rp30) is consistently undiluted pre-conversion across 19,953.0m shares; updated post_bs_review, extreme_call justification, and the report \u00a74/\u00a75 to treat conversion dilution (58.9% expected value transfer on 28.6bn weighted new shares) as additional downside [S2, S6]."
       },
       {
         "id": "C2",
@@ -2198,16 +2208,16 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Section 3 cites [S2] for net interest income moving from IDR-355.8bn to IDR578.8bn while non-interest income moved from IDR901.1bn to IDR649.0bn, which are S0/engine figures rather than S2 audited LK numbers (F7 nii 553.6bn, F8 nii -52.8bn, F10 noii 654.9bn, F11 noii 966.0bn). Per fund record, S0 disagreements with the LK should be restated in fund record.",
+        "challenge": "Section 3 cites [S2] for net interest income moving from IDR-355.8bn to IDR578.8bn while non-interest income moved from IDR901.1bn to IDR649.0bn, which are S0/engine figures rather than S2 audited LK numbers (F7 nii 553.6bn, F8 nii -52.8bn, F10 noii 654.9bn, F11 noii 966.0bn). Per an internal file, S0 disagreements with the LK should be restated in the fact sheet.",
         "response": "accepted",
-        "answer": "Verified F7/F8 (nii) and F10/F11 (noii) are restated from S2 in fund record for FY2024A-FY2025A; corrected \u00a73 to cite [S0] for engine pack history and quote F7/F8/F10/F11 [S2] alongside, noting cov_engine RESTATABLE excludes nii/noii [S0, S2]."
+        "answer": "Verified F7/F8 (nii) and F10/F11 (noii) are restated from S2 in the fact sheet for FY2024A-FY2025A; corrected \u00a73 to cite [S0] for engine pack history and quote F7/F8/F10/F11 [S2] alongside, noting the valuation engine RESTATABLE excludes nii/noii [S0, S2]."
       },
       {
         "id": "C4",
         "severity": "MATERIAL",
         "category": "assumption_realism",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Both report section 3 (flat cost base) and qc_justifications.drift.cti (flat nominal cost base) contradict fund record, where opex = cti x toi rises +32.6% from Rp1,021.8bn (FY2025A) to Rp1,354.9bn (FY2030E), including +10.8% in FY2026E (Rp1,131.8bn). A genuinely flat nominal cost base would yield ~59-65% CTI by FY2030E, not 78%.",
+        "challenge": "Both report section 3 (flat cost base) and qc_justifications.drift.cti (flat nominal cost base) contradict the company model, where opex = cti x toi rises +32.6% from Rp1,021.8bn (FY2025A) to Rp1,354.9bn (FY2030E), including +10.8% in FY2026E (Rp1,131.8bn). A genuinely flat nominal cost base would yield ~59-65% CTI by FY2030E, not 78%.",
         "response": "accepted",
         "answer": "Aligned \u00a73, Investment summary, and qc_justifications.drift.cti (with [S2, S6] citations) to actual modelled opex growth (~2.6% p.a. from Rp1,156.7bn in FY2026E to Rp1,279.4bn in FY2030E) as NII outpaces it, removing all flat cost base claims [S2, S6]."
       },
@@ -2254,16 +2264,16 @@
         "section": "4. Valuation",
         "challenge": "Shifting method weights from bank defaults (0.50/0.30/0.20) to 0.45/0.55/0.00 overweights residual_income (Rp14.55, -65.2% vs justified_pbv Rp41.85), which capitalises a permanent negative ROE-COE spread (pv_tv -Rp4,260.4bn) with no distributable-value floor, even though terminal_growth (2.0%) assumes a 37.5% terminal payout from FY2031E.",
         "response": "accepted",
-        "answer": "Reweighted valuation to 62.5% justified_pbv (Rp42) and 37.5% residual_income (Rp8) in fund record and updated \u00a74 to match, reconciling the no-floor residual-income terminal value with the 37.5% terminal payout identity from FY2031E [S2]."
+        "answer": "Reweighted valuation to 62.5% justified_pbv (Rp42) and 37.5% residual_income (Rp8) in the assumptions sheet and updated \u00a74 to match, reconciling the no-floor residual-income terminal value with the 37.5% terminal payout identity from FY2031E [S2]."
       },
       {
         "id": "C10",
         "severity": "MINOR",
         "category": "conservatism_audit",
         "section": "4. Valuation",
-        "challenge": "A 20% illiquidity discount (Rp36 to Rp29) is applied on top of a sub-book fundamental valuation without a sourced benchmark or peer-consistent rule in fund record.",
+        "challenge": "A 20% illiquidity discount (Rp36 to Rp29) is applied on top of a sub-book fundamental valuation without a sourced benchmark or peer-consistent rule in the assumptions sheet.",
         "response": "accepted",
-        "answer": "Clarified in post_bs_review and \u00a74/\u00a75 that the 20% liquidity discount is applied deterministically by the engine under fund rules (ADTV Rp114.3m < Rp500m threshold, S0) rather than as an ad-hoc analyst adjustment [S0]."
+        "answer": "Clarified in post_bs_review and \u00a74/\u00a75 that the 20% liquidity discount is applied deterministically by the engine under the fund rules (ADTV Rp114.3m < Rp500m threshold, S0) rather than as an ad-hoc analyst adjustment [S0]."
       }
     ],
     "checklist": {
@@ -2277,11 +2287,11 @@
       },
       "assumption_realism": {
         "status": "issue",
-        "note": "FY2026E NP of Rp94.1bn implies -Rp4.0bn Q4 loss; prose claims flat nominal opex while fund record grows opex +32.6% to Rp1,355bn by FY2030E; +8% deposit rebound unargued."
+        "note": "FY2026E NP of Rp94.1bn implies -Rp4.0bn Q4 loss; prose claims flat nominal opex while the company model grows opex +32.6% to Rp1,355bn by FY2030E; +8% deposit rebound unargued."
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "Section 3 mis-cites [S2] for S0/engine NII (-355.8bn to 578.8bn) and NOII (901.1bn to 649.0bn) instead of audited LK figures (F7/F8/F10/F11) and does not restate S0 in fund record."
+        "note": "Section 3 mis-cites [S2] for S0/engine NII (-355.8bn to 578.8bn) and NOII (901.1bn to 649.0bn) instead of audited LK figures (F7/F8/F10/F11) and does not restate S0 in the fact sheet."
       },
       "valuation_method_fit": {
         "status": "issue",
@@ -2347,12 +2357,13 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "qc_justifications",
-          "finding": "qc_justifications.extreme_call cites residual income ~Rp15 from an earlier run, whereas fund record outputs Rp8 (correctly stated in report section 4).",
+          "finding": "qc_justifications.extreme_call cites residual income ~Rp15 from an earlier run, whereas the company model outputs Rp8 (correctly stated in report section 4).",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2367,7 +2378,7 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "expected return -66%: name the two or three sourced drivers that produce it and what today's price implies (reverse DCF)",
-          "justification": "Even on an undiluted (pre-conversion) basis, a sustainable ROE of 3.2% against an 11.9% COE warrants 0.12x book (justified P/BV ~Rp42, residual income ~Rp15), and the house 20% liquidity discount (fund record, ADTV Rp114m < Rp500m, S0) reduces the blended target well below Rp89 (0.26x book). Converting the Rp3.0tn Dana setoran modal [S2, S6] adds a probability-weighted 28.6bn shares (diluting existing holders to 41.1%), creating further downside beyond the undiluted target."
+          "justification": "Even on an undiluted (pre-conversion) basis, a sustainable ROE of 3.2% against an 11.9% COE warrants 0.12x book (justified P/BV ~Rp42, residual income ~Rp15), and the house 20% liquidity discount (the fund rules, ADTV Rp114m < Rp500m, S0) reduces the blended target well below Rp89 (0.26x book). Converting the Rp3.0tn Dana setoran modal [S2, S6] adds a probability-weighted 28.6bn shares (diluting existing holders to 41.1%), creating further downside beyond the undiluted target."
         },
         {
           "id": "weights.changed",

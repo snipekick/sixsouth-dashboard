@@ -130,7 +130,7 @@
           },
           {
             "type": "para",
-            "text": "The shipping side is derived demand: every cargo moved from a remote liquefaction terminal to a domestic receiving point needs a carrier, and Indonesia's geography makes that a recurring need rather than a cyclical one [S13]. The company's own contract win is evidence that the domestic charter market is open to it: the BP Tangguh time charter places the Danaputri on a named route with a major counterparty [S2]. Brent is a cost reference for bunker fuel, not a revenue driver for GTSI; the oil deck has Brent at US$84.0 for FY2027E against a spot of US$87.8 [S0]."
+            "text": "The shipping side is derived demand: every cargo moved from a remote liquefaction terminal to a domestic receiving point needs a carrier, and Indonesia's geography makes that a recurring need rather than a cyclical one [S13]. The company's own contract win is evidence that the domestic charter market is open to it: the BP Tangguh time charter places the Danaputri on a named route with a major counterparty [S2]. Brent is a cost reference for bunker fuel, not a revenue driver for GTSI; the oil deck has Brent at US$84.0 for FY2027E against a spot of US$95.1 [S0]."
           },
           {
             "type": "para",
@@ -257,23 +257,12 @@
           {
             "type": "list",
             "items": [
-              "**Funding and leverage (high).** The refinancing doubled the interest bill to",
-              "  US$4.8m against FY2025A EBITDA of US$2.1m, and no",
-              "  vessel-purchase facility is disclosed [S0][S16]. A debt-funded expansion into weak charter markets,",
-              "  or a discounted equity raise, would hit per-share value directly.",
-              "**Margin level (high).** H1 2026 gross margin was a fraction of the FY2025A level and we could not",
-              "  obtain the COGS note that would show whether the overspend is non-recurring [S9]. If the cost base is",
-              "  permanently higher, even the base case is too generous.",
-              "**Charter renewal and customer concentration (high).** A large share of revenue depends on a small",
-              "  number of charters, including the BP Tangguh contract [S2]. Loss or re-pricing at renewal removes",
-              "  both revenue and the basis for the fleet expansion.",
-              "**Governance and market structure (medium).** The director fit-and-proper controversy and the",
-              "  December 2025 suspension and release show how quickly the market can re-rate the name on",
-              "  non-operating news [S6][S7][S12].",
-              "**Regulatory and policy (medium).** Domestic LNG pricing and gas allocation are administered; a",
-              "  change in industrial LNG pricing or upstream gas availability changes volumes [S14][S15].",
-              "**Liquidity (medium).** Free float is 15.2% and the register is concentrated",
-              "  [S0]; the shares can gap on small flows, as the suspension episode showed."
+              "**Funding and leverage (high).** The refinancing doubled the interest bill to US$4.8m against FY2025A EBITDA of US$2.1m, and no vessel-purchase facility is disclosed [S0][S16]. A debt-funded expansion into weak charter markets, or a discounted equity raise, would hit per-share value directly.",
+              "**Margin level (high).** H1 2026 gross margin was a fraction of the FY2025A level and we could not obtain the COGS note that would show whether the overspend is non-recurring [S9]. If the cost base is permanently higher, even the base case is too generous.",
+              "**Charter renewal and customer concentration (high).** A large share of revenue depends on a small number of charters, including the BP Tangguh contract [S2]. Loss or re-pricing at renewal removes both revenue and the basis for the fleet expansion.",
+              "**Governance and market structure (medium).** The director fit-and-proper controversy and the December 2025 suspension and release show how quickly the market can re-rate the name on non-operating news [S6][S7][S12].",
+              "**Regulatory and policy (medium).** Domestic LNG pricing and gas allocation are administered; a change in industrial LNG pricing or upstream gas availability changes volumes [S14][S15].",
+              "**Liquidity (medium).** Free float is 15.2% and the register is concentrated [S0]; the shares can gap on small flows, as the suspension episode showed."
             ]
           },
           {
@@ -447,7 +436,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-20T18:23:09+07:00"
+    "rendered_at": "2026-12-25T15:12:50+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -458,6 +447,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": -81.6,
+    "split_since_report": null,
     "upside_pct": -81.6,
     "v0": 0.0,
     "tp_base": 0.0,
@@ -743,7 +733,7 @@
         "tp": 0.0,
         "v0": 0.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -754,17 +744,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.06
+            "value": -0.06,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       },
@@ -777,17 +770,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.06
+            "value": 0.06,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       }
@@ -931,7 +927,8 @@
       "factor": 0.172779,
       "period": "FY2027E",
       "implied_value": 0.292779,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2803,6 +2800,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2861,10 +2859,10 @@
     {
       "date": "2026-12-20",
       "title": "GTSI Ekspansi ke Bisnis FSRU dan Kapal Gas di 2027",
-      "url": "https://www.idxchannel.com/market-news/gtsi-ekspansi-ke-bisnis-fsru-dan-kapal-gas-di-2027",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "GTSI plans to expand into floating storage regasification units (FSRU) and gas carrier vessels in 2027."
+      "note": "GTSI plans to expand into floating storage regasification units (FSRU) and gas carrier vessels in 2027.",
+      "url": "https://www.idxchannel.com/market-news/gtsi-ekspansi-ke-bisnis-fsru-dan-kapal-gas-di-2027"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

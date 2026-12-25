@@ -241,7 +241,7 @@
           },
           {
             "type": "para",
-            "text": "The EV/EBITDA cross-check is the method that disagrees with us, and we show both readings. Our house multiple for a small Indonesian haulier is 8.3x. The engine prices that method off the FY2025A trough EBITDA of IDR1.5bn \u2014 the last twelve months to September 2026 are positive on the interim accounts, but our restatements make the data pack's LTM figure incomparable \u2014 so the multiple is applied to the worst year of the cycle and returns Rp16 a share, moreover only because the land line is added to it; that is why it carries a 0.1% weight rather than the industry's full weight on the multiple. Applied instead to FY2027E EBITDA of IDR11.3bn \u2014 the forward year a buyer would actually price \u2014 the same multiple implies an equity value within a tenth of the Rp57 the market pays, once the land is added at book. That is the strongest case against our call and it is the whole of the disagreement: a buyer using a forward multiple is implicitly assuming the fleet does not have to be replaced at the depreciation charge, and those same earnings are what the DCF charges IDR7.6bn of capex against. The market's own 14.0x FY2027E multiple is above both our readings, and the -36% gap between the multiple leg and the DCF is that capex line, not a difference of view about demand [S3][S4]. A price-to-earnings cross-check is not available \u2014 the last twelve months are a loss and FY2026E earnings of IDR0.1bn on 2,250.7 million shares give a multiple of 1065.2x \u2014 so the target is the DCF and the scenarios, and the multiples are tests the target has to survive."
+            "text": "The EV/EBITDA cross-check is the method that disagrees with us, and we show both readings. Our house multiple for a small Indonesian haulier is 8.3x. The engine prices that method off the FY2025A trough EBITDA of IDR1.5bn \u2014 the last twelve months to September 2026 are positive on the interim accounts, but our restatements make the data pack's LTM figure incomparable \u2014 so the multiple is applied to the worst year of the cycle and returns Rp16 a share, moreover only because the land line is added to it; that is why it carries a 5.0% weight rather than the industry's full weight on the multiple. Applied instead to FY2027E EBITDA of IDR11.3bn \u2014 the forward year a buyer would actually price \u2014 the same multiple implies an equity value within a tenth of the Rp57 the market pays, once the land is added at book. That is the strongest case against our call and it is the whole of the disagreement: a buyer using a forward multiple is implicitly assuming the fleet does not have to be replaced at the depreciation charge, and those same earnings are what the DCF charges IDR7.6bn of capex against. The market's own 14.0x FY2027E multiple is above both our readings, and the -36% gap between the multiple leg and the DCF is that capex line, not a difference of view about demand [S3][S4]. A price-to-earnings cross-check is not available \u2014 the last twelve months are a loss and FY2026E earnings of IDR0.1bn on 2,250.7 million shares give a multiple of 1065.2x \u2014 so the target is the DCF and the scenarios, and the multiples are tests the target has to survive."
           },
           {
             "type": "block",
@@ -385,7 +385,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-15T06:30:49+07:00"
+    "rendered_at": "2026-12-25T15:13:09+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -396,6 +396,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -46.06,
+    "split_since_report": null,
     "upside_pct": -46.06,
     "v0": 25.0,
     "tp_base": 28.0,
@@ -692,7 +693,7 @@
         "tp": 28.0,
         "v0": 25.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -703,22 +704,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.06
+            "value": -0.06,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.capex_pct",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Capex / revenue"
           }
         ]
       },
@@ -731,22 +736,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.06
+            "value": 0.06,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.capex_pct",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Capex / revenue"
           }
         ]
       }
@@ -886,7 +895,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2714,7 +2724,7 @@
         "section": "4. Valuation",
         "challenge": "The largest valuation swing has no sensitivity. Capex of 7.56bn against FY2027E EBITDA of 11.29bn and FCFF of 1.87bn is what produces the extreme call, yet table:sensitivity covers only WACC/terminal growth and revenue/gross margin; a reader cannot test the call on the variable that drives it.",
         "response": "accepted",
-        "answer": "Capex is now a scenario driver, mirrored at 0.8x and 1.2x of the replacement charge, with per-share values of 18.2 / 28.3 / 48.2 in the scenario table, plus a stated ladder in section 4 (capex at 5% of revenue gives 38.6 a share on the DCF leg, 7% gives 33.0, 9% gives 19.7). The grid in table:sensitivity is generated from operating configuration which the desk forbids editing, so the capex axis is carried in the scenario table and prose [S4]."
+        "answer": "Capex is now a scenario driver, mirrored at 0.8x and 1.2x of the replacement charge, with per-share values of 18.2 / 28.3 / 48.2 in the scenario table, plus a stated ladder in section 4 (capex at 5% of revenue gives 38.6 a share on the DCF leg, 7% gives 33.0, 9% gives 19.7). The grid in table:sensitivity is generated from the house industry table, which the desk forbids editing, so the capex axis is carried in the scenario table and prose [S4]."
       },
       {
         "id": "L3",
@@ -2883,6 +2893,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

@@ -374,7 +374,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-14T14:36:28+07:00"
+    "rendered_at": "2026-12-25T15:12:55+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -385,6 +385,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 30.26,
+    "split_since_report": null,
     "upside_pct": 30.26,
     "v0": 39.0,
     "tp_base": 44.0,
@@ -703,7 +704,7 @@
         "tp": 44.0,
         "v0": 39.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -714,17 +715,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "SG&A and other opex / revenue (including D&A)"
           }
         ]
       },
@@ -737,17 +741,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "SG&A and other opex / revenue (including D&A)"
           }
         ]
       }
@@ -887,7 +894,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2684,7 +2692,7 @@
         "id": "C6",
         "severity": "MATERIAL",
         "category": "conservatism_audit",
-        "section": "fund record",
+        "section": "The assumptions sheet",
         "challenge": "Three unsourced conservative choices stack: land for development valued at zero (despite S6 Note 5), capex held at 7% of revenue vs 12% D&A in perpetuity (assumptions capex_pct 0.07, da_pct 0.12), and terminal g 3.0% on a shrinking asset base. Each is a departure from the last actual/company plan, and together they move the target from an asset-backed value to Rp2.",
         "response": "accepted",
         "answer": "Normalised terminal capex to the 12 percent D&A charge from FY2031E, carried the land at appraised and book value, and paired the 3 percent terminal growth with that capex. Each departure from the last actual is sourced in qc_justifications."
@@ -2765,7 +2773,7 @@
         "id": "C15",
         "severity": "MINOR",
         "category": "calibration",
-        "section": "fund record",
+        "section": "The company model",
         "challenge": "Model line fcff FY2024A = 766.9bn is a non-cash artifact: nwc falls from 751.0 (FY2023A) to 14.4 (FY2024A), a -736.6bn delta_nwc, because the GTA receivable was reclassified; FCFF = 22.968 + 17.423 - 10.098 + 736.618 = 766.9. This is not operating cash flow and is not explained.",
         "response": "accepted",
         "answer": "Disclosed the FY2024 free-cash-flow artefact: the GTA receivable conversion produced a non-cash working-capital movement, so the line is not operating cash flow and no forecast is anchored on it."
@@ -2783,7 +2791,7 @@
         "id": "C17",
         "severity": "MINOR",
         "category": "evidence_and_citations",
-        "section": "fund record",
+        "section": "The assumptions sheet",
         "challenge": "The extreme_call qc_justification says the stock 'ran from Rp5 to Rp92 and back to Rp30 in eighteen months', but the datapack's 52-week range is Rp17-Rp100 and section 5 line 126 uses Rp17-Rp100. The two price histories are inconsistent and the Rp5/Rp92 version is uncited.",
         "response": "accepted",
         "answer": "Reconciled the price history to the datapack 52-week range of Rp18 to Rp100 and removed the uncited Rp5 and Rp92 claim from the justification."
@@ -2875,7 +2883,7 @@
           "item": "Target and expected return (blend 39.119 x 1.1309 = 44.24; 44.24/34-1 = 30.26pct)",
           "model": 44.0,
           "filing": 30.3,
-          "source": "fund record valuation",
+          "source": "The company model valuation",
           "ok": true
         }
       ],
@@ -2940,12 +2948,13 @@
           "id": "Q15",
           "severity": "NOTE",
           "area": "judge",
-          "finding": "House judge ran for this round at 2026-11-14T13:38 on model kimi-k3.1-pro and returned PASS, bias neutral, confidence 0.9, with two NOTEs (related-party convention; the 62.7pct mislabel). Both are carried above as Q13 and Q11; no BLOCK issue.",
+          "finding": "A second model checked this version and passed it. Both are carried above as Q13 and Q11; no BLOCK issue.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

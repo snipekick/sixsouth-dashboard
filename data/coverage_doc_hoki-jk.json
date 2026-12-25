@@ -386,7 +386,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-14T23:57:34+07:00"
+    "rendered_at": "2026-12-25T15:12:51+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -397,6 +397,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -86.3,
+    "split_since_report": null,
     "upside_pct": -86.3,
     "v0": 0.0,
     "tp_base": 0.0,
@@ -682,7 +683,7 @@
         "tp": 0.0,
         "v0": 0.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -693,12 +694,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -711,12 +714,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -856,7 +861,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2633,7 +2639,7 @@
         "section": "4. Valuation",
         "challenge": "The DCF credits 50.4% of FY2026E FCFF (Rp51.3bn, PV Rp25.8bn = 28% of the Rp91.7bn EV) although FY2026E is 82% actual and the asof is 14 Nov 2026, leaving only Q4. That FCFF is positive solely because of a Rp118.5bn NWC release that mostly occurred in 9M and is already in the 30 Sep balance, so the stub double-counts it; on the model's own Q4 build Q4 FCFF is likely negative.",
         "response": "accepted",
-        "answer": "Accepted the double count. The pack balance-sheet date of 30 Jun 2026 is not overridable from fund record or fund record, so the stub cannot be changed; section 4 now discloses it, states that the FY2026E working-capital release is counted again in the September net debt bridge, and treats the base case as an upper bound [S9][S0]. Quantified: holding NWC at the FY2025 ratio cuts FY2026E FCFF from +Rp70.6bn to about -Rp8bn, floors the base case at zero and moves the target to about Rp8, so the conclusion is unchanged."
+        "answer": "Accepted the double count. The pack balance-sheet date of 30 Jun 2026 is not overridable from the assumptions sheet or the fact sheet, so the stub cannot be changed; section 4 now discloses it, states that the FY2026E working-capital release is counted again in the September net debt bridge, and treats the base case as an upper bound [S9][S0]. Quantified: holding NWC at the FY2025 ratio cuts FY2026E FCFF from +Rp70.6bn to about -Rp8bn, floors the base case at zero and moves the target to about Rp8, so the conclusion is unchanged."
       },
       {
         "id": "C3",
@@ -2703,7 +2709,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Several load-bearing quotes do not support the fact: F8's quote (\"Total 23.612.387.542 26.696.901.384\") does not contain the 29.063bn used (the sum of PPE 23.612 plus investment property 5.451); F22's quote shows only the 16.351bn COGS depreciation allocation, not 21.797bn; free float 29.3% and insider 69.4% are cited S8/S0 but S0 is Yahoo with no float (the pack's IDX-registry source is not in fund record); \"negative ROE in every year since FY2022\" is at best ambiguous (FY2022 net profit +Rp1.797bn).",
+        "challenge": "Several load-bearing quotes do not support the fact: F8's quote (\"Total 23.612.387.542 26.696.901.384\") does not contain the 29.063bn used (the sum of PPE 23.612 plus investment property 5.451); F22's quote shows only the 16.351bn COGS depreciation allocation, not 21.797bn; free float 29.3% and insider 69.4% are cited S8/S0 but S0 is Yahoo with no float (the pack's IDX-registry source is not in the source list); \"negative ROE in every year since FY2022\" is at best ambiguous (FY2022 net profit +Rp1.797bn).",
         "response": "accepted",
         "answer": "D&A is now carried as component facts with direct quotes: FY2025 fixed-asset depreciation of Rp23.612bn plus investment-property depreciation of Rp5.451bn (F53) equals Rp29.063bn, and 9M2026 Rp16.351bn of the COGS allocation plus Rp1.530bn of G&A plus Rp4.158bn of investment property (F54 and F55) equals Rp22.039bn [S8 notes 10 and 11; S9 notes 10, 11 and 26]. The derived scale is documented in each label because the LK uses the direct cash-flow method and prints no depreciation total. Free float is now the annual report 38.83 percent (F61) against the IDX-registry 29.27 percent, and the negative-ROE claim is removed."
       },
@@ -2723,7 +2729,7 @@
         "section": "4. Valuation",
         "challenge": "The reverse DCF is run only on revenue growth (engine: available false, \"price not bracketed\"), but the report itself says growth is not the driver and the sensitivity grid shows the price is bracketed by gross margin: +1pp terminal GM gives Rp23.9 and +2pp gives Rp40.2, so about +1.4pp (terminal GM about 10.4%) reaches Rp33. The \"cannot bracket\" claim is an artefact of the wrong reverse variable.",
         "response": "accepted",
-        "answer": "The engine reverse-DCF target for this industry is fixed in operating configuration (a.revenue_growth) and cannot be changed from the company files, so section 4 now explains that growth cannot reach the price and solves the variable that matters in prose: the price requires a long-run gross margin above the FY2022 peak of 10.19 percent, alongside the portfolio at its September mark [S8][S9]. The cannot-bracket claim is replaced with the margin-implied statement."
+        "answer": "The engine reverse-DCF target for this industry is fixed in the house industry table (a.revenue_growth) and cannot be changed from the company files, so section 4 now explains that growth cannot reach the price and solves the variable that matters in prose: the price requires a long-run gross margin above the FY2022 peak of 10.19 percent, alongside the portfolio at its September mark [S8][S9]. The cannot-bracket claim is replaced with the margin-implied statement."
       },
       {
         "id": "C13",
@@ -2804,7 +2810,7 @@
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "F8's quote (\"Total 23.612.387.542 26.696.901.384\") does not contain the 29.063bn used; the 9M D&A quote shows only the 16.351bn COGS allocation, not 21.797bn. Free float and insider are cited S8/S0 but S0 is Yahoo with no float, and the pack's IDX-registry source is absent from fund record. \"Negative ROE every year since FY2022\" is at best ambiguous (FY2022 NP +Rp1.8bn)."
+        "note": "F8's quote (\"Total 23.612.387.542 26.696.901.384\") does not contain the 29.063bn used; the 9M D&A quote shows only the 16.351bn COGS allocation, not 21.797bn. Free float and insider are cited S8/S0 but S0 is Yahoo with no float, and the pack's IDX-registry source is absent from the source list. \"Negative ROE every year since FY2022\" is at best ambiguous (FY2022 NP +Rp1.8bn)."
       },
       "valuation_method_fit": {
         "status": "issue",
@@ -2907,6 +2913,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

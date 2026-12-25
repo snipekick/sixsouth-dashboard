@@ -251,8 +251,69 @@
             "ref": "table:scenarios"
           },
           {
-            "type": "para",
-            "text": "| Risk | Likelihood | Impact | What we watch | |---|---|---|---| | Customer concentration \u2014 the Bayan book is most of revenue | High | High | Contract renewals and any change in tonnes moved for Indonesia Pratama; a volume trim is the bear case [S2] | | Spread compression as diesel runs ahead of the tariff reset | High | Medium | Quarterly gross margin against the deck's Brent path [S2, S4] | | Contract renewal at Kideco and Mandiri Intiperkasa, both ending 2027 | Medium | High | Tender outcomes and the awarded tariff [S2] | | Related-party gravity \u2014 revenue and a receivable from PT Mandiri Intiperkasa, and the stake in a listed producer tied to that group | Medium | High | Related-party disclosures and any new affiliate transaction [S2, S4] | | Capital allocation \u2014 the listed stake marked through profit and loss | Medium | Medium | The investment-in-shares note and the mark direction each quarter [S4] | | Working capital \u2014 receivables outgrowing payables and suppliers tightening | Medium | Medium | Trade receivables and payables in each quarterly filing; a structural move to the top of the observed range would absorb several quarters of free cash flow [S4] | | Liquidity \u2014 thin free float and concentrated control | High | Medium | Free float, traded value and any exchange announcement [S0] | | Terminal value \u2014 most of the DCF sits beyond the forecast | Low within the horizon | High beyond it | Terminal growth is 3.2%, close to the deck's long-run CPI, and the bear case cuts it to near zero [S6] | | Energy transition \u2014 coal volumes and hauling distance over the horizon | Low within the horizon | High beyond it | National output and the customer mines' plans [S6] |"
+            "type": "table",
+            "head": [
+              "Risk",
+              "Likelihood",
+              "Impact",
+              "What we watch"
+            ],
+            "rows": [
+              [
+                "Customer concentration \u2014 the Bayan book is most of revenue",
+                "High",
+                "High",
+                "Contract renewals and any change in tonnes moved for Indonesia Pratama; a volume trim is the bear case [S2]"
+              ],
+              [
+                "Spread compression as diesel runs ahead of the tariff reset",
+                "High",
+                "Medium",
+                "Quarterly gross margin against the deck's Brent path [S2, S4]"
+              ],
+              [
+                "Contract renewal at Kideco and Mandiri Intiperkasa, both ending 2027",
+                "Medium",
+                "High",
+                "Tender outcomes and the awarded tariff [S2]"
+              ],
+              [
+                "Related-party gravity \u2014 revenue and a receivable from PT Mandiri Intiperkasa, and the stake in a listed producer tied to that group",
+                "Medium",
+                "High",
+                "Related-party disclosures and any new affiliate transaction [S2, S4]"
+              ],
+              [
+                "Capital allocation \u2014 the listed stake marked through profit and loss",
+                "Medium",
+                "Medium",
+                "The investment-in-shares note and the mark direction each quarter [S4]"
+              ],
+              [
+                "Working capital \u2014 receivables outgrowing payables and suppliers tightening",
+                "Medium",
+                "Medium",
+                "Trade receivables and payables in each quarterly filing; a structural move to the top of the observed range would absorb several quarters of free cash flow [S4]"
+              ],
+              [
+                "Liquidity \u2014 thin free float and concentrated control",
+                "High",
+                "Medium",
+                "Free float, traded value and any exchange announcement [S0]"
+              ],
+              [
+                "Terminal value \u2014 most of the DCF sits beyond the forecast",
+                "Low within the horizon",
+                "High beyond it",
+                "Terminal growth is 3.2%, close to the deck's long-run CPI, and the bear case cuts it to near zero [S6]"
+              ],
+              [
+                "Energy transition \u2014 coal volumes and hauling distance over the horizon",
+                "Low within the horizon",
+                "High beyond it",
+                "National output and the customer mines' plans [S6]"
+              ]
+            ]
           },
           {
             "type": "para",
@@ -336,9 +397,23 @@
         "publisher": "mha.co.id",
         "date": "2026-11-01",
         "kind": "filing"
+      },
+      "S8": {
+        "title": "detikFinance: BIKE acquires 72% Berau Usaha Mandiri, MAHA gets Rp2.2tn coal contract (12 Oct 2026)",
+        "url": "https://finance.detik.com/bursa-dan-valas/d-8702725/bike-akuisisi-72-berau-usaha-mandiri-maha-dapat-kontrak-batu-bara-rp-2-2-triliun",
+        "publisher": "finance.detik.com",
+        "date": "2026-10-12",
+        "kind": "news"
+      },
+      "S9": {
+        "title": "MAHA FY2023 audited financial statements",
+        "url": "https://mha.co.id/fileIR/AF/LAPORAN%20KEUANGAN%20AUDIT%2031%20DESEMBER%202023.pdf",
+        "publisher": "mha.co.id",
+        "date": "2026-11-01",
+        "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-01T08:31:53+07:00"
+    "rendered_at": "2026-12-25T15:12:58+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -349,6 +424,7 @@
     "suspended": null,
     "price_date": "2026-10-27",
     "tr_pct": 94.14,
+    "split_since_report": null,
     "upside_pct": 84.85,
     "v0": 223.0,
     "tp_base": 241.0,
@@ -645,7 +721,7 @@
         "tp": 241.0,
         "v0": 223.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -656,22 +732,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "WACC"
           },
           {
             "target": "val.g",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Terminal growth"
           }
         ]
       },
@@ -684,22 +764,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.06
+            "value": 0.06,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "WACC"
           },
           {
             "target": "val.g",
             "op": "add",
-            "value": 0.0
+            "value": 0.0,
+            "label": "Terminal growth"
           }
         ]
       }
@@ -843,7 +927,8 @@
       "factor": -0.095786,
       "period": "FY2027E",
       "implied_value": 0.037214,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2489,7 +2574,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The DCF bridge mixes balance-sheet dates. fund record market.debt is Rp558.743bn at 30 Jun 2026 (pack latest_bs) and market.cash is Rp459.150bn at 30 Sep 2026 (restated F42), giving net debt Rp99.594bn. S4 p.5 shows total debt of Rp532.891bn at 30 Sep (lease liabilities Rp478.622bn + Bank Mandiri Rp43.333bn + other financial liabilities Rp10.825bn + consumer Rp0.111bn), so 30 Sep net debt is Rp73.738bn - the Rp73.7bn the report itself quotes in the extreme_call justification. Because market.bs_date is still 2026-06-30, the engine discounts the FY2026E stub from 1 Jul (fraction 0.5038) while the cash balance already includes Q3, double-counting about Rp120bn of Q3 FCFF. On the 30 Sep basis the DCF is Rp252.1, not Rp257.8; on the 30 Jun basis (cash Rp270.9bn) it is Rp246.3.",
+        "challenge": "The DCF bridge mixes balance-sheet dates. The company model market.debt is Rp558.743bn at 30 Jun 2026 (pack latest_bs) and market.cash is Rp459.150bn at 30 Sep 2026 (restated F42), giving net debt Rp99.594bn. S4 p.5 shows total debt of Rp532.891bn at 30 Sep (lease liabilities Rp478.622bn + Bank Mandiri Rp43.333bn + other financial liabilities Rp10.825bn + consumer Rp0.111bn), so 30 Sep net debt is Rp73.738bn - the Rp73.7bn the report itself quotes in the extreme_call justification. Because market.bs_date is still 2026-06-30, the engine discounts the FY2026E stub from 1 Jul (fraction 0.5038) while the cash balance already includes Q3, double-counting about Rp120bn of Q3 FCFF. On the 30 Sep basis the DCF is Rp252.1, not Rp257.8; on the 30 Jun basis (cash Rp270.9bn) it is Rp246.3.",
         "response": "accepted",
         "answer": "Accepted. I took the second route: reverted the cash restatement so the bridge uses the data pack's 30 June cash of Rp270.9bn against its 30 June debt of Rp558.7bn, which makes the cash balance and the discounted H2 2026 stub cover the same period. The Q3 LK still drives the FY2026 forecast but no longer enters the bridge, and the \\\"restatement.bs_cash\\\" justification was removed because the restatement is gone. post_bs_review and section 4 now state which balance sheet the bridge uses and why. DCF is Rp229.0 (was Rp257.8); the date-consistency correction is the ~Rp11.5/share you quantify, and the rest of the fall is the other accepted fixes."
       },
@@ -2720,7 +2805,7 @@
           "id": "Q5",
           "severity": "NOTE",
           "area": "evidence_and_citations",
-          "finding": "RESOLVED. Section 2 deck values are deck placeholders (fund record and fund record) with no [S6] on the forecast numbers; [S6] remains only for industry and transition context. Confirmed in the rendered text.",
+          "finding": "RESOLVED. Section 2 deck values are deck placeholders (the house coal deck and the house oil deck) with no [S6] on the forecast numbers; [S6] remains only for industry and transition context. Confirmed in the rendered text.",
           "response": null,
           "answer": null
         },
@@ -2768,7 +2853,7 @@
           "id": "Q11",
           "severity": "FIX",
           "area": "cost_of_capital",
-          "finding": "Section 4 says rf 7.45%, sovereign default spread 1.62%, ERP 4.23%, CRP 2.46% and beta 1.201 give a cost of equity of 13.87%. As written they do not: rf + beta x (ERP + CRP) = 15.49% and rf + beta x ERP + CRP = 14.99%. The engine computes COE = (rf - default spread) + beta x (ERP + CRP) = (7.45 - 1.62) + 1.201 x (4.23 + 2.46) = 13.87% (macro deck default_spread_id 1.62% and CRP 2.46%; fund record line 572). The valuation is right; the disclosure is not reproducible, so the WACC table cannot be audited by a reader.",
+          "finding": "Section 4 says rf 7.45%, sovereign default spread 1.62%, ERP 4.23%, CRP 2.46% and beta 1.201 give a cost of equity of 13.87%. As written they do not: rf + beta x (ERP + CRP) = 15.49% and rf + beta x ERP + CRP = 14.99%. The engine computes COE = (rf - default spread) + beta x (ERP + CRP) = (7.45 - 1.62) + 1.201 x (4.23 + 2.46) = 13.87% (macro deck default_spread_id 1.62% and CRP 2.46%; the valuation engine). The valuation is right; the disclosure is not reproducible, so the WACC table cannot be audited by a reader.",
           "response": null,
           "answer": null
         },
@@ -2784,12 +2869,13 @@
           "id": "Q13",
           "severity": "NOTE",
           "area": "consistency",
-          "finding": "Stale figures in qc_justifications after the last run: extreme_call says the bear is Rp116.6 and the reverse DCF implies +3.65% FY2027E growth, while fund record now gives Rp115.5 and +3.72%; Q7 says section 4 states 2.87x on the 30 June bridge, but the rendered text says only a little above 2.6x and never prints it. Immaterial to value; refresh at each run.",
+          "finding": "Stale figures in qc_justifications after the last run: extreme_call says the bear is Rp116.6 and the reverse DCF implies +3.65% FY2027E growth, while the company model now gives Rp115.5 and +3.72%; Q7 says section 4 states 2.87x on the 30 June bridge, but the rendered text says only a little above 2.6x and never prints it. Immaterial to value; refresh at each run.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

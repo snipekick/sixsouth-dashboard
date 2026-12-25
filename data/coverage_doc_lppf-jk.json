@@ -401,7 +401,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-15T01:09:44+07:00"
+    "rendered_at": "2026-12-25T15:12:57+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -412,6 +412,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 223.97,
+    "split_since_report": null,
     "upside_pct": 207.26,
     "v0": 4486.0,
     "tp_base": 4988.0,
@@ -436,12 +437,12 @@
     "director": "Laras"
   },
   "key_data": {
-    "mcap_idr": 1936716748000.0,
+    "mcap_idr": 3686146745000.0,
     "adtv_3m_idr": 2853171524.0,
     "free_float_pct": 47.45,
     "w52_high": 1975.0,
     "w52_low": 1460.0,
-    "shares_m": 1170.22,
+    "shares_m": 2227.28,
     "insider_pct": 78.29,
     "institution_pct": 1.18,
     "board": "",
@@ -719,7 +720,7 @@
         "tp": 4988.0,
         "v0": 4486.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -730,17 +731,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Dividend payout"
           }
         ]
       },
@@ -753,17 +757,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -907,7 +914,8 @@
       "factor": -0.131209,
       "period": "FY2027E",
       "implied_value": -0.141209,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2634,7 +2642,7 @@
         "section": "4. Valuation",
         "challenge": "The FCFF adds back D&A at 6.3% of revenue against capex at 1.7% in perpetuity while the lease stock whose liability is netted off is amortising fast - Rp2,570bn at Dec-25 to Rp2,170bn at Sep-26, roughly Rp530bn a year - and must be renewed. No renewal cost, sensitivity or cash line sits anywhere in the valuation even though section 5 calls higher renewal rent a medium-likelihood, medium-impact risk. Relatedly, the claim that operating cash flow covers the dividend more than twice ignores the roughly Rp500bn a year of lease payments that sit in financing, so post-lease coverage is nearer 1.7x.",
         "response": "accepted",
-        "answer": "The D&A against capex gap and the renewal assumption are quantified in fund record with sources: D&A is dominated by right-of-use amortisation, lease principal of Rp541.4bn in 9M26 sits in financing because the liability is deducted from enterprise value, and renewals are assumed at the existing rent already inside the operating line. Dividend coverage is shown before and after lease principal (OCF less principal leaves roughly the Rp556.8bn paid), and section 4 sizes a renewal cycle against the rent line and the frozen margin grid, which is where a re-pricing lands [S4, S2]."
+        "answer": "The D&A against capex gap and the renewal assumption are quantified in the assumptions sheet with sources: D&A is dominated by right-of-use amortisation, lease principal of Rp541.4bn in 9M26 sits in financing because the liability is deducted from enterprise value, and renewals are assumed at the existing rent already inside the operating line. Dividend coverage is shown before and after lease principal (OCF less principal leaves roughly the Rp556.8bn paid), and section 4 sizes a renewal cycle against the rent line and the frozen margin grid, which is where a re-pricing lands [S4, S2]."
       },
       {
         "id": "C10",
@@ -2670,7 +2678,7 @@
         "section": "4. Valuation",
         "challenge": "Q3 unfixed. The engine share line stays 2,258.279m for every forecast year (share_change 0), so EPS, DPS, BVPS and dividends_paid are on the pre-retirement count - section 3 still prints IDR564.6bn of dividends - while sections 3 and 4 and the valuation use 2,227.279m and the report says it restated the count. dps12 of 251.1 should be about 254.6 and FY2026E dividends_paid 564.6 should be 556.8.",
         "response": "accepted",
-        "answer": "The forecast share line now steps to 2,227.279m in FY2026E through share_change of -1.373% (the 31.0m April-2026 retirement, F6/F7/F30), so EPS 345.7, DPS 276.6, BVPS, the PE and the 16.7% dividend yield all sit on the filing count. The FY2026E cash-flow dividends line still books the prior declaration on the prior year-end count (564.6 against the 556.82bn actually paid) because fund record computes dps[-1] x shares[-1]; that formula is a script edit outside my remit, so section 3 states the convention and quotes F5 instead. The EV/EBITDA and FCFE-yield displays still use the pack market cap and remain disclosed and unquoted in section 4."
+        "answer": "The forecast share line now steps to 2,227.279m in FY2026E through share_change of -1.373% (the 31.0m April-2026 retirement, F6/F7/F30), so EPS 345.7, DPS 276.6, BVPS, the PE and the 16.7% dividend yield all sit on the filing count. The FY2026E cash-flow dividends line still books the prior declaration on the prior year-end count (564.6 against the 556.82bn actually paid) because the model templates computes dps[-1] x shares[-1]; that formula is a script edit outside my remit, so section 3 states the convention and quotes F5 instead. The EV/EBITDA and FCFE-yield displays still use the pack market cap and remain disclosed and unquoted in section 4."
       },
       {
         "id": "L2",
@@ -2862,6 +2870,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

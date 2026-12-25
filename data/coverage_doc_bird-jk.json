@@ -34,12 +34,12 @@
         },
         {
           "date": "2027-06-18",
-          "event": "Annual general meeting and the FY2026 dividend decision, after a FY2025 payout of {{fact.F36|pct}} of attributable profit.",
+          "event": "Annual general meeting and the FY2026 dividend decision, after a FY2025 payout of 65.3% of attributable profit.",
           "source": "S17"
         },
         {
           "date": "2026-10-08",
-          "event": "Perpres 27/2026 took effect, capping ride-hailing platform fees at {{fact.F37|pct}} of the fare; implementing rules and enforcement are the thing to watch.",
+          "event": "Perpres 27/2026 took effect, capping ride-hailing platform fees at 8.0% of the fare; implementing rules and enforcement are the thing to watch.",
           "source": "S18"
         }
       ],
@@ -84,7 +84,7 @@
           },
           {
             "type": "para",
-            "text": "Strategy is fleet renewal plus mix upgrade. Management added 300 Toyota Innova Zenix Hybrid units during 2026 for the Bluebird Prime service in Jakarta, part of a programme that also refreshes conventional, compressed-natural-gas, electric and hybrid vehicles, and guided gross capex of IDR1,700.0bn for the year [S10]. Renewal is not only a cost: retiring a taxi releases cash and a disposal gain, and the accounting policy sets residual values at twenty to fifty percent of original cost, so the realised residual is a recurring part of the unit economics rather than a one-off [S6]. The carrying amount of the fleet and the vehicles already classified as held for sale was IDR4,945.4bn at the end of FY2025 [S6]. That number is the floor under the equity and the reason we can own this name at all. Market capitalisation of IDR3,528.0bn is 0.6x of book equity of IDR6,208.4bn, and the fleet carrying value alone is close to the market's enterprise value, so the market is paying almost nothing for the app, the pools, the brand and the non-taxi businesses [S6][S0]. The floor is not solid \u2014 a weak used-vehicle market or a further residual-value cut would lower the carrying value, and the FY2025 accounts cut the residual value of all electric fleets to twenty percent [F42][S6] \u2014 but it is a real constraint on the downside."
+            "text": "Strategy is fleet renewal plus mix upgrade. Management added 300 Toyota Innova Zenix Hybrid units during 2026 for the Bluebird Prime service in Jakarta, part of a programme that also refreshes conventional, compressed-natural-gas, electric and hybrid vehicles, and guided gross capex of IDR1,700.0bn for the year [S10]. Renewal is not only a cost: retiring a taxi releases cash and a disposal gain, and the accounting policy sets residual values at twenty to fifty percent of original cost, so the realised residual is a recurring part of the unit economics rather than a one-off [S6]. The carrying amount of the fleet and the vehicles already classified as held for sale was IDR4,945.4bn at the end of FY2025 [S6]. That number is the floor under the equity and the reason we can own this name at all. Market capitalisation of IDR3,528.0bn is 0.6x of book equity of IDR6,208.4bn, and the fleet carrying value alone is close to the market's enterprise value, so the market is paying almost nothing for the app, the pools, the brand and the non-taxi businesses [S6][S0]. The floor is not solid \u2014 a weak used-vehicle market or a further residual-value cut would lower the carrying value, and the FY2025 accounts cut the residual value of all electric fleets to twenty percent [S6][S6] \u2014 but it is a real constraint on the downside."
           },
           {
             "type": "para",
@@ -244,7 +244,7 @@
           },
           {
             "type": "para",
-            "text": "Operational risk: the fleet is the balance sheet. An overrun in the renewal programme, a slow used-vehicle market that strands held-for-sale units, or a residual-value revision would hit both depreciation and disposal gains. The FY2025 accounts cut the residual value of all electric fleets to twenty percent, after some types were cut in FY2024 from forty percent [F42][S6]. Likelihood low to moderate, impact moderate."
+            "text": "Operational risk: the fleet is the balance sheet. An overrun in the renewal programme, a slow used-vehicle market that strands held-for-sale units, or a residual-value revision would hit both depreciation and disposal gains. The FY2025 accounts cut the residual value of all electric fleets to twenty percent, after some types were cut in FY2024 from forty percent [S6][S6]. Likelihood low to moderate, impact moderate."
           },
           {
             "type": "para",
@@ -377,7 +377,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-13T05:51:35+07:00"
+    "rendered_at": "2026-12-25T15:12:37+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -388,6 +388,7 @@
     "suspended": null,
     "price_date": "2026-11-11",
     "tr_pct": 32.94,
+    "split_since_report": null,
     "upside_pct": 21.55,
     "v0": 1800.0,
     "tp_base": 1902.0,
@@ -684,7 +685,7 @@
         "tp": 1902.0,
         "v0": 1800.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -695,17 +696,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.0149
+            "value": -0.0149,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.0118
+            "value": -0.0118,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.036
+            "value": 0.036,
+            "label": "Net capex / revenue (gross purchases less fleet disposal proceeds)"
           }
         ]
       },
@@ -718,17 +722,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.0125
+            "value": 0.0125,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Net capex / revenue (gross purchases less fleet disposal proceeds)"
           }
         ]
       }
@@ -872,7 +879,8 @@
       "factor": -0.023667,
       "period": "FY2027E",
       "implied_value": 0.066333,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2527,7 +2535,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "Average daily traded value is printed as IDR1,398,556,266.1bn, a unit error; the model carries Rp1.399bn per day, which is below the constitution Rp2bn IDR floor (fund record line 63) and leaves the engine investability check at ok=false. The report applies a 10 percent liquidity discount and never states that the name fails the house universe floor, which matters more for a BUY with a 62 percent expected return than the discount itself.",
+        "challenge": "Average daily traded value is printed as IDR1,398,556,266.1bn, a unit error; the model carries Rp1.399bn per day, which is below the constitution Rp2bn IDR floor (the fund rules) and leaves the engine investability check at ok=false. The report applies a 10 percent liquidity discount and never states that the name fails the house universe floor, which matters more for a BUY with a 62 percent expected return than the discount itself.",
         "response": "accepted",
         "answer": "Traded value corrected to 1.4bn a day in the right unit, disclosed as below the two-billion-rupiah house floor with the investability consequence for position size and exit, not only a valuation discount [S0]."
       },
@@ -2712,6 +2720,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2756,18 +2765,18 @@
     {
       "date": "2026-11-06",
       "title": "Pendapatan Ngegas, Laba Blue Bird Turun Tipis di Kuartal III-2026",
-      "url": "https://www.cnbcindonesia.com/market/20261106170339-17-783073/pendapatan-ngegas-laba-blue-bird-turun-tipis-di-kuartal-iii-2026",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Blue Bird (BIRD) posted net profit of Rp474 billion through Q3-2026; revenue rose while net profit fell slightly."
+      "note": "Blue Bird (BIRD) posted net profit of Rp474 billion through Q3-2026; revenue rose while net profit fell slightly.",
+      "url": "https://www.cnbcindonesia.com/market/20261106170339-17-783073/pendapatan-ngegas-laba-blue-bird-turun-tipis-di-kuartal-iii-2026"
     },
     {
       "date": "2026-11-02",
       "title": "Bos Blue Bird (BIRD) Borong 675.800 Saham BIRD, Senilai Rp997,43 Juta",
-      "url": "https://www.cnbcindonesia.com/market/20261102175313-17-781661/bos-blue-bird--bird--borong-675800-saham-bird-senilai-rp99743-juta",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Blue Bird President Director Adrianto Djokosoetono purchased 675,800 BIRD shares valued at Rp997.43 million, per the report."
+      "note": "Blue Bird President Director Adrianto Djokosoetono purchased 675,800 BIRD shares valued at Rp997.43 million, per the report.",
+      "url": "https://www.cnbcindonesia.com/market/20261102175313-17-781661/bos-blue-bird--bird--borong-675800-saham-bird-senilai-rp99743-juta"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

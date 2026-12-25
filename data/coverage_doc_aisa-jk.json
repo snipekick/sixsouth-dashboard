@@ -165,7 +165,7 @@
           },
           {
             "type": "para",
-            "text": "The forecast from FY2027 is a recovery in margin, not in growth. Revenue grows 7.5% in FY2027E and decelerates to 5.5% by FY2030E, roughly the nominal growth of household consumption implied by the macro deck's 3.3 rate CPI and 5.3 rate real GDP; the FY2026 step is banked and does not repeat [S2][S0]. Gross margin stays at the FY2026 trough in FY2027E because the deck holds wheat flat at its FY2026 level, then recovers to 35.5% in FY2028E and 37.1% by FY2030E as shelf prices catch up and flour eases to US$284/t [S0][S3]. Operating margin reaches 7.1% against 6.7% in FY2025 and 7.0% in FY2024; the model's peak is 7.6%, a fraction above the 2023-24 range rather than a step change, and it fades to 6.4% by FY2035E as brand and distribution spend is renewed [S3]. Net profit reaches IDR147.6bn and ROE 9.5%."
+            "text": "The forecast from FY2027 is a recovery in margin, not in growth. Revenue grows 7.5% in FY2027E and decelerates to 5.5% by FY2030E, roughly the nominal growth of household consumption implied by the macro deck's 3.3% CPI and 5.3% real GDP; the FY2026 step is banked and does not repeat [S2][S0]. Gross margin stays at the FY2026 trough in FY2027E because the deck holds wheat flat at its FY2026 level, then recovers to 35.5% in FY2028E and 37.1% by FY2030E as shelf prices catch up and flour eases to US$284/t [S0][S3]. Operating margin reaches 7.1% against 6.7% in FY2025 and 7.0% in FY2024; the model's peak is 7.6%, a fraction above the 2023-24 range rather than a step change, and it fades to 6.4% by FY2035E as brand and distribution spend is renewed [S3]. Net profit reaches IDR147.6bn and ROE 9.5%."
           },
           {
             "type": "para",
@@ -403,7 +403,7 @@
         "kind": "company"
       }
     },
-    "rendered_at": "2026-11-14T23:44:30+07:00"
+    "rendered_at": "2026-12-25T15:12:32+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -414,6 +414,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 77.2,
+    "split_since_report": null,
     "upside_pct": 77.2,
     "v0": 148.0,
     "tp_base": 168.0,
@@ -721,7 +722,7 @@
         "tp": 168.0,
         "v0": 148.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -732,22 +733,26 @@
           {
             "target": "d.agri.wheat",
             "op": "mult",
-            "value": 1.18
+            "value": 1.18,
+            "label": "Wheat"
           },
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "SG&A / revenue"
           }
         ]
       },
@@ -760,22 +765,26 @@
           {
             "target": "d.agri.wheat",
             "op": "mult",
-            "value": 0.847
+            "value": 0.847,
+            "label": "Wheat"
           },
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "SG&A / revenue"
           }
         ]
       }
@@ -919,7 +928,8 @@
       "factor": -0.059996,
       "period": "FY2027E",
       "implied_value": 0.015004,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2796,7 +2806,7 @@
         "section": "3. Financial analysis / 4. Valuation",
         "challenge": "Section 3 says 'the engine rebuilds history from them', but the restatement does not flow through. market.mcap_rep = 369.15 (= 3,805.72m x 97), while shares_m = 9,311.8 and the true cap is 903.2. That gives val.coc.de = 0.6895 (debt/369.15) and weights we/wd = 59.2/40.8, presented as 'at market weights' when the market weight is 78.0/22.0; the displayed FY2026E EV/EBITDA of 1.94x and FCFE yield of 16.4% are wrong by 2.45x; and own-history P/E 13.55 and EV/EBITDA 3.89 - the numbers the 11.86x and 5.75x are averaged with - come from the pack's 3,805.7m count (FY2025A own P/B 0.445 implies BVPS 300.9). Recomputed correctly, WACC is 10.62% vs 10.72%, so the DCF is not inflated, but the cross-checks and the cost-of-capital presentation are.",
         "response": "accepted",
-        "answer": "Accepted in substance; the market-capitalisation line itself cannot be patched from the company folder because it is computed in cov_engine.market() before the restated share count is applied, so it is raised to the Director as an engine defect affecting every restated name. Sections 3 and 4 now disclose it and give the corrected figures: leverage about a quarter rather than 0.69, weights roughly four fifths equity to one fifth debt rather than 59/41, WACC about ten basis points lower than the 10.7% displayed, and an own-history EV/EBITDA average understated by about two and a half turns. The own-history P/E is price-based and unaffected; the DCF runs at the displayed rate, so it is marginally conservative. [S3][S0]"
+        "answer": "Accepted in substance; the market-capitalisation line itself cannot be patched from the company folder because it is computed in the valuation engine before the restated share count is applied, so it is raised to the Director as an engine defect affecting every restated name. Sections 3 and 4 now disclose it and give the corrected figures: leverage about a quarter rather than 0.69, weights roughly four fifths equity to one fifth debt rather than 59/41, WACC about ten basis points lower than the 10.7% displayed, and an own-history EV/EBITDA average understated by about two and a half turns. The own-history P/E is price-based and unaffected; the DCF runs at the displayed rate, so it is marginally conservative. [S3][S0]"
       },
       {
         "id": "C5",
@@ -2857,7 +2867,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis - earnings quality",
-        "challenge": "The house earnings-quality card's output contract requires the IDX board and notation status before anything else, and the report never states it. This is the successor to Tiga Pilar Sejahtera, which defaulted on the sukuk at the centre of the escrow, and the card says special-monitoring status (papan pemantauan khusus, full call auction) breaks every entry/exit assumption. I could not verify the status from the repository - AISA has no row in data/universe_indo.csv and the packet has no board field - so this is unresolved, not cleared. The 10% liquidity discount (ADTV Rp1.66bn on a Rp903bn cap) has no stated basis.",
+        "challenge": "The house earnings-quality card's output contract requires the IDX board and notation status before anything else, and the report never states it. This is the successor to Tiga Pilar Sejahtera, which defaulted on the sukuk at the centre of the escrow, and the card says special-monitoring status (papan pemantauan khusus, full call auction) breaks every entry/exit assumption. I could not verify the status from the repository - AISA has no row in the South Book universe and the packet has no board field - so this is unresolved, not cleared. The 10% liquidity discount (ADTV Rp1.66bn on a Rp903bn cap) has no stated basis.",
         "response": "accepted",
         "answer": "Accepted as an unresolved item rather than cleared. The board and notation status could not be verified from anything we can register: the exchange site is outside the fetcher's permitted scope by design, the annual report does not state the board, and no registered press item reports a notation for AISA. Sections 3 and 6 state it as unverified, explain why it matters for the successor to Tiga Pilar Sejahtera, and say we would size the position as if the special monitoring board applied. The liquidity discount is the house limits table band for daily turnover below Rp2bn, and AISA's Rp1.66bn sits in it. The absence of the September-2026 quarterly from the IR site is also stated. [S4][S9][S0]"
       }
@@ -2997,12 +3007,13 @@
           "id": "Q6",
           "severity": "NOTE",
           "area": "process",
-          "finding": "fund record arrived stale (pack_asof 2026-11-08 against a datapack refreshed 2026-11-14) and lint failed on freshness; re-running the engine reproduced tp 172 and TR 77.2% with lint PASS, so the value is unaffected.",
+          "finding": "The company model arrived stale (pack_asof 2026-11-08 against a datapack refreshed 2026-11-14) and lint failed on freshness; re-running the engine reproduced tp 172 and TR 77.2% with lint PASS, so the value is unaffected.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

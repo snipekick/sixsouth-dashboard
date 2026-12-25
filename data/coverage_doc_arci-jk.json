@@ -353,7 +353,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-08T02:33:11+07:00"
+    "rendered_at": "2026-12-25T15:12:33+07:00"
   },
   "meta": {
     "rating": "ADD",
@@ -364,6 +364,7 @@
     "suspended": null,
     "price_date": "2026-10-27",
     "tr_pct": 17.13,
+    "split_since_report": null,
     "upside_pct": 13.39,
     "v0": 1149.0,
     "tp_base": 1267.0,
@@ -750,7 +751,7 @@
         "tp": 1267.0,
         "v0": 1149.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -761,12 +762,14 @@
           {
             "target": "d.metals.gold",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Gold"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 0.9
+            "value": 0.9,
+            "label": "Sales volume plan"
           }
         ]
       },
@@ -779,12 +782,14 @@
           {
             "target": "d.metals.gold",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Gold"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 1.1
+            "value": 1.1,
+            "label": "Sales volume plan"
           }
         ]
       }
@@ -928,7 +933,8 @@
       "factor": 1.029587,
       "period": "FY2027E",
       "implied_value": 4427.226016,
-      "method": "dcf_life"
+      "method": "dcf_life",
+      "label": "Gold"
     },
     "multiples": {
       "FY2025A": {
@@ -3773,7 +3779,7 @@
       "by": "SECTOR_LEAD_BASIC_MATERIALS",
       "at": "2026-11-08T02:31:36+07:00",
       "verdict": "APPROVED",
-      "notes": "L1 fixed: the summary now attributes ~170 koz to 6 Mt at the 1H2026 actual 1.02 g/t head grade and 89% recovery (175 koz capacity, 97% utilisation), with 1.2 g/t reserve-grade feed (~206 koz) carried as bull upside only; section 3 and the model agree and Q1 is answered. L2 fixed: section 5 values the 2041 CoW truncation in the same model (EV down ~1/8, value per share from Rp1,149 by ~15%, the Rp974 engine what-if) beside the base target, and the bear does not double-count it. cov_report check PASS (facts PASS, engine QC blocking 0, lint PASS; the one-method warning is disclosed and justified in section 4). QC round 2 PASS, bias neutral, judge PASS. Two NOTE items for the next revision, not blocking: the summary EV multiple of 5.1x is on FY2026E net debt (5.25x on current net debt) and should be labelled; section 5 says 'roughly a sixth' where the engine cut is 15.2% and should state Rp974/~15%."
+      "notes": "L1 fixed: the summary now attributes ~170 koz to 6 Mt at the 1H2026 actual 1.02 g/t head grade and 89% recovery (175 koz capacity, 97% utilisation), with 1.2 g/t reserve-grade feed (~206 koz) carried as bull upside only; section 3 and the model agree and Q1 is answered. L2 fixed: section 5 values the 2041 CoW truncation in the same model (EV down ~1/8, value per share from Rp1,149 by ~15%, the Rp974 engine what-if) beside the base target, and the bear does not double-count it. The report check PASS (facts PASS, engine QC blocking 0, lint PASS; the one-method warning is disclosed and justified in section 4). QC round 2 PASS, bias neutral, judge PASS. Two NOTE items for the next revision, not blocking: the summary EV multiple of 5.1x is on FY2026E net debt (5.25x on current net debt) and should be labelled; section 5 says 'roughly a sixth' where the engine cut is 15.2% and should state Rp974/~15%."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -3833,6 +3839,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

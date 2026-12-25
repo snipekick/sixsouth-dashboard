@@ -122,6 +122,7 @@
       "role": "JUDGE"
     }
   ],
+  "kill_reason": "At the planned entry price the expected return was only 2.9% over 3 years, too little for the risk.",
   "kill_outcome": {
     "thesis_id": "T-GLOBAL-MUFG-001",
     "ticker": "MUFG",
@@ -131,14 +132,17 @@
     "reason": "other",
     "px_now": 19.040000915527344,
     "px_asof": "2026-12-24",
-    "move_pct": -13.6
+    "px_stale": false,
+    "move_pct": -13.6,
+    "bench_pct": -4.0,
+    "rel_pct": -9.6
   },
   "entry_status": null,
   "sections": [
     {
       "heading": "Bottom-up estimates",
       "detail": "committed first \u2014 timestamp above, before any market number",
-      "markdown": "**Sources.** No MUFG dossier in data/dossiers/. Reconstructed from public filings/knowledge (asof); the two load-bearing inputs are flagged. Macro anchors: BOJ policy 1.00% (2026-06-16, boj.or.jp); Fed on hold 4.25-4.50% with the 2026 path repricing toward easing (the macro regime memo). Section is price-free.\n\n**Sustainable ROE build (NIM \u00d7 leverage \u2212 credit \u2212 opex):**\n- Base: NI ~\u00a51.5T on ~\u00a518.5T equity \u2192 ROE ~9.0% (FY3/2026; **flagged**). NIM blended ~0.85% (domestic ~0.7%, overseas ~1.3%).\n- NIM sensitivity (**load-bearing #1**): \u00a5160T+ domestic book, deposit beta <1 \u2192 +\u00a550bn/yr NII per 25bp BOJ hike (investor-day disclosure; **flagged \u2014 no dossier to verify**). Multi-year tailwind as the fixed-rate back book reprises.\n- BOJ path (**load-bearing #2**): 1.00% \u2192 underwrite +50bp to 1.50% over 3y (vs ~2% neutral). Uplift \u2248 +\u00a5200bn/yr (4\u00d7\u00a550bn) \u2248 +0.75pp ROE after ~30% tax on ~\u00a518.5T.\n- Credit: through-cycle ~25bp on ~\u00a5240T loans \u2248 \u00a5600bn/yr. ASEAN book (Krungsri/Danamon/Philippines) through a Fed-on-hold cycle: normalizes, not a cycle turn; consolidated NPL is the kill to watch.\n- Opex ~67%, flat. Cross-shareholding unwind \u00a5500B+ releases capital; realized gains flatter ROE \u2014 haircut.\n- **Sustainable ROE \u2248 10.0%** (range 9.0-10.5%).\n\n**COE.** JGB 10y ~2.5% (asof Aug-2026; **flagged**) + Japan ERP 5.0% = **7.5%**.\n\n**Warranted P/BV (residual income; g=3.0%, method rule 5):** base (10/7.5/3) **1.56x**; conservative (9/8/2.5) **1.18x**; central **~1.2-1.5x**. Current ~0.85x is below book \u2014 re-rating gap open; up case models partial convergence **~1.15x**, not full.\n\n**Return stream.** Net div ~2.2%/yr (gross ~3.0% less 15.315% WHT; payout ~40% + buybacks). Capital EV = 0.48\u00d7+35 + 0.52\u00d7\u221225 + 3\u00d72.2 \u2212 1.0 \u2248 **+9.4% over 3y**. Phase-2: positive but marginal \u2014 trails risk-free (~13%/3y) and the ~4%/yr house equity hurdle; the dividend carries the trade. Flag for PM sizing.\n\n**Earnings-quality gate.** Banks: provisioning-vs-write-off trend \u2014 recent low/stable, no catch-up deficit; no manipulation-class flag. Cross-shareholding unwind = optics-class (haircut applied). ADR: no VIE/HFCAA; JPY freely convertible; USDJPY translation on dividends/NAV is the ADR risk (Phase-2 sizing). Structure flags: none."
+      "markdown": "**Sources.** No MUFG dossier in the dossiers. Reconstructed from public filings/knowledge (asof); the two load-bearing inputs are flagged. Macro anchors: BOJ policy 1.00% (2026-06-16, boj.or.jp); Fed on hold 4.25-4.50% with the 2026 path repricing toward easing (the macro regime memo). Section is price-free.\n\n**Sustainable ROE build (NIM \u00d7 leverage \u2212 credit \u2212 opex):**\n- Base: NI ~\u00a51.5T on ~\u00a518.5T equity \u2192 ROE ~9.0% (FY3/2026; **flagged**). NIM blended ~0.85% (domestic ~0.7%, overseas ~1.3%).\n- NIM sensitivity (**load-bearing #1**): \u00a5160T+ domestic book, deposit beta <1 \u2192 +\u00a550bn/yr NII per 25bp BOJ hike (investor-day disclosure; **flagged \u2014 no dossier to verify**). Multi-year tailwind as the fixed-rate back book reprises.\n- BOJ path (**load-bearing #2**): 1.00% \u2192 underwrite +50bp to 1.50% over 3y (vs ~2% neutral). Uplift \u2248 +\u00a5200bn/yr (4\u00d7\u00a550bn) \u2248 +0.75pp ROE after ~30% tax on ~\u00a518.5T.\n- Credit: through-cycle ~25bp on ~\u00a5240T loans \u2248 \u00a5600bn/yr. ASEAN book (Krungsri/Danamon/Philippines) through a Fed-on-hold cycle: normalizes, not a cycle turn; consolidated NPL is the kill to watch.\n- Opex ~67%, flat. Cross-shareholding unwind \u00a5500B+ releases capital; realized gains flatter ROE \u2014 haircut.\n- **Sustainable ROE \u2248 10.0%** (range 9.0-10.5%).\n\n**COE.** JGB 10y ~2.5% (asof Aug-2026; **flagged**) + Japan ERP 5.0% = **7.5%**.\n\n**Warranted P/BV (residual income; g=3.0%, method rule 5):** base (10/7.5/3) **1.56x**; conservative (9/8/2.5) **1.18x**; central **~1.2-1.5x**. Current ~0.85x is below book \u2014 re-rating gap open; up case models partial convergence **~1.15x**, not full.\n\n**Return stream.** Net div ~2.2%/yr (gross ~3.0% less 15.315% WHT; payout ~40% + buybacks). Capital EV = 0.48\u00d7+35 + 0.52\u00d7\u221225 + 3\u00d72.2 \u2212 1.0 \u2248 **+9.4% over 3y**. Phase-2: positive but marginal \u2014 trails risk-free (~13%/3y) and the ~4%/yr house equity hurdle; the dividend carries the trade. Flag for PM sizing.\n\n**Earnings-quality gate.** Banks: provisioning-vs-write-off trend \u2014 recent low/stable, no catch-up deficit; no manipulation-class flag. Cross-shareholding unwind = optics-class (haircut applied). ADR: no VIE/HFCAA; JPY freely convertible; USDJPY translation on dividends/NAV is the ADR risk (Phase-2 sizing). Structure flags: none."
     },
     {
       "heading": "Priors disclosure",

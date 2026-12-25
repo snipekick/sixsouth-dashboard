@@ -24,7 +24,7 @@
       "catalysts": [
         {
           "date": "2027-03",
-          "event": "FY2026 results: first full year with the {{fact.F7|num0}} million square metres capacity base and, we expect, a fourth consecutive quarter of seasonally strong sales",
+          "event": "FY2026 results: first full year with the 75 million square metres capacity base and, we expect, a fourth consecutive quarter of seasonally strong sales",
           "source": "S2"
         },
         {
@@ -145,7 +145,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "The five-year record is a margin story wrapped around a growth story. Revenue rose from IDR2,586.7bn in FY2022 to IDR2,914.3bn in FY2025, but gross margin fell from 40.7% to 30.3% over the same period as gas and raw-material costs rose faster than prices [S0, S3]. Operating margin compressed from 28.9% to 18.1%, and net profit attributable to owners fell to IDR400.5bn despite the higher revenue [S0]. FY2025 was also a year of missed targets: volume of 68.0 m m2 million square metres came in roughly eight percent below the 73.7 m m2 million square metres plan, and net profit missed the internal target by about fifteen percent [S4]."
+            "text": "The five-year record is a margin story wrapped around a growth story. Revenue rose from IDR2,586.7bn in FY2022 to IDR2,914.3bn in FY2025, but gross margin fell from 40.7% to 30.3% over the same period as gas and raw-material costs rose faster than prices [S0, S3]. Operating margin compressed from 28.9% to 18.1%, and net profit attributable to owners fell to IDR400.5bn despite the higher revenue [S0]. FY2025 was also a year of missed targets: volume of 68 m m2 million square metres came in roughly eight percent below the 73.7 m m2 million square metres plan, and net profit missed the internal target by about fifteen percent [S4]."
           },
           {
             "type": "para",
@@ -223,7 +223,7 @@
           },
           {
             "type": "para",
-            "text": "One thing the DCF does embed, and we say so rather than dress it up: the terminal value is struck on a normalised FY2035 and, divided by that year's EBITDA of IDR1,356.6bn, implies an exit multiple above today's 5.0xx on last-twelve-month EBITDA and above the 3.9xx forward rating. That is multiple expansion in cash-flow clothing. It is defensible only because the terminal year's EBITDA is a normalised one at a 19.5% operating margin rather than today's depressed base, and the exit multiple implied is roughly where the stock traded through FY2022-FY2024; a reader who refuses to pay any re-rating should weight the P/E cross-check at Rp648 instead of the blended target [S0]."
+            "text": "One thing the DCF does embed, and we say so rather than dress it up: the terminal value is struck on a normalised FY2035 and, divided by that year's EBITDA of IDR1,356.6bn, implies an exit multiple above today's 5.0x on last-twelve-month EBITDA and above the 3.9x forward rating. That is multiple expansion in cash-flow clothing. It is defensible only because the terminal year's EBITDA is a normalised one at a 19.5% operating margin rather than today's depressed base, and the exit multiple implied is roughly where the stock traded through FY2022-FY2024; a reader who refuses to pay any re-rating should weight the P/E cross-check at Rp648 instead of the blended target [S0]."
           },
           {
             "type": "block",
@@ -382,9 +382,30 @@
         "publisher": "www.akurat.co",
         "date": "2026-10-25",
         "kind": "regulator"
+      },
+      "S9": {
+        "title": "ARNA LK audited FY2024 (31 Dec 2024)",
+        "url": "https://arwanacitra.com/wp-content/uploads/2025/02/Laporan-Keuangan-Tahunan-2024-PT-Arwana-Citramulia-Tbk.pdf",
+        "publisher": "arwanacitra.com",
+        "date": "2026-11-13",
+        "kind": "filing"
+      },
+      "S10": {
+        "title": "ARNA LK audited FY2022 (31 Dec 2022)",
+        "url": "https://arwanacitra.com/wp-content/uploads/2023/02/PT-Arwana-Citramulia-Tbk_Billingual_31_Dec_2022_Released.pdf",
+        "publisher": "arwanacitra.com",
+        "date": "2026-11-13",
+        "kind": "filing"
+      },
+      "S11": {
+        "title": "Detik: ARNA siapkan dividen besar (Apr 2026)",
+        "url": "https://finance.detik.com/bursa-dan-valas/d-8443037/eraa-catat-lonjakan-kinerja-arna-siapkan-dividen-besar-di-tengah-penguatan-ihsg",
+        "publisher": "finance.detik.com",
+        "date": "2026-04-14",
+        "kind": "news"
       }
     },
-    "rendered_at": "2026-11-13T03:49:52+07:00"
+    "rendered_at": "2026-12-25T15:12:34+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -395,6 +416,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": 76.15,
+    "split_since_report": null,
     "upside_pct": 64.11,
     "v0": 772.0,
     "tp_base": 802.0,
@@ -702,7 +724,7 @@
         "tp": 802.0,
         "v0": 772.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -713,12 +735,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -731,12 +755,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -880,7 +906,8 @@
       "factor": -0.095096,
       "period": "FY2027E",
       "implied_value": -0.020096,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2685,6 +2712,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

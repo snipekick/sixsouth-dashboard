@@ -360,7 +360,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-14T11:45:33+07:00"
+    "rendered_at": "2026-12-25T15:12:38+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -371,6 +371,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 276.74,
+    "split_since_report": null,
     "upside_pct": 276.74,
     "v0": 96.0,
     "tp_base": 112.0,
@@ -678,7 +679,7 @@
         "tp": 112.0,
         "v0": 96.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -689,17 +690,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.coe",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Cost of equity"
           }
         ]
       },
@@ -712,17 +716,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.coe",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Cost of equity"
           }
         ]
       }
@@ -866,7 +873,8 @@
       "factor": -0.18339,
       "period": "FY2027E",
       "implied_value": -0.07769,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2650,7 +2658,7 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "qc_justifications.extreme_call still contains literal Jinja placeholders - US${{fact.F22|money}} and {{in.capex_pct.FY2026E|pct}} - instead of the rendered values, and it never states the -9.1% implied FY2027E growth the reverse DCF produces. The gate carrying a +285% call is justified by machine text a reader cannot parse.",
+        "challenge": "qc_justifications.extreme_call still contains literal Jinja placeholders - US$43.7m and 45.3% - instead of the rendered values, and it never states the -9.1% implied FY2027E growth the reverse DCF produces. The gate carrying a +285% call is justified by machine text a reader cannot parse.",
         "response": "accepted",
         "answer": "Accepted: the justification now renders every figure a reader can check, with US$43.75m of associates counted once via the restated bs_investments fact, capex of 45.3% of revenue in FY2026E for the two vessels delivered in June 2026, and the reverse-DCF implied FY2027E revenue growth of -9.1% quoted verbatim [S5, S6]."
       },
@@ -2813,6 +2821,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "asof": "2026-12-25T15:00:13+07:00",
+  "asof": "2026-12-25T15:15:38+07:00",
   "decks": {
     "agri": {
       "title": "Agricultural & soft-commodity deck",
@@ -26,7 +26,7 @@
             "source": "S1"
           },
           "status": "reviewed",
-          "basis": "World Bank Pink Sheet (S1), palm oil Malaysia crude/RBD, USD/t annual averages: FY2023A 886, FY2024A 963, FY2025A 1007; 2026 tape Q1 1081, Q2 1164, Q3 1148, July 1133, August 1132, September 1180. The World Bank re-based the palm oil series from January 2026 (S1 series note), so pre-2026 annual averages and the 2026 monthly tape are not perfectly homogeneous. Spot 1180 is the September-2026 monthly Pink Sheet print (S1). FY2026E 1135 takes the nine-month 2026 Pink Sheet average (1131 = mean of Q1 1081, Q2 1164, Q3 1148) and holds a firm Q4, itself bracketed by the Indonesia October-2026 CPO reference price (Harga Referensi, Kemendag) of US$1,042.15/t (S8, S9) - struck off a 20 Aug to 19 Sep window that printed Bursa CPO Malaysia US$1,145.42/t and Rotterdam US$1,526.56/t - and the rising Nov-Dec Bursa Malaysia FCPO strip (S2, S4). FY2027E 1240 anchors to the quoted forward strip: the FCPO curve is in backwardation, Nov-2026 RM4,587, Dec-2026 RM4,733, Jan-2027 RM4,818 rising to RM5,030 for Apr-2027 (S4), and RM5,022 to RM5,034 for May-Jul 2027 (S3), about 10 percent above the Nov-2026 contract, with the 2026-27 El Nino expected to hit 2027 FFB yields (S3) and MPOC guiding CPO above RM4,600 and RM4,700 (S5, S6); applied to the Kemendag-published Bursa Malaysia USD level (US$1,145.42, S8) the strip implies roughly US$1,240/t. FY2028E 1210 and FY2029E 1180 glide from the El Nino-inflated 2027 back toward the through-cycle as the weather deficit clears and Malaysian and Indonesian output and stocks normalise (S3). lt 1150 is the through-cycle anchor in FY2029 money: the 2026 Pink Sheet tape (about 1131, S1) plus the structural biodiesel bid (Indonesia B40 toward B50, Malaysia B20) and recurring El Nino supply risk (S3, S5), i.e. above the 2023-25 realised average (about 945) rather than reverting to it. lt_escalation is idr: PLANTATIONS is the one industry priced in USD and costed in IDR (fund record, unit_factor 0.001), so the USD/t CPO anchor must rise with the Indonesian rupiah cost base it is set against rather than with US inflation, preserving the USD margin over IDR costs. Realisation wedge for analysts: Indonesia applies an October-2026 export duty (BK) of US$178/t plus a 12.5 percent export levy (US$130.269/t) on the US$1,042.15/t reference price (S7, S8)."
+          "basis": "World Bank Pink Sheet (S1), palm oil Malaysia crude/RBD, USD/t annual averages: FY2023A 886, FY2024A 963, FY2025A 1007; 2026 tape Q1 1081, Q2 1164, Q3 1148, July 1133, August 1132, September 1180. The World Bank re-based the palm oil series from January 2026 (S1 series note), so pre-2026 annual averages and the 2026 monthly tape are not perfectly homogeneous. Spot 1180 is the September-2026 monthly Pink Sheet print (S1). FY2026E 1135 takes the nine-month 2026 Pink Sheet average (1131 = mean of Q1 1081, Q2 1164, Q3 1148) and holds a firm Q4, itself bracketed by the Indonesia October-2026 CPO reference price (Harga Referensi, Kemendag) of US$1,042.15/t (S8, S9) - struck off a 20 Aug to 19 Sep window that printed Bursa CPO Malaysia US$1,145.42/t and Rotterdam US$1,526.56/t - and the rising Nov-Dec Bursa Malaysia FCPO strip (S2, S4). FY2027E 1240 anchors to the quoted forward strip: the FCPO curve is in backwardation, Nov-2026 RM4,587, Dec-2026 RM4,733, Jan-2027 RM4,818 rising to RM5,030 for Apr-2027 (S4), and RM5,022 to RM5,034 for May-Jul 2027 (S3), about 10 percent above the Nov-2026 contract, with the 2026-27 El Nino expected to hit 2027 FFB yields (S3) and MPOC guiding CPO above RM4,600 and RM4,700 (S5, S6); applied to the Kemendag-published Bursa Malaysia USD level (US$1,145.42, S8) the strip implies roughly US$1,240/t. FY2028E 1210 and FY2029E 1180 glide from the El Nino-inflated 2027 back toward the through-cycle as the weather deficit clears and Malaysian and Indonesian output and stocks normalise (S3). lt 1150 is the through-cycle anchor in FY2029 money: the 2026 Pink Sheet tape (about 1131, S1) plus the structural biodiesel bid (Indonesia B40 toward B50, Malaysia B20) and recurring El Nino supply risk (S3, S5), i.e. above the 2023-25 realised average (about 945) rather than reverting to it. lt_escalation is usd: PLANTATIONS is the one industry priced in USD and costed in IDR (the house industry table, unit_factor 0.001), and the macro deck already lets USD/IDR rise with the inflation gap between the two countries (lt_escalation ppp). A USD/t price that grows with US inflation therefore grows in rupiah with the rupiah cost base, which preserves the margin; idr, used until 25 December 2026, counted that gap twice. Realisation wedge for analysts: Indonesia applies an October-2026 export duty (BK) of US$178/t plus a 12.5 percent export levy (US$130.269/t) on the US$1,042.15/t reference price (S7, S8)."
         },
         "soyoil": {
           "label": "Soybean oil",
@@ -997,7 +997,7 @@
             "source": "Yahoo Finance IDR=X"
           },
           "status": "reviewed",
-          "basis": "Desk review 2026-12-05 (MACRO_FX): FY2021A\u2013FY2025A are Yahoo IDR=X daily-close fiscal-year averages (history_source); FY2026E 17,570 keeps the deterministic convention (year-to-date average blended with the reviewed onshore close 18,080, rounded). Archived onshore spot reference remains the last desk-reviewed close, Rp18,080/USD on 23-Oct-2026 (S7, corroborated S10; S9 printed 18,074). Yahoo IDR=X prints remain noisy/non-onshore: cov_drivers refresh recorded 18,431.0 (asof 2026-12-04) while market-data snapshot recorded 18,020.30 on the same date (2026-12-04, prev_close 18,396.0 on 2026-12-03 \u2014 a 2.3% same-day snapshot divergence without a new archived onshore print). Rather than revaluing coverage models off unconfirmed Yahoo feed dispersion, the weak-IDR path FY2027E 18,350 (+1.5% vs 18,080 onshore / +1.8% vs 18,020.30 fund record), FY2028E 18,600, FY2029E 18,850, lt 19,000 (~+2.4%/yr transition) is HELD under the unanimous 2026-12-05 balance_of_payments_pressure / CAUTIOUS call: DXY accelerating to 105.097 (12-03), 10y UST backing up +22bp to 5.076% (12-03), ~28-29 Oct FOMC UNVERIFIED, flows STALE (n=0), and +162bp stamped carry (INDO 5.50% asof 2026-10-21 vs USD 3.88% asof 2026-10-02, >60d stale) mean Brent's -8.5% fall to 89.45 (12-03) does not relieve funding-leg BoP pressure. Quarantined futures-broker projection inside S7 unused. lt_escalation: ppp ((1+i_idr)/(1+i_usd)-1 \u2248 +0.49%/yr on BI 2.5% vs Fed 2.0%), with explicit transition depreciation placed in FY2027E\u2013FY2029E."
+          "basis": "Desk review 2026-12-05 (MACRO_FX): FY2021A\u2013FY2025A are Yahoo IDR=X daily-close fiscal-year averages (history_source); FY2026E 17,570 keeps the deterministic convention (year-to-date average blended with the reviewed onshore close 18,080, rounded). Archived onshore spot reference remains the last desk-reviewed close, Rp18,080/USD on 23-Oct-2026 (S7, corroborated S10; S9 printed 18,074). Yahoo IDR=X prints remain noisy/non-onshore: the house decks recorded 18,431.0 (asof 2026-12-04) while the price snapshot recorded 18,020.30 on the same date (2026-12-04, prev_close 18,396.0 on 2026-12-03 \u2014 a 2.3% same-day snapshot divergence without a new archived onshore print). Rather than revaluing coverage models off unconfirmed Yahoo feed dispersion, the weak-IDR path FY2027E 18,350 (+1.5% vs 18,080 onshore / +1.8% vs 18,020.30 the price snapshot), FY2028E 18,600, FY2029E 18,850, lt 19,000 (~+2.4%/yr transition) is HELD under the unanimous 2026-12-05 balance_of_payments_pressure / CAUTIOUS call: DXY accelerating to 105.097 (12-03), 10y UST backing up +22bp to 5.076% (12-03), ~28-29 Oct FOMC UNVERIFIED, flows STALE (n=0), and +162bp stamped carry (INDO 5.50% asof 2026-10-21 vs USD 3.88% asof 2026-10-02, >60d stale) mean Brent's -8.5% fall to 89.45 (12-03) does not relieve funding-leg BoP pressure. Quarantined futures-broker projection inside S7 unused. lt_escalation: ppp ((1+i_idr)/(1+i_usd)-1 \u2248 +0.49%/yr on BI 2.5% vs Fed 2.0%), with explicit transition depreciation placed in FY2027E\u2013FY2029E."
         },
         "dxy": {
           "label": "US dollar index",
@@ -1032,12 +1032,12 @@
           },
           "lt": 5.75,
           "spot": {
-            "value": 5.75,
-            "asof": "2026-10-21",
-            "source": "Bank Indonesia RDG decision via liputan6 (deck source S4)"
+            "value": 6.25,
+            "asof": "2026-12-21",
+            "source": "BI-Rate (BIS policy rates) 6.25% on 2026-12-21, in force since 2026-12-16"
           },
           "status": "reviewed",
-          "basis": "Desk review 2026-12-05 (MACRO_FX): spot remains BI-Rate 5.75% held at the 21-Oct-2026 RDG (S4; Deposit Facility raised to 5.0%, Lending Facility held 6.5%; 45d old with no newer archived RDG decision in sources/macro). FY2027E+ held flat at 5.75% pending a fresh RDG print; FY2026E and prior averages omitted (no citable year-average on record). Note: published cash-rate policy cash_yield_proxy_annual_pct.INDO was re-stamped asof 2026-10-21 at 5.50% (BI-Rate 5.75% less 25bp haircut) at 2026-11-07 MONTHLY_IC, keeping the stamped +162bp carry gap vs USD 3.88% (2026-10-02, >60d stale) unchanged."
+          "basis": "Desk review 2026-12-05 (MACRO_FX): spot remains BI-Rate 5.75% held at the 21-Oct-2026 RDG (S4; Deposit Facility raised to 5.0%, Lending Facility held 6.5%; 45d old with no newer archived RDG decision in sources/macro). FY2027E+ held flat at 5.75% pending a fresh RDG print; FY2026E and prior averages omitted (no citable year-average on record). Note: the house rate table cash_yield_proxy_annual_pct.INDO was re-stamped asof 2026-10-21 at 5.50% (BI-Rate 5.75% less 25bp haircut) at 2026-11-07 Monthly investment review, keeping the stamped +162bp carry gap vs USD 3.88% (2026-10-02, >60d stale) unchanged."
         },
         "cpi_id": {
           "label": "Indonesia CPI inflation",
@@ -1054,7 +1054,7 @@
             "source": "BPS September-2026 release via ANTARA (deck source S5)"
           },
           "status": "reviewed",
-          "basis": "Desk review 2026-12-05 (MACRO_FX): spot remains BPS September-2026 yoy inflation of 3.28% (S5; ytd 2.17%, mtm 0.30%; August yoy 3.19%; >60d old with no Oct/Nov BPS release archived in sources/macro). FY2027E+ held flat at 3.28% pending fresh onshore cov_fetch; FY averages omitted."
+          "basis": "Desk review 2026-12-05 (MACRO_FX): spot remains BPS September-2026 yoy inflation of 3.28% (S5; ytd 2.17%, mtm 0.30%; August yoy 3.19%; >60d old with no Oct/Nov BPS release archived in sources/macro). FY2027E+ held flat at 3.28% pending fresh onshore the source archive; FY averages omitted."
         },
         "gdp_real_id": {
           "label": "Indonesia real GDP growth",
@@ -1071,16 +1071,16 @@
             "source": "BPS Q2-2026 release via beritasatu (deck source S6)"
           },
           "status": "reviewed",
-          "basis": "Desk review 2026-12-05 (MACRO_FX): spot remains BPS Q2-2026 real GDP growth of 5.29% yoy (S6; Q1 2026 5.61%, Q2 2025 5.12%; no Q3 release archived in sources/macro). BI expects full-2026 growth in the 4.9\u20135.7% range (S4) \u2014 a range, so no FY2026E point is set. FY2027E+ held flat pending fresh onshore cov_fetch."
+          "basis": "Desk review 2026-12-05 (MACRO_FX): spot remains BPS Q2-2026 real GDP growth of 5.29% yoy (S6; Q1 2026 5.61%, Q2 2025 5.12%; no Q3 release archived in sources/macro). BI expects full-2026 growth in the 4.9\u20135.7% range (S4) \u2014 a range, so no FY2026E point is set. FY2027E+ held flat pending fresh onshore the source archive."
         }
       },
       "scalars": {
         "rf_idr": {
           "label": "10-year Indonesian government bond yield (IDR)",
           "unit": "rate",
-          "value": 0.0745,
-          "asof": "2026-10-25",
-          "source": "investor.id \u2014 \"Yield SUN 7,45%, Saatnya Borong atau Tunggu Lebih Tinggi?\" (25 Okt 2026 20:58 WIB; deck source S3); corroborated by kalderanews S1 (10Y SUN 7.41%, 2026-10-16) and Jakarta Post S2 (indicative 10Y ~7.22%, end-Sept).",
+          "value": 0.081204,
+          "asof": "2026-12-23",
+          "source": "PHEI government bond yield curve (IGSYC), 10-year point",
           "status": "reviewed"
         },
         "rf_usd": {

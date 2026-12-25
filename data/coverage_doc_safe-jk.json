@@ -57,7 +57,7 @@
           },
           {
             "type": "para",
-            "text": "PT Steady Safe Tbk is a Jakarta bus operator. It runs 119 Volvo buses on the TransJakarta busway network under a cooperation agreement with PT Transportasi Jakarta, the city-owned operator, and it is paid essentially per kilometre travelled [S2]. FY2025 revenue was IDR209.6bn on 9.2 million kilometres, a fall of -10.3% [S2]. The company is small: 50.0 employees, a market capitalisation of IDR542.0bn and three-month average daily turnover of IDR840.0m [S0]."
+            "text": "PT Steady Safe Tbk is a Jakarta bus operator. It runs 119 Volvo buses on the TransJakarta busway network under a cooperation agreement with PT Transportasi Jakarta, the city-owned operator, and it is paid essentially per kilometre travelled [S2]. FY2025 revenue was IDR209.6bn on 9.2 million kilometres, a fall of -10.3% [S2]. The company is small: 50 employees, a market capitalisation of IDR542.0bn and three-month average daily turnover of IDR840.0m [S0]."
           },
           {
             "type": "para",
@@ -437,7 +437,7 @@
         "kind": "internal"
       }
     },
-    "rendered_at": "2026-11-14T11:45:37+07:00"
+    "rendered_at": "2026-12-25T15:13:08+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -448,6 +448,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -2.08,
+    "split_since_report": null,
     "upside_pct": -2.08,
     "v0": 475.0,
     "tp_base": 531.0,
@@ -755,7 +756,7 @@
         "tp": 531.0,
         "v0": 475.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -766,12 +767,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -784,12 +787,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -933,7 +938,8 @@
       "factor": 0.043654,
       "period": "FY2027E",
       "implied_value": 0.073654,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2888,6 +2894,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

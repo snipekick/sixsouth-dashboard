@@ -110,6 +110,7 @@
       "role": "JUDGE"
     }
   ],
+  "kill_reason": "At the planned entry price the expected return was negative: -3.5% over 3 years.",
   "kill_outcome": {
     "thesis_id": "T-GLOBAL-UNH-001",
     "ticker": "UNH",
@@ -119,7 +120,10 @@
     "reason": "valuation",
     "px_now": 350.3500061035156,
     "px_asof": "2026-12-24",
-    "move_pct": -11.6
+    "px_stale": false,
+    "move_pct": -11.6,
+    "bench_pct": -3.2,
+    "rel_pct": -8.3
   },
   "entry_status": null,
   "sections": [
@@ -161,7 +165,7 @@
     {
       "heading": "Revision",
       "detail": "analyst answers each numbered Bear point; may only lower estimates or widen down_pct without new evidence \u2014 raising p_up/up_pct/target requires a flagged \"new evidence\" citation",
-      "markdown": "1. Concede. Pure price bet 0.40\u00d731+0.60\u00d7\u221229 = \u22125.0%; even to the corrected DCF target it is 0.40\u00d720.9+0.60\u00d7\u221229 = \u22129.0%. kelly_full89.0 trigger is ~0.9pp, not protection.\n5. Concede. Optum 5.7% \u2248 UHC 5.6% \u2014 no services premium for 20x; Optum Health 4.9% partly shrink-to-profit (~700K fewer VBC lives).\n6. Concede mislabel. MOMENTUM mom12 +40% \u22129.2% off high argued as 3y derated_compounder; catalyst_date null; entry after pullback is the momentum-crash setup.\n7. Concede. H1 buyback $1,646M \u2248 $3.3B/yr vs \u2265$5B guide; the most informed buyer is not funding $396 against its own $479 fair value.\n8. Concede anti-gaming verbatim: the DCF $479 contradicted the $520 exit it was cited to support; \"held-to-slightly-expanded\" is false.\n9. Accepted. EDGAR unreachable (403): MCR 88.1%, Optum 5.7%/4.9%, \u2265$5B buyback, FY26E $19.75 not independently confirmed \u2014 recorded unavailable, not fabricated.\n\n**Honest conclusion:** sub-hurdle / negative-EV at any reasonable entry near $396 with p_up frozen at registry 0.40; concede KILL on my own numbers. ev_math changed: up_pct 31.0\u219220.9 (\u221232.6% rel), expected_pct 0.5\u2192\u22123.5 (implied \u22123.5); p_up/p_down/down_pct/div/drag unchanged; exit target 520\u2192479. up_pct and expected_pct each moved >20% relative \u2192 returns to Drew before Judge."
+      "markdown": "1. Concede. Pure price bet 0.40\u00d731+0.60\u00d7\u221229 = \u22125.0%; even to the corrected DCF target it is 0.40\u00d720.9+0.60\u00d7\u221229 = \u22129.0%. kelly_full<0 \u2192 quarter-Kelly \u22640 \u2192 size ~0.\n2. Concede. $479 is \u22127.9% below $520 and ~20.2x vs the target's 21.9x FY28E. Target cut 520\u2192479; up_pct 31.0\u219220.9. 16.7x\u219221.9x was re-rating; multiple-survival test fails. No new evidence to raise it.\n3. Concede. H1'26 revenue +1%; g=reinvestment\u00d7ROIIC never shown. FY27-29E ~9-10% extrapolated a margin normalization largely done by FY27 on flat revenue \u2014 no compounding engine.\n4. Concede. MA lives 8,445K\u21927,565K (\u221210.4%, ~6mo) is mix, not cost control; Q2 86.7% flattered; buffer from 88.1 guide to >89.0 trigger is ~0.9pp, not protection.\n5. Concede. Optum 5.7% \u2248 UHC 5.6% \u2014 no services premium for 20x; Optum Health 4.9% partly shrink-to-profit (~700K fewer VBC lives).\n6. Concede mislabel. MOMENTUM mom12 +40% \u22129.2% off high argued as 3y derated_compounder; catalyst_date null; entry after pullback is the momentum-crash setup.\n7. Concede. H1 buyback $1,646M \u2248 $3.3B/yr vs \u2265$5B guide; the most informed buyer is not funding $396 against its own $479 fair value.\n8. Concede anti-gaming verbatim: the DCF $479 contradicted the $520 exit it was cited to support; \"held-to-slightly-expanded\" is false.\n9. Accepted. EDGAR unreachable (403): MCR 88.1%, Optum 5.7%/4.9%, \u2265$5B buyback, FY26E $19.75 not independently confirmed \u2014 recorded unavailable, not fabricated.\n\n**Honest conclusion:** sub-hurdle / negative-EV at any reasonable entry near $396 with p_up frozen at registry 0.40; concede KILL on my own numbers. ev_math changed: up_pct 31.0\u219220.9 (\u221232.6% rel), expected_pct 0.5\u2192\u22123.5 (implied \u22123.5); p_up/p_down/down_pct/div/drag unchanged; exit target 520\u2192479. up_pct and expected_pct each moved >20% relative \u2192 returns to Drew before Judge."
     },
     {
       "heading": "Judge verdict",

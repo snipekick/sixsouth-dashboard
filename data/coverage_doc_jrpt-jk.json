@@ -360,7 +360,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-12T18:59:32+07:00"
+    "rendered_at": "2026-12-25T15:12:55+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -371,6 +371,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": -14.57,
+    "split_since_report": null,
     "upside_pct": -17.47,
     "v0": 982.0,
     "tp_base": 1064.0,
@@ -571,7 +572,7 @@
         "tp": 1064.0,
         "v0": 982.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -582,22 +583,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 0.85
+            "value": 0.85,
+            "label": "Landbank value"
           }
         ]
       },
@@ -610,22 +615,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": 0.08
+            "value": 0.08,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 1.18
+            "value": 1.18,
+            "label": "Landbank value"
           }
         ]
       }
@@ -700,7 +709,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2801,7 +2811,7 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "1. Business description; 5. Investment risks; 6. Governance and ESG",
-        "challenge": "The governance and liquidity narrative rests on facts the cited source does not support. Sections 1 and 6 say the free float is 9.1%, below the exchange minimum, citing S0, and section 5 makes the free-float rule stepping to the first step by 31 March 2027, forcing a discounted placement or family selling, the one dated event and a named bear driver. S6, the source cited for the deadline, contains no free-float rule and no 2027 reference; its ownership page instead gives PT Pembangunan Jaya 67.73%, BP2S SG/BNP Paribas Singapore Branch Wealth Management 16.54%, Masyarakat below 5% 15.20% and treasury 0.53%. On the company register the public float is at least 15.2%, not 9.1%, which is consistent with the 15% tier rather than short of it; the 31 Mar 2027 figure exists only in the free_float block of the konglo registry, whose source is S25 and which is not in the fund record of this company. The report also claims insiders 76.5% and institutions 17.0% (S0), which cannot both be true alongside a 15.20% public register line.",
+        "challenge": "The governance and liquidity narrative rests on facts the cited source does not support. Sections 1 and 6 say the free float is 9.1%, below the exchange minimum, citing S0, and section 5 makes the free-float rule stepping to the first step by 31 March 2027, forcing a discounted placement or family selling, the one dated event and a named bear driver. S6, the source cited for the deadline, contains no free-float rule and no 2027 reference; its ownership page instead gives PT Pembangunan Jaya 67.73%, BP2S SG/BNP Paribas Singapore Branch Wealth Management 16.54%, Masyarakat below 5% 15.20% and treasury 0.53%. On the company register the public float is at least 15.2%, not 9.1%, which is consistent with the 15% tier rather than short of it; the 31 Mar 2027 figure exists only in the free_float block of the konglo registry, whose source is S25 and which is not in the source list of this company. The report also claims insiders 76.5% and institutions 17.0% (S0), which cannot both be true alongside a 15.20% public register line.",
         "response": "accepted",
         "answer": "Recomputed the float from S6 p.4: PT Pembangunan Jaya 67.73%, BNP nominee 16.54%, public below 5% 15.20%, treasury 0.53%. The public line clears the Rule I-A 15% minimum [S11], so the forced-placement narrative is deleted and the 76.5/17.0 pack split is dropped."
       },
@@ -2821,7 +2831,7 @@
         "section": "4. Valuation; Investment summary",
         "challenge": "A 10.0% liquidity discount is applied to the probability-weighted value of Rp1,175 to produce the published Rp1,058. It is the whole of the negative call: without it the target is Rp1,175 and the expected return is +2.9% (with the Rp34 dividend), not -7.1%. No covered property peer applies a liquidity discount at all (CTRA, PWON, CBDK and SMRA all 0.0; only MTLA uses 0.10), and no source or method is given for the 10%; the free float that would justify it (9.1%) is itself unsupported (C2). A 10% haircut applied at the target line rather than in the comparable selection is an unusual convention that needs a stated basis.",
         "response": "rebutted",
-        "answer": "The 10% is the house norm, not an analyst overlay: fund rules sets exactly 10% for ADTV below Rp2bn and cov_engine applies it at the target line by construction; JRPT trades Rp719m a day [S0]. No change is warranted."
+        "answer": "The 10% is the house norm, not an analyst overlay: the fund rules sets exactly 10% for ADTV below Rp2bn and the valuation engine it at the target line by construction; JRPT trades Rp719m a day [S0]. No change is warranted."
       },
       {
         "id": "C5",
@@ -2884,7 +2894,7 @@
         "section": "Investment summary",
         "challenge": "Q1 unresolved in the published text: the investment summary still says 'the rating is unchanged at REDUCE', which is false (prior published call was HOLD at Rp1,058) and contradicts the same paragraph, which says 'the rating moves to REDUCE'.",
         "response": "accepted",
-        "answer": "Investment summary now states the transition once: HOLD to REDUCE, with the target cut to {{val.tp_final}} from the prior one thousand and fifty-eight rupiah; 'unchanged' deleted."
+        "answer": "Investment summary now states the transition once: HOLD to REDUCE, with the target cut to Rp970 from the prior one thousand and fifty-eight rupiah; 'unchanged' deleted."
       },
       {
         "id": "L2",
@@ -2995,7 +3005,7 @@
           "area": "summary",
           "finding": "The investment summary says the rating is unchanged at REDUCE, but the prior published call was HOLD (target Rp1,058) and the same summary, four paragraphs later, says the rating moves to REDUCE. The report contradicts itself on the rating action, which is the point of a results update.",
           "response": "accepted",
-          "answer": "Rating action corrected in the summary: HOLD to REDUCE, target cut from one thousand and fifty-eight to {{val.tp_final}}, matching the body of the report."
+          "answer": "Rating action corrected in the summary: HOLD to REDUCE, target cut from one thousand and fifty-eight to Rp970, matching the body of the report."
         },
         {
           "id": "Q2",
@@ -3047,6 +3057,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [],
       "calibration": {

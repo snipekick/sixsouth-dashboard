@@ -238,8 +238,57 @@
             "text": "The downside risks, ranked by likelihood times impact:"
           },
           {
-            "type": "para",
-            "text": "| Risk | Likelihood | Impact | Why it matters | |---|---|---|---| | Credit cost normalises above our through-cycle charge | Medium | High | Auto and SME books are cyclical; a one-point increase in cost of risk takes a large bite out of parent profit [S10][S3] | | Deposit competition compresses the margin | Medium | High | CASA is only a little over two-fifths of deposits; system deposit growth lags credit growth [S4][S17] | | MUFG goes private at a price that ignores minorities | Low | High | A controlling holder with 92.5% can set terms; the float is 7.5% [S15][S16] | | Rupiah and balance-of-payments pressure force the central bank to stay tight | Medium | Medium | Higher real rates cap margin recovery and raise credit stress [S18][S17] | | Regulatory change to free-float or index rules | Medium | Medium | The public shareholding rule and exchange treatment of concentrated ownership are live issues [S15] | | Governance and related-party concentration | Low | Medium | MUFG sets strategy, capital and dividend; minority influence is minimal [S15][S8] | | Liquidity and funding | Low | Medium | The loan-to-deposit ratio is 121.3%; a deposit outflow would force asset repricing [S0][S5] |"
+            "type": "table",
+            "head": [
+              "Risk",
+              "Likelihood",
+              "Impact",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "Credit cost normalises above our through-cycle charge",
+                "Medium",
+                "High",
+                "Auto and SME books are cyclical; a one-point increase in cost of risk takes a large bite out of parent profit [S10][S3]"
+              ],
+              [
+                "Deposit competition compresses the margin",
+                "Medium",
+                "High",
+                "CASA is only a little over two-fifths of deposits; system deposit growth lags credit growth [S4][S17]"
+              ],
+              [
+                "MUFG goes private at a price that ignores minorities",
+                "Low",
+                "High",
+                "A controlling holder with 92.5% can set terms; the float is 7.5% [S15][S16]"
+              ],
+              [
+                "Rupiah and balance-of-payments pressure force the central bank to stay tight",
+                "Medium",
+                "Medium",
+                "Higher real rates cap margin recovery and raise credit stress [S18][S17]"
+              ],
+              [
+                "Regulatory change to free-float or index rules",
+                "Medium",
+                "Medium",
+                "The public shareholding rule and exchange treatment of concentrated ownership are live issues [S15]"
+              ],
+              [
+                "Governance and related-party concentration",
+                "Low",
+                "Medium",
+                "MUFG sets strategy, capital and dividend; minority influence is minimal [S15][S8]"
+              ],
+              [
+                "Liquidity and funding",
+                "Low",
+                "Medium",
+                "The loan-to-deposit ratio is 121.3%; a deposit outflow would force asset repricing [S0][S5]"
+              ]
+            ]
           },
           {
             "type": "para",
@@ -387,7 +436,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-08T11:03:38+07:00"
+    "rendered_at": "2026-12-25T15:12:37+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -398,6 +447,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": -33.88,
+    "split_since_report": null,
     "upside_pct": -37.33,
     "v0": 2732.0,
     "tp_base": 2907.0,
@@ -637,7 +687,7 @@
         "tp": 2907.0,
         "v0": 2732.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -648,17 +698,20 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           }
         ]
       },
@@ -671,17 +724,20 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.006
+            "value": -0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           }
         ]
       }
@@ -821,7 +877,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2440,6 +2497,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [],
       "calibration": {
@@ -2469,34 +2527,34 @@
     {
       "date": "2026-11-06",
       "title": "Ada Angin Segar dari AS, Harga Minyak Dunia 2027 Bisa Turun ke US$85",
-      "url": "https://www.cnbcindonesia.com/market/20261106164259-17-783061/ada-angin-segar-dari-as-harga-minyak-dunia-2027-bisa-turun-ke-us-85",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Quotes Bank Danamon chief economist Irman Faiz projecting world oil prices easing to US$85 in 2027 on additional US supply; economist commentary, no company-specific fact."
+      "note": "Quotes Bank Danamon chief economist Irman Faiz projecting world oil prices easing to US$85 in 2027 on additional US supply; economist commentary, no company-specific fact.",
+      "url": "https://www.cnbcindonesia.com/market/20261106164259-17-783061/ada-angin-segar-dari-as-harga-minyak-dunia-2027-bisa-turun-ke-us-85"
     },
     {
       "date": "2026-11-06",
       "title": "Ekonom Ramal Ekonomi RI Bisa Tumbuh Capai 5,35% di 2026",
-      "url": "https://www.cnbcindonesia.com/news/20261106072159-4-782816/ekonom-ramal-ekonomi-ri-bisa-tumbuh-capai-535-di-2026",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank Danamon revised its 2026 Indonesia GDP growth forecast to 5.35%, citing geopolitical factors and higher exports."
+      "note": "Bank Danamon revised its 2026 Indonesia GDP growth forecast to 5.35%, citing geopolitical factors and higher exports.",
+      "url": "https://www.cnbcindonesia.com/news/20261106072159-4-782816/ekonom-ramal-ekonomi-ri-bisa-tumbuh-capai-535-di-2026"
     },
     {
       "date": "2026-11-06",
       "title": "Proyeksi Rupiah 2027: Bisa Rp17.780/US$, Tapi Awas Tekanan di Awal!",
-      "url": "https://www.cnbcindonesia.com/market/20261106074053-17-782822/proyeksi-rupiah-2027-bisa-rp17780-us--tapi-awas-tekanan-di-awal",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank Danamon's chief economist projects the rupiah at Rp17,780 per US dollar in 2027, with pressure expected early next year."
+      "note": "Bank Danamon's chief economist projects the rupiah at Rp17,780 per US dollar in 2027, with pressure expected early next year.",
+      "url": "https://www.cnbcindonesia.com/market/20261106074053-17-782822/proyeksi-rupiah-2027-bisa-rp17780-us--tapi-awas-tekanan-di-awal"
     },
     {
       "date": "2026-10-30",
       "title": "Bank Danamon (BDMN) Catat Laba Bersih Rp3,5 Triliun hingga September 2026",
-      "url": "https://www.idxchannel.com/banking/bank-danamon-bdmn-catat-laba-bersih-rp35-triliun-hingga-september-2026",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Bank Danamon (BDMN) recorded consolidated net profit of Rp3.5 trillion through September 2026."
+      "note": "Bank Danamon (BDMN) recorded consolidated net profit of Rp3.5 trillion through September 2026.",
+      "url": "https://www.idxchannel.com/banking/bank-danamon-bdmn-catat-laba-bersih-rp35-triliun-hingga-september-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

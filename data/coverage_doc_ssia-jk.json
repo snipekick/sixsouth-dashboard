@@ -344,7 +344,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-10T03:25:35+07:00"
+    "rendered_at": "2026-12-25T15:13:11+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -355,6 +355,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 8.56,
+    "split_since_report": null,
     "upside_pct": 8.35,
     "v0": 1116.0,
     "tp_base": 1267.0,
@@ -555,7 +556,7 @@
         "tp": 1267.0,
         "v0": 1116.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -566,22 +567,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Presales growth (construction new contracts)"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 0.85
+            "value": 0.85,
+            "label": "Landbank value"
           }
         ]
       },
@@ -594,22 +599,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Presales growth (construction new contracts)"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 1.15
+            "value": 1.15,
+            "label": "Landbank value"
           }
         ]
       }
@@ -684,7 +693,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth (construction new contracts)"
     },
     "multiples": {
       "FY2025A": {
@@ -2370,7 +2380,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The landbank value of 6,142 (96% of the RNAV of 6,393 and about 62% of the blended v0) is a load-bearing input with no source tag in fund record params.landbank_basis and no fact in fund record; the components (total assets 13,225, liabilities 4,609, NCI 2,749, fixed assets 3,652) appear only in S5 p.29, and the basis names cash 929 while the engine uses 979, so the stated 8,351 - 2,159 = 6,142 only reconciles at 979 (the 929 route gives 6,192).",
+        "challenge": "The landbank value of 6,142 (96% of the RNAV of 6,393 and about 62% of the blended v0) is a load-bearing input with no source tag in the assumptions sheet params.landbank_basis and no fact in the fact sheet; the components (total assets 13,225, liabilities 4,609, NCI 2,749, fixed assets 3,652) appear only in S5 p.29, and the basis names cash 929 while the engine uses 979, so the stated 8,351 - 2,159 = 6,142 only reconciles at 979 (the 929 route gives 6,192).",
         "response": "accepted",
         "answer": "Land block rebuilt from p.29 lines only: assets 13,225 less cash 929 less fixed assets 3,652 less rental/investment property 396 less non-debt liabilities 2,367 = 5,881; the unsourced 293 investments line is gone and the pack's 2,450/979 are replaced by the LK's 2,242/929 as bs_ facts."
       },
@@ -2624,7 +2634,7 @@
       "by": "SECTOR_LEAD_PROPERTIES_REAL_ESTATE",
       "at": "2026-12-10T03:19:59+07:00",
       "verdict": "APPROVED",
-      "notes": "Round 3 sign-off APPROVED for SSIA.JK (HOLD, TP Rp1,278, +8.6% TR). Round 2 return items L6/Q8 (67.7 ha 9M26 land sales roll-forward), L7/Q9 (opex_pct stripped of non-recurring other income to 18.5% and final tax modelled in 32% tax_rate), and L8/Q10 (params basis updated to engine hospitality figure) are resolved. All 26 red-team/signoff/QC challenges are answered and accepted, fund record check passes with model_fresh=true and zero blocking QC gates (Q13/Q14 are non-blocking NOTEs). Peer comparison across INDUSTRIAL_ESTATES (KIJA BUY +54.6%, DMAS HOLD +9.0%, SSIA HOLD +8.6%) shows no systematic batch bias, with model differences (12% construction dev_gross_margin, 23.6% GP-equivalent cap rate, 60% RNAV discount) properly sourced and explained."
+      "notes": "Round 3 sign-off APPROVED for SSIA.JK (HOLD, TP Rp1,278, +8.6% TR). Round 2 return items L6/Q8 (67.7 ha 9M26 land sales roll-forward), L7/Q9 (opex_pct stripped of non-recurring other income to 18.5% and final tax modelled in 32% tax_rate), and L8/Q10 (params basis updated to engine hospitality figure) are resolved. All 26 red-team/signoff/QC challenges are answered and accepted, the report check passes with model_fresh=true and zero blocking QC gates (Q13/Q14 are non-blocking NOTEs). Peer comparison across INDUSTRIAL_ESTATES (KIJA BUY +54.6%, DMAS HOLD +9.0%, SSIA HOLD +8.6%) shows no systematic batch bias, with model differences (12% construction dev_gross_margin, 23.6% GP-equivalent cap rate, 60% RNAV discount) properly sourced and explained."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2663,7 +2673,7 @@
           "id": "Q13",
           "severity": "NOTE",
           "area": "text_numbers",
-          "finding": "params.cap_rate_basis states engine investment_property_value as Rp3,673 bn whereas fund record returns Rp3,677.0 bn (0.1% rounding difference).",
+          "finding": "params.cap_rate_basis states engine investment_property_value as Rp3,673 bn whereas the company model returns Rp3,677.0 bn (0.1% rounding difference).",
           "response": null,
           "answer": null
         },
@@ -2671,12 +2681,13 @@
           "id": "Q14",
           "severity": "NOTE",
           "area": "evidence_and_citations",
-          "finding": "Six orphan qc_justifications remain in fund record (calibration.ebitda_margin, drift.*, restatement.cash/debt.FY2025A).",
+          "finding": "Six orphan qc_justifications remain in the assumptions sheet (calibration.ebitda_margin, drift.*, restatement.cash/debt.FY2025A).",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2721,34 +2732,34 @@
     {
       "date": "2026-11-08",
       "title": "Kinerja Emiten Kawasan Industri Melesat, DMAS dan SSIA Catat Lonjakan Laba",
-      "url": "https://investasi.kontan.co.id/news/kinerja-emiten-kawasan-industri-melesat-dmas-dan-ssia-catat-lonjakan-laba",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Industrial estate issuers reported nine-month 2026 earnings: DMAS and SSIA posted sharp profit jumps, while BEST and KIJA results varied."
+      "note": "Industrial estate issuers reported nine-month 2026 earnings: DMAS and SSIA posted sharp profit jumps, while BEST and KIJA results varied.",
+      "url": "https://investasi.kontan.co.id/news/kinerja-emiten-kawasan-industri-melesat-dmas-dan-ssia-catat-lonjakan-laba"
     },
     {
       "date": "2026-11-06",
       "title": "Kinerja Emiten Kawasan Industri Beda Arah, DMAS dan SSIA Jadi Andalan",
-      "url": "https://investasi.kontan.co.id/news/kinerja-emiten-kawasan-industri-beda-arah-dmas-dan-ssia-jadi-andalan",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Industrial estate issuers reported divergent results; DMAS and SSIA cited as relying on land sales, mainly for data centres."
+      "note": "Industrial estate issuers reported divergent results; DMAS and SSIA cited as relying on land sales, mainly for data centres.",
+      "url": "https://investasi.kontan.co.id/news/kinerja-emiten-kawasan-industri-beda-arah-dmas-dan-ssia-jadi-andalan"
     },
     {
       "date": "2026-11-04",
       "title": "Pendapatan SSIA Tumbuh 44,7% hingga Kuartal III-2026, Ini Pendorongnya",
-      "url": "https://investasi.kontan.co.id/news/pendapatan-ssia-tumbuh-447-hingga-kuartal-iii-2026-ini-pendorongnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "SSIA revenue rose 44.7% to Rp4.81 trillion through Q3-2026, driven by land sales at Subang Smartpolitan."
+      "note": "SSIA revenue rose 44.7% to Rp4.81 trillion through Q3-2026, driven by land sales at Subang Smartpolitan.",
+      "url": "https://investasi.kontan.co.id/news/pendapatan-ssia-tumbuh-447-hingga-kuartal-iii-2026-ini-pendorongnya"
     },
     {
       "date": "2026-10-26",
       "title": "Surya Semesta (SSIA) Siapkan MESOP, Maksimal 82,34 Juta Saham Bisa Dieksekusi",
-      "url": "https://investasi.kontan.co.id/news/surya-semesta-ssia-siapkan-mesop-maksimal-8234-juta-saham-bisa-dieksekusi",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "PT Surya Semesta Internusa Tbk (SSIA) will run a management and employee stock option plan (MESOP) covering up to 82.34 million shares."
+      "note": "PT Surya Semesta Internusa Tbk (SSIA) will run a management and employee stock option plan (MESOP) covering up to 82.34 million shares.",
+      "url": "https://investasi.kontan.co.id/news/surya-semesta-ssia-siapkan-mesop-maksimal-8234-juta-saham-bisa-dieksekusi"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

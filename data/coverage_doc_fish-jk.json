@@ -372,7 +372,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-13T10:22:15+07:00"
+    "rendered_at": "2026-12-25T15:12:48+07:00"
   },
   "meta": {
     "rating": "ADD",
@@ -383,6 +383,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": 14.96,
+    "split_since_report": null,
     "upside_pct": 10.09,
     "v0": 571.0,
     "tp_base": 645.0,
@@ -690,7 +691,7 @@
         "tp": 645.0,
         "v0": 571.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -701,17 +702,20 @@
           {
             "target": "d.agri.soymeal",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Soybean meal"
           },
           {
             "target": "a.gross_margin",
             "op": "mult",
-            "value": 0.85
+            "value": 0.85,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.06
+            "value": -0.06,
+            "label": "Revenue growth"
           }
         ]
       },
@@ -724,17 +728,20 @@
           {
             "target": "d.agri.soymeal",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Soybean meal"
           },
           {
             "target": "a.gross_margin",
             "op": "mult",
-            "value": 1.15
+            "value": 1.15,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.06
+            "value": 0.06,
+            "label": "Revenue growth"
           }
         ]
       }
@@ -874,7 +881,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "d.agri.cpo",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Crude palm oil (benchmark)"
     },
     "multiples": {
       "FY2025A": {
@@ -2543,7 +2551,7 @@
         "severity": "FATAL",
         "category": "bias_and_tone",
         "section": "Investment summary",
-        "challenge": "The rating is BUY but the engine records investable {ok: false, adtv: false}: 3-month ADTV is IDR 96.08m against the constitution limit of IDR 2,000m (fund rules line 63), 20.8x below the floor, and the DSNG-002 precedent calls that a deterministic risk_check veto. The report never states the gate; section 5 treats liquidity only as a 30% valuation haircut.",
+        "challenge": "The rating is BUY but the engine records investable {ok: false, adtv: false}: 3-month ADTV is IDR 96.08m against the constitution limit of IDR 2,000m (the fund rules), 20.8x below the floor, and the DSNG-002 precedent calls that a deterministic the risk check veto. The report never states the gate; section 5 treats liquidity only as a 30% valuation haircut.",
         "response": "accepted",
         "answer": "Disclosed at the top of the Investment summary: three-month ADTV of 96m IDR against the constitution's 2bn floor (twenty-fold below), investable.ok=false, no exemption held or claimed. The rating is kept as the engine mechanical TR output but labelled not an actionable position at this traded value; the name is a watch-list idea. Also stated in thesis bullet 3, section 4 and section 5."
       },
@@ -2552,7 +2560,7 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "4. Valuation",
-        "challenge": "fund record reverse_dcf is {available: false, target: d.agri.cpo, note: price not bracketed}, yet section 4 says working the DCF backwards shows the price implies a ~4.4% perpetual gross margin or a cost of capital above 16%, and qc_justifications.extreme_call repeats it with an [S0] citation that says nothing of the kind. The claim also clashes with section 4's own sensitivity: a 10% margin change moves value ~20%, so 5.9% to 4.4% implies ~385, not 442.",
+        "challenge": "The company model reverse_dcf is {available: false, target: d.agri.cpo, note: price not bracketed}, yet section 4 says working the DCF backwards shows the price implies a ~4.4% perpetual gross margin or a cost of capital above 16%, and qc_justifications.extreme_call repeats it with an [S0] citation that says nothing of the kind. The claim also clashes with section 4's own sensitivity: a 10% margin change moves value ~20%, so 5.9% to 4.4% implies ~385, not 442.",
         "response": "accepted",
         "answer": "Deleted the 4.4% reverse-DCF sentence and the matching clause in qc_justifications.extreme_call: model.reverse_dcf is wired to d.agri.cpo and returns available=false, so the claim had no engine output behind it. The price is now read off documented outputs: bear case post-haircut versus price, P/BV, EV/EBITDA and FCFE yield. Engine defect on the reverse-DCF target recorded here rather than worked around."
       },
@@ -2678,7 +2686,7 @@
         "severity": "MATERIAL",
         "category": "calibration",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "cov_engine qc reports a 0.59pp calibration gap (FY2025A EBITDA margin 3.04% vs FY2026E 3.63%) with no qc_justification, while section 3 claims the forecast holds the last actual's economics. The tax_rate basis calls 35% statutory; the statutory rate is 22% and the LK reconciliation at S2 p.267 starts from it, with the excess driven by non-deductible items. H1 2026's effective rate was 37.5% (Q1 22.4%, Q2 73.7%).",
+        "challenge": "The valuation engine reports a 0.59pp calibration gap (FY2025A EBITDA margin 3.04% vs FY2026E 3.63%) with no qc_justification, while section 3 claims the forecast holds the last actual's economics. The tax_rate basis calls 35% statutory; the statutory rate is 22% and the LK reconciliation at S2 p.267 starts from it, with the excess driven by non-deductible items. H1 2026's effective rate was 37.5% (Q1 22.4%, Q2 73.7%).",
         "response": "accepted",
         "answer": "qc_justifications.calibration added: FY2025A EBITDA of 35.7m absorbs the 5.434m advance impairment, so the year ex-impairment is 41.17m or 3.50% against the model 3.63%; the tax basis is restated as a 34% effective rate with the 22% statutory anchor shown from the LK reconciliation and FY2025 47% attributed to the deferred-tax adjustment and prior-year true-ups."
       },
@@ -2869,6 +2877,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [],
       "calibration": {

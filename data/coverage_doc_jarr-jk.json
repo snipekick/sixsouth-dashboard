@@ -304,7 +304,7 @@
           },
           {
             "type": "para",
-            "text": "The free-float deadline is the most concrete bear, and it is worth sizing. Closing the gap to the next tier means placing 3.6% of the 9,231m shares outstanding \u2014 a block many times the daily traded value of IDR54,037,158,960.3bn \u2014 into a market where the free float is 8.9% of the register [S12][S0]. A controlling family facing that has two cheap routes: a discounted placement to non-affiliate investors, which creates float at a discount to market, or a rights issue that dilutes minorities without fixing the float. Neither is in our base case, but both are why the next tier date is a valuation date rather than a compliance date."
+            "text": "The free-float deadline is the most concrete bear, and it is worth sizing. Closing the gap to the next tier means placing 3.6% of the 9,231m shares outstanding \u2014 a block many times the daily traded value of IDR54.0bn \u2014 into a market where the free float is 8.9% of the register [S12][S0]. A controlling family facing that has two cheap routes: a discounted placement to non-affiliate investors, which creates float at a discount to market, or a rights issue that dilutes minorities without fixing the float. Neither is in our base case, but both are why the next tier date is a valuation date rather than a compliance date."
           },
           {
             "type": "para",
@@ -460,28 +460,28 @@
         "kind": "filing"
       },
       "S12": {
-        "title": "Konglo registry and Konglo regime deck (coverage/universe/konglo.yaml; fund record)",
-        "url": "coverage/universe/konglo.yaml",
+        "title": "Konglo registry and Konglo regime deck (the conglomerate registry; the house conglomerate deck)",
+        "url": null,
         "publisher": "Six South Research (house registry and deck)",
         "date": "2026-10-27",
         "kind": "data"
       },
       "S13": {
-        "title": "Six South Agricultural & soft-commodity deck, d.agri.cpo (fund record)",
-        "url": "fund record",
+        "title": "Six South Agricultural & soft-commodity deck, d.agri.cpo (the house agri deck)",
+        "url": null,
         "publisher": "Six South Research (house deck)",
         "date": "2026-10-29",
         "kind": "data"
       },
       "S14": {
-        "title": "Six South macro deck, d.macro (fund record)",
-        "url": "fund record",
+        "title": "Six South macro deck, d.macro (the house macro deck)",
+        "url": null,
         "publisher": "Six South Research (house macro deck)",
         "date": "2026-10-29",
         "kind": "data"
       }
     },
-    "rendered_at": "2026-11-07T20:17:47+07:00"
+    "rendered_at": "2026-12-25T15:12:54+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -492,6 +492,7 @@
     "suspended": null,
     "price_date": "2026-10-27",
     "tr_pct": -27.35,
+    "split_since_report": null,
     "upside_pct": -27.72,
     "v0": 533.0,
     "tp_base": 585.0,
@@ -504,7 +505,7 @@
       "board": true
     },
     "version": 1,
-    "report_type": "update",
+    "report_type": "initiation",
     "published_at": "2026-10-30",
     "data_asof": "2026-10-27",
     "model_asof": "2026-10-29",
@@ -812,7 +813,7 @@
         "tp": 585.0,
         "v0": 533.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -823,17 +824,20 @@
           {
             "target": "d.agri.cpo",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Crude palm oil (benchmark)"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 0.95
+            "value": 0.95,
+            "label": "FAME sales/production volume"
           },
           {
             "target": "a.realisation",
             "op": "mult",
-            "value": 0.97
+            "value": 0.97,
+            "label": "Blended realised price / CPO benchmark"
           }
         ]
       },
@@ -846,17 +850,20 @@
           {
             "target": "d.agri.cpo",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Crude palm oil (benchmark)"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 1.05
+            "value": 1.05,
+            "label": "FAME sales/production volume"
           },
           {
             "target": "a.realisation",
             "op": "mult",
-            "value": 1.03
+            "value": 1.03,
+            "label": "Blended realised price / CPO benchmark"
           }
         ]
       }
@@ -1000,7 +1007,8 @@
       "factor": 2.048833,
       "period": "FY2027E",
       "implied_value": 2540.553355,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Crude palm oil (benchmark)"
     },
     "multiples": {
       "FY2025A": {
@@ -3251,7 +3259,7 @@
         "section": "4. Valuation",
         "challenge": "The report cites the house CPO deck, the 52-week price range, the DCF, the cost of capital and the trading multiples all to [S3]. S3 is the FY2025 annual report (signed 16 March 2026); greps of S3 for 1.007/1.240/1.150 find only unrelated equity and lease figures, and S3 cannot contain an October-2026 price range or the model outputs. The primary valuation driver and every derived number therefore sit on a source that does not say what the report claims. Examples: \"Our house CPO deck runs from US$1,007/t ... [S3]\"; \"shares have traded between Rp1,200 and Rp4,190 ... [S3]\"; \"EV 8,639.9bn and value per share Rp798 ... [S3]\"; \"COE 11.5% ... [S3]\"; \"54.6x FY2026E earnings, 29.4x EV/EBITDA and 10.0x book [S3]\".",
         "response": "accepted",
-        "answer": "The deck is now S13 (d.agri.cpo, asof 2026-10-29) and registered in fund record; the price, 52-week range and multiples cite S0, the market data pack, also registered; the COC inputs cite S14 (d.macro). S3 is reserved for the LK facts it contains, and the DCF, COE build and target are engine outputs surfaced as placeholders."
+        "answer": "The deck is now S13 (d.agri.cpo, asof 2026-10-29) and registered in the source list; the price, 52-week range and multiples cite S0, the market data pack, also registered; the COC inputs cite S14 (d.macro). S3 is reserved for the LK facts it contains, and the DCF, COE build and target are engine outputs surfaced as placeholders."
       },
       {
         "id": "C2",
@@ -3296,7 +3304,7 @@
         "section": "4. Valuation",
         "challenge": "The report's \u00a73 uses end-FY2025 net debt Rp1,394.7bn, but the DCF/EV/PBV bridge uses Rp1,270.2bn, which is the 30 Jun 2026 balance sheet (debt 1,727.1 less cash 456.9). No fact, source or reconciliation is given; the post_bs_review mentions 30 June 2026 disclosures but not the balance-sheet date or the net-debt roll-forward. The Rp124.5bn difference is ~1.7% of the DCF value per share (Rp13.5/share) and a reader cannot tell which net debt is being valued.",
         "response": "accepted",
-        "answer": "The financial section now reconciles the valuation-date net debt: current bank loans (F39) plus non-current bank loans (F40) less cash at 30 June 2026 (F38), which is the figure the DCF carries, and rolls it from fin.FY2025A.net_debt through the first-half dividend and capex not covered by ex-refund operating cash. The post-balance-sheet note in fund record carries the same reconciliation."
+        "answer": "The financial section now reconciles the valuation-date net debt: current bank loans (F39) plus non-current bank loans (F40) less cash at 30 June 2026 (F38), which is the figure the DCF carries, and rolls it from fin.FY2025A.net_debt through the first-half dividend and capex not covered by ex-refund operating cash. The post-balance-sheet note in the assumptions sheet carries the same reconciliation."
       },
       {
         "id": "C7",
@@ -3576,6 +3584,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -3613,26 +3622,26 @@
     {
       "date": "2026-11-07",
       "title": "4 catatan Gapki kala ekspor sawit cs satu pintu lewat Danantara",
-      "url": "https://www.msn.com/id-id/ekonomi/umum/4-catatan-gapki-kala-ekspor-sawit-cs-satu-pintu-lewat-danantara/ar-AA2gUOWf",
       "publisher": "www.msn.com",
       "materiality": "minor",
-      "note": "Gapki set out four notes on routing palm oil exports through Danantara, asking government to ensure PT DSI's intermediary fee does not burden exporters or hurt domestic CPO prices and farmers."
+      "note": "Gapki set out four notes on routing palm oil exports through Danantara, asking government to ensure PT DSI's intermediary fee does not burden exporters or hurt domestic CPO prices and farmers.",
+      "url": "https://www.msn.com/id-id/ekonomi/umum/4-catatan-gapki-kala-ekspor-sawit-cs-satu-pintu-lewat-danantara/ar-AA2gUOWf"
     },
     {
       "date": "2026-11-06",
       "title": "Beban Ekspor CPO Turun 20 Persen di November, Manfaat bagi Rupiah Bergantung pada B50",
-      "url": "https://www.agrofarm.co.id/2026/11/beban-ekspor-cpo-turun-20-persen-di-november-manfaat-bagi-rupiah-bergantung-pada-b50/",
       "publisher": "www.agrofarm.co.id",
       "materiality": "material",
-      "note": "Total CPO export levy and duty fell 20% in November to USD 246.36 per tonne from USD 308.27 in October."
+      "note": "Total CPO export levy and duty fell 20% in November to USD 246.36 per tonne from USD 308.27 in October.",
+      "url": "https://www.agrofarm.co.id/2026/11/beban-ekspor-cpo-turun-20-persen-di-november-manfaat-bagi-rupiah-bergantung-pada-b50/"
     },
     {
       "date": "2026-10-26",
       "title": "Mandiri Rinci Kredit Jhonlin, Begini Mitigasi Agunan JARR-PGUN",
-      "url": "https://www.cnbcindonesia.com/market/20261026214304-17-779657/mandiri-rinci-kredit-jhonlin-begini-mitigasi-agunan-jarr-pgun",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Mandiri disclosed a Rp40 trillion credit to Jhonlin Baratama, collateralised by JARR and PGUN shares; bank cited risk assessment and debtor repayment capacity."
+      "note": "Mandiri disclosed a Rp40 trillion credit to Jhonlin Baratama, collateralised by JARR and PGUN shares; bank cited risk assessment and debtor repayment capacity.",
+      "url": "https://www.cnbcindonesia.com/market/20261026214304-17-779657/mandiri-rinci-kredit-jhonlin-begini-mitigasi-agunan-jarr-pgun"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

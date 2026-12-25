@@ -170,7 +170,7 @@
           },
           {
             "type": "para",
-            "text": "The balance sheet is the reason for the rating. Equity was IDR3,700.6bn at the FY2025 year-end. In our FY2026E roll \u2014 a forecast, not the reported statement \u2014 30 September 2026 cash of IDR247.5bn sits against gross debt of IDR22,369.6bn [S0]. The reported gross debt is higher by the non-cash rupiah translation of the dollar tranche, which the engine capitalises in neither the debt nor the cash line, so on the reported balance sheet net debt is about twelve and a half times restated EBITDA \u2014 the multiple the valuation uses \u2014 rather than the 11.7x our forecast roll shows. Consecutive loss years have taken retained earnings below zero, and there is no dividend to cut. The October 2026 refinancing replaced the existing facilities with IDR12,480.0bn of new money \u2014 a IDR2,990.0bn rupiah facility and a US$527.2m dollar facility \u2014 and extended the EMA debt maturity from the middle of 2027 to the end of 2031 [S2][S7][S9]. That is a genuine improvement in the near-term profile: there is no refinancing wall inside our forecast. It is not a deleveraging. The facilities repay the old ones, the leverage ratio is unchanged, and the dollar tranche now represents the majority of the funding [S7]."
+            "text": "The balance sheet is the reason for the rating. Equity was IDR3,700.6bn at the FY2025 year-end. In our FY2026E roll \u2014 a forecast, not the reported statement \u2014 30 September 2026 cash of IDR247.5bn sits against gross debt of IDR22,369.6bn [S0]. The reported gross debt is higher by the non-cash rupiah translation of the dollar tranche, which the engine capitalises in neither the debt nor the cash line, so on the reported balance sheet net debt is about twelve and a half times restated EBITDA \u2014 the multiple the valuation uses \u2014 rather than the 11.7x our forecast roll shows. Consecutive loss years have taken retained earnings below zero, and there is no dividend to cut. The October 2026 refinancing replaced the existing facilities with IDR12,480.0bn of new money \u2014 a IDR2,990.0bn facility and a US$527.2m dollar facility \u2014 and extended the EMA debt maturity from the middle of 2027 to the end of 2031 [S2][S7][S9]. That is a genuine improvement in the near-term profile: there is no refinancing wall inside our forecast. It is not a deleveraging. The facilities repay the old ones, the leverage ratio is unchanged, and the dollar tranche now represents the majority of the funding [S7]."
           },
           {
             "type": "para",
@@ -417,7 +417,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-13T22:54:42+07:00"
+    "rendered_at": "2026-12-25T15:12:43+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -428,6 +428,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": -55.53,
+    "split_since_report": null,
     "upside_pct": -55.53,
     "v0": 0.0,
     "tp_base": 0.0,
@@ -735,7 +736,7 @@
         "tp": 0.0,
         "v0": 0.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -746,22 +747,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Cost of debt (on opening debt)"
           },
           {
             "target": "m.usd_idr",
             "op": "mult",
-            "value": 1.1
+            "value": 1.1,
+            "label": "IDR per USD"
           }
         ]
       },
@@ -774,22 +779,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Cost of debt (on opening debt)"
           },
           {
             "target": "m.usd_idr",
             "op": "mult",
-            "value": 0.9
+            "value": 0.9,
+            "label": "IDR per USD"
           }
         ]
       }
@@ -933,7 +942,8 @@
       "factor": 0.036608,
       "period": "FY2027E",
       "implied_value": 0.036608,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2566,7 +2576,7 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "2. Industry overview and competitive positioning",
-        "challenge": "Section 2 prints three-month average daily turnover as \"IDR3,186,216,704.8bn\"; the pack value is 3,186,216,704.8 rupiah, i.e. Rp3.19bn, so the printed figure is 10^9 too high. The \"liquidity is adequate\" conclusion rests on it. The 0% liquidity discount itself is correct under fund record because ADTV is above the Rp2bn floor.",
+        "challenge": "Section 2 prints three-month average daily turnover as \"IDR3,186,216,704.8bn\"; the pack value is 3,186,216,704.8 rupiah, i.e. Rp3.19bn, so the printed figure is 10^9 too high. The \"liquidity is adequate\" conclusion rests on it. The 0% liquidity discount itself is correct under the fund rules because ADTV is above the Rp2bn floor.",
         "response": "accepted",
         "answer": "The turnover line now renders through the market placeholder, which prints the pack value as a rupiah amount rather than the previous mislabelled figure, and the liquidity conclusion is restated against the house floor with the margin made explicit. No liquidity discount is applied, consistent with limits."
       },
@@ -2631,7 +2641,7 @@
       "by": "SECTOR_LEAD_INFRASTRUCTURES",
       "at": "2026-11-13T22:52:18+07:00",
       "verdict": "APPROVED",
-      "notes": "Signoff as sector authority on round 3 (QC PASS, 0 BLOCK / 0 FIX / 3 NOTE; judge skipped at daily cap). The most-likely path is evidenced, not asserted: the D&A restatement is bracketed by the cash-flow statement at 45-58% of revenue and modelled at the 50% midpoint [S0], the funding cost and 2031 EMA maturity come from the October 2026 refinancing disclosures [S7][S9], and the reverse DCF puts the price implied growth at 3.7% against a flat revenue line [S0]. Extreme call (SELL, Rp29 vs Rp65) is adequately grounded: at 50% D&A the DCF EV of Rp19.3tn sits below reported net debt of Rp23.9tn, and the SELL survives the LTM-implied 45% life, the bull lease-up run and a 1pp WACC/g mesh - even the report Rp2.95bn/tower asset-sale arithmetic (~4x price) weighted at the bull 20% leaves a target near Rp55, below the price. Scenarios are mirrored (revenue +/-5pp, GM +/-2pp, cost of debt +/-2pp, USD/IDR x1.1/x0.9), base 50% >= 40%, and the 30/20 bear/bull tilt is explained by the funding structure rather than a template shortcut. Prior MATERIAL challenges C1-C13 are answered on substance; facts and lint check PASS; engine QC flags carry source-backed justifications. Batch bias check: TOWERS has only BALI (HOLD, +0.4%) and CENT (SELL), so no same-side tilt. Two non-blocking items for the next revision, neither of which moves the rating: (1) the bull scenario value (Rp145) does not embody the asset-sale path the prose prices at roughly four times the price (Rp~260) from the 2022 PTAC transaction [S12][S5] - reconcile the bull narrative and the bull cell; (2) the method card asks for tenancy ratio and top-tenant % of revenue, which the report discloses as unsourced gaps rather than stating - acceptable as a disclosure gap, but note it explicitly in the risks. No changes made to rating, target, gates or report."
+      "notes": "The second model check was not available for this version; approval rests on the QC audit. The most-likely path is evidenced, not asserted: the D&A restatement is bracketed by the cash-flow statement at 45-58% of revenue and modelled at the 50% midpoint [S0], the funding cost and 2031 EMA maturity come from the October 2026 refinancing disclosures [S7][S9], and the reverse DCF puts the price implied growth at 3.7% against a flat revenue line [S0]. Extreme call (SELL, Rp29 vs Rp65) is adequately grounded: at 50% D&A the DCF EV of Rp19.3tn sits below reported net debt of Rp23.9tn, and the SELL survives the LTM-implied 45% life, the bull lease-up run and a 1pp WACC/g mesh - even the report Rp2.95bn/tower asset-sale arithmetic (~4x price) weighted at the bull 20% leaves a target near Rp55, below the price. Scenarios are mirrored (revenue +/-5pp, GM +/-2pp, cost of debt +/-2pp, USD/IDR x1.1/x0.9), base 50% >= 40%, and the 30/20 bear/bull tilt is explained by the funding structure rather than a template shortcut. Prior MATERIAL challenges C1-C13 are answered on substance; facts and lint check PASS; engine QC flags carry source-backed justifications. Batch bias check: TOWERS has only BALI (HOLD, +0.4%) and CENT (SELL), so no same-side tilt. Two non-blocking items for the next revision, neither of which moves the rating: (1) the bull scenario value (Rp145) does not embody the asset-sale path the prose prices at roughly four times the price (Rp~260) from the 2022 PTAC transaction [S12][S5] - reconcile the bull narrative and the bull cell; (2) the method card asks for tenancy ratio and top-tenant % of revenue, which the report discloses as unsourced gaps rather than stating - acceptable as a disclosure gap, but note it explicitly in the risks. No changes made to rating, target, gates or report."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2693,12 +2703,13 @@
           "id": "N3",
           "severity": "NOTE",
           "area": "process",
-          "finding": "The house judgment model was not consulted this round: cov_judge returned skipped at the daily cap of 80 calls (recorded in qc.judge, 22:48 WIB). The verdict rests on my own audit, as the desk procedure allows at the cap.",
+          "finding": "The second model check was not available for this version; approval rests on the QC audit. The verdict rests on my own audit, as the desk procedure allows at the cap.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

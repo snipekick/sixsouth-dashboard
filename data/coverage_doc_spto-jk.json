@@ -29,7 +29,7 @@
         },
         {
           "date": "2026-12-10",
-          "event": "FY2026 interim cash dividend of {{fact.F62|ps}} per share ({{fact.F61|money}}) is paid; the last cum-dividend trading day is 24 November 2026 [S10].",
+          "event": "FY2026 interim cash dividend of Rp35 per share (IDR94.5bn) is paid; the last cum-dividend trading day is 24 November 2026 [S10].",
           "source": "S10"
         },
         {
@@ -470,7 +470,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-29T21:22:24+07:00"
+    "rendered_at": "2026-12-25T15:13:11+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -481,6 +481,7 @@
     "suspended": null,
     "price_date": "2026-11-17",
     "tr_pct": 48.23,
+    "split_since_report": null,
     "upside_pct": 36.75,
     "v0": 873.0,
     "tp_base": 909.0,
@@ -788,7 +789,7 @@
         "tp": 909.0,
         "v0": 873.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -799,17 +800,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.025
+            "value": -0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "SG&A / revenue"
           }
         ]
       },
@@ -822,17 +826,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.025
+            "value": 0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "SG&A / revenue"
           }
         ]
       }
@@ -976,7 +983,8 @@
       "factor": -0.069369,
       "period": "FY2027E",
       "implied_value": -0.034369,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2680,7 +2688,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "P/E (6.41x) and EV/EBITDA (6.66x) are applied to FY2025A parent profit Rp270.9bn and EBITDA Rp418.3bn although 9M26 parent profit is -14.3% and EBITDA -11.9% (S6) and the model's FY26E is Rp204.4bn / Rp350.9bn. On FY26E the P/E value is about Rp485 (vs 643) and EV/EBITDA about Rp730 (vs 890); even LTM gives about Rp585 and Rp815. The text concedes the cross-checks are 'generous to themselves' but keeps FY25A as the base. Own-history multiples rest on n=4 years (fund record own_history). Weights moved to 65/20/15 with no qc_justification (WARN weights.changed).",
+        "challenge": "P/E (6.41x) and EV/EBITDA (6.66x) are applied to FY2025A parent profit Rp270.9bn and EBITDA Rp418.3bn although 9M26 parent profit is -14.3% and EBITDA -11.9% (S6) and the model's FY26E is Rp204.4bn / Rp350.9bn. On FY26E the P/E value is about Rp485 (vs 643) and EV/EBITDA about Rp730 (vs 890); even LTM gives about Rp585 and Rp815. The text concedes the cross-checks are 'generous to themselves' but keeps FY25A as the base. Own-history multiples rest on n=4 years (the company model own_history). Weights moved to 65/20/15 with no qc_justification (WARN weights.changed).",
         "response": "accepted",
         "answer": "The engine cannot apply the multiples to LTM or FY26E (pack LTM falls back to FY2025A), so P/E and EV/EBITDA are replaced by P/BV on 30 Sep 2026 book and forward dividend yield; own-history n=4 stated; weights.changed justified in qc_justifications [S5][S6][S10]."
       },
@@ -2808,7 +2816,7 @@
       "by": "SECTOR_LEAD_INDUSTRIALS",
       "at": "2026-11-19T00:11:17+07:00",
       "verdict": "APPROVED",
-      "notes": "All 11 FATAL/MATERIAL/MINOR challenges answered on substance in the model (stub overlap bridged to Q4-only FCFF, non-renewal as explicit fourth state with built floor, P/E and EV/EBITDA replaced by P/BV and yield, SPN minority at DCF value, terminal capex stepped up, growth stepped to 3.5% CAGR, weights restored to house 60/25/15). cov_report check PASS, engine QC no blocking flags, price refreshed to 17 Nov close. Comps: SPTO WACC 11.7% and COE 12.1% in line with the cluster (11.2-12.7%); g 3.5% is below the 4% peer default, with a reason; payout 88% and net-cash bridge explain the high yield; +48% return is an extreme call but carries a reverse DCF (-3.4% a year) and the bear case (Rp553) sits below the price. Sibling TOTO.JK reads the same SPTO payable stretch and is consistent. Not a batch bias: peers differ in rating and sign. Advice for next update: align SPN capex basis with the group 3-year average (Q10), add an NWC shock pair (Q11), name the CLI issuer when the FY accounts disclose it (Q12). Agency expires 31 Dec 2026: re-rate on the renewal announcement."
+      "notes": "All 11 FATAL/MATERIAL/MINOR challenges answered on substance in the model (stub overlap bridged to Q4-only FCFF, non-renewal as explicit fourth state with built floor, P/E and EV/EBITDA replaced by P/BV and yield, SPN minority at DCF value, terminal capex stepped up, growth stepped to 3.5% CAGR, weights restored to house 60/25/15). The report check PASS, engine QC no blocking flags, price refreshed to 17 Nov close. Comps: SPTO WACC 11.7% and COE 12.1% in line with the cluster (11.2-12.7%); g 3.5% is below the 4% peer default, with a reason; payout 88% and net-cash bridge explain the high yield; +48% return is an extreme call but carries a reverse DCF (-3.4% a year) and the bear case (Rp553) sits below the price. Sibling TOTO.JK reads the same SPTO payable stretch and is consistent. Not a batch bias: peers differ in rating and sign. Advice for next update: align SPN capex basis with the group 3-year average (Q10), add an NWC shock pair (Q11), name the CLI issuer when the FY accounts disclose it (Q12). Agency expires 31 Dec 2026: re-rate on the renewal announcement."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2883,6 +2891,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2948,10 +2957,10 @@
     {
       "date": "2026-11-16",
       "title": "Surya Pertiwi (SPTO) Tebar Dividen Interim, Cek Besaran dan Jadwalnya",
-      "url": "https://investasi.kontan.co.id/news/surya-pertiwi-spto-tebar-dividen-interim-cek-besaran-dan-jadwalnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Surya Pertiwi (SPTO) will pay an interim cash dividend of Rp 94.5 billion for fiscal year 2026, with amount and schedule given in the article."
+      "note": "Surya Pertiwi (SPTO) will pay an interim cash dividend of Rp 94.5 billion for fiscal year 2026, with amount and schedule given in the article.",
+      "url": "https://investasi.kontan.co.id/news/surya-pertiwi-spto-tebar-dividen-interim-cek-besaran-dan-jadwalnya"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

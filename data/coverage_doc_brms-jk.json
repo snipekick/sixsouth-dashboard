@@ -106,7 +106,7 @@
           },
           {
             "type": "para",
-            "text": "Revenue is almost entirely gold. FY2025 revenue was US$249.3m, with silver sales of only about US$7.0m of that total [S2][F7][F40]. The customer base is domestic \u2014 Hartadinata Abadi, Simba Jaya Utama and Swarnim Murni Mulia \u2014 and CPM also has a gold sales agreement with Pegadaian's gold retail network priced off the London Bullion Market PM bid, settled in rupiah at the Bank Indonesia middle rate [S2]. That domestic orientation supports margin stability but exposes the company to the periodic domestic oversupply discount that hit Q2-2026 sales [S4]."
+            "text": "Revenue is almost entirely gold. FY2025 revenue was US$249.3m, with silver sales of only about US$7.0m of that total [S2][S2][S2]. The customer base is domestic \u2014 Hartadinata Abadi, Simba Jaya Utama and Swarnim Murni Mulia \u2014 and CPM also has a gold sales agreement with Pegadaian's gold retail network priced off the London Bullion Market PM bid, settled in rupiah at the Bank Indonesia middle rate [S2]. That domestic orientation supports margin stability but exposes the company to the periodic domestic oversupply discount that hit Q2-2026 sales [S4]."
           },
           {
             "type": "para",
@@ -124,7 +124,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "Gold is the pricing variable that matters. The house metals deck carries the reviewed gold series at US$3,466/oz for FY2025A, US$4,494/oz for FY2026E and a through-cycle marker of US$4,300/oz from FY2027E. The series is not the annual report's forecast: its actuals and quarterly tape are the World Bank Pink Sheet (October 2026 edition), and its forward path is the World Bank Commodity Markets Outlook [S10][S11][S12]. The latest October 2026 Outlook puts gold at US$4,250/oz for 2027 and US$4,000/oz for 2028, so the deck's marker of US$4,300/oz is close to the newest 2027 public forecast, above current spot of US$3,662/oz and above the five-year actual average; it is not a pessimistic marker. The deck's path has the gold price easing from the 2026 average as the war premium and central-bank bid normalise; that mean reversion is the single largest driver of our valuation [S10][S11][S12]."
+            "text": "Gold is the pricing variable that matters. The house metals deck carries the reviewed gold series at US$3,466/oz for FY2025A, US$4,494/oz for FY2026E and a through-cycle marker of US$4,300/oz from FY2027E. The series is not the annual report's forecast: its actuals and quarterly tape are the World Bank Pink Sheet (October 2026 edition), and its forward path is the World Bank Commodity Markets Outlook [S10][S11][S12]. The latest October 2026 Outlook puts gold at US$4,250/oz for 2027 and US$4,000/oz for 2028, so the deck's marker of US$4,300/oz is close to the newest 2027 public forecast, above current spot of US$3,987/oz and above the five-year actual average; it is not a pessimistic marker. The deck's path has the gold price easing from the 2026 average as the war premium and central-bank bid normalise; that mean reversion is the single largest driver of our valuation [S10][S11][S12]."
           },
           {
             "type": "para",
@@ -140,7 +140,7 @@
           },
           {
             "type": "para",
-            "text": "On the cost curve, Poboya's reserve grade of 3.2 g/t and underground grade of 4.9 g/t place it in the lower half of the global gold cost curve on a cash-cost basis, even after the royalty step-up [S2]. The mine's cash cost ex-royalty can be read off the LK as cost of goods sold of US$109.1m less royalty of US$34.4m and non-cash D&A, on 71.9 koz sold in FY2025; at the deck's through-cycle gold price that leaves a healthy margin [S2][F2][F12][F15]. The moat is the orebody grade and the existing plant and permit, not scale or marketing [S4]."
+            "text": "On the cost curve, Poboya's reserve grade of 3.2 g/t and underground grade of 4.9 g/t place it in the lower half of the global gold cost curve on a cash-cost basis, even after the royalty step-up [S2]. The mine's cash cost ex-royalty can be read off the LK as cost of goods sold of US$109.1m less royalty of US$34.4m and non-cash D&A, on 71.9 koz sold in FY2025; at the deck's through-cycle gold price that leaves a healthy margin [S2][S2][S2][S2]. The moat is the orebody grade and the existing plant and permit, not scale or marketing [S4]."
           },
           {
             "type": "para",
@@ -466,7 +466,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-21T21:32:26+07:00"
+    "rendered_at": "2026-12-25T15:12:40+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -477,6 +477,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -0.53,
+    "split_since_report": null,
     "upside_pct": -0.53,
     "v0": 213.0,
     "tp_base": 241.0,
@@ -895,7 +896,7 @@
         "tp": 241.0,
         "v0": 213.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -906,22 +907,26 @@
           {
             "target": "d.metals.gold",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Gold"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Sales volume plan"
           },
           {
             "target": "a.realisation",
             "op": "mult",
-            "value": 0.95
+            "value": 0.95,
+            "label": "Realised price / benchmark"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "WACC"
           }
         ]
       },
@@ -934,12 +939,14 @@
           {
             "target": "d.metals.gold",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Gold"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 1.1
+            "value": 1.1,
+            "label": "Sales volume plan"
           }
         ]
       }
@@ -1083,7 +1090,8 @@
       "factor": 1.393757,
       "period": "FY2027E",
       "implied_value": 5993.155865,
-      "method": "dcf_life"
+      "method": "dcf_life",
+      "label": "Gold"
     },
     "multiples": {
       "FY2025A": {
@@ -3985,7 +3993,7 @@
         "severity": "MATERIAL",
         "category": "bias_and_tone",
         "section": "Investment summary",
-        "challenge": "The summary says the twelve-month target stays at Rp301, but published v1 was HOLD/Rp323 with TR -5.0 percent and the model now prints Rp301/-3.1 percent. Nothing in the forecast changed: the fall is the overlay price link (premium_ratio = price / v_fundamental, so roughly 70 percent of the share-price fall from about Rp340 to Rp310 passes into the base-regime target). The live qc_justification for konglo.overlay in fund record still reads the target of 323. Required: state that the target moved 323 to 301 because the price did, disclose that the overlay is price-linked so a flow-driven de-rating lowers the target mechanically, and refresh the stale justification.",
+        "challenge": "The summary says the twelve-month target stays at Rp301, but published v1 was HOLD/Rp323 with TR -5.0 percent and the model now prints Rp301/-3.1 percent. Nothing in the forecast changed: the fall is the overlay price link (premium_ratio = price / v_fundamental, so roughly 70 percent of the share-price fall from about Rp340 to Rp310 passes into the base-regime target). The live qc_justification for konglo.overlay in the assumptions sheet still reads the target of 323. Required: state that the target moved 323 to 301 because the price did, disclose that the overlay is price-linked so a flow-driven de-rating lowers the target mechanically, and refresh the stale justification.",
         "response": "accepted",
         "answer": "Summary now states the target is price-linked: premium_ratio = price / v_fundamental, so most of the share-price fall passes into the base-regime target; the move from the published target is explained as overlay linkage, not a forecast change, and the stale qc_justification is rewritten. [S2][S3]"
       },
@@ -3994,7 +4002,7 @@
         "severity": "MATERIAL",
         "category": "consistency_with_sector_deck",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "The event that triggered this update has exactly zero weight in the valuation: the summary says what changes is the flow risk in the risks and scenarios section, but the scenarios and overlay parameters are unchanged (fund record not touched) and section 5 says we leave it outside the compression deck. The no-flag default the target rests on comes from a registry dated 2026-10-27 - before the 11-12 decision - so index_deletions is empty on stale data, while the same regime record treats MSCI Standard deletions of BREN/TPIA/DSSA/CUAN as the defining regime evidence. The only name-level flow estimate in the source in this pack (Rp1.2tn for BRPT+BRMS combined, S17) is not quoted either, so the claim that the exit is absorbable is asserted without arithmetic. Required: refresh the registry entry with [S16], quote the flow estimate, and show the target and rating under the bear-regime compression.",
+        "challenge": "The event that triggered this update has exactly zero weight in the valuation: the summary says what changes is the flow risk in the risks and scenarios section, but the scenarios and overlay parameters are unchanged (the assumptions sheet not touched) and section 5 says we leave it outside the compression deck. The no-flag default the target rests on comes from a registry dated 2026-10-27 - before the 11-12 decision - so index_deletions is empty on stale data, while the same regime record treats MSCI Standard deletions of BREN/TPIA/DSSA/CUAN as the defining regime evidence. The only name-level flow estimate in the source in this pack (Rp1.2tn for BRPT+BRMS combined, S17) is not quoted either, so the claim that the exit is absorbable is asserted without arithmetic. Required: refresh the registry entry with [S16], quote the flow estimate, and show the target and rating under the bear-regime compression.",
         "response": "accepted",
         "answer": "The flow event is now weight-bearing where it belongs: the combined Rp1.2tn BRPT/BRMS outflow estimate is a new fact (F56) quoted in the risks, F55 is cited in the summary, the bear-regime target is shown in sections 4 and 6 as the test of the other reading, and the 2026-10-27 registry snapshot is disclosed as stale. No DCF cash-flow change and no silent target cut; the registry edit is outside my scope and is flagged to the Director. [S16][S17][S0]"
       },
@@ -4066,7 +4074,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "4. Valuation",
-        "challenge": "The float arithmetic that keeps the base rather than the bear regime - a free float of 51.22 percent against the 15 percent exchange minimum - is cited to [S0][S14]. S14 is the HSC list article and states neither a 15 percent minimum nor the BRMS float (spot-checked with cov_fetch); S0 is a Yahoo profile; the konglo registry sources both to S25/S1/S2, none of which are in this ticker fund record. Because that no-flag reading is what separates HOLD from the negative return in the bear regime, the citation has to carry. Required: add the IDX free-float rule and the float source to fund record and cite them.",
+        "challenge": "The float arithmetic that keeps the base rather than the bear regime - a free float of 51.22 percent against the 15 percent exchange minimum - is cited to [S0][S14]. S14 is the HSC list article and states neither a 15 percent minimum nor the BRMS float (spot-checked with the source archive); S0 is a Yahoo profile; the konglo registry sources both to S25/S1/S2, none of which are in this ticker the source list. Because that no-flag reading is what separates HOLD from the negative return in the bear regime, the citation has to carry. Required: add the IDX free-float rule and the float source to the source list and cite them.",
         "response": "accepted",
         "answer": "The 15% rule is now sourced in the pack: S18 registered (OJK-BEI rule raising the minimum from 7.5% to 15%) and fact F60 added; the float is cited to the data pack IDX registry series and cross-checked to the audited shareholding table (F59, 47% public). Sections 4 and 6 updated and S14 no longer carries the rule. [S18][S2][S0]"
       },
@@ -4075,9 +4083,9 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "4. Valuation",
-        "challenge": "Two checkable inconsistencies in the cross-check reasoning: section 4 says only two peers print a usable EV/EBITDA while the live fund record note says only one peer prints a usable trailing EV/EBITDA; the industry comps show five registered peers and none carrying a usable ev_ebitda method value. Section 4 also says the peer median rests on data-pack quotes rather than a registered peer set, but the industry has a registered five-name peer set with published multiples. Required: one consistent, checkable count, cited to the comps.",
+        "challenge": "Two checkable inconsistencies in the cross-check reasoning: section 4 says only two peers print a usable EV/EBITDA while the live the assumptions sheet note says only one peer prints a usable trailing EV/EBITDA; the industry comps show five registered peers and none carrying a usable ev_ebitda method value. Section 4 also says the peer median rests on data-pack quotes rather than a registered peer set, but the industry has a registered five-name peer set with published multiples. Required: one consistent, checkable count, cited to the comps.",
         "response": "accepted",
-        "answer": "One checkable count now: none of the five registered peers (AMMN, ARCI, EMAS, PSAB, SQMI) carries a usable ev_ebitda method value in cov_publish comps, and the peer medians rest on data-pack quotes. Section 4 and the assumptions valuation note both say this. [S0]"
+        "answer": "One checkable count now: none of the five registered peers (AMMN, ARCI, EMAS, PSAB, SQMI) carries a usable ev_ebitda method value in the publishing check, and the peer medians rest on data-pack quotes. Section 4 and the assumptions valuation note both say this. [S0]"
       },
       {
         "id": "L1",
@@ -4095,7 +4103,7 @@
         "section": "4. Valuation",
         "challenge": "The summary and section 4 still claim the working-capital restatement and the advances net to about Rp12.6 a share of fundamental value. F64s label now derives 12.58 from US$99.3m at 17,968, but 99.3m is advances 136.18 less a prorated release of 36.9m that the report never shows; QCs reading of the same two effects is about minus Rp1/share (advance +17.3, release removed -18.5). The number is not reproducible from the text.",
         "response": "accepted",
-        "answer": "Dropped the Rp12.6 claim and deleted the computed F64 mark from fund record. Sections 4 and the summary now state the two effects separately: the advances of US$136.18m carried at audited carrying amount, and the working-capital restatement that removes the definition-only first-year release (FY2026E delta_nwc placeholder), with an explicit statement that the two are not additive and that the removed release's present value depends on the engine stub and is not separately archived."
+        "answer": "Dropped the Rp12.6 claim and deleted the computed F64 mark from the fact sheet. Sections 4 and the summary now state the two effects separately: the advances of US$136.18m carried at audited carrying amount, and the working-capital restatement that removes the definition-only first-year release (FY2026E delta_nwc placeholder), with an explicit statement that the two are not additive and that the removed release's present value depends on the engine stub and is not separately archived."
       },
       {
         "id": "L3",
@@ -4212,12 +4220,13 @@
           "id": "Q4",
           "severity": "NOTE",
           "area": "konglo_registry",
-          "finding": "coverage/universe/konglo.yaml (asof 2026-10-27) still carries index_deletions empty although the 12 Nov 2026 MSCI review moved BRMS, with BRPT, from Global Standard to Global Small Cap effective after the 30 Nov close (S16/S17). The report discloses the staleness in s4, s6 and s7 and carries the bear-regime Rp251 as the sensitivity, so this is not an analyst defect; it is a registry fix for the Director.",
+          "finding": "The conglomerate registry (asof 2026-10-27) still carries index_deletions empty although the 12 Nov 2026 MSCI review moved BRMS, with BRPT, from Global Standard to Global Small Cap effective after the 30 Nov close (S16/S17). The report discloses the staleness in s4, s6 and s7 and carries the bear-regime Rp251 as the sensitivity, so this is not an analyst defect; it is a registry fix for the Director.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -4295,7 +4304,7 @@
           "severity": "WARN",
           "justified": true,
           "message": "konglo lens: price is 1.61x fundamental value (premium); the base case closes 30% of the log gap in 12 months (no regime flags); target 308 vs fundamental 12-month value 218 \u2014 explain it in \u00a74 and \u00a76",
-          "justification": "The konglo lens applies because the Bakrie group controls BRMS (S2, S15). The house registry snapshot (2026-10-27) shows a 51.22% free float, no HSC listing and no index or enforcement flags; that snapshot predates the 12 November review, so its empty deletion field is stale and the event is treated below as a flow item rather than silently read into the no-flag default. With P/BV removed and the negative-NCI bridge in place the price sits at {{val.konglo.premium_ratio|x}} of fundamental value; the base regime closes 30% of that log premium over twelve months, so the target of {{val.tp_final|px}} sits above the fundamental twelve-month value of {{val.tp_fundamental|px}} rather than at it. The target is price-linked \u2014 premium_ratio = price / v_fundamental \u2014 so the move from the published Rp323 of version 1 to {{val.tp_final|px}} is the share-price fall passing through the overlay at the deck's compression share, not a change in the mine. The 12 November 2026 MSCI demotion (S16/S17) is a flow event outside the DCF: the sources put the combined BRPT/BRMS outflow at Rp1.2tn (F56) and Indonesia's index weight at about 0.9bp (F55) without a name split, so we do not scale the value by it; the bear-regime line in the sensitivity table shows what it costs if the event is read as a regime flag. The float is large enough ({{val.konglo.ff.free_float_pct|pctv}} against the 15% exchange minimum, F60) that the 30% base is the no-flag deck default, not a thin-float call. [S2][S3][S16][S17][S18]"
+          "justification": "The konglo lens applies because the Bakrie group controls BRMS (S2, S15). The house registry snapshot (2026-10-27) shows a 51.22% free float, no HSC listing and no index or enforcement flags; that snapshot predates the 12 November review, so its empty deletion field is stale and the event is treated below as a flow item rather than silently read into the no-flag default. With P/BV removed and the negative-NCI bridge in place the price sits at 1.6x of fundamental value; the base regime closes 30% of that log premium over twelve months, so the target of Rp308 sits above the fundamental twelve-month value of Rp218 rather than at it. The target is price-linked \u2014 premium_ratio = price / v_fundamental \u2014 so the move from the published Rp323 of version 1 to Rp308 is the share-price fall passing through the overlay at the deck's compression share, not a change in the mine. The 12 November 2026 MSCI demotion (S16/S17) is a flow event outside the DCF: the sources put the combined BRPT/BRMS outflow at Rp1.2tn (F56) and Indonesia's index weight at about 0.9bp (F55) without a name split, so we do not scale the value by it; the bear-regime line in the sensitivity table shows what it costs if the event is read as a regime flag. The float is large enough (51.2% against the 15% exchange minimum, F60) that the 30% base is the no-flag deck default, not a thin-float call. [S2][S3][S16][S17][S18]"
         }
       ],
       "calibration": {
@@ -4332,90 +4341,90 @@
     {
       "date": "2026-12-21",
       "title": "MSCI Indonesia Tinggal 7 Saham, Status Emerging Market Terancam",
-      "url": "https://journalarta.com/news/2026/12/21/msci-indonesia-terbaru-desember-2026/",
       "publisher": "journalarta.com",
       "materiality": "material",
-      "note": "MSCI Indonesia index dropped to 7 constituents after BRPT and BRMS exited on Dec 1, 2026, putting EM status under review."
+      "note": "MSCI Indonesia index dropped to 7 constituents after BRPT and BRMS exited on Dec 1, 2026, putting EM status under review.",
+      "url": "https://journalarta.com/news/2026/12/21/msci-indonesia-terbaru-desember-2026/"
     },
     {
       "date": "2026-12-14",
       "title": "Charles Gobel Tambah 980.000 Saham Bumi Resources (BRMS) di Harga Rp 270",
-      "url": "https://investasi.kontan.co.id/news/charles-gobel-tambah-980000-saham-bumi-resources-brms-di-harga-rp-270",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "BRMS director Charles Gobel bought 980,000 BRMS shares at Rp 270 per share; six directors now hold nearly 27 million shares."
+      "note": "BRMS director Charles Gobel bought 980,000 BRMS shares at Rp 270 per share; six directors now hold nearly 27 million shares.",
+      "url": "https://investasi.kontan.co.id/news/charles-gobel-tambah-980000-saham-bumi-resources-brms-di-harga-rp-270"
     },
     {
       "date": "2026-12-04",
       "title": "Andalkan Tambang Bawah Tanah, BRMS Targetkan Produksi Emas Tembus 90.000 Oz",
-      "url": "https://www.idxchannel.com/market-news/andalkan-tambang-bawah-tanah-brms-targetkan-produksi-emas-tembus-90000-oz",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "BRMS targets gold production to exceed 90,000 oz, relying on its underground mining operations."
+      "note": "BRMS targets gold production to exceed 90,000 oz, relying on its underground mining operations.",
+      "url": "https://www.idxchannel.com/market-news/andalkan-tambang-bawah-tanah-brms-targetkan-produksi-emas-tembus-90000-oz"
     },
     {
       "date": "2026-11-30",
       "title": "Hasil Rebalancing MSCI Efektif 1 Desember 2026, Cermati Saham Ini",
-      "url": "https://www.cnbcindonesia.com/market/20261130003714-17-789538/hasil-rebalancing-msci-efektif-1-desember-2026-cermati-saham-ini",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "MSCI November 2026 rebalancing effective December 1 removes BRPT and BRMS from Global index and seven stocks from Small Cap."
+      "note": "MSCI November 2026 rebalancing effective December 1 removes BRPT and BRMS from Global index and seven stocks from Small Cap.",
+      "url": "https://www.cnbcindonesia.com/market/20261130003714-17-789538/hasil-rebalancing-msci-efektif-1-desember-2026-cermati-saham-ini"
     },
     {
       "date": "2026-12-01",
       "title": "Resmi Berlaku Hari Ini, Saham BRPT & BRMS Keluar Dari MSCI Global Standard Indexes",
-      "url": "https://investasi.kontan.co.id/news/resmi-berlaku-hari-ini-saham-brpt-brms-keluar-dari-msci-global-standard-indexes",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Saham BRPT dan BRMS resmi keluar dari MSCI Global Standard Indexes efektif 1 Desember 2026."
+      "note": "Saham BRPT dan BRMS resmi keluar dari MSCI Global Standard Indexes efektif 1 Desember 2026.",
+      "url": "https://investasi.kontan.co.id/news/resmi-berlaku-hari-ini-saham-brpt-brms-keluar-dari-msci-global-standard-indexes"
     },
     {
       "date": "2026-11-12",
       "title": "MSCI Umumkan Rebalancing, BRPT dan BRMS Dicoret dari MSCI Global Standard Indeks",
-      "url": "https://investasi.kontan.co.id/news/msci-umumkan-rebalancing-brpt-dan-brms-dicoret-dari-msci-global-standard-indeks",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "MSCI rebalancing removes Barito Pacific (BRPT) and Bumi Resources Minerals (BRMS) from the MSCI Global Standard Indexes; no financial or operational figures given."
+      "note": "MSCI rebalancing removes Barito Pacific (BRPT) and Bumi Resources Minerals (BRMS) from the MSCI Global Standard Indexes; no financial or operational figures given.",
+      "url": "https://investasi.kontan.co.id/news/msci-umumkan-rebalancing-brpt-dan-brms-dicoret-dari-msci-global-standard-indeks"
     },
     {
       "date": "2026-11-12",
       "title": "Waspada Tekanan Jual! Hasil Review Indeks MSCI November 2026: 8 Saham Ditendang",
-      "url": "https://investasi.kontan.co.id/news/waspada-tekanan-jual-hasil-review-indeks-msci-november-2026-8-saham-ditendang",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "MSCI November 2026 index review drops BRPT and BRMS from MSCI Standard Indexes; BRMS moves down to MSCI Global Small Cap Indexes, implying passive outflows."
+      "note": "MSCI November 2026 index review drops BRPT and BRMS from MSCI Standard Indexes; BRMS moves down to MSCI Global Small Cap Indexes, implying passive outflows.",
+      "url": "https://investasi.kontan.co.id/news/waspada-tekanan-jual-hasil-review-indeks-msci-november-2026-8-saham-ditendang"
     },
     {
       "date": "2026-11-09",
       "title": "Produksi Emas BRMS Diproyeksi Tumbuh 39% pada 2027, Ini Tantangannya",
-      "url": "https://investasi.kontan.co.id/news/produksi-emas-brms-diproyeksi-tumbuh-39-pada-2027-ini-tantangannya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Report projects BRMS gold production to grow 39% in 2027, outlining challenges; no figures for current output."
+      "note": "Report projects BRMS gold production to grow 39% in 2027, outlining challenges; no figures for current output.",
+      "url": "https://investasi.kontan.co.id/news/produksi-emas-brms-diproyeksi-tumbuh-39-pada-2027-ini-tantangannya"
     },
     {
       "date": "2026-10-29",
       "title": "BRMS Cetak Laba Bersih Rp431 Miliar hingga Kuartal III-2026",
-      "url": "https://www.idxchannel.com/market-news/brms-cetak-laba-bersih-rp431-miliar-hingga-kuartal-iii-2026",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "BRMS reported Q3-2026 net profit of US$11.01 million (Rp198 billion) in the summary, while the headline states Rp431 billion; item figures conflict."
+      "note": "BRMS reported Q3-2026 net profit of US$11.01 million (Rp198 billion) in the summary, while the headline states Rp431 billion; item figures conflict.",
+      "url": "https://www.idxchannel.com/market-news/brms-cetak-laba-bersih-rp431-miliar-hingga-kuartal-iii-2026"
     },
     {
       "date": "2026-10-27",
       "title": "Petinggi Grup Bakrie (BRMS) Borong 5,9 Juta Saham Senilai Rp 2,4 M",
-      "url": "https://www.cnbcindonesia.com/market/20261027103218-17-779761/petinggi-grup-bakrie--brms--borong-59-juta-saham-senilai-rp-24-m",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BRMS President Director Agoes Projosasmito bought 5.9 million shares for Rp2.49 billion, raising his stake. Director-level insider purchase, small versus company size."
+      "note": "BRMS President Director Agoes Projosasmito bought 5.9 million shares for Rp2.49 billion, raising his stake. Director-level insider purchase, small versus company size.",
+      "url": "https://www.cnbcindonesia.com/market/20261027103218-17-779761/petinggi-grup-bakrie--brms--borong-59-juta-saham-senilai-rp-24-m"
     },
     {
       "date": "2026-10-23",
       "title": "Agoes Projosasmito Borong Saham Bumi Resources (BRMS) Senilai Rp 2,4 M",
-      "url": "https://www.cnbcindonesia.com/market/20261023101938-17-778812/agoes-projosasmito-borong-saham-bumi-resources--brms--senilai-rp-24-m",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BRMS Vice President Director Agoes Projosasmito bought 5.5 million BRMS shares in two transactions worth Rp 2.46 billion for investment."
+      "note": "BRMS Vice President Director Agoes Projosasmito bought 5.5 million BRMS shares in two transactions worth Rp 2.46 billion for investment.",
+      "url": "https://www.cnbcindonesia.com/market/20261023101938-17-778812/agoes-projosasmito-borong-saham-bumi-resources--brms--senilai-rp-24-m"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

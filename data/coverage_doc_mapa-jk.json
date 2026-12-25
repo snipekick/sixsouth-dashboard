@@ -115,7 +115,7 @@
           },
           {
             "type": "para",
-            "text": "The house macro deck is explicit about the frame, and we use it. It runs a balance_of_payments_pressure regime with a CAUTIOUS risk stance, and carries usd_idr at 18,350 for FY2027E against 18,419 spot, bi_rate at 5.8%, cpi_id at 3.3% and real GDP growth at 5.3% [S11]. That is a frame in which rate-sensitive domestic demand has no tailwind, and our BUY does not need one: it is a stock-specific call on a name whose earnings and multiple already discount a consumer recession. The rupiah path is the variable that reaches the P&L directly. Inventory is carried for 192 days, so an exchange-rate move reaches landed cost one season later; the deck's FY2027E rate is a modest depreciation from spot, which is why the base case holds the last actual gross margin, and the bear case carries the full pass-through. A larger rupiah shock is the second risk in the risks section."
+            "text": "The house macro deck is explicit about the frame, and we use it. It runs a balance_of_payments_pressure regime with a CAUTIOUS risk stance, and carries usd_idr at 18,350 for FY2027E against 18,190 spot, bi_rate at 5.8%, cpi_id at 3.3% and real GDP growth at 5.3% [S11]. That is a frame in which rate-sensitive domestic demand has no tailwind, and our BUY does not need one: it is a stock-specific call on a name whose earnings and multiple already discount a consumer recession. The rupiah path is the variable that reaches the P&L directly. Inventory is carried for 192 days, so an exchange-rate move reaches landed cost one season later; the deck's FY2027E rate is a modest depreciation from spot, which is why the base case holds the last actual gross margin, and the bear case carries the full pass-through. A larger rupiah shock is the second risk in the risks section."
           },
           {
             "type": "para",
@@ -393,13 +393,13 @@
       },
       "S11": {
         "title": "House macro deck \u2014 regime call, policy rate, CPI, real GDP, USD/IDR path and cost-of-capital inputs",
-        "url": "fund record",
+        "url": null,
         "publisher": "South Research (MACRO_FX)",
         "date": "2026-11-07",
         "kind": "internal"
       }
     },
-    "rendered_at": "2026-12-22T09:14:54+07:00"
+    "rendered_at": "2026-12-25T15:12:58+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -410,6 +410,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 43.46,
+    "split_since_report": null,
     "upside_pct": 42.63,
     "v0": 779.0,
     "tp_base": 872.0,
@@ -677,7 +678,7 @@
         "tp": 872.0,
         "v0": 779.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -688,22 +689,26 @@
           {
             "target": "a.revenue_growth",
             "op": "mult",
-            "value": 0.85
+            "value": 0.85,
+            "label": "Revenue growth"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Capex / revenue (PP&E capex plus lease cash cost)"
           }
         ]
       },
@@ -716,22 +721,26 @@
           {
             "target": "a.revenue_growth",
             "op": "mult",
-            "value": 1.15
+            "value": 1.15,
+            "label": "Revenue growth"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Capex / revenue (PP&E capex plus lease cash cost)"
           }
         ]
       }
@@ -875,7 +884,8 @@
       "factor": -0.149156,
       "period": "FY2027E",
       "implied_value": -0.039156,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2461,9 +2471,9 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "2. Industry overview and competitive positioning",
-        "challenge": "Section 2 attributes the house macro deck variables to [S8][S9]: usd_idr 18,350 for FY2027E against 18,190 spot, bi_rate 5.8%, cpi_id 3.3% and real GDP 5.3%. The string 18,350 appears in neither S8 nor S9 (S8 and S9 are MAPA's FY2025 and 1H2026 company decks), and fund record carries no macro-deck source at all, so the whole deck paragraph is uncited. This was the required fix under QC C9.",
+        "challenge": "Section 2 attributes the house macro deck variables to [S8][S9]: usd_idr 18,350 for FY2027E against 18,190 spot, bi_rate 5.8%, cpi_id 3.3% and real GDP 5.3%. The string 18,350 appears in neither S8 nor S9 (S8 and S9 are MAPA's FY2025 and 1H2026 company decks), and the source list carries no macro-deck source at all, so the whole deck paragraph is uncited. This was the required fix under QC C9.",
         "response": "accepted",
-        "answer": "The house macro deck is now registered as its own source, S11, at fund record (publisher MACRO_FX, published 2026-11-07), and section 2 cites it for usd_idr 18,350 FY2027E against 18,190 spot, bi_rate 5.8%, CPI 3.3% and real GDP 5.3%, plus the balance_of_payments_pressure / CAUTIOUS regime. S8 and S9 are MAPA company decks and are no longer cited for any macro variable, and the unsourced AVOID line is replaced by the regime statement the deck actually carries. S1 is the reserved owner-LK-drop slot, never populated for MAPA."
+        "answer": "The house macro deck is now registered as its own source, S11, at the house macro deck (publisher MACRO_FX, published 2026-11-07), and section 2 cites it for usd_idr 18,350 FY2027E against 18,190 spot, bi_rate 5.8%, CPI 3.3% and real GDP 5.3%, plus the balance_of_payments_pressure / CAUTIOUS regime. S8 and S9 are MAPA company decks and are no longer cited for any macro variable, and the unsourced AVOID line is replaced by the regime statement the deck actually carries. S1 is the reserved owner-LK-drop slot, never populated for MAPA."
       },
       {
         "id": "L6",
@@ -2634,6 +2644,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2671,34 +2682,34 @@
     {
       "date": "2026-12-17",
       "title": "Tak Sekadar Transaksi, Ini Strategi Baru Digiplus Hadapi Perubahan Pasar Gadget",
-      "url": "https://www.suara.com/tekno/2026/12/17/122731/tak-sekadar-transaksi-ini-strategi-baru-digiplus-hadapi-perubahan-pasar-gadget",
       "publisher": "www.suara.com",
       "materiality": "minor",
-      "note": "Digiplus updated its physical store concept to enhance in-store shopping experience amid shifting gadget demand."
+      "note": "Digiplus updated its physical store concept to enhance in-store shopping experience amid shifting gadget demand.",
+      "url": "https://www.suara.com/tekno/2026/12/17/122731/tak-sekadar-transaksi-ini-strategi-baru-digiplus-hadapi-perubahan-pasar-gadget"
     },
     {
       "date": "2026-11-04",
       "title": "Emiten Ritel Kompak Catat Rapor Hijau hingga September 2026, Begini Prospek Sahamnya",
-      "url": "https://investasi.kontan.co.id/news/emiten-ritel-kompak-catat-rapor-hijau-hingga-september-2026-begini-prospek-sahamnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Retail issuers ERAA, AMRT, ACES, MAPI, MAPA and MIDI reported performance growth through September 2026 amid weak purchasing power, according to the article."
+      "note": "Retail issuers ERAA, AMRT, ACES, MAPI, MAPA and MIDI reported performance growth through September 2026 amid weak purchasing power, according to the article.",
+      "url": "https://investasi.kontan.co.id/news/emiten-ritel-kompak-catat-rapor-hijau-hingga-september-2026-begini-prospek-sahamnya"
     },
     {
       "date": "2026-10-28",
       "title": "Cetak Kinerja Cemerlang, Cek Prospek Emiten Grup MAP",
-      "url": "https://investasi.kontan.co.id/news/cetak-kinerja-cemerlang-cek-prospek-emiten-grup-map",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "PT Mitra Adiperkasa (MAPI) and PT MAP Aktif Adiperkasa (MAPA) both reported strong financial performance through Q3-2026, according to the article; no figures given in the summary."
+      "note": "PT Mitra Adiperkasa (MAPI) and PT MAP Aktif Adiperkasa (MAPA) both reported strong financial performance through Q3-2026, according to the article; no figures given in the summary.",
+      "url": "https://investasi.kontan.co.id/news/cetak-kinerja-cemerlang-cek-prospek-emiten-grup-map"
     },
     {
       "date": "2026-10-27",
       "title": "Map Aktif Adiperkasa (MAPA) Raup Pendapatan Rp 16,43 Triliun hingga Kuartal III-2026",
-      "url": "https://investasi.kontan.co.id/news/map-aktif-adiperkasa-mapa-raup-pendapatan-rp-1643-triliun-hingga-kuartal-iii-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Map Aktif Adiperkasa (MAPA) reported revenue of Rp 16.43 trillion for Jan-Sep 2026 (9M), with net profit and revenue both rising year-on-year."
+      "note": "Map Aktif Adiperkasa (MAPA) reported revenue of Rp 16.43 trillion for Jan-Sep 2026 (9M), with net profit and revenue both rising year-on-year.",
+      "url": "https://investasi.kontan.co.id/news/map-aktif-adiperkasa-mapa-raup-pendapatan-rp-1643-triliun-hingga-kuartal-iii-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

@@ -161,7 +161,7 @@
           },
           {
             "type": "para",
-            "text": "The equity roll has a known limitation that we disclose rather than hide. The bank template rolls equity forward from the December 2025 book with retained profit only and has no line for a capital injection, so the IDR400.0bn May 2026 deposit [F42] is missing from the FY2026E-FY2035E path: modelled FY2026E equity of IDR3,502.0bn sits below the IDR3,899.8bn already reported at 30 September 2026 even though FY2026E profit is positive and no dividend is paid. We therefore read the forecast ROE path as an upper bound: on the corrected book, with the IDR400.0bn added to the denominator, mid-cycle ROE is about a tenth lower than the modelled line. The valuation does not use the modelled book - BVPS and the residual-income opening equity both use the reported IDR3,899.8bn [S5] - and `roe_sustainable` is set at the corrected-book level, not the modelled one. The gap is why we use the reported September book in the valuation section and why the ROE path is disclosed as a limitation."
+            "text": "The equity roll has a known limitation that we disclose rather than hide. The bank template rolls equity forward from the December 2025 book with retained profit only and has no line for a capital injection, so the IDR400.0bn May 2026 deposit [S4] is missing from the FY2026E-FY2035E path: modelled FY2026E equity of IDR3,502.0bn sits below the IDR3,899.8bn already reported at 30 September 2026 even though FY2026E profit is positive and no dividend is paid. We therefore read the forecast ROE path as an upper bound: on the corrected book, with the IDR400.0bn added to the denominator, mid-cycle ROE is about a tenth lower than the modelled line. The valuation does not use the modelled book - BVPS and the residual-income opening equity both use the reported IDR3,899.8bn [S5] - and `roe_sustainable` is set at the corrected-book level, not the modelled one. The gap is why we use the reported September book in the valuation section and why the ROE path is disclosed as a limitation."
           },
           {
             "type": "para",
@@ -251,7 +251,7 @@
           },
           {
             "type": "para",
-            "text": "Related-party dealings are material and disclosed. The annual report describes the parent's historical compensation of bad-debt write-offs and the 2025 reclassification of that compensation as a capital injection [S4]. It also describes the capital deposit of IDR400.0bn that OJK approved as core capital in May 2026, and the advisory services agreement with NL Value Capital dated 16 December 2025 that was cancelled with retrospective effect to 31 December 2025, with the advisory fee refunded, in the same week the capital deposit was received and booked [S4 p.167][F43]. We classify that as an optics-class flag, not a structure flag: the fee was returned and the agreement terminated without compensation, but an affiliate advisory mandate opened and unwound inside the window of a parent capital injection is exactly the kind of related-party flow the house card asks us to name. These are not hidden; they are the mechanism by which the bank survives. The risk is not disclosure, it is terms: a capital deposit can be converted on a basis that dilutes the public, and a parent can choose to stop subsidising write-offs, as it effectively did in 2025. We found no pledge of the controlling stake in the archived record; we flag that as \"none found - checked\" rather than \"none exists\", because pledges are often disclosed only in specific filings. The auditor is KAP Paul Hadiwinata, Hidajat, Arsono, Retno, Palilingan & Rekan, which issued an unqualified opinion for FY2025 [S4]; the audit fee was disclosed and there were no non-audit services [S4]. The board includes independent commissioners and an audit committee, but the controlling shareholder sets the direction."
+            "text": "Related-party dealings are material and disclosed. The annual report describes the parent's historical compensation of bad-debt write-offs and the 2025 reclassification of that compensation as a capital injection [S4]. It also describes the capital deposit of IDR400.0bn that OJK approved as core capital in May 2026, and the advisory services agreement with NL Value Capital dated 16 December 2025 that was cancelled with retrospective effect to 31 December 2025, with the advisory fee refunded, in the same week the capital deposit was received and booked [S4 p.167][S4]. We classify that as an optics-class flag, not a structure flag: the fee was returned and the agreement terminated without compensation, but an affiliate advisory mandate opened and unwound inside the window of a parent capital injection is exactly the kind of related-party flow the house card asks us to name. These are not hidden; they are the mechanism by which the bank survives. The risk is not disclosure, it is terms: a capital deposit can be converted on a basis that dilutes the public, and a parent can choose to stop subsidising write-offs, as it effectively did in 2025. We found no pledge of the controlling stake in the archived record; we flag that as \"none found - checked\" rather than \"none exists\", because pledges are often disclosed only in specific filings. The auditor is KAP Paul Hadiwinata, Hidajat, Arsono, Retno, Palilingan & Rekan, which issued an unqualified opinion for FY2025 [S4]; the audit fee was disclosed and there were no non-audit services [S4]. The board includes independent commissioners and an audit committee, but the controlling shareholder sets the direction."
           },
           {
             "type": "para",
@@ -297,6 +297,13 @@
         "date": "2026-11-12",
         "kind": "company"
       },
+      "S3": {
+        "title": "Laba Rp63.73 M, J Trust Bank fokus jaga kualitas aset",
+        "url": "https://investor.id/market/415572/laba-rp-6373-m-j-trust-bank-bcic-fokus-jaga-kualitas-aset",
+        "publisher": "investor.id",
+        "date": "2026-11-12",
+        "kind": "news"
+      },
       "S4": {
         "title": "Annual Report 2025 J Trust Bank",
         "url": "https://www.jtrustbank.co.id/theme/Site/pdf/AnnualReport/AnnualReport2025.pdf",
@@ -333,7 +340,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-21T04:29:24+07:00"
+    "rendered_at": "2026-12-25T15:12:36+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -344,6 +351,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -89.59,
+    "split_since_report": null,
     "upside_pct": -89.59,
     "v0": 7.0,
     "tp_base": 8.0,
@@ -572,7 +580,7 @@
         "tp": 8.0,
         "v0": 7.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -583,22 +591,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.003
+            "value": -0.003,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Loan growth"
           },
           {
             "target": "a.noii_growth",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Non-interest income growth"
           }
         ]
       },
@@ -611,22 +623,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.003
+            "value": 0.003,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Loan growth"
           },
           {
             "target": "a.noii_growth",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Non-interest income growth"
           }
         ]
       }
@@ -766,7 +782,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2442,7 +2459,7 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "Investment summary",
-        "challenge": "The investment summary (bullet and body) and the conclusion still say the Rp97 price implies a \"high-single-digit\" sustainable ROE. On the report inputs (0.45x spot P/B, 1.0% growth, 12.95% COE) the implied ROE is 6.4%, mid-single-digit, and fund record qc_justifications.extreme_call already states \"near 6.4%\". The published summary contradicts the model.",
+        "challenge": "The investment summary (bullet and body) and the conclusion still say the Rp97 price implies a \"high-single-digit\" sustainable ROE. On the report inputs (0.45x spot P/B, 1.0% growth, 12.95% COE) the implied ROE is 6.4%, mid-single-digit, and the assumptions sheet qc_justifications.extreme_call already states \"near 6.4%\". The published summary contradicts the model.",
         "response": "accepted",
         "answer": "Summary bullet, body and conclusion now state the price-implied sustainable ROE as mid-single-digit, roughly six per cent and about half the cost of equity; on the report inputs 0.45 x (12.95 - 1.0) + 1.0 = 6.4 [S0][S5]"
       },
@@ -2576,6 +2593,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2627,26 +2645,26 @@
     {
       "date": "2026-12-17",
       "title": "Pemegang Saham Setujui Pengangkatan Abdullah Firman Wibowo Dirut Baru J Trust Bank",
-      "url": "https://www.tribunnews.com/bisnis/7926379/pemegang-saham-setujui-pengangkatan-abdullah-firman-wibowo-dirut-baru-j-trust-bank",
       "publisher": "www.tribunnews.com",
       "materiality": "material",
-      "note": "J Trust Bank shareholders at an EGM approved the appointment of Abdullah Firman Wibowo as President Director and Hari Satriyono as Director."
+      "note": "J Trust Bank shareholders at an EGM approved the appointment of Abdullah Firman Wibowo as President Director and Hari Satriyono as Director.",
+      "url": "https://www.tribunnews.com/bisnis/7926379/pemegang-saham-setujui-pengangkatan-abdullah-firman-wibowo-dirut-baru-j-trust-bank"
     },
     {
       "date": "2026-11-05",
       "title": "CEO Bank JTrust Mundur, Eks Wadirut BSI Disiapkan jadi Pengganti",
-      "url": "https://www.cnbcindonesia.com/market/20261104230432-17-782433/ceo-bank-jtrust-mundur-eks-wadirut-bsi-disiapkan-jadi-pengganti",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank JTrust Indonesia announced a management transition; CEO resigned and Abdullah Firman Wibowo, former deputy president director of BSI, was proposed as the new president director."
+      "note": "Bank JTrust Indonesia announced a management transition; CEO resigned and Abdullah Firman Wibowo, former deputy president director of BSI, was proposed as the new president director.",
+      "url": "https://www.cnbcindonesia.com/market/20261104230432-17-782433/ceo-bank-jtrust-mundur-eks-wadirut-bsi-disiapkan-jadi-pengganti"
     },
     {
       "date": "2026-11-04",
       "title": "Bos Bank JTrust (BCIC) Pamit Mundur usai 7 Tahun Menjabat",
-      "url": "https://www.cnbcindonesia.com/market/20261104175235-17-782370/bos-bank-jtrust--bcic--pamit-mundur-usai-7-tahun-menjabat",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "PT Bank JTrust Indonesia (BCIC) announced CEO Ritsuo Fukadai's resignation after seven years, effective after OJK approval."
+      "note": "PT Bank JTrust Indonesia (BCIC) announced CEO Ritsuo Fukadai's resignation after seven years, effective after OJK approval.",
+      "url": "https://www.cnbcindonesia.com/market/20261104175235-17-782370/bos-bank-jtrust--bcic--pamit-mundur-usai-7-tahun-menjabat"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

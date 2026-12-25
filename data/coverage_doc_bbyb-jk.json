@@ -72,7 +72,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "Bank Neo Commerce is an Indonesian digital bank. It takes retail deposits through its neobank app and lends to consumers and micro, small and medium enterprises, alongside transaction, wealth-management and payment services. The product set spans savings and time deposits, consumer and micro business loans, transfers, QRIS payments, virtual accounts and mutual-fund distribution [S0][S18]. The bank is a challenger, not a scale incumbent: it employs 909.0 people and carries a market capitalisation of IDR2,096.0bn on 157.0 per share [S0]."
+            "text": "Bank Neo Commerce is an Indonesian digital bank. It takes retail deposits through its neobank app and lends to consumers and micro, small and medium enterprises, alongside transaction, wealth-management and payment services. The product set spans savings and time deposits, consumer and micro business loans, transfers, QRIS payments, virtual accounts and mutual-fund distribution [S0][S18]. The bank is a challenger, not a scale incumbent: it employs 909 people and carries a market capitalisation of IDR2,096.0bn on 157.0 per share [S0]."
           },
           {
             "type": "para",
@@ -386,7 +386,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-11T05:55:10+07:00"
+    "rendered_at": "2026-12-25T15:12:36+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -397,6 +397,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": 139.35,
+    "split_since_report": null,
     "upside_pct": 139.35,
     "v0": 343.0,
     "tp_base": 383.0,
@@ -636,7 +637,7 @@
         "tp": 383.0,
         "v0": 343.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -647,22 +648,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Loan growth"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Deposit growth"
           }
         ]
       },
@@ -675,22 +680,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Loan growth"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Deposit growth"
           }
         ]
       }
@@ -830,7 +839,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2670,6 +2680,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2749,10 +2760,10 @@
     {
       "date": "2026-10-30",
       "title": "Bank Neo Commerce (BBYB) Tunjuk Dirut Baru, Ini Sosoknya",
-      "url": "https://www.cnbcindonesia.com/market/20261030085639-17-780817/bank-neo-commerce--bbyb--tunjuk-dirut-baru-ini-sosoknya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Neo Commerce (BBYB) reshuffled its management, appointing Christian Lesmana as President Director and Yosea Iskandar as Compliance Director."
+      "note": "Bank Neo Commerce (BBYB) reshuffled its management, appointing Christian Lesmana as President Director and Yosea Iskandar as Compliance Director.",
+      "url": "https://www.cnbcindonesia.com/market/20261030085639-17-780817/bank-neo-commerce--bbyb--tunjuk-dirut-baru-ini-sosoknya"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

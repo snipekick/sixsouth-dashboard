@@ -91,7 +91,7 @@
           },
           {
             "type": "para",
-            "text": "The company employed 280.0 people at the end of FY2025 [S2 p.36]. Control sits with PT Kemuning Satiatama at 89.0% of the shares, the ultimate beneficial owner being James T. Riady, and the company is part of the Lippo group [S2 p.37]. The public holds the remainder, and only 9.3% is held in blocks below the five per cent disclosure threshold [S2 p.37]."
+            "text": "The company employed 280 people at the end of FY2025 [S2 p.36]. Control sits with PT Kemuning Satiatama at 89.0% of the shares, the ultimate beneficial owner being James T. Riady, and the company is part of the Lippo group [S2 p.37]. The public holds the remainder, and only 9.3% is held in blocks below the five per cent disclosure threshold [S2 p.37]."
           },
           {
             "type": "para",
@@ -109,7 +109,7 @@
           },
           {
             "type": "para",
-            "text": "Our macro deck has Indonesian real GDP growth of 5.3 rate%, consumer inflation of 3.3 rate% and a policy rate of 5.75% with no cuts through the forecast, against a rupiah at Rp17,570/USD to the dollar in 2026. The company's own discussion ties residential demand to mortgage affordability and industrial demand to the estate's tenant base [S2 p.43]. We use the deck unchanged: no rate relief is assumed, and that is the main reason our revenue forecast falls before it stabilises."
+            "text": "Our macro deck has Indonesian real GDP growth of 5.3%, consumer inflation of 3.3% and a policy rate of 5.75% with no cuts through the forecast, against a rupiah at Rp17,570/USD to the dollar in 2026. The company's own discussion ties residential demand to mortgage affordability and industrial demand to the estate's tenant base [S2 p.43]. We use the deck unchanged: no rate relief is assumed, and that is the main reason our revenue forecast falls before it stabilises."
           },
           {
             "type": "para",
@@ -255,7 +255,7 @@
           },
           {
             "type": "para",
-            "text": "Macro is the second risk. Our deck holds the policy rate at 5.75% with no cuts and Indonesian growth at 5.3 rate%; if rupiah pressure forces the central bank to tighten instead, mortgage-funded residential demand falls first [S2 p.43]. The rupiah at Rp17,570/USD raises imported material costs but not the debt, which is all rupiah [S2 p.144]. A weaker currency is therefore a margin risk, not a solvency risk."
+            "text": "Macro is the second risk. Our deck holds the policy rate at 5.75% with no cuts and Indonesian growth at 5.3%; if rupiah pressure forces the central bank to tighten instead, mortgage-funded residential demand falls first [S2 p.43]. The rupiah at Rp17,570/USD raises imported material costs but not the debt, which is all rupiah [S2 p.144]. A weaker currency is therefore a margin risk, not a solvency risk."
           },
           {
             "type": "para",
@@ -301,7 +301,7 @@
           },
           {
             "type": "para",
-            "text": "The auditor is KAP Amir Abadi Jusuf, Aryanto, Mawar & Rekan, part of the RSM network, which issued an unqualified opinion on the FY2024 statements and was reappointed for FY2025; the audit fee was 897 IDR m million [S2 p.39][S2 p.59]. Investment properties are at cost, so there is no revaluation cushion in book value [S2 p.115]. We found no special notation letter or special-monitoring-board status in the annual report or the half-year statements [S2][S3]."
+            "text": "The auditor is KAP Amir Abadi Jusuf, Aryanto, Mawar & Rekan, part of the RSM network, which issued an unqualified opinion on the FY2024 statements and was reappointed for FY2025; the audit fee was IDR897m million [S2 p.39][S2 p.59]. Investment properties are at cost, so there is no revaluation cushion in book value [S2 p.115]. We found no special notation letter or special-monitoring-board status in the annual report or the half-year statements [S2][S3]."
           },
           {
             "type": "para",
@@ -386,7 +386,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-15T05:57:21+07:00"
+    "rendered_at": "2026-12-25T15:12:57+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -397,6 +397,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 3.92,
+    "split_since_report": null,
     "upside_pct": 3.92,
     "v0": 481.0,
     "tp_base": 545.0,
@@ -597,7 +598,7 @@
         "tp": 545.0,
         "v0": 481.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -608,22 +609,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 0.85
+            "value": 0.85,
+            "label": "Landbank value"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.11
+            "value": 0.11,
+            "label": "Change in share count"
           }
         ]
       },
@@ -636,22 +641,26 @@
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": 0.08
+            "value": 0.08,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Target discount to RNAV"
           },
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 1.15
+            "value": 1.15,
+            "label": "Landbank value"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": -0.11
+            "value": -0.11,
+            "label": "Change in share count"
           }
         ]
       }
@@ -726,7 +735,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -3069,6 +3079,7 @@
         }
       ]
     },
+    "second_review": "objected, answered by the desk",
     "gates": {
       "flags": [
         {

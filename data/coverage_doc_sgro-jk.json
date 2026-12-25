@@ -377,6 +377,13 @@
         "date": "2026-07-29",
         "kind": "news"
       },
+      "S12": {
+        "title": "Prime Agri Resources (SGRO) Optimistis Produksi di Kuartal II 2026 Lebih Baik",
+        "url": "https://investasi.kontan.co.id/news/prime-agri-resources-sgro-optimistis-produksi-di-kuartal-ii-2026-lebih-baik",
+        "publisher": "investasi.kontan.co.id",
+        "date": "2026-07-29",
+        "kind": "news"
+      },
       "S13": {
         "title": "Jumbo, Agpa Tender Wajib Saham AGRO Rp7.903 per Lembar",
         "url": "https://emitennews.com/news/jumbo-agpa-tender-wajib-saham-agro-rp7903-per-lembar",
@@ -448,7 +455,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-03T17:38:43+07:00"
+    "rendered_at": "2026-12-25T15:13:09+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -459,6 +466,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": 54.46,
+    "split_since_report": null,
     "upside_pct": 42.66,
     "v0": 6937.0,
     "tp_base": 7292.0,
@@ -779,7 +787,7 @@
         "tp": 7292.0,
         "v0": 6937.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -790,17 +798,20 @@
           {
             "target": "d.agri.cpo",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Crude palm oil (benchmark)"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 0.95
+            "value": 0.95,
+            "label": "CPO sales volume (kt)"
           },
           {
             "target": "a.cost_per_bcm",
             "op": "mult",
-            "value": 1.15
+            "value": 1.15,
+            "label": "Cash cost per tonne of CPO (IDR/t)"
           }
         ]
       },
@@ -813,17 +824,20 @@
           {
             "target": "d.agri.cpo",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Crude palm oil (benchmark)"
           },
           {
             "target": "a.volume",
             "op": "mult",
-            "value": 1.05
+            "value": 1.05,
+            "label": "CPO sales volume (kt)"
           },
           {
             "target": "a.cost_per_bcm",
             "op": "mult",
-            "value": 0.87
+            "value": 0.87,
+            "label": "Cash cost per tonne of CPO (IDR/t)"
           }
         ]
       }
@@ -967,7 +981,8 @@
       "factor": 0.924054,
       "period": "FY2027E",
       "implied_value": 1145.826462,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Crude palm oil (benchmark)"
     },
     "multiples": {
       "FY2025A": {
@@ -3215,7 +3230,7 @@
         "severity": "MATERIAL",
         "category": "calibration",
         "section": "QC gates",
-        "challenge": "The calibration.ebitda justification states the model reproduces the last actual year's economics once the unsourced realisation step-down of the previous version is removed, but realisation is still 1.00 in fund record and the same text prices that step-down at -Rp629bn. The BLOCK flag is answered with a description that contradicts the model it describes.",
+        "challenge": "The calibration.ebitda justification states the model reproduces the last actual year's economics once the unsourced realisation step-down of the previous version is removed, but realisation is still 1.00 in the assumptions sheet and the same text prices that step-down at -Rp629bn. The BLOCK flag is answered with a description that contradicts the model it describes.",
         "response": "accepted",
         "answer": "Re-recorded to the filed justification: repriced FY+1 EBITDA of Rp1,333.4bn against the reported Rp980.5bn, the whole Rp629.41bn excess out of opex and half charged back, D&A restated, and the revenue step of about -247bn broken into FX +395, realisation -687 and export charge +44. The earlier Rp2,233bn description is withdrawn as wrong [S0, S8, S9, S16]."
       },
@@ -3287,7 +3302,7 @@
         "severity": "MATERIAL",
         "category": "assumption_realism",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "FY2027 volume is held flat at 353.5kt because the El Nino shortfall is described as 'concentrated in smallholder estates and ageing trees' in fund record. S20 says the projected loss is national, that drought and fires hit plantation areas generally, and that productivity damage can run beyond one harvest; it does not say nucleus estates are immune. S19 does not mention smallholders at all.",
+        "challenge": "FY2027 volume is held flat at 353.5kt because the El Nino shortfall is described as 'concentrated in smallholder estates and ageing trees' in the assumptions sheet. S20 says the projected loss is national, that drought and fires hit plantation areas generally, and that productivity damage can run beyond one harvest; it does not say nucleus estates are immune. S19 does not mention smallholders at all.",
         "response": "accepted",
         "answer": "No source limits the El Nino loss to plasma or smallholder supply, so FY2027 growth is restored to 1% (357.0kt) and later years re-chain at 2%; the national-average hit now sits only in the bear volume and price shocks [S19, S20]."
       },
@@ -3486,6 +3501,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -3544,170 +3560,170 @@
     {
       "date": "2026-12-03",
       "title": "Prime Agri Resources (SGRO) Realisasi Capex Hampir Rp 500 Miliar per September 2026",
-      "url": "https://investasi.kontan.co.id/news/prime-agri-resources-sgro-realisasi-capex-hampir-rp-500-miliar-per-september-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "PT Prime Agri Resources Tbk (SGRO) realized nearly IDR 500 billion in capital expenditure as of September 2026."
+      "note": "PT Prime Agri Resources Tbk (SGRO) realized nearly IDR 500 billion in capital expenditure as of September 2026.",
+      "url": "https://investasi.kontan.co.id/news/prime-agri-resources-sgro-realisasi-capex-hampir-rp-500-miliar-per-september-2026"
     },
     {
       "date": "2026-12-03",
       "title": "Prime Agri Resources (SGRO) Bocorkan Dividen dan Prospek Bisnis pada 2027",
-      "url": "https://investasi.kontan.co.id/news/prime-agri-resources-sgro-bocorkan-dividen-dan-prospek-bisnis-pada-2027",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Prime Agri Resources (SGRO) provides commentary on upcoming dividend plans and its 2027 palm oil business outlook."
+      "note": "Prime Agri Resources (SGRO) provides commentary on upcoming dividend plans and its 2027 palm oil business outlook.",
+      "url": "https://investasi.kontan.co.id/news/prime-agri-resources-sgro-bocorkan-dividen-dan-prospek-bisnis-pada-2027"
     },
     {
       "date": "2026-12-03",
       "title": "Prime Agri Resources (SGRO) Upayakan Peningkatan Kinerja pada 2027, Simak Prospeknya",
-      "url": "https://investasi.kontan.co.id/news/prime-agri-resources-sgro-upayakan-peningkatan-kinerja-pada-2027-simak-prospeknya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Prime Agri Resources (SGRO) states it is working to improve operational performance in 2027."
+      "note": "Prime Agri Resources (SGRO) states it is working to improve operational performance in 2027.",
+      "url": "https://investasi.kontan.co.id/news/prime-agri-resources-sgro-upayakan-peningkatan-kinerja-pada-2027-simak-prospeknya"
     },
     {
       "date": "2026-11-15",
       "title": "DSI Klaim Ekspor Sawit Makin Mudah, Service Fee Segera Diumumkan",
-      "url": "https://radarpalu.jawapos.com/berita-pilihan/2611150021/dsi-klaim-ekspor-sawit-makin-mudah-service-fee-segera-diumumkan",
       "publisher": "radarpalu.jawapos.com",
       "materiality": "material",
-      "note": "DSI says single-window palm oil exports start January 2027 and the service fee, a single-digit dollar amount per tonne, will be announced soon."
+      "note": "DSI says single-window palm oil exports start January 2027 and the service fee, a single-digit dollar amount per tonne, will be announced soon.",
+      "url": "https://radarpalu.jawapos.com/berita-pilihan/2611150021/dsi-klaim-ekspor-sawit-makin-mudah-service-fee-segera-diumumkan"
     },
     {
       "date": "2026-11-13",
       "title": "Ekspor Sawit Satu Pintu Mulai 2027, DSI Pastikan Tak Ganggu Hubungan Dagang",
-      "url": "https://padek.jawapos.com/bisnis/2611140010/ekspor-sawit-satu-pintu-mulai-2027-dsi-pastikan-tak-ganggu-hubungan-dagang",
       "publisher": "padek.jawapos.com",
       "materiality": "material",
-      "note": "Indonesia's single-window CPO export mechanism starts 2027; DSI says trade relations are unaffected and service fees will stay affordable. New export regime for planters."
+      "note": "Indonesia's single-window CPO export mechanism starts 2027; DSI says trade relations are unaffected and service fees will stay affordable. New export regime for planters.",
+      "url": "https://padek.jawapos.com/bisnis/2611140010/ekspor-sawit-satu-pintu-mulai-2027-dsi-pastikan-tak-ganggu-hubungan-dagang"
     },
     {
       "date": "2026-11-14",
       "title": "Dampak kekeringan, Gapki ramal produksi dan ekspor sawit susut tahun depan",
-      "url": "https://www.msn.com/id-id/ekonomi/ekonomi/dampak-kekeringan-gapki-ramal-produksi-dan-ekspor-sawit-susut-tahun-depan/ar-AA2hpKzb",
       "publisher": "www.msn.com",
       "materiality": "minor",
-      "note": "GAPKI forecasts lower palm oil production and exports next year on drought, with the B50 biodiesel mandate also seen curbing exports. Overlaps item 2c89f5be."
+      "note": "GAPKI forecasts lower palm oil production and exports next year on drought, with the B50 biodiesel mandate also seen curbing exports. Overlaps item 2c89f5be.",
+      "url": "https://www.msn.com/id-id/ekonomi/ekonomi/dampak-kekeringan-gapki-ramal-produksi-dan-ekspor-sawit-susut-tahun-depan/ar-AA2hpKzb"
     },
     {
       "date": "2026-11-13",
       "title": "El Nino Tekan Produksi, Ekspor Sawit Diproyeksi Turun 12,3% pada 2027",
-      "url": "https://kumparan.com/kumparanbisnis/el-nino-tekan-produksi-ekspor-sawit-diproyeksi-turun-12-3-pada-2027-28ZSv5hkuop",
       "publisher": "kumparan.com",
       "materiality": "minor",
-      "note": "El Nino seen hitting Indonesian palm oil output from 2027; exports projected down 12.3% while domestic demand rises. Industry-level projection, no company figures."
+      "note": "El Nino seen hitting Indonesian palm oil output from 2027; exports projected down 12.3% while domestic demand rises. Industry-level projection, no company figures.",
+      "url": "https://kumparan.com/kumparanbisnis/el-nino-tekan-produksi-ekspor-sawit-diproyeksi-turun-12-3-pada-2027-28ZSv5hkuop"
     },
     {
       "date": "2026-11-13",
       "title": "Gapki Soroti Tantangan Implementasi Ekspor Sawit Lewat DSI Mulai Tahun Depan",
-      "url": "https://katadata.co.id/berita/industri/6af80a97ac822/gapki-soroti-tantangan-implementasi-ekspor-sawit-lewat-dsi-mulai-tahun-depan",
       "publisher": "katadata.co.id",
       "materiality": "minor",
-      "note": "GAPKI says DSI single-window palm oil export implementation from 2027 needs clear governance and government-industry communication; no fee or volume figure given."
+      "note": "GAPKI says DSI single-window palm oil export implementation from 2027 needs clear governance and government-industry communication; no fee or volume figure given.",
+      "url": "https://katadata.co.id/berita/industri/6af80a97ac822/gapki-soroti-tantangan-implementasi-ekspor-sawit-lewat-dsi-mulai-tahun-depan"
     },
     {
       "date": "2026-11-14",
       "title": "Harga CPO Melonjak Hampir 5 Persen Sepekan, Proyeksi El Nino Dongkrak Sentimen",
-      "url": "https://www.idxchannel.com/market-news/harga-cpo-melonjak-hampir-5-persen-sepekan-proyeksi-el-nino-dongkrak-sentimen",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "CPO price rose nearly 5% over the week as El Nino forecasts lifted sentiment; sector-wide price move, no company-specific fact."
+      "note": "CPO price rose nearly 5% over the week as El Nino forecasts lifted sentiment; sector-wide price move, no company-specific fact.",
+      "url": "https://www.idxchannel.com/market-news/harga-cpo-melonjak-hampir-5-persen-sepekan-proyeksi-el-nino-dongkrak-sentimen"
     },
     {
       "date": "2026-11-13",
       "title": "Proyeksi 2027: Ekspor Minyak Sawit Indonesia Diperkirakan Turun 12,27% Menjadi 29,73 Juta Ton",
-      "url": "https://gapki.id/news/2026/11/14/proyeksi-2027-ekspor-minyak-sawit-indonesia-diperkirakan-turun-1227-menjadi-2973-juta-ton/",
       "publisher": "gapki.id",
       "materiality": "material",
-      "note": "GAPKI second-day IPOC: 2027 exports 29.73 Mt, down 12.27%; production 59.87 Mt, down 3.11%; domestic consumption 30.20 Mt, up 11.36%. Quantifies El Nino shock already in base."
+      "note": "GAPKI second-day IPOC: 2027 exports 29.73 Mt, down 12.27%; production 59.87 Mt, down 3.11%; domestic consumption 30.20 Mt, up 11.36%. Quantifies El Nino shock already in base.",
+      "url": "https://gapki.id/news/2026/11/14/proyeksi-2027-ekspor-minyak-sawit-indonesia-diperkirakan-turun-1227-menjadi-2973-juta-ton/"
     },
     {
       "date": "2026-11-13",
       "title": "DSI Jadi Perantara Tunggal Ekspor Sawit, Bagaimana Dampaknya terhadap Industri CPO RI?",
-      "url": "https://money.kompas.com/read/2026/11/13/153420426/dsi-jadi-perantara-tunggal-ekspor-sawit-bagaimana-dampaknya-terhadap-industri",
       "publisher": "money.kompas.com",
       "materiality": "material",
-      "note": "PT Danantara Sumberdaya Indonesia is planned as sole intermediary for commodity exports including crude palm oil; report examines impact on Indonesia's CPO industry."
+      "note": "PT Danantara Sumberdaya Indonesia is planned as sole intermediary for commodity exports including crude palm oil; report examines impact on Indonesia's CPO industry.",
+      "url": "https://money.kompas.com/read/2026/11/13/153420426/dsi-jadi-perantara-tunggal-ekspor-sawit-bagaimana-dampaknya-terhadap-industri"
     },
     {
       "date": "2026-11-12",
       "title": "Mulai 1 Januari 2027, Ekspor Sawit Wajib Lewat Platform DSI, Biaya Layanan Satu Digit Dolar AS",
-      "url": "https://aktual.com/mulai-1-januari-2027-ekspor-sawit-wajib-lewat-platform-dsi-biaya-layanan-satu-digit-dolar-as/",
       "publisher": "aktual.com",
       "materiality": "material",
-      "note": "From 1 January 2027 all palm oil and derivative exports must go through the DSI platform, with a single-digit US dollar service fee."
+      "note": "From 1 January 2027 all palm oil and derivative exports must go through the DSI platform, with a single-digit US dollar service fee.",
+      "url": "https://aktual.com/mulai-1-januari-2027-ekspor-sawit-wajib-lewat-platform-dsi-biaya-layanan-satu-digit-dolar-as/"
     },
     {
       "date": "2026-11-12",
       "title": "GAPKI Peringatkan Ancaman El Ni\u00f1o: Produksi Sawit Nasional Terancam Terpangkas Hingga 3 Juta Ton pada 2027",
-      "url": "https://sawitindonesia.com/gapki-peringatkan-ancaman-el-ni-o-produksi-sawit-nasional-terancam-terpangkas-hingga-3-juta-ton-pada-2027",
       "publisher": "sawitindonesia.com",
       "materiality": "material",
-      "note": "GAPKI warned El Nino could cut national palm oil output by up to 3 million tonnes in 2027, a supply risk for listed CPO producers."
+      "note": "GAPKI warned El Nino could cut national palm oil output by up to 3 million tonnes in 2027, a supply risk for listed CPO producers.",
+      "url": "https://sawitindonesia.com/gapki-peringatkan-ancaman-el-ni-o-produksi-sawit-nasional-terancam-terpangkas-hingga-3-juta-ton-pada-2027"
     },
     {
       "date": "2026-11-11",
       "title": "Eddy Martono: El Ni\u00f1o Ancam Produksi Sawit 3 Juta Ton, GAPKI Minta Pemerintah Jaga Stabilitas Kebijakan",
-      "url": "https://news.majalahhortus.com/eddy-martono-el-nino-ancam-produksi-sawit-3-juta-ton-gapki-minta-pemerintah-jaga-stabilitas-kebijakan/",
       "publisher": "news.majalahhortus.com",
       "materiality": "material",
-      "note": "GAPKI chairman Eddy Martono said El Nino drought and fires could cut Indonesian palm output by up to 3 million tonnes and asked government to keep policy stable."
+      "note": "GAPKI chairman Eddy Martono said El Nino drought and fires could cut Indonesian palm output by up to 3 million tonnes and asked government to keep policy stable.",
+      "url": "https://news.majalahhortus.com/eddy-martono-el-nino-ancam-produksi-sawit-3-juta-ton-gapki-minta-pemerintah-jaga-stabilitas-kebijakan/"
     },
     {
       "date": "2026-11-11",
       "title": "IPOC 2026: Ekspor Sawit Indonesia Tembus US$28,84 Miliar hingga Oktober 2026, Naik 60%",
-      "url": "https://www.infosawit.com/2026/11/12/ipoc-2026-ekspor-sawit-indonesia-tembus-us2884-miliar-hingga-oktober-2026-naik-60/",
       "publisher": "www.infosawit.com",
       "materiality": "minor",
-      "note": "GAPKI conference data showed Indonesian palm exports reached US$28.84bn for January-October 2026, up 60% year on year."
+      "note": "GAPKI conference data showed Indonesian palm exports reached US$28.84bn for January-October 2026, up 60% year on year.",
+      "url": "https://www.infosawit.com/2026/11/12/ipoc-2026-ekspor-sawit-indonesia-tembus-us2884-miliar-hingga-oktober-2026-naik-60/"
     },
     {
       "date": "2026-11-11",
       "title": "GAPKI Peringatkan Ancaman Produktivitas Sawit, Pemupukan dan Replanting Jadi Tantangan Besar",
-      "url": "https://www.infosawit.com/2026/11/12/gapki-peringatkan-ancaman-produktivitas-sawit-pemupukan-dan-replanting-jadi-tantangan-besar/",
       "publisher": "www.infosawit.com",
       "materiality": "minor",
-      "note": "GAPKI warned that Indonesian palm output growth faces structural constraints from limited fertiliser use and slow replanting by smallholders, speaking at its Nusa Dua conference."
+      "note": "GAPKI warned that Indonesian palm output growth faces structural constraints from limited fertiliser use and slow replanting by smallholders, speaking at its Nusa Dua conference.",
+      "url": "https://www.infosawit.com/2026/11/12/gapki-peringatkan-ancaman-produktivitas-sawit-pemupukan-dan-replanting-jadi-tantangan-besar/"
     },
     {
       "date": "2026-11-11",
       "title": "Prime Agri (SGRO) Luncurkan Benih Sawit Unggul, Produktivitas Capai 8,7 Ton per Hektare",
-      "url": "https://www.idxchannel.com/market-news/prime-agri-sgro-luncurkan-benih-sawit-unggul-produktivitas-capai-87-ton-per-hektare",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Prime Agri (SGRO), through subsidiary PT Binasawit Makmur, introduced the DxP Sriwijaya VIR oil palm seed variety, citing productivity of 8.7 tonnes per hectare."
+      "note": "Prime Agri (SGRO), through subsidiary PT Binasawit Makmur, introduced the DxP Sriwijaya VIR oil palm seed variety, citing productivity of 8.7 tonnes per hectare.",
+      "url": "https://www.idxchannel.com/market-news/prime-agri-sgro-luncurkan-benih-sawit-unggul-produktivitas-capai-87-ton-per-hektare"
     },
     {
       "date": "2026-11-10",
       "title": "Hadapi Risiko Ekspor Turun ke 26,5 Juta Ton akibat B50, GAPKI Desak Skema Fair Burden Sharing dan Akselerasi PSR",
-      "url": "https://sawitindonesia.com/hadapi-risiko-ekspor-turun-ke-26-5-juta-ton-akibat-b50-gapki-desak-skema-fair-burden-sharing-dan-akselerasi-psr",
       "publisher": "sawitindonesia.com",
       "materiality": "minor",
-      "note": "Gapki proposed flexible biodiesel blending, warning 2027 palm-oil exports could fall to about 26.5 million tonnes under full B50 plus El Nino, and urged fair burden sharing and faster PSR."
+      "note": "Gapki proposed flexible biodiesel blending, warning 2027 palm-oil exports could fall to about 26.5 million tonnes under full B50 plus El Nino, and urged fair burden sharing and faster PSR.",
+      "url": "https://sawitindonesia.com/hadapi-risiko-ekspor-turun-ke-26-5-juta-ton-akibat-b50-gapki-desak-skema-fair-burden-sharing-dan-akselerasi-psr"
     },
     {
       "date": "2026-11-07",
       "title": "4 catatan Gapki kala ekspor sawit cs satu pintu lewat Danantara",
-      "url": "https://www.msn.com/id-id/ekonomi/ekonomi/4-catatan-gapki-kala-ekspor-sawit-cs-satu-pintu-lewat-danantara/ar-AA2gUOWf",
       "publisher": "www.msn.com",
       "materiality": "minor",
-      "note": "GAPKI asked government to ensure PT DSI's fee as sole palm-oil export intermediary via Danantara does not burden exporters or hurt domestic CPO prices and farmers."
+      "note": "GAPKI asked government to ensure PT DSI's fee as sole palm-oil export intermediary via Danantara does not burden exporters or hurt domestic CPO prices and farmers.",
+      "url": "https://www.msn.com/id-id/ekonomi/ekonomi/4-catatan-gapki-kala-ekspor-sawit-cs-satu-pintu-lewat-danantara/ar-AA2gUOWf"
     },
     {
       "date": "2026-11-06",
       "title": "Beban Ekspor CPO Turun 20 Persen di November, Manfaat bagi Rupiah Bergantung pada B50",
-      "url": "https://www.agrofarm.co.id/2026/11/beban-ekspor-cpo-turun-20-persen-di-november-manfaat-bagi-rupiah-bergantung-pada-b50/",
       "publisher": "www.agrofarm.co.id",
       "materiality": "material",
-      "note": "Total CPO export levy and duty fell 20% in November to USD 246.36 per tonne from USD 308.27 in October."
+      "note": "Total CPO export levy and duty fell 20% in November to USD 246.36 per tonne from USD 308.27 in October.",
+      "url": "https://www.agrofarm.co.id/2026/11/beban-ekspor-cpo-turun-20-persen-di-november-manfaat-bagi-rupiah-bergantung-pada-b50/"
     },
     {
       "date": "2026-10-26",
       "title": "El Nino Menekan Ekspor Minyak Sawit Indonesia",
-      "url": "https://insight.kontan.co.id/news/el-nino-menekan-ekspor-minyak-sawit-indonesia",
       "publisher": "insight.kontan.co.id",
       "materiality": "minor",
-      "note": "Kontan report: El Nino seen cutting Indonesia palm oil production by about 2.2 million tonnes next year versus this year, weighing on exports."
+      "note": "Kontan report: El Nino seen cutting Indonesia palm oil production by about 2.2 million tonnes next year versus this year, weighing on exports.",
+      "url": "https://insight.kontan.co.id/news/el-nino-menekan-ekspor-minyak-sawit-indonesia"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

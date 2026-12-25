@@ -360,7 +360,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-12-21T01:08:32+07:00"
+    "rendered_at": "2026-12-25T15:12:43+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -371,6 +371,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": 43.09,
+    "split_since_report": null,
     "upside_pct": 37.56,
     "v0": 140.0,
     "tp_base": 154.0,
@@ -667,7 +668,7 @@
         "tp": 154.0,
         "v0": 140.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -678,22 +679,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "Capex / revenue"
           },
           {
             "target": "a.link1_pass",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Cost link 1: pass-through to prices"
           }
         ]
       },
@@ -706,22 +711,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "Capex / revenue"
           },
           {
             "target": "a.link1_pass",
             "op": "add",
-            "value": 0.0
+            "value": 0.0,
+            "label": "Cost link 1: pass-through to prices"
           }
         ]
       }
@@ -861,7 +870,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2343,7 +2353,7 @@
         "severity": "FATAL",
         "category": "assumption_realism",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "FY2026E FCFF of +Rp36.3bn, the line that turns the story, is produced by delta_nwc of -Rp28.2bn, a working-capital release in a year revenue grows 32%, after builds of +Rp60.3bn (FY2024A) and +Rp58.2bn (FY2025A). The model's nwc_pct is 12.26% against FY2025's actual 20.8% (NWC Rp127.3bn). Section 3 states the model 'keeps the pack's ratio ... that is the conservative treatment', the opposite of what fund record does. On the consistent ex-LNG-prepayment ratio of 12.9% ((127.3-48.1)/611.9), FY2026E delta_nwc is about +Rp25bn and FCFF about -Rp17bn, not +Rp36bn.",
+        "challenge": "FY2026E FCFF of +Rp36.3bn, the line that turns the story, is produced by delta_nwc of -Rp28.2bn, a working-capital release in a year revenue grows 32%, after builds of +Rp60.3bn (FY2024A) and +Rp58.2bn (FY2025A). The model's nwc_pct is 12.26% against FY2025's actual 20.8% (NWC Rp127.3bn). Section 3 states the model 'keeps the pack's ratio ... that is the conservative treatment', the opposite of what the assumptions sheet does. On the consistent ex-LNG-prepayment ratio of 12.9% ((127.3-48.1)/611.9), FY2026E delta_nwc is about +Rp25bn and FCFF about -Rp17bn, not +Rp36bn.",
         "response": "accepted",
         "answer": "Working capital restated on a consistent ex-LNG basis: FY2025 nwc facts F29 (Rp79.19bn) and FY2024 F30 (Rp55.71bn) exclude the prepaid project costs F18 and the asset-purchase advances F19, and nwc_pct is held at 12.94% on both the opening and forecast balance, so FY2026E delta_nwc is +Rp25.5bn and FCFF -Rp17.4bn instead of +Rp36.3bn; the DCF re-ran at Rp168 and section 3 now states the treatment it actually uses [S2]."
       },
@@ -2442,7 +2452,7 @@
         "severity": "MINOR",
         "category": "calibration",
         "section": "4. Valuation",
-        "challenge": "cov_engine qc reports FY2025A calibration at 6.33% actual versus 7.95% model (gap 1.62pp) with no qc_justification, and weights.changed still shows justified false because the argument sits in valuation.weights_note rather than qc_justifications. The section 4 cost-of-equity paragraph also omits the -1.62pp default-spread deduction the engine applies, so the stated inputs (7.45% rf, 1.05 beta, 6.7% ERP plus CRP, 2.0% premium) give about 16.4%, not 14.9%.",
+        "challenge": "The valuation engine reports FY2025A calibration at 6.33% actual versus 7.95% model (gap 1.62pp) with no qc_justification, and weights.changed still shows justified false because the argument sits in valuation.weights_note rather than qc_justifications. The section 4 cost-of-equity paragraph also omits the -1.62pp default-spread deduction the engine applies, so the stated inputs (7.45% rf, 1.05 beta, 6.7% ERP plus CRP, 2.0% premium) give about 16.4%, not 14.9%.",
         "response": "accepted",
         "answer": "qc_justifications now carry the calibration drift and the weights change with sources, and the cost-of-equity paragraph publishes the 1.6% default-spread deduction alongside the risk-free rate, ERP, CRP and beta [S3, S0]."
       },
@@ -2525,7 +2535,7 @@
       "by": "SECTOR_LEAD_ENERGY",
       "at": "2026-11-10T08:07:14+07:00",
       "verdict": "APPROVED",
-      "notes": "Second review, APPROVED. Rating BUY, target Rp158 (weighted Rp176 before the 10 percent liquidity discount), 43.1 percent total return at Rp115. Both of my earlier items are resolved on substance. L1 - FY2026E capex is now Rp62.7bn, being statement capex of Rp37.0bn (9M2026 Rp25.3bn plus a Q4 at the Q4-2025 pace of Rp11.7bn, the twelve-month line in the pack [S0]) plus Rp25.7bn of Karawang project cash paid in 2026 through prepaid project costs and asset advances [F18, F19; S0]. The unsourced Rp7.5bn step-up is gone, and the addition worsens FCFF at Rp-35.6bn, so it does not flatter the target. L2 - section 4 now states the NTM 5.5 percent yield against the 7.4 percent ten-year as a negative spread and zeroes the yield leg on that basis, and the AFFO-yield cross-check is present and arithmetically right (EBITDA 64.3 less DA 22.2 less cash interest 3.7 less cash tax 9.3 equals 29.1 on Rp203.7bn market cap, about 14.3 percent, above 7.4 percent). I re-derived the target from fund record - DCF Rp142 against a blended v0 of Rp140.5, rolled scenarios Rp154, Rp47 and Rp349 at 50/25/25 = Rp176, times 0.9 = Rp158.19, and (158.19 + 6.36)/115 - 1 = 43.1 percent; the 9.0x FY2026E PE and 3.9x EV/EBITDA both equal the engine own multiples. Scenario mirroring is now sourced (-10pp growth, -2pp margin, +0.5pp capex, -0.15 pass versus +10pp, +1pp, -0.5pp, 0.0, with the 1pp-versus-2pp margin asymmetry argued off the 19.0 percent Q3 actual), base weight 50 percent. Batch bias check is not applicable - single name, and this BUY sits against OIL_GAS_DOWNSTREAM peers GTSI SELL, SOCI HOLD and RAJA HOLD. Two residual QC items are NOTES for the Director, not blockers - Q7, the 3.9x is the engine FY2026E multiple on year-end net debt of Rp33.6bn, so on the 30 September 2026 balance sheet at today price the price-relative multiple is about 4.0x ((203.7 + 40.8 + 15.0)/64.31), the misleading claim that the balance sheet already carries September is gone and 0.1x does not move the thesis, but the text should say which balance sheet the multiple uses; Q8, the Rp25.7bn remains an implied 2026 movement in F18 and F19 rather than a filed 30 September 2026 prepaid line, so it should be re-anchored to the Q3 cash-flow statement when archived. Also carry Q9 (no stated IDX board or special-notation status) and Q10 (revenue-growth basis still cites S2 p.53 for Majalengka, use S4 for the 2026 operating date). On liquidity, adtv of Rp504m against a Rp204bn market cap makes the model investable flag false; the 10 percent discount is applied per fund record as directed, a point for the Director to note rather than a coverage defect. Nothing published; no positions, sizing or P&L used."
+      "notes": "Second review, APPROVED. Rating BUY, target Rp158 (weighted Rp176 before the 10 percent liquidity discount), 43.1 percent total return at Rp115. Both of my earlier items are resolved on substance. L1 - FY2026E capex is now Rp62.7bn, being statement capex of Rp37.0bn (9M2026 Rp25.3bn plus a Q4 at the Q4-2025 pace of Rp11.7bn, the twelve-month line in the pack [S0]) plus Rp25.7bn of Karawang project cash paid in 2026 through prepaid project costs and asset advances [F18, F19; S0]. The unsourced Rp7.5bn step-up is gone, and the addition worsens FCFF at Rp-35.6bn, so it does not flatter the target. L2 - section 4 now states the NTM 5.5 percent yield against the 7.4 percent ten-year as a negative spread and zeroes the yield leg on that basis, and the AFFO-yield cross-check is present and arithmetically right (EBITDA 64.3 less DA 22.2 less cash interest 3.7 less cash tax 9.3 equals 29.1 on Rp203.7bn market cap, about 14.3 percent, above 7.4 percent). I re-derived the target from the company model - DCF Rp142 against a blended v0 of Rp140.5, rolled scenarios Rp154, Rp47 and Rp349 at 50/25/25 = Rp176, times 0.9 = Rp158.19, and (158.19 + 6.36)/115 - 1 = 43.1 percent; the 9.0x FY2026E PE and 3.9x EV/EBITDA both equal the engine own multiples. Scenario mirroring is now sourced (-10pp growth, -2pp margin, +0.5pp capex, -0.15 pass versus +10pp, +1pp, -0.5pp, 0.0, with the 1pp-versus-2pp margin asymmetry argued off the 19.0 percent Q3 actual), base weight 50 percent. Batch bias check is not applicable - single name, and this BUY sits against OIL_GAS_DOWNSTREAM peers GTSI SELL, SOCI HOLD and RAJA HOLD. Two residual QC items are NOTES for the Director, not blockers - Q7, the 3.9x is the engine FY2026E multiple on year-end net debt of Rp33.6bn, so on the 30 September 2026 balance sheet at today price the price-relative multiple is about 4.0x ((203.7 + 40.8 + 15.0)/64.31), the misleading claim that the balance sheet already carries September is gone and 0.1x does not move the thesis, but the text should say which balance sheet the multiple uses; Q8, the Rp25.7bn remains an implied 2026 movement in F18 and F19 rather than a filed 30 September 2026 prepaid line, so it should be re-anchored to the Q3 cash-flow statement when archived. Also carry Q9 (no stated IDX board or special-notation status) and Q10 (revenue-growth basis still cites S2 p.53 for Majalengka, use S4 for the 2026 operating date). On liquidity, adtv of Rp504m against a Rp204bn market cap makes the model investable flag false; the 10 percent discount is applied per the fund rules as directed, a point for the Director to note rather than a coverage defect. Nothing published; no positions, sizing or P&L used."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2579,7 +2589,7 @@
           "id": "Q8",
           "severity": "FIX",
           "area": "evidence_and_citations",
-          "finding": "The Rp25.7bn of Karawang project cash added to FY2026E capex is described two different ways and is not re-derivable: the capex_pct basis calls it 'the 2026 movement in F18 and F19, implied by the 30 September cash balance' (a solve-back), while qc_justifications says 'the cash-flow statement carries [it] below capex'; fund record holds no 30 Sep 2026 prepaid/advance fact and S0 has no archived text to appeal to. The basis also compares FY2026E 7.75% with 'FY2025's 5.8%' although FY2025 statement capex of Rp35.4bn excluded the Rp35.0bn of asset-purchase advances created that year (F19), i.e. about 11.5% of revenue on the FY2026 basis. The valuation is unaffected (history does not feed the DCF, and the FY2026E treatment is the conservative and economically correct one) and L1's arithmetic now ties: 37.0 = 9M2026 25.3 + Q4-2025 pace 11.7, plus 25.7 = 62.7, FCFF -35.6, DCF 142.",
+          "finding": "The Rp25.7bn of Karawang project cash added to FY2026E capex is described two different ways and is not re-derivable: the capex_pct basis calls it 'the 2026 movement in F18 and F19, implied by the 30 September cash balance' (a solve-back), while qc_justifications says 'the cash-flow statement carries [it] below capex'; the fact sheet holds no 30 Sep 2026 prepaid/advance fact and S0 has no archived text to appeal to. The basis also compares FY2026E 7.75% with 'FY2025's 5.8%' although FY2025 statement capex of Rp35.4bn excluded the Rp35.0bn of asset-purchase advances created that year (F19), i.e. about 11.5% of revenue on the FY2026 basis. The valuation is unaffected (history does not feed the DCF, and the FY2026E treatment is the conservative and economically correct one) and L1's arithmetic now ties: 37.0 = 9M2026 25.3 + Q4-2025 pace 11.7, plus 25.7 = 62.7, FCFF -35.6, DCF 142.",
           "response": null,
           "answer": null
         },
@@ -2601,6 +2611,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2666,18 +2677,18 @@
     {
       "date": "2026-12-13",
       "title": "Di Tengah Dinamika Energi, CGAS Catat Lonjakan Profitabilitas Hampir 40% Sepanjang 2026",
-      "url": "https://nusantaratv.com/news/di-tengah-dinamika-energi-cgas-catat-lonjakan-profitabilitas-hampir-40-sepanjang-2026",
       "publisher": "nusantaratv.com",
       "materiality": "material",
-      "note": "PT Citra Nusantara Gemilang Tbk (CGAS) recorded a profitability jump of nearly 40% throughout 2026."
+      "note": "PT Citra Nusantara Gemilang Tbk (CGAS) recorded a profitability jump of nearly 40% throughout 2026.",
+      "url": "https://nusantaratv.com/news/di-tengah-dinamika-energi-cgas-catat-lonjakan-profitabilitas-hampir-40-sepanjang-2026"
     },
     {
       "date": "2026-11-04",
       "title": "Laba Bersih Citra Nusantara Gemilang (CGAS) Melonjak 80% hingga Kuartal III 2026",
-      "url": "https://investasi.kontan.co.id/news/laba-bersih-citra-nusantara-gemilang-cgas-melonjak-80-hingga-kuartal-iii-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Citra Nusantara Gemilang (CGAS) reported revenue and net profit growth for January-September 2026, with net profit up 80%."
+      "note": "Citra Nusantara Gemilang (CGAS) reported revenue and net profit growth for January-September 2026, with net profit up 80%.",
+      "url": "https://investasi.kontan.co.id/news/laba-bersih-citra-nusantara-gemilang-cgas-melonjak-80-hingga-kuartal-iii-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

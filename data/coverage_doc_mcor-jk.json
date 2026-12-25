@@ -331,7 +331,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-11T05:46:29+07:00"
+    "rendered_at": "2026-12-25T15:12:59+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -342,6 +342,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -21.98,
+    "split_since_report": null,
     "upside_pct": -24.57,
     "v0": 49.0,
     "tp_base": 54.0,
@@ -570,7 +571,7 @@
         "tp": 54.0,
         "v0": 49.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -581,22 +582,26 @@
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Credit cost"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Deposit growth"
           },
           {
             "target": "a.other_nonop",
             "op": "add",
-            "value": -40.0
+            "value": -40.0,
+            "label": "Other items"
           }
         ]
       },
@@ -609,22 +614,26 @@
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Credit cost"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Deposit growth"
           },
           {
             "target": "a.other_nonop",
             "op": "add",
-            "value": 40.0
+            "value": 40.0,
+            "label": "Other items"
           }
         ]
       }
@@ -764,7 +773,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2304,7 +2314,7 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "4. Valuation",
-        "challenge": "ADTV of Rp278.9m is a datapack (S0) figure with no archived source text, and the report does not state the Rp500m threshold or the three-month averaging basis. The 20% tier is nonetheless correct under fund rules (278.9m is below 500m and above 100m), so the discount passes; only the citation and basis are weak.",
+        "challenge": "ADTV of Rp278.9m is a datapack (S0) figure with no archived source text, and the report does not state the Rp500m threshold or the three-month averaging basis. The 20% tier is nonetheless correct under the fund rules (278.9m is below 500m and above 100m), so the discount passes; only the citation and basis are weak.",
         "response": "accepted",
         "answer": "Section 4 now states the ADTV basis and tier: three-month average daily turnover of IDR278.9m from the datapack (S0), below the house's upper turnover threshold and above its floor for the heavier tier, which is the tier that sets the 20% discount. The basis and window are in the text rather than only in the model."
       },
@@ -2378,7 +2388,7 @@
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-11-11T05:20:24+07:00",
       "verdict": "APPROVED",
-      "notes": "Round-2 verification: L2 applied correctly - fund record section 4 now reads BVPS is 195.8, 200.8 and 206.1 under the 20% payout path and net of the 20% distribution, matching fund record lines.bvps FY2026E/FY2027E/FY2028E 195.813/200.810/206.060 and inputs.payout 0.2/0.2/0.2; the only remaining zero payout sentence is the historical explanation of the round-1 defect and is accurate in context. The rest of the answer set is unchanged from what I accepted at 04:49:40: warranted P/BV 57.37 = 0.2953 x BVPS 194.26 at sustainable ROE 3.5%, COE 11.85%, g 0; residual income 41.37 on the same payout schedule 20/20/20/50/100 and g 0; blend v0 49.37; tp_base 53.75 = 49.37 x 1.1185 - 1.475; base/bear/bull 53.75/38.04/69.45 at 50/25/25 -> 53.74; x 0.8 liquidity discount (ADTV Rp278.9m, 20% tier) = 43.0; REDUCE at TP 43.0 vs price 57.0, TR -22.0. fund record check --run: engine ok (no errors/warnings), model_fresh true, facts PASS, lint PASS, open [], answered 23, judge PASS. Q2 and Q3 remain NOTEs with no change required. The REDUCE rating is consistent with the macro brief (INDO rate-sensitive AVOID) and the BANKS peer set, so no shared-input tilt is present. Residual note for publication: the lint warning only 2 valuation methods available stands; the two-leg construction is justified in section 4 and the DDM is dropped with a stated reason."
+      "notes": "Round-2 verification: L2 applied correctly - the report section 4 now reads BVPS is 195.8, 200.8 and 206.1 under the 20% payout path and net of the 20% distribution, matching the company model lines.bvps FY2026E/FY2027E/FY2028E 195.813/200.810/206.060 and inputs.payout 0.2/0.2/0.2; the only remaining zero payout sentence is the historical explanation of the round-1 defect and is accurate in context. The rest of the answer set is unchanged from what I accepted at 04:49:40: warranted P/BV 57.37 = 0.2953 x BVPS 194.26 at sustainable ROE 3.5%, COE 11.85%, g 0; residual income 41.37 on the same payout schedule 20/20/20/50/100 and g 0; blend v0 49.37; tp_base 53.75 = 49.37 x 1.1185 - 1.475; base/bear/bull 53.75/38.04/69.45 at 50/25/25 -> 53.74; x 0.8 liquidity discount (ADTV Rp278.9m, 20% tier) = 43.0; REDUCE at TP 43.0 vs price 57.0, TR -22.0. The report check: engine ok (no errors/warnings), model_fresh true, facts PASS, lint PASS, open [], answered 23, judge PASS. Q2 and Q3 remain NOTEs with no change required. The REDUCE rating is consistent with the macro brief (INDO rate-sensitive AVOID) and the BANKS peer set, so no shared-input tilt is present. Residual note for publication: the lint warning only 2 valuation methods available stands; the two-leg construction is justified in section 4 and the DDM is dropped with a stated reason."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2446,6 +2456,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

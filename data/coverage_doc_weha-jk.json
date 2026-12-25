@@ -114,7 +114,7 @@
           },
           {
             "type": "para",
-            "text": "The demand drivers that matter are the ones our macro deck carries: real growth and inflation set the envelope for discretionary travel, and the rupiah matters twice over because it prices the imported chassis and spare parts the fleet runs on and it sets the cost of the fuel the fleet burns [deck.macro]. Management names exactly these as the cost pressures it fought in 2025: toll increases on several sections, restrictions on subsidised fuel in some areas, and higher spare-part prices [S2]."
+            "text": "The demand drivers that matter are the ones our macro deck carries: real growth and inflation set the envelope for discretionary travel, and the rupiah matters twice over because it prices the imported chassis and spare parts the fleet runs on and it sets the cost of the fuel the fleet burns [house macro deck]. Management names exactly these as the cost pressures it fought in 2025: toll increases on several sections, restrictions on subsidised fuel in some areas, and higher spare-part prices [S2]."
           },
           {
             "type": "para",
@@ -333,17 +333,11 @@
           {
             "type": "list",
             "items": [
-              "**Year-end holiday season, December 2026.** The peak quarter for both businesses, and the one the",
-              "  company is explicitly targeting with discounts and long-term shuttle contracts [S6].",
-              "**FY2026 results, around March 2027.** The test is whether the second half held the intercity growth",
-              "  rate after the strong nine months [S6] and whether the gross margin stayed at the H1 level [S5].",
-              "**Dividend declaration, around May 2027.** A fourth year at the same DPS confirms the policy; a cut",
-              "  would signal that the capex programme is being funded from the dividend [S0].",
-              "**Electric minivan trial, second half of 2027.** Management has said it is testing electric minivans",
-              "  on strategic routes to cut fuel cost [S6]. A decision to convert part of the DayTrans fleet would",
-              "  change both the cost base and the capex line.",
-              "**Licence renewal, by December 2027.** Routine, but it is the one event that can stop the coach",
-              "  business [S2]."
+              "**Year-end holiday season, December 2026.** The peak quarter for both businesses, and the one the company is explicitly targeting with discounts and long-term shuttle contracts [S6].",
+              "**FY2026 results, around March 2027.** The test is whether the second half held the intercity growth rate after the strong nine months [S6] and whether the gross margin stayed at the H1 level [S5].",
+              "**Dividend declaration, around May 2027.** A fourth year at the same DPS confirms the policy; a cut would signal that the capex programme is being funded from the dividend [S0].",
+              "**Electric minivan trial, second half of 2027.** Management has said it is testing electric minivans on strategic routes to cut fuel cost [S6]. A decision to convert part of the DayTrans fleet would change both the cost base and the capex line.",
+              "**Licence renewal, by December 2027.** Routine, but it is the one event that can stop the coach business [S2]."
             ]
           },
           {
@@ -390,7 +384,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-15T05:07:23+07:00"
+    "rendered_at": "2026-12-25T15:13:15+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -401,6 +395,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 75.86,
+    "split_since_report": null,
     "upside_pct": 68.52,
     "v0": 128.0,
     "tp_base": 141.0,
@@ -708,7 +703,7 @@
         "tp": 141.0,
         "v0": 128.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -719,22 +714,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Capex / revenue"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "WACC"
           }
         ]
       },
@@ -747,22 +746,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Capex / revenue"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "WACC"
           }
         ]
       }
@@ -906,7 +909,8 @@
       "factor": -0.049238,
       "period": "FY2027E",
       "implied_value": 0.035762,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2643,7 +2647,7 @@
       "round": 2,
       "bias": {
         "direction": "neutral",
-        "note": "Drivers are anchored to the last actual and the plan, and the offsets net out. FY2025A EBITDA 85.86 = EBIT 34.296 [S2, F4] + total D&A 51.566 [S2, F7], confirmed twice (net profit 22.19 + D&A 51.57 = OCF 73.46 [S2, F32]); net debt 30 Jun 2026 94.25 = interest-bearing 111.70 less cash 17.443 [S5]; 9M revenue +11.3% [S6, F34]. Revenue growth 11.3% is the 9M-2026 actual [S6]; gross margin 35.5% is just below H1-2026 at 35.9% [S5]; opex 24.63% and D&A 16.2% are the audited FY2025 rates [S2]; capex held at 19.4% of revenue in every year INCLUDING the terminal, with no fade to replacement, and terminal growth 4.0% below 5.29% real GDP [deck.macro]; DCF net debt taken at the 30 June 2026 figure, higher than FY2026E. The one optimism is FY2026E net profit of 25.29 (+14% on FY2025, above the +10% plan) against 9M profit of 17.76, down 0.8% [S6] - now disclosed and quantified in s3 with the consequence if the H1 run-rate holds, and carried on last-audited-actual anchors per the most-likely card rather than on a haircut or a step-up. Scenarios are mirrored on the same four drivers (+/-4pp growth, +/-2pp gross margin, -/+2pp capex, -/+1.5pp WACC) with base at 50% and equal tail weights; the target 155 sits above the base 141 only because the equity, not the enterprise, is levered. The extreme call does not rest on the unsourced terminal re-rating: at the entry multiple the weighted value is still about 30% above the price."
+        "note": "Drivers are anchored to the last actual and the plan, and the offsets net out. FY2025A EBITDA 85.86 = EBIT 34.296 [S2, F4] + total D&A 51.566 [S2, F7], confirmed twice (net profit 22.19 + D&A 51.57 = OCF 73.46 [S2, F32]); net debt 30 Jun 2026 94.25 = interest-bearing 111.70 less cash 17.443 [S5]; 9M revenue +11.3% [S6, F34]. Revenue growth 11.3% is the 9M-2026 actual [S6]; gross margin 35.5% is just below H1-2026 at 35.9% [S5]; opex 24.63% and D&A 16.2% are the audited FY2025 rates [S2]; capex held at 19.4% of revenue in every year INCLUDING the terminal, with no fade to replacement, and terminal growth 4.0% below 5.29% real GDP [house macro deck]; DCF net debt taken at the 30 June 2026 figure, higher than FY2026E. The one optimism is FY2026E net profit of 25.29 (+14% on FY2025, above the +10% plan) against 9M profit of 17.76, down 0.8% [S6] - now disclosed and quantified in s3 with the consequence if the H1 run-rate holds, and carried on last-audited-actual anchors per the most-likely card rather than on a haircut or a step-up. Scenarios are mirrored on the same four drivers (+/-4pp growth, +/-2pp gross margin, -/+2pp capex, -/+1.5pp WACC) with base at 50% and equal tail weights; the target 155 sits above the base 141 only because the equity, not the enterprise, is levered. The extreme call does not rest on the unsourced terminal re-rating: at the entry multiple the weighted value is still about 30% above the price."
       },
       "recomputed": [
         {
@@ -2717,6 +2721,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

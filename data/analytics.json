@@ -1,10 +1,11 @@
 {
-  "asof": "2026-12-25T15:00:22+07:00",
+  "asof": "2026-12-25T15:15:58+07:00",
   "method": {
-    "returns": "TWR from inception on official and reconstructed NAV marks, external flows stripped; total-return benchmark rebased to 100 at inception",
-    "risk_free": "book cash-yield proxy (published cash-rate policy)",
-    "annualization": "252 trading days",
-    "min_obs_for_stable_stats": 20
+    "returns": "TWR from inception on official and reconstructed NAV marks, external flows stripped; an interest correction booked later is spread over the weeks it repairs; total-return benchmark rebased to 100 at inception",
+    "risk_free": "interest rate the book's cash has earned since inception, before tax (from the ledger)",
+    "annualization": "elapsed calendar time; volatility by marks taken per year",
+    "min_obs_for_stable_stats": 20,
+    "interest": "accrued before tax: the fund books no tax on interest"
   },
   "books": {
     "GLOBAL": {
@@ -12,28 +13,47 @@
       "metrics": {
         "n_obs": 124,
         "low_n": false,
-        "rf_annual_pct": 3.88,
+        "rf_annual_pct": 3.75,
         "cum_return_pct": 1.78,
-        "ann_return_pct": 3.66,
-        "ann_vol_pct": 0.18,
-        "sharpe": -1.23,
-        "sortino": -1.62,
-        "max_drawdown_pct": -0.07,
+        "ann_return_pct": 3.82,
+        "ann_vol_pct": 0.13,
+        "sharpe": null,
+        "sortino": null,
+        "max_drawdown_pct": 0.0,
         "bench_cum_return_pct": -1.85,
-        "bench_ann_return_pct": -3.73,
+        "bench_ann_return_pct": -3.89,
         "active_cum_pp": 3.64,
-        "beta": 0.0,
-        "jensen_alpha_ann_pct": -0.21,
-        "tracking_error_ann_pct": 13.73,
-        "info_ratio": 0.54,
-        "correlation": 0.11
+        "beta": null,
+        "jensen_alpha_ann_pct": null,
+        "tracking_error_ann_pct": 14.04,
+        "info_ratio": null,
+        "correlation": null,
+        "cash_rate_pct": 4.14,
+        "days_elapsed": 172,
+        "days_invested": 0,
+        "first_position": null,
+        "ratios_note": "This book has held only cash since inception, so its return is the interest rate. Sharpe, Sortino, beta and alpha would only measure noise and are not shown.",
+        "best_day": null,
+        "best_day_pct": null,
+        "worst_day": null,
+        "worst_day_pct": null
       },
       "attribution": [
         {
-          "bucket": "Cash yield",
-          "contribution_pp": 1.783
+          "bucket": "Interest on cash (before tax)",
+          "contribution_pp": 1.783,
+          "kind": "interest"
         }
-      ]
+      ],
+      "contribution": {
+        "interest_pp": 1.783,
+        "holdings_pp": 0.0,
+        "costs_pp": 0.0,
+        "other_pp": 0.0,
+        "total_pp": 1.783,
+        "asof": "2026-12-25 13:00:21.103465+07:00",
+        "mark": "indicative"
+      }
     },
     "INDO": {
       "benchmark": "100% ^JKSE (+5.69%/y div proxy, TR)",
@@ -43,53 +63,79 @@
         "rf_annual_pct": 5.5,
         "cum_return_pct": 0.01,
         "ann_return_pct": 0.03,
-        "ann_vol_pct": 3.1,
-        "sharpe": -1.77,
-        "sortino": -2.42,
+        "ann_vol_pct": 3.17,
+        "sharpe": -1.73,
+        "sortino": -2.37,
         "max_drawdown_pct": -2.86,
         "bench_cum_return_pct": -9.35,
-        "bench_ann_return_pct": -18.09,
+        "bench_ann_return_pct": -18.81,
         "active_cum_pp": 9.37,
         "beta": 0.06,
-        "jensen_alpha_ann_pct": -4.13,
-        "tracking_error_ann_pct": 25.32,
-        "info_ratio": 0.72,
-        "correlation": 0.49
+        "jensen_alpha_ann_pct": -4.09,
+        "tracking_error_ann_pct": 25.87,
+        "info_ratio": 0.73,
+        "correlation": 0.49,
+        "cash_rate_pct": 6.0,
+        "days_elapsed": 172,
+        "days_invested": 70,
+        "first_position": "2026-10-16",
+        "ratios_note": null,
+        "best_day": "2026-10-20",
+        "best_day_pct": 0.98,
+        "worst_day": "2026-11-03",
+        "worst_day_pct": -0.67
       },
       "attribution": [
         {
-          "bucket": "Cash yield",
-          "contribution_pp": 2.44
+          "bucket": "Interest on cash (before tax)",
+          "contribution_pp": 2.44,
+          "kind": "interest"
         },
         {
           "bucket": "JPFA.JK",
-          "contribution_pp": -0.851
+          "contribution_pp": -0.851,
+          "kind": "holding"
         },
         {
           "bucket": "MEDC.JK",
-          "contribution_pp": -0.816
+          "contribution_pp": -0.816,
+          "kind": "holding"
         },
         {
           "bucket": "ERAA.JK",
-          "contribution_pp": -0.524
+          "contribution_pp": -0.524,
+          "kind": "holding"
         },
         {
           "bucket": "CPIN.JK",
-          "contribution_pp": -0.131
+          "contribution_pp": -0.131,
+          "kind": "holding"
         },
         {
           "bucket": "PTBA.JK",
-          "contribution_pp": -0.064
+          "contribution_pp": -0.064,
+          "kind": "holding"
         },
         {
           "bucket": "Fees & tax",
-          "contribution_pp": -0.034
+          "contribution_pp": -0.034,
+          "kind": "costs"
         },
         {
           "bucket": "LSIP.JK",
-          "contribution_pp": -0.006
+          "contribution_pp": -0.006,
+          "kind": "holding"
         }
-      ]
+      ],
+      "contribution": {
+        "interest_pp": 2.44,
+        "holdings_pp": -2.392,
+        "costs_pp": -0.034,
+        "other_pp": 0.0,
+        "total_pp": 0.015,
+        "asof": "2026-12-25 13:00:21.121427+07:00",
+        "mark": "indicative"
+      }
     }
   }
 }

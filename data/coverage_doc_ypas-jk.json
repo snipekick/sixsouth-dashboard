@@ -56,7 +56,7 @@
           },
           {
             "type": "para",
-            "text": "The valuation gap comes from the price paying a high multiple on both enterprise value and earnings for a converter whose normalised ROIC sits around its cost of capital. The primary DCF values the equity at Rp376 per share, a large discount to the market. The company register shows a public holding of 10.2% [S2], against the 9.1% free-float estimate in the market data pack [S0]; the difference is the two commissioner holdings and the vendor's treatment of the block. The target line then carries the fund's published liquidity schedule (fund rules `coverage.liquidity_discount`), a step haircut keyed to average daily traded value and standing here at 20.0%; the discount rate carries no separate illiquidity premium, the COE premium line being 0.0%, so the adjustment is explicit and visible rather than buried in the WACC [S0]."
+            "text": "The valuation gap comes from the price paying a high multiple on both enterprise value and earnings for a converter whose normalised ROIC sits around its cost of capital. The primary DCF values the equity at Rp376 per share, a large discount to the market. The company register shows a public holding of 10.2% [S2], against the 9.1% free-float estimate in the market data pack [S0]; the difference is the two commissioner holdings and the vendor's treatment of the block. The target line then carries the fund's published liquidity schedule (the fund rules, `coverage.liquidity_discount`), a step haircut keyed to average daily traded value and standing here at 20.0%; the discount rate carries no separate illiquidity premium, the COE premium line being 0.0%, so the adjustment is explicit and visible rather than buried in the WACC [S0]."
           },
           {
             "type": "para",
@@ -168,7 +168,7 @@
           },
           {
             "type": "para",
-            "text": "**Cost of capital.**"
+            "text": "**Cost of capital.** The engine builds the cost of equity from the ten-year yield of 7.4%, deducts the Indonesian sovereign default spread of 1.6%, and adds the relevered beta of 0.89 times the sum of the mature-market equity risk premium 4.2% and the country premium 2.5%. That gives a cost of equity of 11.8%. The unlevered beta of 0.80 is the sector estimate; at a market-value debt-to-equity ratio of 0.14 and the 22.0% statutory tax rate it relevers as shown. The pre-tax cost of debt in the WACC is 9.4%: the engine sets it as the risk-free rate plus the deck's corporate debt spread, not as the rate the drawn facilities actually carry. The drawn book is the BRI working-capital line against cash collateral at 2.9% and the Mandiri securities-collateral line at 1.5pp over the highest Rupiah counter deposit rate; the blended 3.2% on that drawn balance is what prices the P&L interest line, not the undrawn BCA commitment rate. The WACC rate also carries the guarantee, commitment and administration cost of Indonesian working-capital facilities that the coupon does not show, and the undrawn BCA lines at 7.5% show what a fresh unsecured commitment costs [S8]. With weights of 87.7% equity and 12.3% debt, WACC is 11.2% \u2014 inside the house band for Indonesian small and mid caps and consistent with a business whose returns sit close to its cost of capital [S7][S8]."
           },
           {
             "type": "block",
@@ -176,11 +176,7 @@
           },
           {
             "type": "para",
-            "text": "The engine builds the cost of equity from the ten-year yield of 7.4%, deducts the Indonesian sovereign default spread of 1.6%, and adds the relevered beta of 0.89 times the sum of the mature-market equity risk premium 4.2% and the country premium 2.5%. That gives a cost of equity of 11.8%. The unlevered beta of 0.80 is the sector estimate; at a market-value debt-to-equity ratio of 0.14 and the 22.0% statutory tax rate it relevers as shown. The pre-tax cost of debt in the WACC is 9.4%: the engine sets it as the risk-free rate plus the deck's corporate debt spread, not as the rate the drawn facilities actually carry. The drawn book is the BRI working-capital line against cash collateral at 2.9% and the Mandiri securities-collateral line at 1.5pp over the highest Rupiah counter deposit rate; the blended 3.2% on that drawn balance is what prices the P&amp;L interest line, not the undrawn BCA commitment rate. The WACC rate also carries the guarantee, commitment and administration cost of Indonesian working-capital facilities that the coupon does not show, and the undrawn BCA lines at 7.5% show what a fresh unsecured commitment costs [S8]. With weights of 87.7% equity and 12.3% debt, WACC is 11.2% \u2014 inside the house band for Indonesian small and mid caps and consistent with a business whose returns sit close to its cost of capital [S7][S8]."
-          },
-          {
-            "type": "para",
-            "text": "**Primary method.**"
+            "text": "**Primary method.** The DCF values the equity at Rp376 per share, an enterprise value of IDR308.6bn. Terminal value is 44.0% of enterprise value, which is normal rather than high for a converter with modest reinvestment, and it is held at a terminal growth of 3.0%, at rather than above long-run nominal GDP. The forecast is driven by three inputs: revenue growth of 10.0% in FY2026E fading to 3.0%, a gross margin of 18.2% fading to 16.0%, and operating working capital of 35.9% of revenue. Capex starts at 2.5% of sales, close to the FY2025A spend of IDR9.0bn [S6], and rises to the D&A charge by FY2030E so the asset base stops shrinking in the terminal years; the two lines meet at IDR18.5bn and IDR18.5bn [S7]. The multiple-survival test: the undiscounted terminal value carried in the model, which is 44.0% of the IDR308.6bn enterprise value once discounted, capitalises FY2035E EBITDA of IDR65.3bn at about five and a half times and FY2035E EBIT of IDR43.9bn at a little over eight times. That is an exit below the 7.4x peer EV/EBITDA used at entry on the EBITDA line, while the EBIT multiple stays high-single-digit because the asset is close to fully depreciated by the terminal year and the D&A shield has gone. The DCF therefore does not assume the market's multiple survives; it assumes the converter reverts to a normal-return exit. That is the honest way to value a cyclical at a peak margin, and it is the single largest reason the DCF sits below the multiple legs. The value is a statement about margin durability, not about growth: at this level of working-capital intensity, growth consumes cash before it creates it [S7]."
           },
           {
             "type": "block",
@@ -188,11 +184,7 @@
           },
           {
             "type": "para",
-            "text": "The DCF values the equity at Rp376 per share, an enterprise value of IDR308.6bn. Terminal value is 44.0% of enterprise value, which is normal rather than high for a converter with modest reinvestment, and it is held at a terminal growth of 3.0%, at rather than above long-run nominal GDP. The forecast is driven by three inputs: revenue growth of 10.0% in FY2026E fading to 3.0%, a gross margin of 18.2% fading to 16.0%, and operating working capital of 35.9% of revenue. Capex starts at 2.5% of sales, close to the FY2025A spend of IDR9.0bn [S6], and rises to the D&A charge by FY2030E so the asset base stops shrinking in the terminal years; the two lines meet at IDR18.5bn and IDR18.5bn [S7]. The multiple-survival test: the undiscounted terminal value carried in the model, which is 44.0% of the IDR308.6bn enterprise value once discounted, capitalises FY2035E EBITDA of IDR65.3bn at about five and a half times and FY2035E EBIT of IDR43.9bn at a little over eight times. That is an exit below the 7.4x peer EV/EBITDA used at entry on the EBITDA line, while the EBIT multiple stays high-single-digit because the asset is close to fully depreciated by the terminal year and the D&A shield has gone. The DCF therefore does not assume the market's multiple survives; it assumes the converter reverts to a normal-return exit. That is the honest way to value a cyclical at a peak margin, and it is the single largest reason the DCF sits below the multiple legs. The value is a statement about margin durability, not about growth: at this level of working-capital intensity, growth consumes cash before it creates it [S7]."
-          },
-          {
-            "type": "para",
-            "text": "**Cross-checks and the divergence.**"
+            "text": "**Cross-checks and the divergence.** The engine's multiple legs are computed on trailing metrics from the market data pack, not on FY2026E: the EV/EBITDA leg uses trailing EBITDA whose D&A is the pack's understated figure \u2014 the interim accounts alone charge IDR7.3bn of depreciation in the half year, and the audited FY2025A charge was IDR14.5bn [S7][S8]. Adding the true charge to the pack's trailing operating profit gives a restated trailing EBITDA well above the pack's figure, so the same 7.4x multiple would give a leg well above the Rp253 printed; on our FY2026E EBITDA of IDR58.6bn higher again. We therefore read the multiples as lower bounds rather than as a check that flatters the DCF: both legs sit below the DCF value \u2014 Rp253 on EV/EBITDA and Rp267 on P/E against Rp376 \u2014 and both are understated for the same reason, that they capitalise a trailing metric computed with the pack's thin D&A charge. The blended value of Rp374 is therefore biased downward, and the target would be higher, not lower, if the engine restated the metric. The engine flags the -32.8% gap between the EV/EBITDA leg and the DCF as a cross-check warning; we accept it instead of smoothing it, because a converter at a cyclical margin peak should not be valued on a trailing multiple, and the DCF is the method that fades the peak. The gap still makes a useful point in the other direction: even at the low trailing multiple the sector commands, the market is paying far more than the peers, so the price capitalises the current spread as if it lasts. Both multiples capitalise a year that still embeds the H1 export margin, while the DCF fades that margin to the long-run level. A buyer using a multiple is paying for the peak year as if it were normal. The weighted value is Rp374 before the 20.0% float discount; the twelve-month target is Rp299 [S0][S2]. That haircut is a house rule rather than a judgement about this name, and it is benchmarked: it is the step schedule in the fund's constitution (the fund rules, `coverage.liquidity_discount`), keyed to average daily traded value, applied as its own line on the target and never as a hidden discount-rate premium \u2014 a rule the WACC build here respects, with a COE premium of 0.0%. YPAS's three-month average daily traded value is IDR0.3bn \u2014 IDR329.6m a day \u2014 [S0], which falls in the band the schedule prices at 20.0%. We state the mechanism because it is size, not view: the position cannot be exited in a normal programme without moving the price, so the per-share target is cut to what a seller of size would realise. A reader who rejects the convention should read the central value as Rp374 instead of Rp299; the rating does not depend on the difference, since the un-discounted value is still far below the Rp765 price, and the float that produces the discount is the same fact that limits how much of the name the fund could ever own. The bridge deducts net bank debt (IDR71.6bn of bank borrowings less IDR14.3bn of cash) and excludes the IDR50.0bn loan from the controlling shareholder. The note is explicit on its terms: the facility was granted on 3 August 2018 for a maximum of IDR50.0bn, carries no interest, is unsecured and runs for twelve months, and the term has been extended twice \u2014 on 3 August 2024 to 3 August 2025 and again on 3 August 2025 to 3 August 2026 [S8 note 26(d)]. That last maturity has passed, and the interim accounts still carry the balance under non-current liabilities with no repayment or further extension disclosed; we keep it as quasi-equity because the lender is the controlling shareholder's holding company and has rolled it at every maturity, not because it has no term. A reader who treats it as debt deducts it from the equity value, which cuts the DCF value per share by about a fifth \u2014 the same order as the whole float discount \u2014 so we state the choice rather than bury it."
           },
           {
             "type": "block",
@@ -200,19 +192,11 @@
           },
           {
             "type": "para",
-            "text": "The engine's multiple legs are computed on trailing metrics from the market data pack, not on FY2026E: the EV/EBITDA leg uses trailing EBITDA whose D&A is the pack's understated figure \u2014 the interim accounts alone charge IDR7.3bn of depreciation in the half year, and the audited FY2025A charge was IDR14.5bn [S7][S8]. Adding the true charge to the pack's trailing operating profit gives a restated trailing EBITDA well above the pack's figure, so the same 7.4x multiple would give a leg well above the Rp253 printed; on our FY2026E EBITDA of IDR58.6bn higher again. We therefore read the multiples as lower bounds rather than as a check that flatters the DCF: both legs sit below the DCF value \u2014 Rp253 on EV/EBITDA and Rp267 on P/E against Rp376 \u2014 and both are understated for the same reason, that they capitalise a trailing metric computed with the pack's thin D&A charge. The blended value of Rp374 is therefore biased downward, and the target would be higher, not lower, if the engine restated the metric. The engine flags the -32.8% gap between the EV/EBITDA leg and the DCF as a cross-check warning; we accept it instead of smoothing it, because a converter at a cyclical margin peak should not be valued on a trailing multiple, and the DCF is the method that fades the peak. The gap still makes a useful point in the other direction: even at the low trailing multiple the sector commands, the market is paying far more than the peers, so the price capitalises the current spread as if it lasts. Both multiples capitalise a year that still embeds the H1 export margin, while the DCF fades that margin to the long-run level. A buyer using a multiple is paying for the peak year as if it were normal. The weighted value is Rp374 before the 20.0% float discount; the twelve-month target is Rp299 [S0][S2]. That haircut is a house rule rather than a judgement about this name, and it is benchmarked: it is the step schedule in the fund's constitution (`fund rules`, `coverage.liquidity_discount`), keyed to average daily traded value, applied as its own line on the target and never as a hidden discount-rate premium \u2014 a rule the WACC build here respects, with a COE premium of 0.0%. YPAS's three-month average daily traded value is IDR0.3bn \u2014 IDR329.6m a day \u2014 [S0], which falls in the band the schedule prices at 20.0%. We state the mechanism because it is size, not view: the position cannot be exited in a normal programme without moving the price, so the per-share target is cut to what a seller of size would realise. A reader who rejects the convention should read the central value as Rp374 instead of Rp299; the rating does not depend on the difference, since the un-discounted value is still far below the Rp765 price, and the float that produces the discount is the same fact that limits how much of the name the fund could ever own. The bridge deducts net bank debt (IDR71.6bn of bank borrowings less IDR14.3bn of cash) and excludes the IDR50.0bn loan from the controlling shareholder. The note is explicit on its terms: the facility was granted on 3 August 2018 for a maximum of IDR50.0bn, carries no interest, is unsecured and runs for twelve months, and the term has been extended twice \u2014 on 3 August 2024 to 3 August 2025 and again on 3 August 2025 to 3 August 2026 [S8 note 26(d)]. That last maturity has passed, and the interim accounts still carry the balance under non-current liabilities with no repayment or further extension disclosed; we keep it as quasi-equity because the lender is the controlling shareholder's holding company and has rolled it at every maturity, not because it has no term. A reader who treats it as debt deducts it from the equity value, which cuts the DCF value per share by about a fifth \u2014 the same order as the whole float discount \u2014 so we state the choice rather than bury it."
-          },
-          {
-            "type": "para",
-            "text": "**Sensitivity.**"
+            "text": "**Sensitivity.** The value is most sensitive to the gross margin and the discount rate, and least sensitive to near-term growth, which is what a working-capital-heavy converter should look like. A one-percentage-point change in WACC moves the DCF value by well over a tenth; the same change in terminal growth moves it by less. The margin sensitivity is asymmetric in practice: the upside case requires the export price level to hold, while the downside case only requires the domestic market to reassert itself, which is the observed FY2023A-FY2025A condition [S7]."
           },
           {
             "type": "block",
             "ref": "table:sensitivity"
-          },
-          {
-            "type": "para",
-            "text": "The value is most sensitive to the gross margin and the discount rate, and least sensitive to near-term growth, which is what a working-capital-heavy converter should look like. A one-percentage-point change in WACC moves the DCF value by well over a tenth; the same change in terminal growth moves it by less. The margin sensitivity is asymmetric in practice: the upside case requires the export price level to hold, while the downside case only requires the domestic market to reassert itself, which is the observed FY2023A-FY2025A condition [S7]."
           },
           {
             "type": "para",
@@ -249,20 +233,16 @@
               "**Guidance beat \u2014 high likelihood, medium impact.** The FY2026 plan targets IDR5.5bn of net profit, but H1 2026 alone produced IDR15.6bn [S6][S8]. If the second half repeats the first, the full year is a multiple of the plan and the market's forward earnings are too low; our FY2026E of IDR31.8bn already carries the second half modestly above the first on a flat gross margin, so the gap is to the company's stale plan rather than to our number.",
               "**Utilisation headroom \u2014 medium likelihood, high impact.** FY2025A production reached 93.7% of target against a FY2026E guidance of 75% utilisation [S6], so the export ramp can be supplied without new capex; a higher volume on the same asset base lifts return on capital and the DCF.",
               "**Shareholder loan treated as quasi-equity \u2014 medium likelihood, low impact.** The IDR50.0bn loan is interest-free, unsecured and sat at the same balance across the interim balance sheet, but its term runs only to 3 August 2026 and that maturity has passed with no disclosed repayment or further extension [S8 note 26(d)]. If the holder demanded cash the equity value would fall by the loan; if it capitalised or subordinated the balance, the claim the market may already be deducting would disappear. Our bridge excludes it.",
-              "**Float-discount removal \u2014 low likelihood, high impact.** The 20.0% liquidity discount is the difference between the fundamental value of Rp369 and the target of Rp299; it is a schedule keyed to traded value (fund rules), so only a corporate action that lifted the public holding enough to move the stock into a higher traded-value band would recover that gap, not a change in the view on the business [S0][S2]."
+              "**Float-discount removal \u2014 low likelihood, high impact.** The 20.0% liquidity discount is the difference between the fundamental value of Rp369 and the target of Rp299; it is a schedule keyed to traded value (the fund rules), so only a corporate action that lifted the public holding enough to move the stock into a higher traded-value band would recover that gap, not a change in the view on the business [S0][S2]."
             ]
           },
           {
             "type": "para",
-            "text": "**Scenarios.**"
+            "text": "**Scenarios.** The base case carries half the probability mass, the most probable single path. Bear assumes the export orders fade and cement-bag competition holds that segment near break-even, with revenue growth and gross margin each two points below base in every forecast year. Bull mirrors it exactly: the same two drivers, each two points above base, with the gross margin holding at the H1 2026 level through FY2030 and cement bags recovering. Probabilities are 25.0% bear, 50.0% base and 25.0% bull. Bear value is Rp288, base Rp369 and bull Rp471; even the no-fade bull does not reach the current price, which is the central finding of this report [S0]. The bear does not assume a return to the FY2024A trough: that deeper downside sits in the margin-normalisation risk above rather than in the probability-weighted scenario, because a full reversion to the audited margin would require the export channel to close outright."
           },
           {
             "type": "block",
             "ref": "table:scenarios"
-          },
-          {
-            "type": "para",
-            "text": "The base case carries half the probability mass, the most probable single path. Bear assumes the export orders fade and cement-bag competition holds that segment near break-even, with revenue growth and gross margin each two points below base in every forecast year. Bull mirrors it exactly: the same two drivers, each two points above base, with the gross margin holding at the H1 2026 level through FY2030 and cement bags recovering. Probabilities are 25.0% bear, 50.0% base and 25.0% bull. Bear value is Rp288, base Rp369 and bull Rp471; even the no-fade bull does not reach the current price, which is the central finding of this report [S0]. The bear does not assume a return to the FY2024A trough: that deeper downside sits in the margin-normalisation risk above rather than in the probability-weighted scenario, because a full reversion to the audited margin would require the export channel to close outright."
           },
           {
             "type": "para",
@@ -426,7 +406,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-14T17:34:02+07:00"
+    "rendered_at": "2026-12-25T15:13:16+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -437,6 +417,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": -60.9,
+    "split_since_report": null,
     "upside_pct": -60.9,
     "v0": 330.0,
     "tp_base": 369.0,
@@ -744,7 +725,7 @@
         "tp": 369.0,
         "v0": 330.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -755,12 +736,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -773,12 +756,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -918,7 +903,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2500,7 +2486,7 @@
         "section": "6. Governance and ESG",
         "challenge": "The thesis bullet and section 6 assert the free float is \"below the exchange's minimum threshold\", that the company \"has until March 2029 to comply [S2]\", that HSC names are \"excluded from the IHSG calculation [S3]\", and the catalyst calendar adds an April 2027 MSCI consultation [S3]. S2 contains only the shareholding table - public holding 68,000,089 shares or 10.179%, not the 9.1% used throughout - and no rule, threshold, deadline or index treatment. S3 is a news index page that never names YPAS. IDX's published Rule I-A minimum is 7.5% of paid-up capital, which 10.18% exceeds. This is presented as \"the single most important structural fact about the stock\" and drives the discount narrative and the compliance catalyst.\n",
         "response": "accepted",
-        "answer": "S2 shows PT Hastagraha Bumipersada 89.469%, two commissioners 0.176% each and Others/Public 68,000,089 shares = 10.179% [S2]. No source carries a threshold, deadline or index treatment, so the below-minimum claim, the March 2029 deadline, the IHSG-exclusion claim and the MSCI catalyst are deleted. Float restated at {{fact.F48|pctv}} with the 9.09% data-pack figure reconciled as the vendor's estimate versus the company register [S2][S0]."
+        "answer": "S2 shows PT Hastagraha Bumipersada 89.469%, two commissioners 0.176% each and Others/Public 68,000,089 shares = 10.179% [S2]. No source carries a threshold, deadline or index treatment, so the below-minimum claim, the March 2029 deadline, the IHSG-exclusion claim and the MSCI catalyst are deleted. Float restated at 10.2% with the 9.09% data-pack figure reconciled as the vendor's estimate versus the company register [S2][S0]."
       },
       {
         "id": "C3",
@@ -2509,7 +2495,7 @@
         "section": "4. Valuation",
         "challenge": "The EV/EBITDA cross-check (20% of the blend) is presented as \"11.0x FY2026E EBITDA\", but the engine's metric is Rp30.50bn, its LTM EBITDA from the data pack, not the FY2026E EBITDA of Rp51.82bn. The pack's LTM figure is itself defective: LTM net profit is Rp24.68bn (FY2025A 5.52 + H1 2026 15.55 - H1 2025 -3.61), LTM D&A alone is about Rp14.7bn and LTM EBIT about Rp32.9bn, so LTM EBITDA cannot be Rp30.5bn - it is the same understated-D&A defect the report identifies in section 3, left uncorrected in the multiple leg. On restated LTM EBITDA of about Rp47bn the leg is about Rp689; on the report's own FY2026E EBITDA it is about Rp769, i.e. the 11.0x peer median values YPAS at roughly today's Rp765 price. The \"83.1% above the DCF\" divergence is an artefact of comparing a Rp30.5bn LTM metric with a Rp51.8bn forecast and the claim that the price pays a rich multiple is unsupported when the peer median is 11.0x and the stock trades at 10.7x FY2026E.\n",
         "response": "accepted",
-        "answer": "The engine hard-codes the multiple legs to trailing pack metrics (fund record m_multiple uses mkt.ltm; no forward or metric-override option exists and fund record is engine-owned), so the leg could not be made to print on restated LTM. The report now labels it as trailing, discloses that the pack's trailing EBITDA omits the D&A add-back (H1 2026 charge Rp7.3bn, FY2025 Rp14.5bn [S7][S8]), states that the same multiple on restated trailing or FY2026E EBITDA gives a leg above the printed one, and states the blend and target are understated on that leg. The assumption fixes lift the target from Rp268 to Rp337; correcting the metric would lift it further."
+        "answer": "The engine hard-codes the multiple legs to trailing pack metrics (the valuation engine m_multiple uses mkt.ltm; no forward or metric-override option exists and the company model is engine-owned), so the leg could not be made to print on restated LTM. The report now labels it as trailing, discloses that the pack's trailing EBITDA omits the D&A add-back (H1 2026 charge Rp7.3bn, FY2025 Rp14.5bn [S7][S8]), states that the same multiple on restated trailing or FY2026E EBITDA gives a leg above the printed one, and states the blend and target are understated on that leg. The assumption fixes lift the target from Rp268 to Rp337; correcting the metric would lift it further."
       },
       {
         "id": "C4",
@@ -2624,7 +2610,7 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "\"Related-party receivables were {{fact.F27}}\" uses the cash fact: F27 is \"Kas dan bank Rp14,308,360,727\", not a receivable. The intended number (total related-party receivables of Rp14.296bn, S8 note 7) happens to round to the same figure, so the sentence is right by coincidence, but the fact key would fail a source check.\n",
+        "challenge": "\"Related-party receivables were IDR14.3bn\" uses the cash fact: F27 is \"Kas dan bank Rp14,308,360,727\", not a receivable. The intended number (total related-party receivables of Rp14.296bn, S8 note 7) happens to round to the same figure, so the sentence is right by coincidence, but the fact key would fail a source check.\n",
         "response": "accepted",
         "answer": "Added fact F49 keyed to 'Piutang usaha pihak berelasi' in S8 note 7 (Rp14.296bn) and the earnings-quality paragraph now cites that fact instead of the cash fact F27 [S8]."
       },
@@ -2653,7 +2639,7 @@
         "section": "4. Valuation",
         "challenge": "Q3 unfixed: a 20.0% liquidity discount is applied to the central target (Rp374 to Rp299) with no source, benchmark or method-card convention; it is 25% of the published target and is an unsourced default haircut. It does not change the sign (Rp374 without it still implies -51%).",
         "response": "accepted",
-        "answer": "Fixed on substance: the 20% is sourced to the house liquidity schedule in fund rules keyed to ADTV, with the ADTV band and the un-discounted target shown in section 4 so the haircut is a stated adjustment rather than a hidden default."
+        "answer": "Fixed on substance: the 20% is sourced to the house liquidity schedule in the fund rules keyed to ADTV, with the ADTV band and the un-discounted target shown in section 4 so the haircut is a stated adjustment rather than a hidden default."
       },
       {
         "id": "L3",
@@ -2707,7 +2693,7 @@
       "by": "SECTOR_LEAD_BASIC_MATERIALS",
       "at": "2026-11-14T16:30:59+07:00",
       "verdict": "APPROVED",
-      "notes": "Approved on substance. The SELL does not depend on any of the reviewed text items: the DCF is Rp376 (60% weight), the trailing multiple legs Rp253/267 sit below it, the un-discounted blended value is Rp374 (-51% against Rp765), and even the bull branch at Rp471 (-38%) is below the price. Target construction is internally consistent (method blend 330 rolled at COE 11.77% to base 369; 50/25/25 scenarios to 374; x0.8 liquidity = 299), and the Rp50bn shareholder loan is excluded from the bridge with the choice stated and its size quantified in s4. cov_report check returns PASS: facts PASS, lint PASS at 6,420 words, engine_qc_blocking empty, model fresh. The two BLOCK-justified gates are answered on substance: the +8.7pp FY2026E margin step is measured against the depressed FY2025A 6.0% base and sits only 0.3pp above the H1 2026 LK print of 14.4% [S8]; the -61% expected return is decomposed with the reverse-DCF implied multiples quoted in s4 (16.1x FY2026E earnings, 9.2x EV/EBITDA, 3.2x book). All FATAL/MATERIAL challenges are answered: C1-C17 on substance, and L1-L3 closed with the Q1 note 26(d) re-citation, the Q2 H2-versus-H1 correction and the Q3 house liquidity schedule. COMPS review: WACC 11.2%, COE 11.8% and g 3.0% sit inside the peer bands (11.2-11.4%, 11.3-18.9%, 2-4%); first-year inputs are name-specific (gross margin 18.2% is the H1 actual, NWC 35.9% the FY2025A actual, tax 22%); the cost_of_debt outlier at 3.2% against 5-10% for peers is explained from the drawn BRI and Mandiri facilities rather than the undrawn BCA lines [S8]. YPAS is the only name in the batch whose multiple legs sit below its DCF, and s4 gives the reason (the engine legs use the pack trailing metric with its understated D&A) instead of smoothing it. SAME-SIDE CHECK: six-of-six SELL/REDUCE in MATERIALS_OTHER is not a shared-input tilt for this name. The call rests on a name-specific fundamental gap: Rp765 is 2.0x the DCF value and 16.1x a peaking FY2026E earnings base, 3.2x book, for a converter earning close to its cost of capital; the liquidity step is the constitution ADTV schedule, not a name view. RESIDUALS CARRIED FORWARD, to be corrected at the next update. They do not block this publication, but they should not survive a second edition. (1) Q15: s3 still says the stock has sat on the special-monitoring board since the April halt [S11][S12] and s6 consequence sentence still says trading under call auction. s6 own 'IDX regime record' paragraph now states the correct basis (April placement per S11, the 28 September release list of 92 names in S9 which does not include YPAS, no later notice found), so the fix is to qualify the two sentences to 'remained on the board as at the 28 September release list' and 'last verified trading under full call auction at the April reopen'. (2) Q17: s3 still certifies that no notation letter appears in the audited accounts [S7]. S7 can establish the audit opinion only, and s6 already words it correctly, so drop the notation-letter clause. (3) Q16: s6's 'the sources do not carry one' is true of this ticket's archived S0-S18 set but reads as a denial of the rule. The model registry carries 15.0% and a 2029-03-31 next step (S25) against a 9.09% float, which the firm brief also carries, so the sentence should say the registry carries the minimum and the 2029-03-31 step while the rule text is not archived here, rather than denying a threshold. Close the four NOTEs in the same pass. Q20 is the one with reader impact: s7 lists the Q3 2026 LK as a fourth-quarter catalyst although the end-October filing deadline has passed, so it is either a past filing or an overdue-filing risk. Q18 should state the 15.5% FY2031E-FY2035E terminal margin alongside the 16.0% FY2030E. Q19 should describe the bull as a 2pp uplift on the fading path rather than a flat hold at the H1 level. Q21 should quantify only the 2 x 0.176% commissioner adjustment (9.83%) and label the residual of about 0.74pp as unreconciled vendor methodology. ONE REGISTRY ITEM FOR THE TOOLING OWNER, not the analyst: fund record's konglo profile block is populated for this name although it is konglo: false, and it carries hsc.listed false asof 2026-11-11 [S26] while s6 correctly cites S18 for YPAS's new appearance on the 383-name HSC list; the block also cites S25/S26/S27, none of which exist in this ticket's fund record. That boilerplate should not be copied into non-konglo descriptors."
+      "notes": "Approved on substance. The SELL does not depend on any of the reviewed text items: the DCF is Rp376 (60% weight), the trailing multiple legs Rp253/267 sit below it, the un-discounted blended value is Rp374 (-51% against Rp765), and even the bull branch at Rp471 (-38%) is below the price. Target construction is internally consistent (method blend 330 rolled at COE 11.77% to base 369; 50/25/25 scenarios to 374; x0.8 liquidity = 299), and the Rp50bn shareholder loan is excluded from the bridge with the choice stated and its size quantified in s4. The report check returns PASS: facts PASS, lint PASS at 6,420 words, engine_qc_blocking empty, model fresh. The two BLOCK-justified gates are answered on substance: the +8.7pp FY2026E margin step is measured against the depressed FY2025A 6.0% base and sits only 0.3pp above the H1 2026 LK print of 14.4% [S8]; the -61% expected return is decomposed with the reverse-DCF implied multiples quoted in s4 (16.1x FY2026E earnings, 9.2x EV/EBITDA, 3.2x book). All FATAL/MATERIAL challenges are answered: C1-C17 on substance, and L1-L3 closed with the Q1 note 26(d) re-citation, the Q2 H2-versus-H1 correction and the Q3 house liquidity schedule. COMPS review: WACC 11.2%, COE 11.8% and g 3.0% sit inside the peer bands (11.2-11.4%, 11.3-18.9%, 2-4%); first-year inputs are name-specific (gross margin 18.2% is the H1 actual, NWC 35.9% the FY2025A actual, tax 22%); the cost_of_debt outlier at 3.2% against 5-10% for peers is explained from the drawn BRI and Mandiri facilities rather than the undrawn BCA lines [S8]. YPAS is the only name in the batch whose multiple legs sit below its DCF, and s4 gives the reason (the engine legs use the pack trailing metric with its understated D&A) instead of smoothing it. SAME-SIDE CHECK: six-of-six SELL/REDUCE in MATERIALS_OTHER is not a shared-input tilt for this name. The call rests on a name-specific fundamental gap: Rp765 is 2.0x the DCF value and 16.1x a peaking FY2026E earnings base, 3.2x book, for a converter earning close to its cost of capital; the liquidity step is the constitution ADTV schedule, not a name view. RESIDUALS CARRIED FORWARD, to be corrected at the next update. They do not block this publication, but they should not survive a second edition. (1) Q15: s3 still says the stock has sat on the special-monitoring board since the April halt [S11][S12] and s6 consequence sentence still says trading under call auction. s6 own 'IDX regime record' paragraph now states the correct basis (April placement per S11, the 28 September release list of 92 names in S9 which does not include YPAS, no later notice found), so the fix is to qualify the two sentences to 'remained on the board as at the 28 September release list' and 'last verified trading under full call auction at the April reopen'. (2) Q17: s3 still certifies that no notation letter appears in the audited accounts [S7]. S7 can establish the audit opinion only, and s6 already words it correctly, so drop the notation-letter clause. (3) Q16: s6's 'the sources do not carry one' is true of this ticket's archived S0-S18 set but reads as a denial of the rule. The model registry carries 15.0% and a 2029-03-31 next step (S25) against a 9.09% float, which the firm brief also carries, so the sentence should say the registry carries the minimum and the 2029-03-31 step while the rule text is not archived here, rather than denying a threshold. Close the four NOTEs in the same pass. Q20 is the one with reader impact: s7 lists the Q3 2026 LK as a fourth-quarter catalyst although the end-October filing deadline has passed, so it is either a past filing or an overdue-filing risk. Q18 should state the 15.5% FY2031E-FY2035E terminal margin alongside the 16.0% FY2030E. Q19 should describe the bull as a 2pp uplift on the fading path rather than a flat hold at the H1 level. Q21 should quantify only the 2 x 0.176% commissioner adjustment (9.83%) and label the residual of about 0.74pp as unreconciled vendor methodology. ONE REGISTRY ITEM FOR THE TOOLING OWNER, not the analyst: the company model's konglo profile block is populated for this name although it is konglo: false, and it carries hsc.listed false asof 2026-11-11 [S26] while s6 correctly cites S18 for YPAS's new appearance on the 383-name HSC list; the block also cites S25/S26/S27, none of which exist in this ticket's the source list. That boilerplate should not be copied into non-konglo descriptors."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2777,7 +2763,7 @@
           "id": "Q18",
           "severity": "NOTE",
           "area": "text_vs_numbers",
-          "finding": "Sections 3 and 4 describe the gross margin as fading to 16.0% but the path runs 16.0% in FY2030E then 15.5% from FY2031E to FY2035E (fund record gross_margin lt), which is the primary-method terminal driver.",
+          "finding": "Sections 3 and 4 describe the gross margin as fading to 16.0% but the path runs 16.0% in FY2030E then 15.5% from FY2031E to FY2035E (the assumptions sheet gross_margin lt), which is the primary-method terminal driver.",
           "response": null,
           "answer": null
         },
@@ -2807,6 +2793,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2821,7 +2808,7 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "expected return -61%: name the two or three sourced drivers that produce it and what today's price implies (reverse DCF)",
-          "justification": "The -60.9% expected return follows from a DCF value of Rp376 per share at 60% weight against the Rp765 price, 2.0x fundamental value; the trailing-metric EV/EBITDA leg of Rp253 (7.4x converter-only median) and P/E leg of Rp267 (7.2x) sit below the DCF, so the blended value is if anything understated, and the 20% liquidity haircut is the house published step schedule (fund rules coverage.liquidity_discount) for the sub-Rp500m average daily traded value band, applied as its own line [S0]."
+          "justification": "The -60.9% expected return follows from a DCF value of Rp376 per share at 60% weight against the Rp765 price, 2.0x fundamental value; the trailing-metric EV/EBITDA leg of Rp253 (7.4x converter-only median) and P/E leg of Rp267 (7.2x) sit below the DCF, so the blended value is if anything understated, and the 20% liquidity haircut is the house published step schedule (the fund rules, coverage.liquidity_discount) for the sub-Rp500m average daily traded value band, applied as its own line [S0]."
         }
       ],
       "calibration": {

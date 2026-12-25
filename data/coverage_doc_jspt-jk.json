@@ -369,20 +369,20 @@
       },
       "S3": {
         "title": "JSPT LK June 2026 (H1 2026)",
-        "url": "https://jsi.co.id/assets/source/files/quarterly-fund report",
+        "url": "https://jsi.co.id/assets/source/files/quarterly-reports/2026/lk-jspt-june-2026_final.pdf",
         "publisher": "jsi.co.id",
         "date": "2026-11-13",
         "kind": "filing"
       },
       "S4": {
         "title": "JSPT LK September 2026 (9M 2026)",
-        "url": "https://jsi.co.id/assets/source/files/quarterly-fund report",
+        "url": "https://jsi.co.id/assets/source/files/quarterly-reports/2026/lk-jspt-sept-2026.pdf",
         "publisher": "jsi.co.id",
         "date": "2026-11-13",
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-13T07:46:58+07:00"
+    "rendered_at": "2026-12-25T15:12:55+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -393,6 +393,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": 105.9,
+    "split_since_report": null,
     "upside_pct": 102.61,
     "v0": 3129.0,
     "tp_base": 3565.0,
@@ -700,7 +701,7 @@
         "tp": 3565.0,
         "v0": 3129.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -711,17 +712,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Operating expenses / revenue (including D&A)"
           }
         ]
       },
@@ -734,17 +738,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Operating expenses / revenue (including D&A)"
           }
         ]
       }
@@ -888,7 +895,8 @@
       "factor": -0.124078,
       "period": "FY2027E",
       "implied_value": -0.064078,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2636,7 +2644,7 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "Investment summary; 4. Valuation; 5. Investment risks",
-        "challenge": "The free float is rendered as 831.0% three times (fund record L36, L114, L126, via the mkt.free_float_pct pct filter) while the datapack field is 8.31 (free_float_source: IDX registry via IDX-IC mirror, 2026-10-27); 831% is impossible and it is the only quantitative support given for the 30% liquidity discount that removes Rp1,199/share from the target.",
+        "challenge": "The free float is rendered as 831.0% three times (the report, via the mkt.free_float_pct pct filter) while the datapack field is 8.31 (free_float_source: IDX registry via IDX-IC mirror, 2026-10-27); 831% is impossible and it is the only quantitative support given for the 30% liquidity discount that removes Rp1,199/share from the target.",
         "response": "accepted",
         "answer": "The 831% render was a units bug: mkt.free_float_pct already holds percent (8.31), so |pct multiplied it by 100. All four renders now use |pctv and read 8.3%. On the second half we rebut that the float is the sole support: the 30% is the fund liquidity ladder applied to three-month ADTV of Rp55.2m (below the Rp100m band), which the report now states. The float corroborates thin trading and sits below the exchange minimum; provenance is the pack IDX-registry field, since idx.co.id is refused by the fetcher."
       },
@@ -2680,7 +2688,7 @@
         "id": "C6",
         "severity": "MATERIAL",
         "category": "calibration",
-        "section": "fund record qc_justifications",
+        "section": "The assumptions sheet qc_justifications",
         "challenge": "The calibration.ebitda_margin justification rests on nine-month segment operating profit of Rp738bn before depreciation cited to S3; S4 p.117 shows Profit from operations 737,320,339, which is after depreciation, so read literally it implies a 34.0% margin and does not support 41.1%, and the 9M data is in S4 not S3.",
         "response": "accepted",
         "answer": "Restated the calibration justification: nine-month group profit from operations of Rp737.3bn is after depreciation, so we add back the Rp177.3bn charge from note 30 to get Rp914.6bn EBITDA on Rp2,171.8bn revenue, a margin above the 41.1% FY2026E forecast. Both citations now point to S4 (p.117 segment note, p.108 operating expenses), not S3, and facts F26/F27 carry verbatim quotes."
@@ -2699,7 +2707,7 @@
         "severity": "MATERIAL",
         "category": "bias_and_tone",
         "section": "4. Valuation; extreme_call justification",
-        "challenge": "Two irreconcilable reverse-DCF results are published for the same Rp1,270 price: fund record L120 renders -0.1% implied revenue decline while the extreme_call justification says 7.5% a year; under the model own FY2026E FCFF of Rp660.7bn and WACC of 11.95%, a Gordon reverse DCF on today enterprise value of about Rp3,916bn implies roughly -4.9%, so neither number is reproducible.",
+        "challenge": "Two irreconcilable reverse-DCF results are published for the same Rp1,270 price: the report renders -0.1% implied revenue decline while the extreme_call justification says 7.5% a year; under the model own FY2026E FCFF of Rp660.7bn and WACC of 11.95%, a Gordon reverse DCF on today enterprise value of about Rp3,916bn implies roughly -4.9%, so neither number is reproducible.",
         "response": "accepted",
         "answer": "There were two different renders because rev.implied_value is a fraction and |pctv printed -0.1%. Both now use |pct and print the engine value. The engine reverse DCF, re-run after the terminal-g change, solves on the DCF method from FY2027E for the growth rate that equates value to the price: -6.7% a year in perpetuity. The report states method and horizon and the BLOCK justification now quotes the same 6.7%, not 7.5%."
       },
@@ -2725,7 +2733,7 @@
         "id": "C11",
         "severity": "MATERIAL",
         "category": "conservatism_audit",
-        "section": "3. Financial analysis; fund record",
+        "section": "3. Financial analysis; the assumptions sheet",
         "challenge": "The model carries a one-directional stack below the last actual: opex 39.1% FY2026E versus 36.9% implied by the nine-month actual (S4 p.117: gross margin 70.8%, operating margin 33.9%), capex 5.0% versus 3.6% FY2025 actual, both multiple legs struck on FY2025A EBITDA and earnings (7.26 x 844.5; 19.06 x 298.1) rather than FY2026E, zero explicit land or asset value, and the 30% discount; the single reversed item is tax at 24% against the 28.1% FY2025 effective rate the basis itself states (nine-month 2026 is 19.7% but is not cited).",
         "response": "accepted",
         "answer": "Added a paragraph listing each below-actual input with source and direction: opex above the nine-month run-rate, capex above the FY2025 actual, both multiple legs on the FY2025A base, zero explicit land/asset value, and the full liquidity discount. The single input that reverses is tax at 24%, now justified by the nine-month net charge of Rp89.3bn on Rp486.5bn profit after tax, low because of the 2.5% final tax on land sales, and sitting between the 28.1% FY2025A rate and the 2026 actual."
@@ -2913,7 +2921,7 @@
           "id": "Q6",
           "severity": "NOTE",
           "area": "evidence",
-          "finding": "The summary attributes the September 2026 net debt and the resulting EV multiple to [S0] (Yahoo Finance); the figures are the engine bridge on the 30 Sep 2026 balance sheet. The archived S4 extract does not expose the balance-sheet page and fund record carries no 30 Sep cash or debt fact, so bridge net debt 341.8 is not auditable from a quoted fact.",
+          "finding": "The summary attributes the September 2026 net debt and the resulting EV multiple to [S0] (Yahoo Finance); the figures are the engine bridge on the 30 Sep 2026 balance sheet. The archived S4 extract does not expose the balance-sheet page and the fact sheet carries no 30 Sep cash or debt fact, so bridge net debt 341.8 is not auditable from a quoted fact.",
           "response": null,
           "answer": null
         },
@@ -2921,12 +2929,13 @@
           "id": "Q7",
           "severity": "NOTE",
           "area": "data_integrity",
-          "finding": "fund record valuation.konglo.profile carries a free-float test with source S25, which is not defined in fund record (only S0, S2, S3, S4). konglo.applies is false and fund record shows konglo:false, so no lens or target effect. fund record is engine-generated and not analyst-editable, so this is a registry fix for the Konglo owner, not an analyst defect.",
+          "finding": "The company model valuation.konglo.profile carries a free-float test with source S25, which is not defined in the source list (only S0, S2, S3, S4). konglo.applies is false and the conglomerate lens shows konglo:false, so no lens or target effect. The company model is engine-generated and not analyst-editable, so this is a registry fix for the Konglo owner, not an analyst defect.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

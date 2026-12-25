@@ -389,7 +389,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-14T11:45:31+07:00"
+    "rendered_at": "2026-12-25T15:12:32+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -400,6 +400,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": -72.73,
+    "split_since_report": null,
     "upside_pct": -73.29,
     "v0": 427.0,
     "tp_base": 470.0,
@@ -707,7 +708,7 @@
         "tp": 470.0,
         "v0": 427.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -718,17 +719,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.025
+            "value": -0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       },
@@ -741,17 +745,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.025
+            "value": 0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       }
@@ -891,7 +898,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2627,9 +2635,9 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Open note Q9: fund record revenue_growth basis still says a fourth quarter at the prior-year seasonal weight gives about 2,500bn, while the prior-year seasonal weight gives 2,563.7bn and the report now says \"a little above the prior-year seasonal quarter\" (FY2026E Q4 of 618.0bn against prior-year Q4 of 562.9bn). The file and the report disagree.",
+        "challenge": "Open note Q9: the assumptions sheet revenue_growth basis still says a fourth quarter at the prior-year seasonal weight gives about 2,500bn, while the prior-year seasonal weight gives 2,563.7bn and the report now says \"a little above the prior-year seasonal quarter\" (FY2026E Q4 of 618.0bn against prior-year Q4 of 562.9bn). The file and the report disagree.",
         "response": "accepted",
-        "answer": "The fund record revenue_growth basis now states the fourth-quarter figure actually used: FY2026E Q4 of 618.0bn against prior-year Q4 of 562.9bn, giving FY2026E revenue of 2,500.7bn, and it shows that this sits between a flat prior-year Q4 (2,445.6bn) and the prior-year seasonal weight applied at the 9M growth rate (2,563.7bn) [S5][S0]. The file now matches the report FY2026E build."
+        "answer": "The assumptions sheet revenue_growth basis now states the fourth-quarter figure actually used: FY2026E Q4 of 618.0bn against prior-year Q4 of 562.9bn, giving FY2026E revenue of 2,500.7bn, and it shows that this sits between a flat prior-year Q4 (2,445.6bn) and the prior-year seasonal weight applied at the 9M growth rate (2,563.7bn) [S5][S0]. The file now matches the report FY2026E build."
       },
       {
         "id": "L4",
@@ -2638,7 +2646,7 @@
         "section": "1. Business description",
         "challenge": "Open note Q10: F38 w52_high_uma_date duplicates F32 price_uma_15oct2026 (both 1,955) and S10 describes 1,955 as the close of the week before the UMA, not the 15 October close; the fact labels are duplicated and misdated.",
         "response": "accepted",
-        "answer": "F38 is dropped. F32 is relabelled and rekeyed to price_pre_uma_week_close with the label \"ALDO close of the week before the 19-23 Oct 2026 selloff (pre-UMA reference price)\", period 20261016, value 1,955 and the verbatim S10 quote that describes 1,955 as the prior-week close against the 23 October close of 1,370 [S10]. cov_report check was re-run and returns PASS."
+        "answer": "F38 is dropped. F32 is relabelled and rekeyed to price_pre_uma_week_close with the label \"ALDO close of the week before the 19-23 Oct 2026 selloff (pre-UMA reference price)\", period 20261016, value 1,955 and the verbatim S10 quote that describes 1,955 as the prior-week close against the 23 October close of 1,370 [S10]. The report check was re-run and returns PASS."
       }
     ],
     "checklist": {
@@ -2683,7 +2691,7 @@
       "by": "SECTOR_LEAD_BASIC_MATERIALS",
       "at": "2026-11-14T11:26:00+07:00",
       "verdict": "APPROVED",
-      "notes": "Round 2. Approved on substance. The four round-1 MATERIAL challenges are fixed. L1: section 4 now shows the forward EV/EBITDA arithmetic (11.0x on FY2026E EBITDA of 381.4bn, less FY2026E net debt of 410.3bn, over 2,696.2m shares, a little below the 1,445 price) beside the 465, states and sources the trailing-trough basis, justifies the full peer set, and removes the independent-corroboration language from section 4 and the summary. L2: the extreme_call justification no longer claims three-way convergence, names the DCF 462 and EV/EBITDA 465 as the pairing and the trough-basis P/E 111 as the -76% outlier, and restates the post-discount target as 386 (pre-discount 482 weighted, 470 base). L3: the revenue_growth basis states the FY2026E Q4 of 618.0bn against 562.9bn, the 2,500.7bn total and the 2,445.6-2,563.7bn bracket, matching the report. L4: F38 is dropped and F32 is rekeyed and relabelled as the pre-UMA week close of 1,955 with the S10 quote. cov_report check passes on facts and lint; QC round 2 passes with no BLOCK. Base case is anchored, not haircut: FY2026E gross margin 21.9% equals the 9M2026 actual, opex 10.0% equals the 9M actual, D&A 3.35% is restated from the notes, and FY2026E revenue of 2,500.7bn sits between a flat prior-year Q4 and the seasonal weight. Scenario shocks are mirrored (revenue +/-3pp, gross margin +/-2.5pp, cost of debt +/-1.5pp), probabilities are base 45%, bear 30%, bull 25%, and the ordering is bear 261 < base 470 < bull 771. ALDO is the only name at signoff in MATERIALS_OTHER (NIKL is parked), so there is no batch tilt; the SELL is name-specific at DCF 462 against a 1,445 price. Three non-blocking text defects from QC round 2 are recorded for the next version and do not change the rating, target or forecast: (i) the grid corner is 738 against a half-price of 722.5, so the summary and section 4 should say about half or 51%, not less than half; (ii) the drift.gross_margin and extreme_call justifications and the gross_margin basis say the margin fades to 16.5% by FY2030E when the model is 17.0% at FY2030E and 16.5% is the long-run rate; (iii) section 4 says market capitalisation is 27.2x FY2025 EBITDA when 27.2x is EV/EBITDA and the market-cap multiple is 23.9x. These are label and rounding errors that do not touch a model input, so I am approving rather than parking the name for a third round; correct all three in the next version."
+      "notes": "Round 2. Approved on substance. The four round-1 MATERIAL challenges are fixed. L1: section 4 now shows the forward EV/EBITDA arithmetic (11.0x on FY2026E EBITDA of 381.4bn, less FY2026E net debt of 410.3bn, over 2,696.2m shares, a little below the 1,445 price) beside the 465, states and sources the trailing-trough basis, justifies the full peer set, and removes the independent-corroboration language from section 4 and the summary. L2: the extreme_call justification no longer claims three-way convergence, names the DCF 462 and EV/EBITDA 465 as the pairing and the trough-basis P/E 111 as the -76% outlier, and restates the post-discount target as 386 (pre-discount 482 weighted, 470 base). L3: the revenue_growth basis states the FY2026E Q4 of 618.0bn against 562.9bn, the 2,500.7bn total and the 2,445.6-2,563.7bn bracket, matching the report. L4: F38 is dropped and F32 is rekeyed and relabelled as the pre-UMA week close of 1,955 with the S10 quote. The report check passes on facts and lint; QC round 2 passes with no BLOCK. Base case is anchored, not haircut: FY2026E gross margin 21.9% equals the 9M2026 actual, opex 10.0% equals the 9M actual, D&A 3.35% is restated from the notes, and FY2026E revenue of 2,500.7bn sits between a flat prior-year Q4 and the seasonal weight. Scenario shocks are mirrored (revenue +/-3pp, gross margin +/-2.5pp, cost of debt +/-1.5pp), probabilities are base 45%, bear 30%, bull 25%, and the ordering is bear 261 < base 470 < bull 771. ALDO is the only name at signoff in MATERIALS_OTHER (NIKL is parked), so there is no batch tilt; the SELL is name-specific at DCF 462 against a 1,445 price. Three non-blocking text defects from QC round 2 are recorded for the next version and do not change the rating, target or forecast: (i) the grid corner is 738 against a half-price of 722.5, so the summary and section 4 should say about half or 51%, not less than half; (ii) the drift.gross_margin and extreme_call justifications and the gross_margin basis say the margin fades to 16.5% by FY2030E when the model is 17.0% at FY2030E and 16.5% is the long-run rate; (iii) section 4 says market capitalisation is 27.2x FY2025 EBITDA when 27.2x is EV/EBITDA and the market-cap multiple is 23.9x. These are label and rounding errors that do not touch a model input, so I am approving rather than parking the name for a third round; correct all three in the next version."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2752,9 +2760,9 @@
           "id": "Q9",
           "severity": "NOTE",
           "area": "text_vs_numbers",
-          "finding": "The report prose on the FY2026E revenue build is now correct (a fourth quarter a little above the prior-year seasonal quarter), but fund record revenue_growth basis still says a fourth quarter at the prior-year seasonal weight gives about 2,500bn. The prior-year seasonal weight gives 2,563.7bn; 2,500.7bn sits between that and a flat prior-year Q4 of 2,445.6bn.",
+          "finding": "The report prose on the FY2026E revenue build is now correct (a fourth quarter a little above the prior-year seasonal quarter), but the assumptions sheet revenue_growth basis still says a fourth quarter at the prior-year seasonal weight gives about 2,500bn. The prior-year seasonal weight gives 2,563.7bn; 2,500.7bn sits between that and a flat prior-year Q4 of 2,445.6bn.",
           "response": "accepted",
-          "answer": "fund record revenue_growth basis now states the Q4 figure actually used, FY2026E Q4 of 618.0bn against prior-year Q4 of 562.9bn, giving FY2026E revenue of 2,500.7bn, and keeps the bracket that this sits between a flat prior-year Q4 of 2,445.6bn and the prior-year seasonal weight at the 9M growth rate of 2,563.7bn [S5][S0]. The file now matches the report build."
+          "answer": "The assumptions sheet revenue_growth basis now states the Q4 figure actually used, FY2026E Q4 of 618.0bn against prior-year Q4 of 562.9bn, giving FY2026E revenue of 2,500.7bn, and keeps the bracket that this sits between a flat prior-year Q4 of 2,445.6bn and the prior-year seasonal weight at the 9M growth rate of 2,563.7bn [S5][S0]. The file now matches the report build."
         },
         {
           "id": "Q10",
@@ -2762,10 +2770,11 @@
           "area": "facts_hygiene",
           "finding": "F32 price_uma_15oct2026 and F38 w52_high_uma_date quote the same 1,955 figure from S10, and S10 describes it as the close of the week before the UMA, not the 15 October close. Duplicate, and mislabelled by date.",
           "response": "accepted",
-          "answer": "F38 is dropped as a duplicate. F32 is rekeyed to price_pre_uma_week_close and relabelled as the close of the week before the 19-23 October 2026 selloff, with the verbatim S10 quote that describes 1,955 as the prior-week close and 1,370 as the 23 October close [S10]. cov_report check was re-run after the change and returns PASS."
+          "answer": "F38 is dropped as a duplicate. F32 is rekeyed to price_pre_uma_week_close and relabelled as the close of the week before the 19-23 October 2026 selloff, with the verbatim S10 quote that describes 1,955 as the prior-week close and 1,370 as the 23 October close [S10]. The report check was re-run after the change and returns PASS."
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

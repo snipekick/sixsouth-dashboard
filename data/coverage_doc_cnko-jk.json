@@ -276,7 +276,7 @@
           },
           {
             "type": "para",
-            "text": "The second risk is the contract. Two PLN subsidiaries account for essentially all revenue, and the CIF PJBB that runs to 29 October 2029 is the reason the business exists [S2, S4]. A re-tender at a thinner spread, a switch to a different supplier, or a delay in the offtake schedule would hit volumes and margin at the same time. The company's FY2026 delivery target is the contract quantity, below the FY2025 shipment, which tells us the book is being run for spread rather than growth [S2, F3, F4, F73]. We treat contract loss as the central bear case, not a remote tail: the bear scenario assumes no renewal after October 2029 and is valued at nil."
+            "text": "The second risk is the contract. Two PLN subsidiaries account for essentially all revenue, and the CIF PJBB that runs to 29 October 2029 is the reason the business exists [S2, S4]. A re-tender at a thinner spread, a switch to a different supplier, or a delay in the offtake schedule would hit volumes and margin at the same time. The company's FY2026 delivery target is the contract quantity, below the FY2025 shipment, which tells us the book is being run for spread rather than growth [S2, S4]. We treat contract loss as the central bear case, not a remote tail: the bear scenario assumes no renewal after October 2029 and is valued at nil."
           },
           {
             "type": "para",
@@ -435,18 +435,24 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-01T08:31:53+07:00"
+    "rendered_at": "2026-12-25T15:12:44+07:00"
   },
   "meta": {
-    "rating": "BUY",
-    "tp": 193.0,
+    "rating": "NOT RATED",
+    "tp": null,
     "price": 37.0,
     "tp_fundamental": 193.0,
     "konglo": false,
-    "suspended": null,
+    "suspended": {
+      "at": "2026-12-25T15:12:30+07:00",
+      "reason": "No trade on at least 60 of the last 63 trading days: the last price is not a market price. The rating is withdrawn until trading resumes.",
+      "prior_rating": "BUY",
+      "prior_tp": 193.0
+    },
     "price_date": "2026-10-27",
-    "tr_pct": 420.37,
-    "upside_pct": 420.37,
+    "tr_pct": null,
+    "split_since_report": null,
+    "upside_pct": null,
     "v0": 246.0,
     "tp_base": 299.0,
     "dps12": 0.0,
@@ -683,7 +689,7 @@
         "tp": 299.0,
         "v0": 246.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -694,17 +700,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "WACC"
           }
         ]
       },
@@ -717,17 +726,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "WACC"
           }
         ]
       }
@@ -871,7 +883,8 @@
       "factor": -0.143226,
       "period": "FY2027E",
       "implied_value": -0.123226,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2307,9 +2320,9 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "Investment summary / 4. Valuation",
-        "challenge": "The headline market-cap figure is a unit error repeated twice. fund record uses {{mkt.mcap_idr|idrbn}}; mkt.mcap_idr is 331,385,364,622 IDR (Rp331.4bn), but the formatter appends \"bn\" without dividing, so the summary and thesis bullet 3 print \"IDR331,385,364,622.0bn\" - 1e9 times the true market cap and about 1e9 times FY2025 EBITDA, immediately next to the \"1.4x FY2025 EBITDA\" claim. The true multiple (mult.FY2025A.ev_ebitda 1.369) is computed correctly, so the error is presentation, not model; but a reader cannot verify the valuation anchor as printed.",
+        "challenge": "The headline market-cap figure is a unit error repeated twice. The report uses IDR331.4bn; mkt.mcap_idr is 331,385,364,622 IDR (Rp331.4bn), but the formatter appends \"bn\" without dividing, so the summary and thesis bullet 3 print \"IDR331,385,364,622.0bn\" - 1e9 times the true market cap and about 1e9 times FY2025 EBITDA, immediately next to the \"1.4x FY2025 EBITDA\" claim. The true multiple (mult.FY2025A.ev_ebitda 1.369) is computed correctly, so the error is presentation, not model; but a reader cannot verify the valuation anchor as printed.",
         "response": "accepted",
-        "answer": "Accepted. mkt.mcap_idr is denominated in rupiah, so |idrbn appended \"bn\" without dividing. Every market-cap and ADTV placeholder now uses |idrb, which divides by 1e9: the market cap renders IDR331.4bn in the summary, thesis and section 2, and no |idrbn placeholder remains in fund record."
+        "answer": "Accepted. mkt.mcap_idr is denominated in rupiah, so |idrbn appended \"bn\" without dividing. Every market-cap and ADTV placeholder now uses |idrb, which divides by 1e9: the market cap renders IDR331.4bn in the summary, thesis and section 2, and no |idrbn placeholder remains in the report."
       },
       {
         "id": "C2",
@@ -2352,7 +2365,7 @@
         "severity": "MATERIAL",
         "category": "missing_bear_case",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "The report says \"we treat a contract loss as the central bear case, not a remote tail\", but the bear scenario only adds -3pp to revenue growth, -3pp to gross margin and +2pp to WACC (fund record scenarios.bear). It does not model loss of the PLN book, a bank acceleration, a debt-for-equity swap or a rights issue - although a capital deficiency of 1,064bn makes some capital action likely, and a Rp300bn raise at Rp37 would add 8.1bn shares (+90% dilution). All three scenarios value the equity at 8-21x the price, so the probability-weighted 508 cannot reflect the downside the report says it fears.",
+        "challenge": "The report says \"we treat a contract loss as the central bear case, not a remote tail\", but the bear scenario only adds -3pp to revenue growth, -3pp to gross margin and +2pp to WACC (the assumptions sheet scenarios.bear). It does not model loss of the PLN book, a bank acceleration, a debt-for-equity swap or a rights issue - although a capital deficiency of 1,064bn makes some capital action likely, and a Rp300bn raise at Rp37 would add 8.1bn shares (+90% dilution). All three scenarios value the equity at 8-21x the price, so the probability-weighted 508 cannot reflect the downside the report says it fears.",
         "response": "accepted",
         "answer": "Accepted. The bear is rebuilt as a harsher, sourced scenario: no renewal after October 2029, the H1 spread trough persisting, a failed refinancing, a three-hundred-basis-point higher required return and the capital deficiency closed at a distressed price. It values at nil and carries a 30% probability. The bull mirrors the same drivers within the contract's +20% volume band, and the asymmetry is justified in qc_justifications. The report also states that a Rp300bn rights issue at Rp37 would add about 8.1bn shares, roughly doubling the count, and that the modelled bear is a floor rather than the worst case. The weighted target is Rp193 and the rating BUY."
       },
@@ -2397,7 +2410,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The EV/EBITDA cross-check applies 17.25x to FY2025A EBITDA of 334.8bn - the peak year - and carries 20% weight. fund record peers show the median is computed from ten trailing multiples spread from 3.04x (DWGL) to 46.50x (SGER); the closest distribution/trading names are 3.0-7.4x (DWGL 3.04, MAHA 5.36, BBRM 6.68, TPMA 7.44), and the 17.25x median is set by 21.6-46.5x logistics/asset names (RMKE, MBSS, TCPI, BESS, SGER). The cross-check contributes 0.2 x (643.5 - 331.9) = Rp62 of the Rp394 blended today value (Rp74 of the Rp465 base one-year value). The multiple is also cited [S0], which is CNKO's own Yahoo page and cannot support a peer median.",
+        "challenge": "The EV/EBITDA cross-check applies 17.25x to FY2025A EBITDA of 334.8bn - the peak year - and carries 20% weight. The company model peers show the median is computed from ten trailing multiples spread from 3.04x (DWGL) to 46.50x (SGER); the closest distribution/trading names are 3.0-7.4x (DWGL 3.04, MAHA 5.36, BBRM 6.68, TPMA 7.44), and the 17.25x median is set by 21.6-46.5x logistics/asset names (RMKE, MBSS, TCPI, BESS, SGER). The cross-check contributes 0.2 x (643.5 - 331.9) = Rp62 of the Rp394 blended today value (Rp74 of the Rp465 base one-year value). The multiple is also cited [S0], which is CNKO's own Yahoo page and cannot support a peer median.",
         "response": "accepted",
         "answer": "Accepted. The EV/EBITDA weight is set to zero and the cross-check is removed from the target; the 17.25x median and the peak-on-peak multiple are no longer used. Section 4 states why: the engine strikes the multiple on FY2025A peak EBITDA of 334.8bn and the peer set's trailing multiples are too dispersed (about three times to more than forty times) to form a comparable median. P/BV is also zero on negative book, so the DCF carries 100% of the weight."
       },
@@ -2442,7 +2455,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "2. Industry overview and competitive positioning",
-        "challenge": "The coal price references are attributed to the wrong sources. Section 2 says \"Newcastle spot was US$150.3 ... while the HBA reference was US$126.8 [S6]\"; S6 (investor.id, 4,758 chars) contains Newcastle October 150.15 / November 150.35 / December 152.65 and no HBA line at all, and 126.81 is the coal deck's HBA spot sourced to S1/S14 in fund record Sections 3 and 7 similarly cite [S3, S6] for the deck's FY2025A 108.4, FY2026E 137.0 and FY2027E 118.0; S3 is the audited financial statements and S6 carries no such path. The numbers are the reviewed deck's, but a reader checking the citations finds nothing.",
+        "challenge": "The coal price references are attributed to the wrong sources. Section 2 says \"Newcastle spot was US$150.3 ... while the HBA reference was US$126.8 [S6]\"; S6 (investor.id, 4,758 chars) contains Newcastle October 150.15 / November 150.35 / December 152.65 and no HBA line at all, and 126.81 is the coal deck's HBA spot sourced to S1/S14 in the house coal deck. Sections 3 and 7 similarly cite [S3, S6] for the deck's FY2025A 108.4, FY2026E 137.0 and FY2027E 118.0; S3 is the audited financial statements and S6 carries no such path. The numbers are the reviewed deck's, but a reader checking the citations finds nothing.",
         "response": "accepted",
         "answer": "Accepted. Every coal-price citation is corrected: Newcastle spot now cites S6, the high-GAR HBA cites the newly registered S10 (DDTCNews on Kepmen 401.K/MB.01/MEM.B/2026), and the forward path is named as the house coal deck (World Bank Pink Sheet annual averages and Newcastle contract prints) rather than a false [S3, S6]. FY2022 revenue and EBIT now cite [S0, S3]; the peer-median citation is gone with the cross-check; and the special-monitoring status is now stated as unverifiable from the September release list [S9]. Section 2 also adds the DMO grade point (5,575 kcal AD / 4,290 AR against a 6,322 GAR cap) and the macro tilt."
       }
@@ -2462,7 +2475,7 @@
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "Spot-checks verify: F26/F50 debt reconciliations (381.8 = 122.5 bank + 259.0 factoring + 0.2 consumer; 350.5 = 91.8 + 258.6 + 0.1, S4 Note 39); F61/F62 capital deficiency 1,064.3/783.1 (S3 p.81); F53 receivables 327.6/114.6 (S4 p.4); F64/F65 258.6 at 14% (S4 Note 19); F66 336.6 at Bank Sinarmas; F4 2,000kt target (S2 p.38); F57 US$70 cap (S6); S3 auditor/BDO and the material-uncertainty going-concern paragraph; the 30 April 2029 factoring maturity. Failures: (a) FY2025 parent equity is -1,037.6bn in S3; the report prints -940.8bn citing [S3], which is the 30 June 2026 figure (F51/S4), repeated in summary, thesis bullet 3, section 1 and section 3; (b) the market-cap placeholder renders as IDR331,385,364,622.0bn (1e9x too high) in the summary and thesis; (c) HBA 126.81 and the deck coal path are cited [S3, S6] but S6 contains no HBA line and S3 no coal price - they are fund record values (S1/S14/S19/S23); (d) FY2022 revenue/EBIT cited [S3, S7] although neither filing covers FY2022; (e) the peer multiple 17.25 is cited [S0] (CNKO's own Yahoo page), not the peers' packs; (f) CNKO's special-monitoring/notation status is inferred from absence from the S9 release list and is never sourced. C1, C2, C16."
+        "note": "Spot-checks verify: F26/F50 debt reconciliations (381.8 = 122.5 bank + 259.0 factoring + 0.2 consumer; 350.5 = 91.8 + 258.6 + 0.1, S4 Note 39); F61/F62 capital deficiency 1,064.3/783.1 (S3 p.81); F53 receivables 327.6/114.6 (S4 p.4); F64/F65 258.6 at 14% (S4 Note 19); F66 336.6 at Bank Sinarmas; F4 2,000kt target (S2 p.38); F57 US$70 cap (S6); S3 auditor/BDO and the material-uncertainty going-concern paragraph; the 30 April 2029 factoring maturity. Failures: (a) FY2025 parent equity is -1,037.6bn in S3; the report prints -940.8bn citing [S3], which is the 30 June 2026 figure (F51/S4), repeated in summary, thesis bullet 3, section 1 and section 3; (b) the market-cap placeholder renders as IDR331,385,364,622.0bn (1e9x too high) in the summary and thesis; (c) HBA 126.81 and the deck coal path are cited [S3, S6] but S6 contains no HBA line and S3 no coal price - they are the house coal deck values (S1/S14/S19/S23); (d) FY2022 revenue/EBIT cited [S3, S7] although neither filing covers FY2022; (e) the peer multiple 17.25 is cited [S0] (CNKO's own Yahoo page), not the peers' packs; (f) CNKO's special-monitoring/notation status is inferred from absence from the S9 release list and is never sourced. C1, C2, C16."
       },
       "valuation_method_fit": {
         "status": "issue",
@@ -2595,6 +2608,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

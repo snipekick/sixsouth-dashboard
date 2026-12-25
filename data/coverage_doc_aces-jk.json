@@ -160,7 +160,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "**The history is two different companies.** From FY2022 to FY2024 ACES grew sales from IDR6,762.8bn rupiah to IDR8,582.5bn, an increase of roughly a quarter, with the operating margin holding inside a band from 11.0% to 11.9% [S0]. Then FY2025 broke the series: revenue was flat at IDR8,638.7bn, gross margin slipped to 47.6%, and the cost base grew faster than sales, so operating profit fell to IDR623.8bn and earnings per share moved -24.9% [S0]. The cause is the re-brand: a network-wide change of signage, merchandise and systems, a new value format launched from a standing start, and the supplier renegotiation that followed the licence loss, all landing in a year when the sales base did not grow."
+            "text": "**The history is two different companies.** From FY2022 to FY2024 ACES grew sales from IDR6,762.8bn to IDR8,582.5bn, an increase of roughly a quarter, with the operating margin holding inside a band from 11.0% to 11.9% [S0]. Then FY2025 broke the series: revenue was flat at IDR8,638.7bn, gross margin slipped to 47.6%, and the cost base grew faster than sales, so operating profit fell to IDR623.8bn and earnings per share moved -24.9% [S0]. The cause is the re-brand: a network-wide change of signage, merchandise and systems, a new value format launched from a standing start, and the supplier renegotiation that followed the licence loss, all landing in a year when the sales base did not grow."
           },
           {
             "type": "para",
@@ -380,6 +380,13 @@
         "date": "2026-11-03",
         "kind": "news"
       },
+      "S5": {
+        "title": "Perkuat Tata Kelola, ACES Catat Pertumbuhan Kinerja di Kuartal III",
+        "url": "https://www.cnbcindonesia.com/market/20261103124447-17-781859/perkuat-tata-kelola-aces-catat-pertumbuhan-kinerja-di-kuartal-iii",
+        "publisher": "www.cnbcindonesia.com",
+        "date": "2026/11/03",
+        "kind": "news"
+      },
       "S6": {
         "title": "PT AHI fokus pacu daya saing AZKO seiring kembalinya ACE Hardware - ANTARA News",
         "url": "https://www.antaranews.com/berita/5735143/pt-ahi-fokus-pacu-daya-saing-azko-seiring-kembalinya-ace-hardware",
@@ -429,6 +436,13 @@
         "date": "2026-06-11",
         "kind": "news"
       },
+      "S14": {
+        "title": "ACES Cetak Laba Rp604,7 M di Kuartal-III, Ini 3 Faktor Pendorongnya",
+        "url": "https://www.fortuneidn.com/business/aces-cetak-laba-rp604-7-m-di-kuartal-iii-ini-3-faktor-pendorongnya-00-3dhnm-cl24kz",
+        "publisher": "www.fortuneidn.com",
+        "date": "2026-11-14",
+        "kind": "news"
+      },
       "S15": {
         "title": "Penjualan Ritel RI September 2026 Loyo, Anjlok 3,1%",
         "url": "https://www.cnbcindonesia.com/news/20261110103751-4-783809/penjualan-ritel-ri-september-2026-loyo-anjlok-31",
@@ -444,7 +458,7 @@
         "kind": "industry"
       }
     },
-    "rendered_at": "2026-12-21T17:35:14+07:00"
+    "rendered_at": "2026-12-25T15:12:31+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -455,6 +469,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": 91.61,
+    "split_since_report": null,
     "upside_pct": 81.28,
     "v0": 590.0,
     "tp_base": 628.0,
@@ -762,7 +777,7 @@
         "tp": 628.0,
         "v0": 590.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -773,22 +788,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.other_nonop",
             "op": "set",
-            "value": 0.0
+            "value": 0.0,
+            "label": "Other non-operating items"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Dividend payout"
           }
         ]
       },
@@ -801,22 +820,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.other_nonop",
             "op": "add",
-            "value": 60.0
+            "value": 60.0,
+            "label": "Other non-operating items"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": 0.12
+            "value": 0.12,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -956,7 +979,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2606,16 +2630,16 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Every fraction-valued placeholder written with the pctv filter renders 100x low in the filed document. Reproduce with render --section s4 and s1: fund record:58 prints an operating margin of 0.1% where fin.FY2024A/FY2025A.ebit_margin are 11.9%/7.2%; fund record:94 prints gross margin 0.5% for 47.6%; fund record:66 and :323 print a 0.1% dividend yield for mult.FY2026E.div_yield 0.1036 and a 0.2% FCFE yield for 0.1597; fund record:292 prints terminal growth of 0.0% where in.terminal_growth is 0.040; fund record:295 prints the terminal value as 0.5% of total where tv_share is 0.5106; fund record:385 prints a bear probability of 0.2% for prob 0.25. A reader cannot verify the margin history, the yield, the probability weights or the DCF's terminal dependence from the document as filed, and the same defect will sit in every report in the lane that uses pctv on a key without pct in it.",
+        "challenge": "Every fraction-valued placeholder written with the pctv filter renders 100x low in the filed document. Reproduce with render --section s4 and s1: the report prints an operating margin of 0.1% where fin.FY2024A/FY2025A.ebit_margin are 11.9%/7.2%; the report prints gross margin 0.5% for 47.6%; the report and :323 print a 0.1% dividend yield for mult.FY2026E.div_yield 0.1036 and a 0.2% FCFE yield for 0.1597; the report prints terminal growth of 0.0% where in.terminal_growth is 0.040; the report prints the terminal value as 0.5% of total where tv_share is 0.5106; the report prints a bear probability of 0.2% for prob 0.25. A reader cannot verify the margin history, the yield, the probability weights or the DCF's terminal dependence from the document as filed, and the same defect will sit in every report in the lane that uses pctv on a key without pct in it.",
         "response": "accepted",
-        "answer": "Fixed: every fraction-valued placeholder now uses |pct (ebit/gross margin, eps growth, both yields, terminal growth, tv_share, scenario probability) and I re-rendered all sections to confirm 7.2%, 47.6%, 10.3%, 15.9%, 4.0%, 51.1% and 25.0%. The formatter itself is defective: pctv assumes a percent already, but the unit guard only matches rate keys, so margin, yield and probability keys pass through silently. I cannot edit calculation engine so OPS owns that fix [S0]."
+        "answer": "Fixed: every fraction-valued placeholder now uses |pct (ebit/gross margin, eps growth, both yields, terminal growth, tv_share, scenario probability) and I re-rendered all sections to confirm 7.2%, 47.6%, 10.3%, 15.9%, 4.0%, 51.1% and 25.0%. The formatter itself is defective: pctv assumes a percent already, but the unit guard only matches rate keys, so margin, yield and probability keys pass through silently. I cannot edit the calculation engine, so OPS owns that fix [S0]."
       },
       {
         "id": "C2",
         "severity": "FATAL",
         "category": "bias_and_tone",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "Scenarios shock only a.* inputs and val.wacc, so the P/E (30%) and EV/EBITDA (10%) legs are recomputed on unshocked metrics: bear v0 451.79 = 0.6 x 427.35 + 0.3 x 504.97 + 0.1 x 438.87 (fund record valuation.scenarios.bear against methods.pe.value 504.97 and methods.ev_ebitda.value 438.87), and the same holds for bull v0 838.06. Forty per cent of the weight is therefore frozen at base-case values in every scenario, which is what floors the bear at Rp482 and produces the report's central claim, repeated in the frontmatter thesis, that the shares sit above today's price even in the bear case. The narrative is not implemented either: revenue_growth add -0.030 leaves FY2026E growth at 4.4% and every forecast year still growing, so the negative same-store sales the bear describes never occurs, and there is no shock to a.other_nonop although the bear narrative says that income proves non-recurring.",
+        "challenge": "Scenarios shock only a.* inputs and val.wacc, so the P/E (30%) and EV/EBITDA (10%) legs are recomputed on unshocked metrics: bear v0 451.79 = 0.6 x 427.35 + 0.3 x 504.97 + 0.1 x 438.87 (the company model valuation.scenarios.bear against methods.pe.value 504.97 and methods.ev_ebitda.value 438.87), and the same holds for bull v0 838.06. Forty per cent of the weight is therefore frozen at base-case values in every scenario, which is what floors the bear at Rp482 and produces the report's central claim, repeated in the frontmatter thesis, that the shares sit above today's price even in the bear case. The narrative is not implemented either: revenue_growth add -0.030 leaves FY2026E growth at 4.4% and every forecast year still growing, so the negative same-store sales the bear describes never occurs, and there is no shock to a.other_nonop although the bear narrative says that income proves non-recurring.",
         "response": "accepted",
         "answer": "Accepted and partly fixed. Both cases now shock the same four drivers including a.other_nonop (zero in the bear) and a.payout (65% bear, 92% bull), within the four-shock limit. I recomputed both multiple legs by hand on each case own earnings: bear Rp435 against the engine Rp535, bull Rp787 against Rp746, corrected probability-weighted target about Rp623 against the filed Rp638. The scenario engine can only shock model inputs and not the pack LTM metrics, so the table still carries the frozen legs; the report now states that, no longer calls the bear a floor, and the thesis is rewritten [S9, S0]."
       },
@@ -2809,7 +2833,7 @@
       },
       "consistency_with_sector_deck": {
         "status": "no_issue",
-        "note": "Checked against operating configuration weights 60/30/10, multiple_source blend, beta_unlevered_default 0.9 and decks [macro] are the house settings used unchanged, not overridden; the macro deck's CPI 3.28 and real GDP 5.29 supply the terminal-growth anchor, the cost currency is rupiah with imported content named, and no royalty regime applies to this industry. The desk's INDO consumer-discretionary AVOID tilt is named in section 5 rather than ignored."
+        "note": "Checked against the house industry table: weights 60/30/10, multiple_source blend, beta_unlevered_default 0.9 and decks [macro] are the house settings used unchanged, not overridden; the macro deck's CPI 3.28 and real GDP 5.29 supply the terminal-growth anchor, the cost currency is rupiah with imported content named, and no royalty regime applies to this industry. The desk's INDO consumer-discretionary AVOID tilt is named in section 5 rather than ignored."
       },
       "conservatism_audit": {
         "status": "issue",
@@ -2919,7 +2943,7 @@
           "area": "housekeeping",
           "finding": "assumptions qc_justifications still carries scenario.symmetry.a.other_nonop and scenario.symmetry.a.payout, which the engine reports as orphan justifications (no live flag of that id), so the audit trail shows two answered questions that were never asked in this round.",
           "response": "accepted",
-          "answer": "Removed the two orphan scenario.symmetry justifications from fund record; the deliberate scenario asymmetry is already stated in section 5 of the report, so no audit trail is lost [S0]"
+          "answer": "Removed the two orphan scenario.symmetry justifications from the assumptions sheet; the deliberate scenario asymmetry is already stated in section 5 of the report, so no audit trail is lost [S0]"
         },
         {
           "id": "Q16",
@@ -2931,6 +2955,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2968,90 +2993,90 @@
     {
       "date": "2026-12-15",
       "title": "ACES Mulai Buyback Rp200 Miliar, Sahamnya Naik 4,49% Saat IHSG Melemah",
-      "url": "https://swa.co.id/read/480741/aces-mulai-buyback-rp200-miliar-sahamnya-naik-449-saat-ihsg-melemah",
       "publisher": "swa.co.id",
       "materiality": "material",
-      "note": "PT Aspirasi Hidup Indonesia Tbk (ACES) commenced its Rp200 billion share buyback program on December 14, 2026."
+      "note": "PT Aspirasi Hidup Indonesia Tbk (ACES) commenced its Rp200 billion share buyback program on December 14, 2026.",
+      "url": "https://swa.co.id/read/480741/aces-mulai-buyback-rp200-miliar-sahamnya-naik-449-saat-ihsg-melemah"
     },
     {
       "date": "2026-12-17",
       "title": "ACES masuk pasar perlengkapan outdoor lewat Montec di 295 toko",
-      "url": "https://journalarta.com/news/2026/12/18/aces-masuk-pasar-perlengkapan-outdoor-lewat-montec-di-295-toko/",
       "publisher": "journalarta.com",
       "materiality": "minor",
-      "note": "PT Aspirasi Hidup Indonesia Tbk (ACES) launched outdoor gear brand Montec, offering tents to cooking equipment across 295 AZKO stores."
+      "note": "PT Aspirasi Hidup Indonesia Tbk (ACES) launched outdoor gear brand Montec, offering tents to cooking equipment across 295 AZKO stores.",
+      "url": "https://journalarta.com/news/2026/12/18/aces-masuk-pasar-perlengkapan-outdoor-lewat-montec-di-295-toko/"
     },
     {
       "date": "2026-12-18",
       "title": "AZKO Kenalkan Ragam Perlengkapan Outdoor Praktis, Berkemah Makin Mudah",
-      "url": "https://www.cnbcindonesia.com/news/20261218162657-4-795459/azko-kenalkan-ragam-perlengkapan-outdoor-praktis-berkemah-makin-mudah",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "PT Aspirasi Hidup Indonesia Tbk (ACES) launched outdoor gear brand Montec and held a promotional exhibition at Gandaria City Mall on 14-27 Dec 2026."
+      "note": "PT Aspirasi Hidup Indonesia Tbk (ACES) launched outdoor gear brand Montec and held a promotional exhibition at Gandaria City Mall on 14-27 Dec 2026.",
+      "url": "https://www.cnbcindonesia.com/news/20261218162657-4-795459/azko-kenalkan-ragam-perlengkapan-outdoor-praktis-berkemah-makin-mudah"
     },
     {
       "date": "2026-12-15",
       "title": "&#8203;Buyback Rp 200 Miliar Bikin Harga Saham ACES Naik 4% Lebih, Saatnya Beli / Jual?",
-      "url": "https://investasi.kontan.co.id/news/buyback-rp-200-miliar-bikin-harga-saham-aces-naik-4-lebih-saatnya-beli-jual",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "ACES prepares Rp 200 billion share buyback; share price rose over 4%."
+      "note": "ACES prepares Rp 200 billion share buyback; share price rose over 4%.",
+      "url": "https://investasi.kontan.co.id/news/buyback-rp-200-miliar-bikin-harga-saham-aces-naik-4-lebih-saatnya-beli-jual"
     },
     {
       "date": "2026-12-14",
       "title": "Buyback Saham Jadi Katalis Positif Bagi Aspirasi Hidup (ACES), Simak Prospeknya",
-      "url": "https://investasi.kontan.co.id/news/buyback-saham-jadi-katalis-positif-bagi-aspirasi-hidup-aces-simak-prospeknya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "PT Aspirasi Hidup Indonesia Tbk (ACES) plans a share buyback of up to 514 million shares with a maximum budget of Rp 200 billion."
+      "note": "PT Aspirasi Hidup Indonesia Tbk (ACES) plans a share buyback of up to 514 million shares with a maximum budget of Rp 200 billion.",
+      "url": "https://investasi.kontan.co.id/news/buyback-saham-jadi-katalis-positif-bagi-aspirasi-hidup-aces-simak-prospeknya"
     },
     {
       "date": "2026-11-18",
       "title": "Ekspansi AZKO Makin Agresif, Cek Prospek Kinerja ACES hingga 2027",
-      "url": "https://investasi.kontan.co.id/news/ekspansi-azko-makin-agresif-cek-prospek-kinerja-aces-hingga-2027",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "ACES raised its 2026 AZKO store opening target to 40-45 outlets, per Kontan. Company-level expansion target change."
+      "note": "ACES raised its 2026 AZKO store opening target to 40-45 outlets, per Kontan. Company-level expansion target change.",
+      "url": "https://investasi.kontan.co.id/news/ekspansi-azko-makin-agresif-cek-prospek-kinerja-aces-hingga-2027"
     },
     {
       "date": "2026-11-07",
       "title": "Azko (ACES) Geser Ekspansi Gerai ke Tahun Depan, Bagaimana Prospek Sahamnya?",
-      "url": "https://investasi.kontan.co.id/news/azko-aces-geser-ekspansi-gerai-ke-tahun-depan-bagaimana-prospek-sahamnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "ACES shifted AZKO and NEKA store expansion to next year; company cited positive performance through end-2026 on year-end shopping momentum and digitalisation."
+      "note": "ACES shifted AZKO and NEKA store expansion to next year; company cited positive performance through end-2026 on year-end shopping momentum and digitalisation.",
+      "url": "https://investasi.kontan.co.id/news/azko-aces-geser-ekspansi-gerai-ke-tahun-depan-bagaimana-prospek-sahamnya"
     },
     {
       "date": "2026-11-05",
       "title": "Ekspansi Gerai Azko (ACES) Tertinggal dari Target, Begini Prospek Sahamnya",
-      "url": "https://investasi.kontan.co.id/news/ekspansi-gerai-azko-aces-tertinggal-dari-target-begini-prospek-sahamnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Kontan: ACES opened 15 AZKO and 16 NEKA stores by August vs 2026 targets of 25-30 and 40-50; 9M26 sales Rp6.9tn (+8.3% yoy), profit Rp604.7bn (+25.7%)."
+      "note": "Kontan: ACES opened 15 AZKO and 16 NEKA stores by August vs 2026 targets of 25-30 and 40-50; 9M26 sales Rp6.9tn (+8.3% yoy), profit Rp604.7bn (+25.7%).",
+      "url": "https://investasi.kontan.co.id/news/ekspansi-gerai-azko-aces-tertinggal-dari-target-begini-prospek-sahamnya"
     },
     {
       "date": "2026-11-04",
       "title": "Emiten Ritel Kompak Catat Rapor Hijau hingga September 2026, Begini Prospek Sahamnya",
-      "url": "https://investasi.kontan.co.id/news/emiten-ritel-kompak-catat-rapor-hijau-hingga-september-2026-begini-prospek-sahamnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Retail issuers ERAA, AMRT, ACES, MAPI, MAPA and MIDI reported performance growth through September 2026 amid weak purchasing power, according to the article."
+      "note": "Retail issuers ERAA, AMRT, ACES, MAPI, MAPA and MIDI reported performance growth through September 2026 amid weak purchasing power, according to the article.",
+      "url": "https://investasi.kontan.co.id/news/emiten-ritel-kompak-catat-rapor-hijau-hingga-september-2026-begini-prospek-sahamnya"
     },
     {
       "date": "2026-11-03",
       "title": "Perkuat Tata Kelola, ACES Catat Pertumbuhan Kinerja di Kuartal III",
-      "url": "https://www.cnbcindonesia.com/market/20261103124447-17-781859/perkuat-tata-kelola-aces-catat-pertumbuhan-kinerja-di-kuartal-iii",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "ACES reported third-quarter sales of Rp6.9 trillion and profit of Rp604.7 billion, and received a 2026 governance award."
+      "note": "ACES reported third-quarter sales of Rp6.9 trillion and profit of Rp604.7 billion, and received a 2026 governance award.",
+      "url": "https://www.cnbcindonesia.com/market/20261103124447-17-781859/perkuat-tata-kelola-aces-catat-pertumbuhan-kinerja-di-kuartal-iii"
     },
     {
       "date": "2026-10-28",
       "title": "AZKO Berbagi Cahaya Salurkan Lebih dari 32.000 Lampu LED ke Pelosok RI",
-      "url": "https://www.cnbcindonesia.com/news/20261028134109-4-780176/azko-berbagi-cahaya-salurkan-lebih-dari-32000-lampu-led-ke-pelosok-ri",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "PT Aspirasi Hidup Indonesia (ACES) launched the AZKO Berbagi Cahaya programme, distributing 32,818 LED lamps to remote areas to support energy efficiency and climate-change mitigation."
+      "note": "PT Aspirasi Hidup Indonesia (ACES) launched the AZKO Berbagi Cahaya programme, distributing 32,818 LED lamps to remote areas to support energy efficiency and climate-change mitigation.",
+      "url": "https://www.cnbcindonesia.com/news/20261028134109-4-780176/azko-berbagi-cahaya-salurkan-lebih-dari-32000-lampu-led-ke-pelosok-ri"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

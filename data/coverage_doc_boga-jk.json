@@ -17,9 +17,9 @@
       "thesis": [
         "The company is a dealer, not a franchise. Revenue is the sale of Honda cars and spare parts plus a small operating-lease book, and one supplier accounts for more than half of consolidated revenue [S12]. Unit economics are set by the principal, not by the company.",
         "Trading has decoupled from the business. The stock re-rated on a name change, a new controlling shareholder and a small distribution acquisition, while revenue fell -46.7% in FY2025 and a further -27.1% in our forecast, even as national wholesales rose 679,020 units over nine months [S13][S9].",
-        "{'The most likely path is stabilisation, not a return to the old peak': 'services and operating leases now carry the gross margin, vehicle volume is structurally challenged by Chinese brands, and the acquired Chery franchise is small and itself shrinking [S10][S13].'}",
+        "The most likely path is stabilisation, not a return to the old peak: services and operating leases now carry the gross margin, vehicle volume is structurally challenged by Chinese brands, and the acquired Chery franchise is small and itself shrinking [S10][S13].",
         "Our DCF, on a 11.9% WACC with a terminal value that is 46.1% of the total, gives Rp81, just below the hard-asset floor of land at cost plus net cash; the EV/EBITDA cross-check gives Rp56 and P/E Rp5, both struck on a trough trailing year. We do not use P/B because the peer median is above the asset-heavy comparables and the book it would capitalise is one we judge overstated. The gap to the quote is not a modelling artefact.",
-        "{'Governance is the reason we would not own this even at a fair multiple': 'the regulator fined three former directors for misleading financial statements, the asset line at the centre of that finding is still on the balance sheet, and the controlling shareholder bought in at a fraction of the current price [S3][S11][S12].'}"
+        "Governance is the reason we would not own this even at a fair multiple: the regulator fined three former directors for misleading financial statements, the asset line at the centre of that finding is still on the balance sheet, and the controlling shareholder bought in at a fraction of the current price [S3][S11][S12]."
       ],
       "catalysts": [
         {
@@ -432,7 +432,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-11T01:36:46+07:00"
+    "rendered_at": "2026-12-25T15:12:39+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -443,6 +443,7 @@
     "suspended": null,
     "price_date": "2026-11-10",
     "tr_pct": -95.94,
+    "split_since_report": null,
     "upside_pct": -95.94,
     "v0": 71.0,
     "tp_base": 79.0,
@@ -750,7 +751,7 @@
         "tp": 79.0,
         "v0": 71.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -761,12 +762,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -779,12 +782,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.06
+            "value": 0.06,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -924,7 +929,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2856,6 +2862,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2928,42 +2935,42 @@
     {
       "date": "2026-11-04",
       "title": "OJK Rajin Jatuhkan Sanksi, Mengapa Kepercayaan Investor Pasar Modal Belum Pulih?",
-      "url": "https://investasi.kontan.co.id/news/ojk-rajin-jatuhkan-sanksi-mengapa-kepercayaan-investor-pasar-modal-belum-pulih",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "OJK imposed sanctions over stock manipulation in the PANR case, a financial-reporting violation at BOGA, and misuse of customer accounts, in an article on investor trust."
+      "note": "OJK imposed sanctions over stock manipulation in the PANR case, a financial-reporting violation at BOGA, and misuse of customer accounts, in an article on investor trust.",
+      "url": "https://investasi.kontan.co.id/news/ojk-rajin-jatuhkan-sanksi-mengapa-kepercayaan-investor-pasar-modal-belum-pulih"
     },
     {
       "date": "2026-11-04",
       "title": "OJK sanksi tiga direksi BOGA imbas informasi tidak benar soal dana IPO",
-      "url": "https://www.antaranews.com/berita/5830767/ojk-sanksi-tiga-direksi-boga-imbas-informasi-tidak-benar-soal-dana-ipo",
       "publisher": "www.antaranews.com",
       "materiality": "material",
-      "note": "OJK fined three directors of PT Bintang Oto Global (BOGA) over incorrect information about IPO proceeds."
+      "note": "OJK fined three directors of PT Bintang Oto Global (BOGA) over incorrect information about IPO proceeds.",
+      "url": "https://www.antaranews.com/berita/5830767/ojk-sanksi-tiga-direksi-boga-imbas-informasi-tidak-benar-soal-dana-ipo"
     },
     {
       "date": "2026-11-04",
       "title": "OJK Beri Sanksi 3 Kasus Pasar Modal, Ada Manipulasi Saham Rp 5,07 M",
-      "url": "https://www.cnbcindonesia.com/market/20261104093603-17-782143/ojk-beri-sanksi-3-kasus-pasar-modal-ada-manipulasi-saham-rp-507-m",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "OJK imposed administrative sanctions in three capital-market cases, including PANR share manipulation with Rp5.07 billion illegal gain and misleading financial statements at BOGA."
+      "note": "OJK imposed administrative sanctions in three capital-market cases, including PANR share manipulation with Rp5.07 billion illegal gain and misleading financial statements at BOGA.",
+      "url": "https://www.cnbcindonesia.com/market/20261104093603-17-782143/ojk-beri-sanksi-3-kasus-pasar-modal-ada-manipulasi-saham-rp-507-m"
     },
     {
       "date": "2026-11-04",
       "title": "Ada Kejanggalan Laporan Keuangan BOGA, OJK Sanksi 3 Direksi Rp 2,47 M",
-      "url": "https://www.cnbcindonesia.com/market/20261104095439-17-782150/ada-kejanggalan-laporan-keuangan-boga-ojk-sanksi-3-direksi-rp-247-m",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "OJK fined three BOGA directors a total of Rp2.47 billion over misleading financial statements."
+      "note": "OJK fined three BOGA directors a total of Rp2.47 billion over misleading financial statements.",
+      "url": "https://www.cnbcindonesia.com/market/20261104095439-17-782150/ada-kejanggalan-laporan-keuangan-boga-ojk-sanksi-3-direksi-rp-247-m"
     },
     {
       "date": "2026-11-04",
       "title": "OJK Bongkar Manipulasi PANR, Laporan Keuangan BOGA, dan Penyalahgunaan Rekening",
-      "url": "https://investasi.kontan.co.id/news/ojk-bongkar-manipulasi-panr-laporan-keuangan-boga-dan-penyalahgunaan-rekening",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "OJK imposed administrative sanctions and orders in three capital market cases: PANR share manipulation, misleading BOGA financial statements and misuse of investor accounts."
+      "note": "OJK imposed administrative sanctions and orders in three capital market cases: PANR share manipulation, misleading BOGA financial statements and misuse of investor accounts.",
+      "url": "https://investasi.kontan.co.id/news/ojk-bongkar-manipulasi-panr-laporan-keuangan-boga-dan-penyalahgunaan-rekening"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

@@ -141,7 +141,7 @@
           },
           {
             "type": "para",
-            "text": "Margins are the heart of the forecast, and the honest place to start is that GMFI does not report a gross profit. The audited consolidated income statement runs revenue of US$491.9m straight into a single operating-expense block of US$431.3m - employee expenses [F32], materials [F33], subcontract [F34], depreciation [F8], operational expenses [F35] and other operating expenses [F36] - and then to operating income of US$60.6m [S11 p.18]. There is no Pokok Pendapatan line anywhere in the filing. Every \"gross margin\" this house prints for GMFI, including the nine-month figure that used to anchor this section, is therefore a derived split, not a filing fact: the pack allocates the operating-expense block into cost of revenue and SG&A, and that allocation is a vendor construct with no Q3-2026 LK behind it - the company's investor-relations page still ends at the 30 June 2026 interim [S2]."
+            "text": "Margins are the heart of the forecast, and the honest place to start is that GMFI does not report a gross profit. The audited consolidated income statement runs revenue of US$491.9m straight into a single operating-expense block of US$431.3m - employee expenses [S11], materials [S11], subcontract [S11], depreciation [S7], operational expenses [S11] and other operating expenses [S11] - and then to operating income of US$60.6m [S11 p.18]. There is no Pokok Pendapatan line anywhere in the filing. Every \"gross margin\" this house prints for GMFI, including the nine-month figure that used to anchor this section, is therefore a derived split, not a filing fact: the pack allocates the operating-expense block into cost of revenue and SG&A, and that allocation is a vendor construct with no Q3-2026 LK behind it - the company's investor-relations page still ends at the 30 June 2026 interim [S2]."
           },
           {
             "type": "para",
@@ -215,15 +215,11 @@
           },
           {
             "type": "para",
-            "text": "We reject weighting transport\u2011services peers because an MRO franchise is not a shipping company; embedding their trough multiples in the target would import a structural discount where none existed before. We disclose the peer\u2011median data,"
+            "text": "We reject weighting transport\u2011services peers because an MRO franchise is not a shipping company; embedding their trough multiples in the target would import a structural discount where none existed before. We disclose the peer\u2011median data, the table below, as the datum a precedent\u2011multiple buyer would anchor on, and accept the divergence."
           },
           {
             "type": "block",
             "ref": "table:peers"
-          },
-          {
-            "type": "para",
-            "text": ", as the datum a precedent\u2011multiple buyer would anchor on, and accept the divergence."
           },
           {
             "type": "para",
@@ -416,7 +412,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-15T12:27:14+07:00"
+    "rendered_at": "2026-12-25T15:12:50+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -427,6 +423,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": 190.9,
+    "split_since_report": null,
     "upside_pct": 190.9,
     "v0": 105.0,
     "tp_base": 123.0,
@@ -712,7 +709,7 @@
         "tp": 123.0,
         "v0": 105.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -723,22 +720,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": 0.042
+            "value": 0.042,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       },
@@ -751,22 +752,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": -0.042
+            "value": -0.042,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Cost of debt (on opening debt)"
           }
         ]
       }
@@ -910,7 +915,8 @@
       "factor": -0.071485,
       "period": "FY2027E",
       "implied_value": 0.018515,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2618,7 +2624,7 @@
         "section": "4. Valuation",
         "challenge": "Valuation weights 100% DCF with multiple_source:own_history, versus LOGISTICS_TRANSPORT industry standard {dcf_fcff:0.6, ev_ebitda:0.25, pe:0.15} and multiple_source:peer_median. The justification that GMFI has no listed Indonesian MRO peer is fair, but the report dismisses all transport\u2011services peers (CASS.JK, BIRD.JK, SMDR.JK, TMAS.JK) without even a cross\u2011check table. The refusal to show peer\u2011median multiples as a conservative anchor leaves the terminal\u2011multiple bet (exit at ~10x vs entry at 7.2x) unanchored beyond the state\u2011transfer implied multiple.",
         "response": "accepted",
-        "answer": "added a transport-services peer cross-check paragraph and {{table:peers}} block in \u00a74; the peer median (EV/EBITDA and P/E around the high single digits on CASS/BIRD/SMDR/TMAS-type names [S0]) is shown but rejected as a weight because none share the MRO mix or USD revenue base; the state-transfer-implied multiple is the anchor"
+        "answer": "added a transport-services peer cross-check paragraph and the peers table block in \u00a74; the peer median (EV/EBITDA and P/E around the high single digits on CASS/BIRD/SMDR/TMAS-type names [S0]) is shown but rejected as a weight because none share the MRO mix or USD revenue base; the state-transfer-implied multiple is the anchor"
       },
       {
         "id": "C3",
@@ -2634,7 +2640,7 @@
         "severity": "FATAL",
         "category": "calibration",
         "section": "Model",
-        "challenge": "Model FY2025A EBITDA margin is 14.0% vs actual audited\u2011derived 16.2% (calibration gap -2.2pp). This means the DCF base year is not the company's actual FY2025A performance at that year's prices. The gap is material: ebitda FY2025A modelled USD79.9m vs actual USD79.9m matches, but the revenue denominator differs (modelled revenue appears lower than actual, causing the margin gap). The QC auditor will block this unless justified; the qc_justifications in fund record do not address it.",
+        "challenge": "Model FY2025A EBITDA margin is 14.0% vs actual audited\u2011derived 16.2% (calibration gap -2.2pp). This means the DCF base year is not the company's actual FY2025A performance at that year's prices. The gap is material: ebitda FY2025A modelled USD79.9m vs actual USD79.9m matches, but the revenue denominator differs (modelled revenue appears lower than actual, causing the margin gap). The QC auditor will block this unless justified; the qc_justifications in the assumptions sheet do not address it.",
         "response": "rebutted",
         "answer": "C4 misreads the calibration gate: the model's FY2025A EBITDA margin is 16.2% and matches the audited actual exactly; the -2.2pp is FY2026E (14.0%) versus FY2025A, sourced from the nine-month EBITDA margin of 13.9% [S3] with no Q4 margin uplift, and is below the engine's 5pp QC threshold so no flag fires; \u00a73 already explains the step-down"
       },
@@ -2770,6 +2776,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2828,50 +2835,50 @@
     {
       "date": "2026-11-15",
       "title": "GMFI Rampungkan Modernisasi Pesawat Hercules Ketiga Milik TNI AU",
-      "url": "https://www.idxchannel.com/market-news/gmfi-rampungkan-modernisasi-pesawat-hercules-ketiga-milik-tni-au",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "GMFI completed modernisation of a third C-130H Hercules aircraft for the Indonesian Air Force (TNI AU). No contract value or financial terms disclosed."
+      "note": "GMFI completed modernisation of a third C-130H Hercules aircraft for the Indonesian Air Force (TNI AU). No contract value or financial terms disclosed.",
+      "url": "https://www.idxchannel.com/market-news/gmfi-rampungkan-modernisasi-pesawat-hercules-ketiga-milik-tni-au"
     },
     {
       "date": "2026-11-13",
       "title": "GMFI Rights Issue 22 Miliar Saham, Ini Alasan dan Penggunaan Dananya",
-      "url": "https://www.cnbcindonesia.com/market/20261113164308-17-785122/gmfi-rights-issue-22-miliar-saham-ini-alasan-dan-penggunaan-dananya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "PT Garuda Maintenance Facility Aero Asia (GMFI) plans a capital increase via rights issue of 22 billion shares; article covers the rationale and intended use of proceeds."
+      "note": "PT Garuda Maintenance Facility Aero Asia (GMFI) plans a capital increase via rights issue of 22 billion shares; article covers the rationale and intended use of proceeds.",
+      "url": "https://www.cnbcindonesia.com/market/20261113164308-17-785122/gmfi-rights-issue-22-miliar-saham-ini-alasan-dan-penggunaan-dananya"
     },
     {
       "date": "2026-11-13",
       "title": "GMFI Siapkan Rights Issue 22 Miliar Saham, Bidik Dana US$ 59,41 Juta",
-      "url": "https://investasi.kontan.co.id/news/gmfi-siapkan-rights-issue-22-miliar-saham-bidik-dana-us-5941-juta",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "GMFI is preparing a rights issue of 22 billion Series B shares, raising up to US$59.41 million for business expansion."
+      "note": "GMFI is preparing a rights issue of 22 billion Series B shares, raising up to US$59.41 million for business expansion.",
+      "url": "https://investasi.kontan.co.id/news/gmfi-siapkan-rights-issue-22-miliar-saham-bidik-dana-us-5941-juta"
     },
     {
       "date": "2026-11-09",
       "title": "Garuda Indonesia (GIAA) Rombak Susunan Pengurus, Rencana Rights Issue Disetujui",
-      "url": "https://investasi.kontan.co.id/news/garuda-indonesia-giaa-rombak-susunan-pengurus-rencana-rights-issue-disetujui",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Garuda Indonesia overhauled its board of directors and commissioners and approved a rights issue of 248.7bn shares funded by inbreng of GMF AeroAsia shares."
+      "note": "Garuda Indonesia overhauled its board of directors and commissioners and approved a rights issue of 248.7bn shares funded by inbreng of GMF AeroAsia shares.",
+      "url": "https://investasi.kontan.co.id/news/garuda-indonesia-giaa-rombak-susunan-pengurus-rencana-rights-issue-disetujui"
     },
     {
       "date": "2026-11-05",
       "title": "Garuda (GIAA) Rights Issue 248,7 M lembar, Danantara Setor Saham GMFI",
-      "url": "https://www.cnbcindonesia.com/market/20261105095147-17-782515/garuda--giaa--rights-issue-2487-m-lembar-danantara-setor-saham-gmfi",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Garuda Indonesia plans a rights issue of up to 248.71 billion new Series E shares; controlling shareholder Danantara Asset Management will subscribe in kind with 82.10 billion GMFI Series B shares, equal to 65.77% of GMFI."
+      "note": "Garuda Indonesia plans a rights issue of up to 248.71 billion new Series E shares; controlling shareholder Danantara Asset Management will subscribe in kind with 82.10 billion GMFI Series B shares, equal to 65.77% of GMFI.",
+      "url": "https://www.cnbcindonesia.com/market/20261105095147-17-782515/garuda--giaa--rights-issue-2487-m-lembar-danantara-setor-saham-gmfi"
     },
     {
       "date": "2026-11-03",
       "title": "Angkasa Pura Alihkan Seluruh Saham GMFI ke InJourney Senilai Rp 5,6 T",
-      "url": "https://www.cnbcindonesia.com/market/20261103160511-17-781954/angkasa-pura-alihkan-seluruh-saham-gmfi-ke-injourney-senilai-rp-56-t",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Angkasa Pura Indonesia transferred its 65.77% stake in GMFI to InJourney through an in specie dividend valued at Rp5.66 trillion."
+      "note": "Angkasa Pura Indonesia transferred its 65.77% stake in GMFI to InJourney through an in specie dividend valued at Rp5.66 trillion.",
+      "url": "https://www.cnbcindonesia.com/market/20261103160511-17-781954/angkasa-pura-alihkan-seluruh-saham-gmfi-ke-injourney-senilai-rp-56-t"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

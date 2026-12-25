@@ -29,7 +29,7 @@
         },
         {
           "date": "2026-11 (est.)",
-          "event": "Bank Indonesia board meeting: a hike toward {{fact.F24|pctv}} would pressure the deposit-heavy funding base",
+          "event": "Bank Indonesia board meeting: a hike toward 6.2% would pressure the deposit-heavy funding base",
           "source": "S20"
         },
         {
@@ -392,7 +392,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-13T01:38:40+07:00"
+    "rendered_at": "2026-12-25T15:12:46+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -403,6 +403,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -55.1,
+    "split_since_report": null,
     "upside_pct": -55.1,
     "v0": 48.0,
     "tp_base": 54.0,
@@ -631,7 +632,7 @@
         "tp": 54.0,
         "v0": 48.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -642,22 +643,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Loan growth"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Deposit growth"
           }
         ]
       },
@@ -670,22 +675,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Loan growth"
           },
           {
             "target": "a.deposit_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Deposit growth"
           }
         ]
       }
@@ -829,7 +838,8 @@
       "factor": -0.008755,
       "period": "FY2027E",
       "implied_value": 0.000245,
-      "method": "justified_pbv"
+      "method": "justified_pbv",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2600,7 +2610,7 @@
           "id": "Q1",
           "severity": "FIX",
           "area": "valuation",
-          "finding": "fund record:112 and fund record:210-213 describe the 4.91% sustainable ROE (engine default = FY2026E-FY2028E average) as the level reached once the provisioning trough closes, but ROE is 4.72% in FY2027E, 4.64% in FY2028E and bottoms at 4.57% in FY2029E, reaching 6.08% only by FY2035E. The perpetuity is capitalised on a transitional average, not the through-cycle return.",
+          "finding": "The report and the assumptions sheet describe the 4.91% sustainable ROE (engine default = FY2026E-FY2028E average) as the level reached once the provisioning trough closes, but ROE is 4.72% in FY2027E, 4.64% in FY2028E and bottoms at 4.57% in FY2029E, reaching 6.08% only by FY2035E. The perpetuity is capitalised on a transitional average, not the through-cycle return.",
           "response": null,
           "answer": null
         },
@@ -2608,7 +2618,7 @@
           "id": "Q2",
           "severity": "FIX",
           "area": "consistency_valuation",
-          "finding": "fund record:34 and fund record:116 both render the method blend as Rp45. The equal-weight blend of 50.65 and 45.27 is Rp47.96, and the packet prints method blend today 48; Rp45 is the target after scenario weighting (56) and the 20% liquidity discount. Section 4 later contradicts these sentences.",
+          "finding": "The report both render the method blend as Rp45. The equal-weight blend of 50.65 and 45.27 is Rp47.96, and the packet prints method blend today 48; Rp45 is the target after scenario weighting (56) and the 20% liquidity discount. Section 4 later contradicts these sentences.",
           "response": null,
           "answer": null
         },
@@ -2616,7 +2626,7 @@
           "id": "Q3",
           "severity": "FIX",
           "area": "financials",
-          "finding": "fund record:92 says the margin holds at 5.85% and that this takes NII from the filed Rp688.88bn to Rp833.89bn. The model's FY2025A NII is the pack's 705.76 (nim_line 5.58%); a held 5.85% on the filed 688.88 implies about Rp787bn. On the filed basis the margin rises 40bp, it does not hold. This repeats the two-basis NII error the red team raised as C5.",
+          "finding": "The report says the margin holds at 5.85% and that this takes NII from the filed Rp688.88bn to Rp833.89bn. The model's FY2025A NII is the pack's 705.76 (nim_line 5.58%); a held 5.85% on the filed 688.88 implies about Rp787bn. On the filed basis the margin rises 40bp, it does not hold. This repeats the two-basis NII error the red team raised as C5.",
           "response": null,
           "answer": null
         },
@@ -2624,7 +2634,7 @@
           "id": "Q4",
           "severity": "FIX",
           "area": "scenarios",
-          "finding": "fund record:130 says the bear has deposits growing four percentage points slower than base; the model shock is a.deposit_growth -0.03 and fund record:140 says three points. The section contradicts itself and the table.",
+          "finding": "The report says the bear has deposits growing four percentage points slower than base; the model shock is a.deposit_growth -0.03 and the report says three points. The section contradicts itself and the table.",
           "response": null,
           "answer": null
         },
@@ -2632,7 +2642,7 @@
           "id": "Q5",
           "severity": "FIX",
           "area": "financials",
-          "finding": "fund record:90 says deposits grow 14.0% in FY2026E, more than in FY2025 on our numbers. FY2025 DPK grew 19.1% (8,980 from 7,540, F2/F4 [S16]); 14% is a 5pp deceleration, not an acceleration.",
+          "finding": "The report says deposits grow 14.0% in FY2026E, more than in FY2025 on our numbers. FY2025 DPK grew 19.1% (8,980 from 7,540, F2/F4 [S16]); 14% is a 5pp deceleration, not an acceleration.",
           "response": null,
           "answer": null
         },
@@ -2640,7 +2650,7 @@
           "id": "Q6",
           "severity": "FIX",
           "area": "governance",
-          "finding": "Section 6 (fund record:148-160) covers ownership, float, board and ESG but never states DNAR's IDX board or any notation letters, which the banks method card lists in its output contract and which matters for a 7.5% float name under free-float pressure.",
+          "finding": "Section 6 (the report) covers ownership, float, board and ESG but never states DNAR's IDX board or any notation letters, which the banks method card lists in its output contract and which matters for a 7.5% float name under free-float pressure.",
           "response": null,
           "answer": null
         },
@@ -2648,7 +2658,7 @@
           "id": "Q7",
           "severity": "FIX",
           "area": "evidence_and_citations",
-          "finding": "The extreme_call justification at fund record:259 asserts the 119.5% LDR pays the system's highest funding cost. No archived source ranks DNAR's cost of funds; S16 gives the LDR only. The load-bearing drivers (ROE 4.35%, CAR 42.21%, LDR 119.5%, 7.53% float) are each sourced, so the flag itself stands.",
+          "finding": "The extreme_call justification at the assumptions sheet asserts the 119.5% LDR pays the system's highest funding cost. No archived source ranks DNAR's cost of funds; S16 gives the LDR only. The load-bearing drivers (ROE 4.35%, CAR 42.21%, LDR 119.5%, 7.53% float) are each sourced, so the flag itself stands.",
           "response": null,
           "answer": null
         },
@@ -2656,12 +2666,13 @@
           "id": "Q8",
           "severity": "NOTE",
           "area": "post_bs_review",
-          "finding": "The post_bs_review note (fund record:218) lists only the October-2025 treasury cancellation; a 20 May 2026 Bisnis report has OK Bank setting out a strategy to lift the free float, a post-balance-sheet statement on the structural risk section 5 already flags.",
+          "finding": "The post_bs_review note (the assumptions sheet) lists only the October-2025 treasury cancellation; a 20 May 2026 Bisnis report has OK Bank setting out a strategy to lift the free float, a post-balance-sheet statement on the structural risk section 5 already flags.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

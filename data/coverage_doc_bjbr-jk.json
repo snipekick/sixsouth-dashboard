@@ -300,16 +300,11 @@
           {
             "type": "list",
             "items": [
-              "**Credit cost and loan-at-risk.** A quarterly charge above the 1.0% run we model,",
-              "  with loan-at-risk still near 9.9%, is the single most important signal [S2].",
-              "**CASA and the cost of funds.** 44.9% is the funding constraint; any further fall tightens the",
-              "  margin path we already model decaying [S2].",
-              "**Loan growth against the sub-five-percent path.** Nine months delivered about one percent; a normal",
-              "  fourth quarter gets us to 2.0% [S2].",
-              "**The payout.** 78.0% of attributable profit at the annual meeting; anything below the",
-              "  prior year's Rp86 a share changes the total return more than any re-rating [S3].",
-              "**Capital.** No disclosed ratio; we watch for any equity issuance, which at 0.4x of book",
-              "  would be dilutive and would end the thesis [S0]."
+              "**Credit cost and loan-at-risk.** A quarterly charge above the 1.0% run we model, with loan-at-risk still near 9.9%, is the single most important signal [S2].",
+              "**CASA and the cost of funds.** 44.9% is the funding constraint; any further fall tightens the margin path we already model decaying [S2].",
+              "**Loan growth against the sub-five-percent path.** Nine months delivered about one percent; a normal fourth quarter gets us to 2.0% [S2].",
+              "**The payout.** 78.0% of attributable profit at the annual meeting; anything below the prior year's Rp86 a share changes the total return more than any re-rating [S3].",
+              "**Capital.** No disclosed ratio; we watch for any equity issuance, which at 0.4x of book would be dilutive and would end the thesis [S0]."
             ]
           }
         ]
@@ -359,7 +354,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-25T11:23:08+07:00"
+    "rendered_at": "2026-12-25T15:12:38+07:00"
   },
   "meta": {
     "rating": "ADD",
@@ -370,6 +365,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": 19.18,
+    "split_since_report": null,
     "upside_pct": 6.76,
     "v0": 704.0,
     "tp_base": 703.0,
@@ -609,7 +605,7 @@
         "tp": 703.0,
         "v0": 704.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -620,22 +616,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Dividend payout"
           }
         ]
       },
@@ -648,22 +648,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -803,7 +807,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2163,7 +2168,7 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Facts F9/F11/F12 store 0.449/0.0287/0.0992 with unit pct, but the house pctv convention expects percents (peer BBCA stores npl 1.7, not 0.017). The rendered report therefore prints \"CASA at 0.4%\", \"NPL at 0.0%\" and \"loan-at-risk at 0.1%\" against the sourced 44.9%, 2.87% and 9.92% [S2], while fund record itself says \"NPL is 2,87%\". Every credit-quality and funding sentence in sections 3 and 5 rests on the wrong figures - the 0.4% CASA even inverts the funding argument.",
+        "challenge": "Facts F9/F11/F12 store 0.449/0.0287/0.0992 with unit pct, but the house pctv convention expects percents (peer BBCA stores npl 1.7, not 0.017). The rendered report therefore prints \"CASA at 0.4%\", \"NPL at 0.0%\" and \"loan-at-risk at 0.1%\" against the sourced 44.9%, 2.87% and 9.92% [S2], while the assumptions sheet itself says \"NPL is 2,87%\". Every credit-quality and funding sentence in sections 3 and 5 rests on the wrong figures - the 0.4% CASA even inverts the funding argument.",
         "response": "accepted",
         "answer": "Restated F9/F11/F12 as percents (44.9/2.87/9.92, unit pct, scale 1) and F10 to 86.8; the report now renders CASA 44.9%, NPL 2.9% and loan-at-risk 9.9%, and every |pctv placeholder was audited across sections 1, 2, 3, 5 and 7."
       },
@@ -2172,7 +2177,7 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "Two governance claims are not in the sources. S8 (Tribun, 25-Feb-2026) reports the bond's idAA (Double A) rating as evidence of \"very strong capacity\", not a September 2026 rating action citing credit quality; no source in fund record (S0, S2-S10) contains \"korupsi\", \"KPK\" or a corruption case. Yet section 3(iv) and assumptions post_bs_review assert both, and the bear narrative uses \"the rating agency's concern about credit quality\" as its trigger.",
+        "challenge": "Two governance claims are not in the sources. S8 (Tribun, 25-Feb-2026) reports the bond's idAA (Double A) rating as evidence of \"very strong capacity\", not a September 2026 rating action citing credit quality; no source in the source list (S0, S2-S10) contains \"korupsi\", \"KPK\" or a corruption case. Yet section 3(iv) and assumptions post_bs_review assert both, and the bear narrative uses \"the rating agency's concern about credit quality\" as its trigger.",
         "response": "accepted",
         "answer": "Deleted the PEFINDO September 2026 rating-action claim and the corruption sentence; S8 only reports the idAA rating on the 2026 sustainability bond, so post_bs_review now says exactly that, and the bear trigger is the sourced 9.92% loan-at-risk book, not an unsourced rating action."
       },
@@ -2354,7 +2359,7 @@
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-11-07T07:39:54+07:00",
       "verdict": "APPROVED",
-      "notes": "APPROVED (round 2). The round-1 return was answered on substance. L1: NIM is re-based on the S0 quarterly run-rate (1,941/1,785/1,601) and glides 3.52% to 3.10% with no recovery. L2: FY2027E loan growth is cut from 6.0% to the model own 4.0% and held there. L3: all four live text errors are gone from the render - subsidiaries Rp44.9tn not Rp219.7tn, the nine-month charge stated as 0.66% not a 1.0% run-rate, perpetual growth 4.0%, bear payout cut 15pp. C1-C14 stay answered: COE 12.45% (rf 7.45 + the 5.0% ERP floor) is inside the VAL_BANKS IDR band and at the peer rate, closing C6; the warranted P/BV arithmetic matches its prose at BVPS 1,582 (C4); the scenario set is exactly mirrored (+/-50bp credit cost, +/-50bp NIM, +/-3pp growth, +/-15pp payout, base 50%), and the base case alone returns 11.4% total, above the 10% ADD threshold, so the rating does not depend on the 25% bull leg. cov_report lint PASS, no blocking gate. BATCH CHECK: BJBR is the batch only non-BUY (BBCA/BBNI/BBRI/BMRI/NISP all BUY) and the caution is name-specific - a 6.4% sustainable ROE below a 12.45% COE, margin gliding to the Q3 run-rate, no re-rating case - the opposite of a shared-input tilt. Its lower g (2.0% vs the peers 4.0%) is the conservative direction, since with ROE below COE growth destroys value. The one genuine shared input, the ERP at the floor of the band for every bank on the desk, does not carry the call: at a 1pp higher COE the ADD still holds on our arithmetic. CONDITIONS for the next version, all recorded in qc.findings and none of them flattering to the call: Q1 the NIM basis cites a Rp2,337bn seasonal Q4 step while the model implies Q4 of Rp1,920bn - reconcile prose and number; Q2 KGB Pisan Rp1,700bn is total fee-based income, not the channel (Rp271.4bn stock); Q3 the blended target is Rp703.8 rolled forward, Rp758 is the probability-weighted scenario target; Q4 three independent commissioners in total, i.e. two further; Q5 free float 24.7% and insider 83.6% are overlapping S0 fields that sum to 108.3%; Q6 terminal growth 2.0% exceeds the 1.41% that a 6.43% ROE and 78% payout retain, carried by a capital glide 20.1% to 16.2% that cannot run in perpetuity - the direction is conservative but the steady state needs an argument; Q7 section 4 premium is justified by a governance discount that section 6 says is carried in the probabilities instead, and the COE build is described twice. No broker research, rating, target or consensus used; the two consensus sentences flagged in fund record were scrubbed at fetch and none reach the model or the report. Director to publish.\n"
+      "notes": "APPROVED (round 2). The round-1 return was answered on substance. L1: NIM is re-based on the S0 quarterly run-rate (1,941/1,785/1,601) and glides 3.52% to 3.10% with no recovery. L2: FY2027E loan growth is cut from 6.0% to the model own 4.0% and held there. L3: all four live text errors are gone from the render - subsidiaries Rp44.9tn not Rp219.7tn, the nine-month charge stated as 0.66% not a 1.0% run-rate, perpetual growth 4.0%, bear payout cut 15pp. C1-C14 stay answered: COE 12.45% (rf 7.45 + the 5.0% ERP floor) is inside the VAL_BANKS IDR band and at the peer rate, closing C6; the warranted P/BV arithmetic matches its prose at BVPS 1,582 (C4); the scenario set is exactly mirrored (+/-50bp credit cost, +/-50bp NIM, +/-3pp growth, +/-15pp payout, base 50%), and the base case alone returns 11.4% total, above the 10% ADD threshold, so the rating does not depend on the 25% bull leg. The report check PASS, no blocking gate. BATCH CHECK: BJBR is the batch only non-BUY (BBCA/BBNI/BBRI/BMRI/NISP all BUY) and the caution is name-specific - a 6.4% sustainable ROE below a 12.45% COE, margin gliding to the Q3 run-rate, no re-rating case - the opposite of a shared-input tilt. Its lower g (2.0% vs the peers 4.0%) is the conservative direction, since with ROE below COE growth destroys value. The one genuine shared input, the ERP at the floor of the band for every bank on the desk, does not carry the call: at a 1pp higher COE the ADD still holds on our arithmetic. CONDITIONS for the next version, all recorded in qc.findings and none of them flattering to the call: Q1 the NIM basis cites a Rp2,337bn seasonal Q4 step while the model implies Q4 of Rp1,920bn - reconcile prose and number; Q2 KGB Pisan Rp1,700bn is total fee-based income, not the channel (Rp271.4bn stock); Q3 the blended target is Rp703.8 rolled forward, Rp758 is the probability-weighted scenario target; Q4 three independent commissioners in total, i.e. two further; Q5 free float 24.7% and insider 83.6% are overlapping S0 fields that sum to 108.3%; Q6 terminal growth 2.0% exceeds the 1.41% that a 6.43% ROE and 78% payout retain, carried by a capital glide 20.1% to 16.2% that cannot run in perpetuity - the direction is conservative but the steady state needs an argument; Q7 section 4 premium is justified by a governance discount that section 6 says is carried in the probabilities instead, and the COE build is described twice. No broker research, rating, target or consensus used; the two consensus sentences flagged in the source list were scrubbed at fetch and none reach the model or the report. Director to publish.\n"
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2514,6 +2519,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [],
       "calibration": {
@@ -2543,66 +2549,66 @@
     {
       "date": "2026-12-25",
       "title": "Dorong Pembiayaan, bjb Perbarui Kerja Sama Strategis dengan APERSI",
-      "url": "https://www.cnbcindonesia.com/news/20261225105256-4-797170/dorong-pembiayaan-bjb-perbarui-kerja-sama-strategis-dengan-apersi",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "bank bjb and APERSI renewed an MoU to expand housing financing access and support property-sector banking business."
+      "note": "bank bjb and APERSI renewed an MoU to expand housing financing access and support property-sector banking business.",
+      "url": "https://www.cnbcindonesia.com/news/20261225105256-4-797170/dorong-pembiayaan-bjb-perbarui-kerja-sama-strategis-dengan-apersi"
     },
     {
       "date": "2026-12-17",
       "title": "bank bjb Gandeng Primajasa dan Dubbs, Bangun Ekosistem Logistik Berbasis Kendaraan Listrik",
-      "url": "https://www.viva.co.id/bisnis/1951302-bank-bjb-gandeng-primajasa-dan-dubbs-bangun-ekosistem-logistik-berbasis-kendaraan-listrik",
       "publisher": "www.viva.co.id",
       "materiality": "minor",
-      "note": "Bank BJB partnered with Primajasa and Dubbs to build an EV-based logistics ecosystem with digital payments and business financing."
+      "note": "Bank BJB partnered with Primajasa and Dubbs to build an EV-based logistics ecosystem with digital payments and business financing.",
+      "url": "https://www.viva.co.id/bisnis/1951302-bank-bjb-gandeng-primajasa-dan-dubbs-bangun-ekosistem-logistik-berbasis-kendaraan-listrik"
     },
     {
       "date": "2026-12-18",
       "title": "Kerugian Negara Rp 223,6 Miliar, Kasus Iklan Bank BJB Segera Disidang",
-      "url": "https://www.liputan6.com/news/read/8356270/kerugian-negara-rp-2236-miliar-kasus-iklan-bank-bjb-segera-disidang",
       "publisher": "www.liputan6.com",
       "materiality": "material",
-      "note": "KPK transferred case files and indictments for four suspects in Bank BJB's ad-procurement corruption case (Rp223.6B state loss) to Bandung Tipikor Court."
+      "note": "KPK transferred case files and indictments for four suspects in Bank BJB's ad-procurement corruption case (Rp223.6B state loss) to Bandung Tipikor Court.",
+      "url": "https://www.liputan6.com/news/read/8356270/kerugian-negara-rp-2236-miliar-kasus-iklan-bank-bjb-segera-disidang"
     },
     {
       "date": "2026-12-12",
       "title": "bank bjb Gelar Anugerah Guru Linuhung Provinsi Jawa Barat 2026",
-      "url": "https://www.cnbcindonesia.com/news/20261212162029-4-793607/bank-bjb-gelar-anugerah-guru-linuhung-provinsi-jawa-barat-2026",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank bjb collaborated with the West Java Provincial Government to hold Anugerah Guru Linuhung 2026 supporting education and financial literacy."
+      "note": "Bank bjb collaborated with the West Java Provincial Government to hold Anugerah Guru Linuhung 2026 supporting education and financial literacy.",
+      "url": "https://www.cnbcindonesia.com/news/20261212162029-4-793607/bank-bjb-gelar-anugerah-guru-linuhung-provinsi-jawa-barat-2026"
     },
     {
       "date": "2026-12-07",
       "title": "bank bjb dan BASARNAS Perkuat Ekosistem Layanan Keuangan",
-      "url": "https://www.cnbcindonesia.com/news/20261207210950-4-791809/bank-bjb-dan-basarnas-perkuat-ekosistem-layanan-keuangan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "bank bjb signed an MoU with BASARNAS to strengthen banking services and operational support."
+      "note": "bank bjb signed an MoU with BASARNAS to strengthen banking services and operational support.",
+      "url": "https://www.cnbcindonesia.com/news/20261207210950-4-791809/bank-bjb-dan-basarnas-perkuat-ekosistem-layanan-keuangan"
     },
     {
       "date": "2026-11-10",
       "title": "bank bjb Prioritaskan Kredit ke UMKM Berbasis Ketahanan Pangan",
-      "url": "https://www.cnbcindonesia.com/market/20261110163934-17-783973/bank-bjb-prioritaskan-kredit-ke-umkm-berbasis-ketahanan-pangan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank bjb said it will prioritise lending to food-security-based MSMEs to support regional growth."
+      "note": "Bank bjb said it will prioritise lending to food-security-based MSMEs to support regional growth.",
+      "url": "https://www.cnbcindonesia.com/market/20261110163934-17-783973/bank-bjb-prioritaskan-kredit-ke-umkm-berbasis-ketahanan-pangan"
     },
     {
       "date": "2026-11-10",
       "title": "Jaga Kinerja, bank bjb Ungkap 4 tonggak Transformasi Jangka panjang",
-      "url": "https://www.cnbcindonesia.com/market/20261110170643-17-783987/jaga-kinerja-bank-bjb-ungkap-4-tonggak-transformasi-jangka-panjang",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bank bjb finance director Hana Dartiwan outlined four long-term transformation pillars, citing cheap funds and credit expansion as growth levers."
+      "note": "Bank bjb finance director Hana Dartiwan outlined four long-term transformation pillars, citing cheap funds and credit expansion as growth levers.",
+      "url": "https://www.cnbcindonesia.com/market/20261110170643-17-783987/jaga-kinerja-bank-bjb-ungkap-4-tonggak-transformasi-jangka-panjang"
     },
     {
       "date": "2026-10-29",
       "title": "Fokus Perkuat Dana Murah, BJBR Kantongi Laba Bersih hingga Rp1,1 Triliun",
-      "url": "https://www.idxchannel.com/banking/fokus-perkuat-dana-murah-bjbr-kantongi-laba-bersih-hingga-rp11-triliun",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "BJBR booked net profit of up to Rp1.1 trillion, with focus on strengthening low-cost funds."
+      "note": "BJBR booked net profit of up to Rp1.1 trillion, with focus on strengthening low-cost funds.",
+      "url": "https://www.idxchannel.com/banking/fokus-perkuat-dana-murah-bjbr-kantongi-laba-bersih-hingga-rp11-triliun"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

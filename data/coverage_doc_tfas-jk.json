@@ -239,8 +239,57 @@
             "text": "The principal downside risks, with our likelihood and impact judgements:"
           },
           {
-            "type": "para",
-            "text": "| Risk | Likelihood | Impact | Why | |---|---|---|---| | Margin compression continues | High | High | The spread fell from the FY2023 peak to 3.3%, and the mix keeps shifting to pass-through volume [S0] | | Working-capital write-down or impairment | Medium | High | A block of IDR188.8bn sits in stock and supplier advances we cannot verify since the 2020 notes [S0] [S3] | | Liquidity, float and suspension | High | High | Free float 13.0%, turnover 189,836,240 rupiah, and a Rule I-A shortfall now flagged by the exchange [S0] [S30] | | Refinancing of debt | Medium | High | Interest of IDR6.6bn already exceeds EBIT, and debt rose again in the first half of 2026 [S0] | | Loss of a major supplier or platform contract | Medium | High | The controlling shareholder is in the same supply chain [S11] | | Reporting remains thin | Medium | Medium | No annual report text we hold after FY2019, though the interim filings are being made [S5] [S24] [S28] | | Related-party terms deteriorate | Medium | Medium | MCAS and DVN are both shareholder and counterparty [S11] [S3] |"
+            "type": "table",
+            "head": [
+              "Risk",
+              "Likelihood",
+              "Impact",
+              "Why"
+            ],
+            "rows": [
+              [
+                "Margin compression continues",
+                "High",
+                "High",
+                "The spread fell from the FY2023 peak to 3.3%, and the mix keeps shifting to pass-through volume [S0]"
+              ],
+              [
+                "Working-capital write-down or impairment",
+                "Medium",
+                "High",
+                "A block of IDR188.8bn sits in stock and supplier advances we cannot verify since the 2020 notes [S0] [S3]"
+              ],
+              [
+                "Liquidity, float and suspension",
+                "High",
+                "High",
+                "Free float 13.0%, turnover 189,836,240 rupiah, and a Rule I-A shortfall now flagged by the exchange [S0] [S30]"
+              ],
+              [
+                "Refinancing of debt",
+                "Medium",
+                "High",
+                "Interest of IDR6.6bn already exceeds EBIT, and debt rose again in the first half of 2026 [S0]"
+              ],
+              [
+                "Loss of a major supplier or platform contract",
+                "Medium",
+                "High",
+                "The controlling shareholder is in the same supply chain [S11]"
+              ],
+              [
+                "Reporting remains thin",
+                "Medium",
+                "Medium",
+                "No annual report text we hold after FY2019, though the interim filings are being made [S5] [S24] [S28]"
+              ],
+              [
+                "Related-party terms deteriorate",
+                "Medium",
+                "Medium",
+                "MCAS and DVN are both shareholder and counterparty [S11] [S3]"
+              ]
+            ]
           },
           {
             "type": "para",
@@ -443,7 +492,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-14T17:34:02+07:00"
+    "rendered_at": "2026-12-25T15:13:13+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -454,6 +503,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -74.61,
+    "split_since_report": null,
     "upside_pct": -74.61,
     "v0": 28.0,
     "tp_base": 32.0,
@@ -710,7 +760,7 @@
         "tp": 32.0,
         "v0": 28.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -721,22 +771,26 @@
           {
             "target": "a.revenue_growth",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.nwc_pct",
             "op": "mult",
-            "value": 1.1
+            "value": 1.1,
+            "label": "Operating working capital / revenue"
           }
         ]
       },
@@ -749,22 +803,26 @@
           {
             "target": "a.revenue_growth",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.nwc_pct",
             "op": "mult",
-            "value": 0.9
+            "value": 0.9,
+            "label": "Operating working capital / revenue"
           }
         ]
       }
@@ -904,7 +962,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2216,7 +2275,7 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "The FY2025 base year and the 1H26 anchor are vendor data, not filings: fund record holds no post-2019 P&L or balance-sheet fact, every FY2025/1H26 figure (revenue 318.97 and 233.4, gross profit 5.81, debt 46.6, cash 2.32, NWC 181.2) is cited only to Yahoo [S0], and section 6 itself states the FY2025 audited accounts and the 2026 interim statements are not published in the archive. The LTM revenue of 395.7 that drives 97% of the target (0.4 x Rp104.5 of Rp42.9) is derived from three unverified numbers: 318.97 - 156.8 + 233.4.",
+        "challenge": "The FY2025 base year and the 1H26 anchor are vendor data, not filings: the fact sheet holds no post-2019 P&L or balance-sheet fact, every FY2025/1H26 figure (revenue 318.97 and 233.4, gross profit 5.81, debt 46.6, cash 2.32, NWC 181.2) is cited only to Yahoo [S0], and section 6 itself states the FY2025 audited accounts and the 2026 interim statements are not published in the archive. The LTM revenue of 395.7 that drives 97% of the target (0.4 x Rp104.5 of Rp42.9) is derived from three unverified numbers: 318.97 - 156.8 + 233.4.",
         "response": "accepted",
         "answer": "The evidence base is now disclosed at the top of the summary and in section 3: the FY2025 base year and 1H26 anchor are vendor data [S0]. We could not archive either LK - the IR index stops at the FY2023 annual report [S24] and the LK pages returned an access error - so we make no fact from them and quote nothing we cannot verify. We proved the filings exist instead: TFAS is absent from BEI's non-filer suspension lists for both the 31 March 2026 and 30 June 2026 accounts [S28] [S29], and the trailing loss per share of 12.99 corroborates the LTM loss [S6]. EV/Sales weight cut to 40% and its multiple cut to the distributor median, so the unverified revenue no longer drives the target."
       },
@@ -2406,7 +2465,7 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "text_vs_numbers",
-          "finding": "Section 5 states the bear and bull shock opex by 1pp; fund record scenarios use opex_pct +0.005 / -0.005 (0.5pp). Cosmetic, but prose should match the model.",
+          "finding": "Section 5 states the bear and bull shock opex by 1pp; the assumptions sheet scenarios use opex_pct +0.005 / -0.005 (0.5pp). Cosmetic, but prose should match the model.",
           "response": null,
           "answer": null
         },
@@ -2422,7 +2481,7 @@
           "id": "Q3",
           "severity": "NOTE",
           "area": "consistency",
-          "finding": "fund record answers C4 and C5 cite stale values: bear Rp21 against a base of Rp36, and a sensitivity grid 49.4 to 92.2, while the engine now runs bear 12.98 / base 32.12 / bull 100.48. The report prose itself is correct (13/32/100); only the audit trail is stale.",
+          "finding": "The review record answers C4 and C5 cite stale values: bear Rp21 against a base of Rp36, and a sensitivity grid 49.4 to 92.2, while the engine now runs bear 12.98 / base 32.12 / bull 100.48. The report prose itself is correct (13/32/100); only the audit trail is stale.",
           "response": null,
           "answer": null
         },
@@ -2452,6 +2511,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

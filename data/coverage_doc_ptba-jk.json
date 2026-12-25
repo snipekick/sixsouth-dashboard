@@ -261,7 +261,7 @@
           },
           {
             "type": "para",
-            "text": "Sensitivity. We withhold the benchmark-and-rupiah grid this round. Every grid that shocks the benchmark or FX runs through the engine's whole-path override, which flattens the deck's post-explicit escalation onto `lt` (causing the unity cell and `reverse_dcf` in `fund record` to sit off the base path), so the centre cell does not reconcile with Rp5,837 and we will not publish a table we cannot stand behind [S0]. The engine's volume-and-cost-intensity grid does not touch the benchmark, is clean, and its centre reproduces the base value, so the ranking below rests on a run we can defend [S0]. The path-consistent scenario check on `a.realisation` (which scales the full deck path without flattening `lt`) confirms that Rp3,010 sits between Rp3,309 and Rp5,685, discounting well over half of Rp6,788 [S0]. The rank order is unchanged: a life-of-reserve value is most sensitive to the realised price and the rupiah, and least to volume at the margin \u2014 an inventory-of-reserves business, not a growth business [S0, S5]. The one judgement the price grids do not settle is how much of the domestic book sits under the cap. We charge it to the power-station share, hold that share in both tails, and let the scenarios move the cap level instead. The share is now derived rather than assumed: the PLN group accounted for IDR14,429.2bn of last-actual revenue, and IDR10,803.0bn, or 30.7% of consolidated revenue, in the nine months [S5, S21]. Because PLN pays below the average, its volume share must exceed its revenue share, and we take 0.35 at the low end of the disclosed range rather than the half-domestic heuristic of the prior round. The value effect is small but real: raising the share by ten points lowers the life DCF by 1.1%, while removing the cap entirely would add 6.8% to the life DCF \u2014 the reserve-tail unlock we show here but do not pay in the base or the bull [S0, S7]. A higher share than ours would lower the capped tonnage's realisation and the value, and the sensitivity is bounded on both sides by the tails' cap cut and lift rather than by a second grid."
+            "text": "Sensitivity. We withhold the benchmark-and-rupiah grid this round. Every grid that shocks the benchmark or FX runs through the engine's whole-path override, which flattens the deck's post-explicit escalation onto `lt` (causing the unity cell and `reverse_dcf` in the company model to sit off the base path), so the centre cell does not reconcile with Rp5,837 and we will not publish a table we cannot stand behind [S0]. The engine's volume-and-cost-intensity grid does not touch the benchmark, is clean, and its centre reproduces the base value, so the ranking below rests on a run we can defend [S0]. The path-consistent scenario check on `a.realisation` (which scales the full deck path without flattening `lt`) confirms that Rp3,010 sits between Rp3,309 and Rp5,685, discounting well over half of Rp6,788 [S0]. The rank order is unchanged: a life-of-reserve value is most sensitive to the realised price and the rupiah, and least to volume at the margin \u2014 an inventory-of-reserves business, not a growth business [S0, S5]. The one judgement the price grids do not settle is how much of the domestic book sits under the cap. We charge it to the power-station share, hold that share in both tails, and let the scenarios move the cap level instead. The share is now derived rather than assumed: the PLN group accounted for IDR14,429.2bn of last-actual revenue, and IDR10,803.0bn, or 30.7% of consolidated revenue, in the nine months [S5, S21]. Because PLN pays below the average, its volume share must exceed its revenue share, and we take 0.35 at the low end of the disclosed range rather than the half-domestic heuristic of the prior round. The value effect is small but real: raising the share by ten points lowers the life DCF by 1.1%, while removing the cap entirely would add 6.8% to the life DCF \u2014 the reserve-tail unlock we show here but do not pay in the base or the bull [S0, S7]. A higher share than ours would lower the capped tonnage's realisation and the value, and the sensitivity is bounded on both sides by the tails' cap cut and lift rather than by a second grid."
           },
           {
             "type": "para",
@@ -288,78 +288,17 @@
           {
             "type": "list",
             "items": [
-              "**Commodity price (high likelihood, high impact).** The benchmark reverting through the deck's",
-              "  long-run marker below spot is the base case, and a deeper oversupply \u2014 Chinese and Indian restarts,",
-              "  relaxed Indonesian supply discipline \u2014 takes realised prices below our path. The per-tonne margin is",
-              "  thin at trough prices, so small price moves are large earnings moves [S0].",
-              "**Realisation compression (high likelihood, medium impact).** The nine-month record shows the",
-              "  medium-calorific book captured much less of the benchmark rally than the high-calorific index, so",
-              "  the compression we now carry could persist beyond the next year rather than unwind [S11].",
-              "**Volume execution (high likelihood, high impact).** Nine-month sales ran well below the plan and",
-              "  transport volumes fell faster, so the recovery we assume is a forecast, not a delivered fact; a",
-              "  repeat of the first nine months removes the second-half volume the plan needs [S11].",
-              "**Domestic policy and quota (medium likelihood, high impact).** A tightened RKAB ceiling, a delayed",
-              "  approval of the 2027 plan, or a domestic-market obligation applied at a lower price, would cut",
-              "  volume or realisation. ESDM has capped the 2027 national RKAB quota at 650\u2013700 Mt",
-              "  while prioritising domestic supply for power (PLN/IPP demand projected at 173 Mt),",
-              "  fertiliser and cement [S23, S24, S25]. PTBA's own 2026 RKAB was approved without a cut and its",
-              "  2027 submission prioritises domestic supply, but the 2027 plan is filed rather than approved, and",
-              "  tight national enforcement could cap export allocations at the margin [S9, S10, S19, S20, S24].",
-              "**Permit renewal (low-to-medium likelihood, high impact).** The Banko Barat IUP (7.62 Mt,",
-              "  16.5% of Tanjung Enim output) expires on 9 April 2027 with no renewal application yet",
-              "  disclosed, and 83.9% of DCF present value sits post-2027 [S7, S19, S20]. Permanent",
-              "  non-renewal would cut the life DCF by 11.2%, though Indonesia's mining law provides",
-              "  statutory extension rights for an operating BUMN with large remaining reserves and PTBA has a",
-              "  timely-renewal policy [S7]; the bear scenario's volume cut absorbs renewal or handover disruption.",
-              "  Quantifying the combined FY2027E volume risk: if ESDM trims PTBA's unapproved 2027 RKAB from",
-              "  49.50 Mt to the 46.0 Mt delivered run-rate (3.7%",
-              "  target impact) and a Banko Barat (7.62 Mt/yr) renewal slip past April 2027 strands",
-              "  three quarters of that block's output (roughly five to six million tonnes), combined FY2027E volume",
-              "  would fall by more than the bear scenario's five-million-tonne cut [S7, S19, S20, S24].",
-              "**Export-channel transition (medium likelihood, medium impact).** From January 2027 every export",
-              "  tonne must clear through PT DSI; exports were 48.5% of nine-month volume, so a go-live",
-              "  slip stops the export half, and a service fee takes a slice of realised price. As arithmetic: each",
-              "  point of fee is charged on 48.5% of the forecast revenue of",
-              "  IDR49,275.0bn, with the after-tax profit and DCF effect following in proportion \u2014",
-              "  small per point, but a levy on nearly half the book. We carry no fee in any case because no rate is",
-              "  published: the bear's ten-percent `a.realisation` cut and five-million-tonne volume cut together",
-              "  absorb the combined PT DSI export-channel, Banko Barat, and SBS affiliate-contractor downside [S12,",
-              "  S16]. Quantifying that combined downside: a one-to-two percent DSI service fee on 48.5%",
-              "  export volume trims annual net profit by roughly two to four hundred billion rupiah; permanent",
-              "  non-renewal of Banko Barat (7.62 Mt, 16.5% of Tanjung Enim output) cuts",
-              "  `dcf_life` by 11.2%; and restricting consolidated contractor SBS under the",
-              "  affiliate-services rule [S19] at a five-to-ten percent higher third-party bcm rate on",
-              "  IDR12,982.4bn of mining services adds roughly six hundred to one thousand three hundred",
-              "  billion rupiah per year to cash costs. PTBA says it is aligning its systems and asks for clear",
-              "  procedures [S13].",
-              "**Currency (medium likelihood, medium impact).** A sharply stronger rupiah compresses the dollar",
-              "  revenue translated into rupiah while the cost base stays in rupiah; the reverse is the tailwind in",
-              "  our forecast [S0].",
-              "**Cost inflation (medium likelihood, medium impact).** Fuel prices rose 36.0% in the nine",
-              "  months and offset the lower strip ratio; a sustained fuel price or a higher strip ratio as pits",
-              "  deepen would raise cash cost per tonne [S11].",
-              "**Working capital (medium likelihood, medium impact).** Nine-month operating cash flow",
-              "  (IDR4,440.0bn) fell below first-half operating cash flow (IDR4,625.7bn), implying",
-              "  negative third-quarter operating cash flow (nearly two hundred billion rupiah of cash outflow) as net trade receivables jumped",
-              "  47.9% to IDR5,820.0bn, led by PLN (IDR2,680.0bn, up 119.0% YoY),",
-              "  while IDR3,500.0bn was locked in DHE time deposits [S6, S11, S21]. Held structurally, the",
-              "  working-capital build would cut FY2026E free cash flow to IDR2,558.2bn and the life DCF by",
-              "  2.2%, compressing cash dividend cover even though the payout-rule anchor stays fixed",
-              "  [S21]. A year-end that does not unwind the PLN balance would turn the earnings beat into a",
-              "  receivables story and test the dividend the capacity anchor capitalises [S6, S11, S21].",
-              "**Governance and related parties (low likelihood, medium impact).** A state-controlled issuer with a",
-              "  majority related-party revenue book carries the modal Indonesian value-destruction risk; the flows",
-              "  are disclosed and priced off third-party terms, but they are large [S5, S7]. The new",
-              "  affiliate-contractor approval is the item to watch: PTBA incurred IDR12,982.4bn of mining",
-              "  services cost in FY2025A across third-party contractors and its consolidated ninety-five-percent",
-              "  subsidiary PT Satria Bahana Sarana (SBS) [S5]. If ESDM restricts SBS under the affiliate-services",
-              "  rule [S19] and the roughly one-fifth of mining-service volume not already contracted to major",
-              "  third parties shifts to external contractors such as Bakrie-affiliated DEWA [S29], a low-teens",
-              "  third-party contractor margin would leak several hundred billion rupiah per year (roughly one",
-              "  percent of coal cash cost) outside the consolidated group.",
-              "**Project and heritage execution (low likelihood, low-to-medium impact).** The Ombilin reactivation",
-              "  sits beside a UNESCO-listed heritage area and still needs its environmental assessment and",
-              "  operating boundaries; a delay costs an option, not base-case value [S22]."
+              "**Commodity price (high likelihood, high impact).** The benchmark reverting through the deck's long-run marker below spot is the base case, and a deeper oversupply \u2014 Chinese and Indian restarts, relaxed Indonesian supply discipline \u2014 takes realised prices below our path. The per-tonne margin is thin at trough prices, so small price moves are large earnings moves [S0].",
+              "**Realisation compression (high likelihood, medium impact).** The nine-month record shows the medium-calorific book captured much less of the benchmark rally than the high-calorific index, so the compression we now carry could persist beyond the next year rather than unwind [S11].",
+              "**Volume execution (high likelihood, high impact).** Nine-month sales ran well below the plan and transport volumes fell faster, so the recovery we assume is a forecast, not a delivered fact; a repeat of the first nine months removes the second-half volume the plan needs [S11].",
+              "**Domestic policy and quota (medium likelihood, high impact).** A tightened RKAB ceiling, a delayed approval of the 2027 plan, or a domestic-market obligation applied at a lower price, would cut volume or realisation. ESDM has capped the 2027 national RKAB quota at 650\u2013700 Mt while prioritising domestic supply for power (PLN/IPP demand projected at 173 Mt), fertiliser and cement [S23, S24, S25]. PTBA's own 2026 RKAB was approved without a cut and its 2027 submission prioritises domestic supply, but the 2027 plan is filed rather than approved, and tight national enforcement could cap export allocations at the margin [S9, S10, S19, S20, S24].",
+              "**Permit renewal (low-to-medium likelihood, high impact).** The Banko Barat IUP (7.62 Mt, 16.5% of Tanjung Enim output) expires on 9 April 2027 with no renewal application yet disclosed, and 83.9% of DCF present value sits post-2027 [S7, S19, S20]. Permanent non-renewal would cut the life DCF by 11.2%, though Indonesia's mining law provides statutory extension rights for an operating BUMN with large remaining reserves and PTBA has a timely-renewal policy [S7]; the bear scenario's volume cut absorbs renewal or handover disruption. Quantifying the combined FY2027E volume risk: if ESDM trims PTBA's unapproved 2027 RKAB from 49.50 Mt to the 46.0 Mt delivered run-rate (3.7% target impact) and a Banko Barat (7.62 Mt/yr) renewal slip past April 2027 strands three quarters of that block's output (roughly five to six million tonnes), combined FY2027E volume would fall by more than the bear scenario's five-million-tonne cut [S7, S19, S20, S24].",
+              "**Export-channel transition (medium likelihood, medium impact).** From January 2027 every export tonne must clear through PT DSI; exports were 48.5% of nine-month volume, so a go-live slip stops the export half, and a service fee takes a slice of realised price. As arithmetic: each point of fee is charged on 48.5% of the forecast revenue of IDR49,275.0bn, with the after-tax profit and DCF effect following in proportion \u2014 small per point, but a levy on nearly half the book. We carry no fee in any case because no rate is published: the bear's ten-percent `a.realisation` cut and five-million-tonne volume cut together absorb the combined PT DSI export-channel, Banko Barat, and SBS affiliate-contractor downside [S12, S16]. Quantifying that combined downside: a one-to-two percent DSI service fee on 48.5% export volume trims annual net profit by roughly two to four hundred billion rupiah; permanent non-renewal of Banko Barat (7.62 Mt, 16.5% of Tanjung Enim output) cuts `dcf_life` by 11.2%; and restricting consolidated contractor SBS under the affiliate-services rule [S19] at a five-to-ten percent higher third-party bcm rate on IDR12,982.4bn of mining services adds roughly six hundred to one thousand three hundred billion rupiah per year to cash costs. PTBA says it is aligning its systems and asks for clear procedures [S13].",
+              "**Currency (medium likelihood, medium impact).** A sharply stronger rupiah compresses the dollar revenue translated into rupiah while the cost base stays in rupiah; the reverse is the tailwind in our forecast [S0].",
+              "**Cost inflation (medium likelihood, medium impact).** Fuel prices rose 36.0% in the nine months and offset the lower strip ratio; a sustained fuel price or a higher strip ratio as pits deepen would raise cash cost per tonne [S11].",
+              "**Working capital (medium likelihood, medium impact).** Nine-month operating cash flow (IDR4,440.0bn) fell below first-half operating cash flow (IDR4,625.7bn), implying negative third-quarter operating cash flow (nearly two hundred billion rupiah of cash outflow) as net trade receivables jumped 47.9% to IDR5,820.0bn, led by PLN (IDR2,680.0bn, up 119.0% YoY), while IDR3,500.0bn was locked in DHE time deposits [S6, S11, S21]. Held structurally, the working-capital build would cut FY2026E free cash flow to IDR2,558.2bn and the life DCF by 2.2%, compressing cash dividend cover even though the payout-rule anchor stays fixed [S21]. A year-end that does not unwind the PLN balance would turn the earnings beat into a receivables story and test the dividend the capacity anchor capitalises [S6, S11, S21].",
+              "**Governance and related parties (low likelihood, medium impact).** A state-controlled issuer with a majority related-party revenue book carries the modal Indonesian value-destruction risk; the flows are disclosed and priced off third-party terms, but they are large [S5, S7]. The new affiliate-contractor approval is the item to watch: PTBA incurred IDR12,982.4bn of mining services cost in FY2025A across third-party contractors and its consolidated ninety-five-percent subsidiary PT Satria Bahana Sarana (SBS) [S5]. If ESDM restricts SBS under the affiliate-services rule [S19] and the roughly one-fifth of mining-service volume not already contracted to major third parties shifts to external contractors such as Bakrie-affiliated DEWA [S29], a low-teens third-party contractor margin would leak several hundred billion rupiah per year (roughly one percent of coal cash cost) outside the consolidated group.",
+              "**Project and heritage execution (low likelihood, low-to-medium impact).** The Ombilin reactivation sits beside a UNESCO-listed heritage area and still needs its environmental assessment and operating boundaries; a delay costs an option, not base-case value [S22]."
             ]
           },
           {
@@ -372,7 +311,7 @@
           },
           {
             "type": "para",
-            "text": "Bear: the state takes a larger share of a state-owned producer \u2014 a work-and-budget cut toward the lower national ceiling the government proposed before approving the higher one, or a tighter domestic-market obligation at the capped power price \u2014 while the benchmark rolls back through the deck's long-run marker and the medium-calorific book keeps the realised price ten percent weaker on the company's own ratio, so the whole price path, escalation included, moves down with it. Volume is cut five million tonnes below the base, the DMO price cap is cut ten percent below the deck's level \u2014 the mirror of the bull's lift \u2014 so the fixed nominal ceiling clips the capped tonnes harder and the payout falls to the FY2025 trough ratio as earnings fall. That volume cut carries the January handover and Banko Barat / DSI friction too [S12]. Bull: a sustained war-premium holds the benchmark above the long-run marker and `a.realisation` is shocked ten percent above the base path (reaching roughly fifty-seven percent, a realistic grade/export-mix ceiling if export share rises toward sixty percent and medium-calorific discounts narrow, tightened from twenty percent per red-team review) while the engine's `d.coal.newc` scenario override defect flattens post-2030 escalation [S0, S5, S11]. The DMO price cap moves symmetrically by ten percent (sixty-three dollars per tonne bear vs seventy-seven dollars per tonne bull): the nominal cap has been fixed since 2018 (eroded by roughly a quarter in real USD terms), so tighter seaborne coal and Danantara/ESDM supply policy can nudge the ceiling higher in the bull while oversupply compresses it in the bear. Volume adds five million tonnes (mirroring the five-million-tonne bear cut), reflecting post-Kramasan CHF/TLS rail-corridor throughput expansion [S7, S11] on the 2,883 Mt reserve base [F5]; bull volume is capped at plus five million tonnes despite the 20 Mt/year Tanjung Enim\u2013Kramasan corridor because ESDM's 650\u2013700 Mt national RKAB ceiling and port/barge ramp-up constrain near-term export upside, while the 100 Mt 2030 target lacks approved RKABs and committed capex [S24, S25, S31]. Structural bcm-rate deflation from the DEWA tender (48,026 IDR/bcm, adding roughly five to six hundred billion rupiah per year to EBITDA if scaled across the mining-services book) and EV CHT rehandling (trimming `fuel_share` sensitivity) offer additional unpriced upside [S29, S30]. The two tails shock the same four drivers \u2014 realised price, the DMO cap, payout and volume \u2014 with mirrored moves on all four drivers [S0, S5, S11]."
+            "text": "Bear: the state takes a larger share of a state-owned producer \u2014 a work-and-budget cut toward the lower national ceiling the government proposed before approving the higher one, or a tighter domestic-market obligation at the capped power price \u2014 while the benchmark rolls back through the deck's long-run marker and the medium-calorific book keeps the realised price ten percent weaker on the company's own ratio, so the whole price path, escalation included, moves down with it. Volume is cut five million tonnes below the base, the DMO price cap is cut ten percent below the deck's level \u2014 the mirror of the bull's lift \u2014 so the fixed nominal ceiling clips the capped tonnes harder and the payout falls to the FY2025 trough ratio as earnings fall. That volume cut carries the January handover and Banko Barat / DSI friction too [S12]. Bull: a sustained war-premium holds the benchmark above the long-run marker and `a.realisation` is shocked ten percent above the base path (reaching roughly fifty-seven percent, a realistic grade/export-mix ceiling if export share rises toward sixty percent and medium-calorific discounts narrow, tightened from twenty percent per red-team review) while the engine's `d.coal.newc` scenario override defect flattens post-2030 escalation [S0, S5, S11]. The DMO price cap moves symmetrically by ten percent (sixty-three dollars per tonne bear vs seventy-seven dollars per tonne bull): the nominal cap has been fixed since 2018 (eroded by roughly a quarter in real USD terms), so tighter seaborne coal and Danantara/ESDM supply policy can nudge the ceiling higher in the bull while oversupply compresses it in the bear. Volume adds five million tonnes (mirroring the five-million-tonne bear cut), reflecting post-Kramasan CHF/TLS rail-corridor throughput expansion [S7, S11] on the 2,883 Mt reserve base [S7]; bull volume is capped at plus five million tonnes despite the 20 Mt/year Tanjung Enim\u2013Kramasan corridor because ESDM's 650\u2013700 Mt national RKAB ceiling and port/barge ramp-up constrain near-term export upside, while the 100 Mt 2030 target lacks approved RKABs and committed capex [S24, S25, S31]. Structural bcm-rate deflation from the DEWA tender (48,026 IDR/bcm, adding roughly five to six hundred billion rupiah per year to EBITDA if scaled across the mining-services book) and EV CHT rehandling (trimming `fuel_share` sensitivity) offer additional unpriced upside [S29, S30]. The two tails shock the same four drivers \u2014 realised price, the DMO cap, payout and volume \u2014 with mirrored moves on all four drivers [S0, S5, S11]."
           },
           {
             "type": "para",
@@ -490,6 +429,13 @@
         "date": "2026-01-08",
         "kind": "industry"
       },
+      "S10": {
+        "title": "95% RKAB Batu Bara 2026 Disetujui, Produksi Sekitar 720 Juta Ton",
+        "url": "https://finance.detik.com/energi/d-8684084/95-rkab-batu-bara-2026-disetujui-produksi-sekitar-720-juta-ton",
+        "publisher": "finance.detik.com",
+        "date": "2026-09-29",
+        "kind": "industry"
+      },
       "S11": {
         "title": "Laba Bukit Asam (PTBA) Melonjak 216% Jadi Rp 4,41 Triliun hingga September 2026",
         "url": "https://investasi.kontan.co.id/news/laba-bukit-asam-ptba-melonjak-216-jadi-rp-441-triliun-hingga-september-2026",
@@ -532,11 +478,25 @@
         "date": "2026-06-08",
         "kind": "industry"
       },
+      "S17": {
+        "title": "Laba PTBA Melonjak 216% Jadi Rp4,41 Triliun, Pendapatan Naik 12%",
+        "url": "https://wartaekonomi.co.id/read644641/laba-ptba-melonjak-216-jadi-rp441-triliun-pendapatan-naik-12",
+        "publisher": "wartaekonomi.co.id",
+        "date": "2026-11-02",
+        "kind": "news"
+      },
       "S19": {
         "title": "PTBA Siapkan Rencana Produksi 2027, Prioritaskan Pasokan Domestik",
         "url": "https://www.metrotvnews.com/read/NxGCXo86-ptba-siapkan-rencana-produksi-2027-prioritaskan-pasokan-domestik",
         "publisher": "www.metrotvnews.com",
         "date": "2026-11-02",
+        "kind": "news"
+      },
+      "S20": {
+        "title": "Jaga Pasokan Energi Nasional, Ini Strategi PTBA untuk Perkuat Rencana Produksi dan Tata Kelola Pertambangan",
+        "url": "https://nasional.kompas.com/read/cm/2026/10/30/10401661/jaga-pasokan-energi-nasional-ini-strategi-ptba-untuk-perkuat-rencana",
+        "publisher": "nasional.kompas.com",
+        "date": "2026-10-30",
         "kind": "news"
       },
       "S21": {
@@ -567,6 +527,13 @@
         "date": "2026-12-01",
         "kind": "industry"
       },
+      "S25": {
+        "title": "RKAB 2027: Batu Bara Tak Lebih 700 Juta Ton, Nikel 250 Juta Ton - Energi",
+        "url": "https://www.bloombergtechnoz.com/detail-news/129427/rkab-2027-batu-bara-tak-lebih-700-juta-ton-nikel-250-juta-ton",
+        "publisher": "www.bloombergtechnoz.com",
+        "date": "2026-12-06",
+        "kind": "industry"
+      },
       "S26": {
         "title": "ESDM Perkirakan Produksi Batu Bara 2026 di Bawah 700 Juta Ton",
         "url": "https://money.kompas.com/read/2026/12/02/094700626/esdm-perkirakan-produksi-batu-bara-2026-di-bawah-700-juta-ton",
@@ -581,6 +548,13 @@
         "date": "2026-12-08",
         "kind": "news"
       },
+      "S30": {
+        "title": "DEWA Menangkan Kontrak Jasa Penambangan Batu Bara PTBA Senilai Rp4,2 Triliun",
+        "url": "https://www.idxchannel.com/market-news/dewa-menangkan-kontrak-jasa-penambangan-batu-bara-ptba-senilai-rp42-triliun",
+        "publisher": "www.idxchannel.com",
+        "date": "2026-12-08",
+        "kind": "news"
+      },
       "S31": {
         "title": "DEN Tegaskan Batu Bara Tetap Jadi Tulang Punggung Energi, Ini Sebabnya",
         "url": "https://www.cnbcindonesia.com/news/20261222114808-4-796294/den-tegaskan-batu-bara-tetap-jadi-tulang-punggung-energi-ini-sebabnya",
@@ -589,7 +563,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-22T13:57:45+07:00"
+    "rendered_at": "2026-12-25T15:13:06+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -600,6 +574,7 @@
     "suspended": null,
     "price_date": "2026-11-18",
     "tr_pct": 106.11,
+    "split_since_report": null,
     "upside_pct": 93.93,
     "v0": 5415.0,
     "tp_base": 5685.0,
@@ -1479,7 +1454,7 @@
         "tp": 5685.0,
         "v0": 5415.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -1490,22 +1465,26 @@
           {
             "target": "a.realisation",
             "op": "mult",
-            "value": 0.9
+            "value": 0.9,
+            "label": "Realised price / benchmark"
           },
           {
             "target": "a.volume",
             "op": "add",
-            "value": -5.0
+            "value": -5.0,
+            "label": "Sales volume plan"
           },
           {
             "target": "d.coal.dmo_cap",
             "op": "mult",
-            "value": 0.9
+            "value": 0.9,
+            "label": "DMO price cap for coal sold to power plants"
           },
           {
             "target": "a.payout",
             "op": "mult",
-            "value": 0.75
+            "value": 0.75,
+            "label": "Dividend payout"
           }
         ]
       },
@@ -1518,22 +1497,26 @@
           {
             "target": "a.realisation",
             "op": "mult",
-            "value": 1.1
+            "value": 1.1,
+            "label": "Realised price / benchmark"
           },
           {
             "target": "a.volume",
             "op": "add",
-            "value": 5.0
+            "value": 5.0,
+            "label": "Sales volume plan"
           },
           {
             "target": "d.coal.dmo_cap",
             "op": "mult",
-            "value": 1.1
+            "value": 1.1,
+            "label": "DMO price cap for coal sold to power plants"
           },
           {
             "target": "a.payout",
             "op": "mult",
-            "value": 1.25
+            "value": 1.25,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -1677,7 +1660,8 @@
       "factor": 0.925588,
       "period": "FY2027E",
       "implied_value": 109.219333,
-      "method": "dcf_life"
+      "method": "dcf_life",
+      "label": "Newcastle 6,000 kcal/kg NAR thermal coal"
     },
     "multiples": {
       "FY2025A": {
@@ -7376,16 +7360,16 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts & 4. Valuation",
-        "challenge": "Report \u00a73 and \u00a74 state that 'the life-end test stops the DCF at FY2062E (when free cash flow turns negative in FY2063E)', whereas fund record shows dcf_life.life_end = FY2060E and fund record explain --line fcff turns negative in FY2061E (-214.58).",
+        "challenge": "Report \u00a73 and \u00a74 state that 'the life-end test stops the DCF at FY2062E (when free cash flow turns negative in FY2063E)', whereas the company model shows dcf_life.life_end = FY2060E and the valuation engine turns negative in FY2061E (-214.58).",
         "response": "accepted",
-        "answer": "Updated \u00a73, \u00a74, and fund record (params_basis, terminal_growth.basis) to cite FY2060E life_end and FY2061E negative FCFF (-214.58) matching fund record [S0, S5]."
+        "answer": "Updated \u00a73, \u00a74, and the assumptions sheet (params_basis, terminal_growth.basis) to cite FY2060E life_end and FY2061E negative FCFF (-214.58) matching the company model [S0, S5]."
       },
       {
         "id": "C2",
         "severity": "MATERIAL",
         "category": "calibration",
-        "section": "fund record qc_justifications.calibration.ebitda",
-        "challenge": "fund record qc reports calibration.ebitda gap_pct = -31.09% (3,598.54 vs 5,222.18), but qc_justifications.calibration.ebitda still cites a stale 'headline -21% gap' and 'model gives EBITDA of about Rp5,108bn' from a prior parameterisation.",
+        "section": "The assumptions sheet qc_justifications.calibration.ebitda",
+        "challenge": "The valuation engine qc reports calibration.ebitda gap_pct = -31.09% (3,598.54 vs 5,222.18), but qc_justifications.calibration.ebitda still cites a stale 'headline -21% gap' and 'model gives EBITDA of about Rp5,108bn' from a prior parameterisation.",
         "response": "accepted",
         "answer": "Rewrote qc_justifications.calibration.ebitda to reconcile the exact -31.09% gap (Rp3,598.54bn vs Rp5,222.18bn actual, asp_model US$50.24/t, unit_cost_model Rp656,238/t) against FY2025A actuals [S5, S11]."
       },
@@ -7393,7 +7377,7 @@
         "id": "C3",
         "severity": "MATERIAL",
         "category": "assumption_realism",
-        "section": "fund record qc_justifications.drift.realisation & 3. Financial analysis",
+        "section": "The assumptions sheet qc_justifications.drift.realisation & 3. Financial analysis",
         "challenge": "drift.realisation (+12% from 0.4635 in FY2026E to 0.5175 in FY2028E+) is justified by arguing the fixed US$70/t DMO cap dilutes 2026 realisation at US$137/t Newcastle and unwinds as Newcastle falls to US$118/t. However, in the engine's asp formula, a.realisation * benchmark is $63.50/t in FY2026E and $58.65/t in FY2027E \u2014 both below $70/t \u2014 so min(d.coal.dmo_cap, a.realisation * benchmark) does not bind until FY2042E.",
         "response": "accepted",
         "answer": "Replaced the DMO-cap math in qc_justifications.drift.realisation and \u00a73 with the medium-CV/ICI-3 lag vs Newcastle war-premium unwinding explanation, noting a.realisation * benchmark sits below US$70/t in FY2026E-FY2027E [S0, S5, S11]."
@@ -7468,7 +7452,7 @@
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "S31 (100 Mt 2030 target, 60.5 GW coal power, 20 Mt/y Kramasan), S29/S30 (DEWA Rp4.19tn), S5/S6/S7/S11/S21 all verify. However, report \u00a73 and \u00a74 cite stale life_end FY2062E (FCFF negative FY2063E) vs fund record FY2060E (FCFF negative FY2061E), and frontmatter lists past catalyst 2026-11-30."
+        "note": "S31 (100 Mt 2030 target, 60.5 GW coal power, 20 Mt/y Kramasan), S29/S30 (DEWA Rp4.19tn), S5/S6/S7/S11/S21 all verify. However, report \u00a73 and \u00a74 cite stale life_end FY2062E (FCFF negative FY2063E) vs the company model FY2060E (FCFF negative FY2061E), and frontmatter lists past catalyst 2026-11-30."
       },
       "valuation_method_fit": {
         "status": "issue",
@@ -7488,7 +7472,7 @@
       },
       "calibration": {
         "status": "issue",
-        "note": "fund record qc shows calibration.ebitda gap_pct of -31.09% (3,598.5 vs 5,222.2), but qc_justifications.calibration.ebitda text still refers to a stale '-21% gap' from an earlier run."
+        "note": "The valuation engine qc shows calibration.ebitda gap_pct of -31.09% (3,598.5 vs 5,222.2), but qc_justifications.calibration.ebitda text still refers to a stale '-21% gap' from an earlier run."
       }
     },
     "signoff": {
@@ -7555,6 +7539,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -7676,154 +7661,154 @@
     {
       "date": "2026-12-22",
       "title": "DEN Tegaskan Batu Bara Tetap Jadi Tulang Punggung Energi, Ini Sebabnya",
-      "url": "https://www.cnbcindonesia.com/news/20261222114808-4-796294/den-tegaskan-batu-bara-tetap-jadi-tulang-punggung-energi-ini-sebabnya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "National Energy Council affirms coal as energy security backbone; PTBA targets 100 million tons coal production in 2030."
+      "note": "National Energy Council affirms coal as energy security backbone; PTBA targets 100 million tons coal production in 2030.",
+      "url": "https://www.cnbcindonesia.com/news/20261222114808-4-796294/den-tegaskan-batu-bara-tetap-jadi-tulang-punggung-energi-ini-sebabnya"
     },
     {
       "date": "2026-12-09",
       "title": "Usai Rontok Ke Level Terendah, Harga Saham DEWA Naik 25% Sebulan, Cek Prospeknya!",
-      "url": "https://investasi.kontan.co.id/news/usai-rontok-ke-level-terendah-harga-saham-dewa-naik-25-sebulan-cek-prospeknya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Darma Henwa (DEWA) won a Rp 4.19 trillion contract from Bukit Asam (PTBA); article also notes DEWA shares rose 25% over the past month."
+      "note": "Darma Henwa (DEWA) won a Rp 4.19 trillion contract from Bukit Asam (PTBA); article also notes DEWA shares rose 25% over the past month.",
+      "url": "https://investasi.kontan.co.id/news/usai-rontok-ke-level-terendah-harga-saham-dewa-naik-25-sebulan-cek-prospeknya"
     },
     {
       "date": "2026-12-08",
       "title": "DEWA Raih Kontrak Rp 4,19 Triliun dari PTBA, Ini Prospek Sahamnya",
-      "url": "https://investasi.kontan.co.id/news/dewa-raih-kontrak-rp-419-triliun-dari-ptba-ini-prospek-sahamnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Darma Henwa (DEWA) won a Rp 4.19 trillion contract from Bukit Asam (PTBA)."
+      "note": "Darma Henwa (DEWA) won a Rp 4.19 trillion contract from Bukit Asam (PTBA).",
+      "url": "https://investasi.kontan.co.id/news/dewa-raih-kontrak-rp-419-triliun-dari-ptba-ini-prospek-sahamnya"
     },
     {
       "date": "2026-12-08",
       "title": "Darma Henwa (DEWA) Raih Kontrak Rp 4,19 Triliun dari Bukit Asam (PTBA)",
-      "url": "https://investasi.kontan.co.id/news/darma-henwa-dewa-raih-kontrak-rp-419-triliun-dari-bukit-asam-ptba",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "DEWA won two mining services tenders from PTBA worth Rp 4.19 trillion for material hauling and coal rehandling equipment."
+      "note": "DEWA won two mining services tenders from PTBA worth Rp 4.19 trillion for material hauling and coal rehandling equipment.",
+      "url": "https://investasi.kontan.co.id/news/darma-henwa-dewa-raih-kontrak-rp-419-triliun-dari-bukit-asam-ptba"
     },
     {
       "date": "2026-09-11",
       "title": "Grup Bakrie DEWA Dapat Kontrak Rp4,19 Triliun dari PTBA",
-      "url": "https://www.bloombergtechnoz.com/detail-news/129989/pengetatan-produksi-ore-nikel-rawan-picu-premi-harga-di-luar-hpm/2",
       "publisher": "www.bloombergtechnoz.com",
       "materiality": "material",
-      "note": "Item reports DEWA won a Rp 4.19 trillion contract from PTBA, while summary cites potential nickel ore scarcity and above-HPM price premiums from RKAB 2027 quota cuts."
+      "note": "Item reports DEWA won a Rp 4.19 trillion contract from PTBA, while summary cites potential nickel ore scarcity and above-HPM price premiums from RKAB 2027 quota cuts.",
+      "url": "https://www.bloombergtechnoz.com/detail-news/129989/pengetatan-produksi-ore-nikel-rawan-picu-premi-harga-di-luar-hpm/2"
     },
     {
       "date": "2026-12-07",
       "title": "PTBA Investasi USD15 Juta Produksi Kalium Humat Dukung Sektor Pangan",
-      "url": "https://www.cnbcindonesia.com/news/20261207193847-8-791793/ptba-investasi-usd15-juta-produksi-kalium-humat-dukung-sektor-pangan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "PTBA is investing US$15 million to produce potassium humate in support of the food sector."
+      "note": "PTBA is investing US$15 million to produce potassium humate in support of the food sector.",
+      "url": "https://www.cnbcindonesia.com/news/20261207193847-8-791793/ptba-investasi-usd15-juta-produksi-kalium-humat-dukung-sektor-pangan"
     },
     {
       "date": "2026-12-07",
       "title": "Video: Inovasi PTBA Ubah Batu Bara Jadi Penyubur Tanah Kalium Humat",
-      "url": "https://www.cnbcindonesia.com/news/20261207193848-8-791794/video-inovasi-ptba-ubah-batu-bara-jadi-penyubur-tanah-kalium-humat",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "PTBA highlighted its technology and innovation to convert coal into potassium humate soil fertilizer."
+      "note": "PTBA highlighted its technology and innovation to convert coal into potassium humate soil fertilizer.",
+      "url": "https://www.cnbcindonesia.com/news/20261207193848-8-791794/video-inovasi-ptba-ubah-batu-bara-jadi-penyubur-tanah-kalium-humat"
     },
     {
       "date": "2026-12-05",
       "title": "Prospek Saham Batubara 2027: AADI, ITMG, PTBA hingga ADMR Jadi Pilihan Analis",
-      "url": "https://investasi.kontan.co.id/news/prospek-saham-batubara-2027-aadi-itmg-ptba-hingga-admr-jadi-pilihan-analis",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "2027 national coal production quota cut to 650-700 million tons."
+      "note": "2027 national coal production quota cut to 650-700 million tons.",
+      "url": "https://investasi.kontan.co.id/news/prospek-saham-batubara-2027-aadi-itmg-ptba-hingga-admr-jadi-pilihan-analis"
     },
     {
       "date": "2026-11-13",
       "title": "70% Kebutuhan Batu Bara di 2027 untuk Pembangkit di Pulau Jawa",
-      "url": "https://www.cnbcindonesia.com/news/20261113133712-4-785011/70-kebutuhan-batu-bara-di-2027-untuk-pembangkit-di-pulau-jawa",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "ESDM projects coal demand for PLN and IPP plants at 173 million tons in 2027, with 70% for plants on Java."
+      "note": "ESDM projects coal demand for PLN and IPP plants at 173 million tons in 2027, with 70% for plants on Java.",
+      "url": "https://www.cnbcindonesia.com/news/20261113133712-4-785011/70-kebutuhan-batu-bara-di-2027-untuk-pembangkit-di-pulau-jawa"
     },
     {
       "date": "2026-11-02",
       "title": "Laba PTBA Melonjak 216%, Prospek 2027 Masih Dibayangi Pelemahan Harga Batubara",
-      "url": "https://investasi.kontan.co.id/news/laba-ptba-melonjak-216-prospek-2027-masih-dibayangi-pelemahan-harga-batubara",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "PT Bukit Asam (PTBA) reported 216% profit growth through Q3-2026."
+      "note": "PT Bukit Asam (PTBA) reported 216% profit growth through Q3-2026.",
+      "url": "https://investasi.kontan.co.id/news/laba-ptba-melonjak-216-prospek-2027-masih-dibayangi-pelemahan-harga-batubara"
     },
     {
       "date": "2026-11-02",
       "title": "Bukit Asam (PTBA) Bubarkan Anak Usaha, Ini Alasannya",
-      "url": "https://www.cnbcindonesia.com/market/20261101223553-17-781321/bukit-asam--ptba--bubarkan-anak-usaha-ini-alasannya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Bukit Asam (PTBA) is dissolving subsidiary PT Bukit Multi Properti as part of a strategic BUMN policy to improve efficiency. No financial impact disclosed."
+      "note": "Bukit Asam (PTBA) is dissolving subsidiary PT Bukit Multi Properti as part of a strategic BUMN policy to improve efficiency. No financial impact disclosed.",
+      "url": "https://www.cnbcindonesia.com/market/20261101223553-17-781321/bukit-asam--ptba--bubarkan-anak-usaha-ini-alasannya"
     },
     {
       "date": "2026-11-01",
       "title": "PTBA Likuidasi Anak Usaha Bukit Multi Properti, Bagian dari Efisiensi BUMN",
-      "url": "https://investasi.kontan.co.id/news/ptba-likuidasi-anak-usaha-bukit-multi-properti-bagian-dari-efisiensi-bumn",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "PTBA is liquidating subsidiary Bukit Multi Properti as part of BUMN efficiency measures under Danantara Asset Management's restructuring."
+      "note": "PTBA is liquidating subsidiary Bukit Multi Properti as part of BUMN efficiency measures under Danantara Asset Management's restructuring.",
+      "url": "https://investasi.kontan.co.id/news/ptba-likuidasi-anak-usaha-bukit-multi-properti-bagian-dari-efisiensi-bumn"
     },
     {
       "date": "2026-10-30",
       "title": "Pengusaha Warning Ekspor Batu Bara Bisa Tersendat Mulai 1 Januari 2027",
-      "url": "https://www.cnbcindonesia.com/news/20261030190116-4-781059/pengusaha-warning-ekspor-batu-bara-bisa-tersendat-mulai-1-januari-2027",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "The Indonesian Coal Mining Association (APBI) warns that coal exports could be disrupted starting 1 January 2027; the item names no specific company."
+      "note": "The Indonesian Coal Mining Association (APBI) warns that coal exports could be disrupted starting 1 January 2027; the item names no specific company.",
+      "url": "https://www.cnbcindonesia.com/news/20261030190116-4-781059/pengusaha-warning-ekspor-batu-bara-bisa-tersendat-mulai-1-januari-2027"
     },
     {
       "date": "2026-10-30",
       "title": "1 Januari 2027 Ekspor Batu Bara Lewat BUMN DSI, Pengusaha Beri Catatan",
-      "url": "https://www.cnbcindonesia.com/news/20261030180244-4-781037/1-januari-2027-ekspor-batu-bara-lewat-bumn-dsi-pengusaha-beri-catatan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Government will require exports of strategic resources including coal to go through state exporter PT DSI from 1 January 2027; businesses raised notes."
+      "note": "Government will require exports of strategic resources including coal to go through state exporter PT DSI from 1 January 2027; businesses raised notes.",
+      "url": "https://www.cnbcindonesia.com/news/20261030180244-4-781037/1-januari-2027-ekspor-batu-bara-lewat-bumn-dsi-pengusaha-beri-catatan"
     },
     {
       "date": "2026-10-29",
       "title": "Laba Bukit Asam (PTBA) Melonjak 216% Jadi Rp 4,41 Triliun hingga September 2026",
-      "url": "https://investasi.kontan.co.id/news/laba-bukit-asam-ptba-melonjak-216-jadi-rp-441-triliun-hingga-september-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "PTBA posted Rp4.41 trillion net profit for January-September 2026, up 216.3% year on year."
+      "note": "PTBA posted Rp4.41 trillion net profit for January-September 2026, up 216.3% year on year.",
+      "url": "https://investasi.kontan.co.id/news/laba-bukit-asam-ptba-melonjak-216-jadi-rp-441-triliun-hingga-september-2026"
     },
     {
       "date": "2026-10-27",
       "title": "Hilirisasi Batu Bara untuk Pertanian, PTBA dan UGM Uji Coba Pupuk Kalium Humat di Sawahlunto",
-      "url": "https://www.idxchannel.com/economics/hilirisasi-batu-bara-untuk-pertanian-ptba-dan-ugm-uji-coba-pupuk-kalium-humat-di-sawahlunto",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "PTBA and UGM began a trial of potassium humate fertiliser made from coal downstreaming in Sawahlunto."
+      "note": "PTBA and UGM began a trial of potassium humate fertiliser made from coal downstreaming in Sawahlunto.",
+      "url": "https://www.idxchannel.com/economics/hilirisasi-batu-bara-untuk-pertanian-ptba-dan-ugm-uji-coba-pupuk-kalium-humat-di-sawahlunto"
     },
     {
       "date": "2026-10-27",
       "title": "Ada 2 Pendatang Baru, Inilah Daftar Anggota Indeks IDX30 Mulai 2 November 2026",
-      "url": "https://investasi.kontan.co.id/news/ada-2-pendatang-baru-inilah-daftar-anggota-indeks-idx30-mulai-2-november-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "PT Indosat (ISAT) and PT Bukit Asam (PTBA) join the IDX30 index effective 2 November 2026 under the semi-annual constituent review."
+      "note": "PT Indosat (ISAT) and PT Bukit Asam (PTBA) join the IDX30 index effective 2 November 2026 under the semi-annual constituent review.",
+      "url": "https://investasi.kontan.co.id/news/ada-2-pendatang-baru-inilah-daftar-anggota-indeks-idx30-mulai-2-november-2026"
     },
     {
       "date": "2026-10-26",
       "title": "BEI Rombak IDX30, ISAT-PTBA Masuk dan PGEO-UNVR Tersingkir",
-      "url": "https://www.idxchannel.com/market-news/bei-rombak-idx30-isat-ptba-masuk-dan-pgeo-unvr-tersingkir",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "BEI reshuffled IDX30: ISAT and PTBA added; PGEO and UNVR removed, effective the November 2026 to January 2027 period."
+      "note": "BEI reshuffled IDX30: ISAT and PTBA added; PGEO and UNVR removed, effective the November 2026 to January 2027 period.",
+      "url": "https://www.idxchannel.com/market-news/bei-rombak-idx30-isat-ptba-masuk-dan-pgeo-unvr-tersingkir"
     },
     {
       "date": "2026-10-23",
       "title": "Kinerja Melesat, PTBA Siapkan Langkah Strategis Jaga Nilai Perusahaan",
-      "url": "https://www.cnbcindonesia.com/market/20261023214535-17-779064/kinerja-melesat-ptba-siapkan-langkah-strategis-jaga-nilai-perusahaan",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bukit Asam (PTBA) is reviewing a share buyback option to support company value, citing solid financial performance."
+      "note": "Bukit Asam (PTBA) is reviewing a share buyback option to support company value, citing solid financial performance.",
+      "url": "https://www.cnbcindonesia.com/market/20261023214535-17-779064/kinerja-melesat-ptba-siapkan-langkah-strategis-jaga-nilai-perusahaan"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

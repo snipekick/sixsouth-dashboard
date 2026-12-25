@@ -15,9 +15,9 @@
       "title": "Akasha Wira International \u2014 a quality franchise priced close to its value inside a tight float",
       "summary": "Akasha Wira sells bottled water, Korean-style food and salon hair care, with net cash, a bond portfolio and returns on equity in the high twenties after nearly doubling sales in two years. A ten-for-one split clears the exchange's minimum free-float share count but not the percentage gap that binds in March. DCF above the price, multiples below; HOLD, on a target the split leaves untouched.",
       "thesis": [
-        "{'Two profitable franchises, not one': \"bottled water and food sit beside a cosmetics range that earns most of the group's gross profit [S2].\"}",
-        "{'Growth is manufactured by distribution, not declared': 'the 2025 and first-half 2026 step came from extending reach, and both segments grew together [S3].'}",
-        "{'The cash engine funds the build': 'net cash, a bond portfolio and capex above a quarter of sales while the plants go up [S2][S3].'}",
+        "Two profitable franchises, not one: bottled water and food sit beside a cosmetics range that earns most of the group's gross profit [S2].",
+        "Growth is manufactured by distribution, not declared: the 2025 and first-half 2026 step came from extending reach, and both segments grew together [S3].",
+        "The cash engine funds the build: net cash, a bond portfolio and capex above a quarter of sales while the plants go up [S2][S3].",
         "The DCF, at 60% weight, values the shares at Rp30,445 against Rp28,500 \u2014 above the price but well short of the BUY threshold, so HOLD on its own; the multiple cross-checks sit well below both, and the blend keeps the rating HOLD [S0][S2].",
         "The controlled float, the HSC listing and the March 2027 free-float step cap any re-rating until the register changes [S8][S10][S11]."
       ],
@@ -379,7 +379,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-13T07:46:56+07:00"
+    "rendered_at": "2026-12-25T15:12:31+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -390,6 +390,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": 3.93,
+    "split_since_report": null,
     "upside_pct": 3.93,
     "v0": 26035.0,
     "tp_base": 28909.0,
@@ -697,7 +698,7 @@
         "tp": 28909.0,
         "v0": 26035.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -708,17 +709,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Change in share count"
           }
         ]
       },
@@ -731,12 +735,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -880,7 +886,8 @@
       "factor": -0.010745,
       "period": "FY2027E",
       "implied_value": 0.209255,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2794,7 +2801,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The report says the DCF credits the liquidity portfolio at face value (section 3, section 4: 'it sits in bank deposits and short-term debt instruments'), but fund record market.investments = 0.0, bridge_items = [], and the DCF bridge is only Q3 cash 703.654 less debt 127.475 = -576.179. S2 p.4 shows Rp297.271bn of non-current 'Investments in debt instruments' at end-2025, separate from cash 935.624 + ST placement 10.000 + ST investments 44.695. If the portfolio is still held at 30 Sep 2026 it is omitted; Rp297.271bn over 589.8968m shares (F43) is about Rp500/share, enough on the model's 32,174 target and 29,325 price to cross the 10% ADD band and break the HOLD. If it was sold, the report must say so and reconcile the Q3 cash.",
+        "challenge": "The report says the DCF credits the liquidity portfolio at face value (section 3, section 4: 'it sits in bank deposits and short-term debt instruments'), but the company model market.investments = 0.0, bridge_items = [], and the DCF bridge is only Q3 cash 703.654 less debt 127.475 = -576.179. S2 p.4 shows Rp297.271bn of non-current 'Investments in debt instruments' at end-2025, separate from cash 935.624 + ST placement 10.000 + ST investments 44.695. If the portfolio is still held at 30 Sep 2026 it is omitted; Rp297.271bn over 589.8968m shares (F43) is about Rp500/share, enough on the model's 32,174 target and 29,325 price to cross the 10% ADD band and break the HOLD. If it was sold, the report must say so and reconcile the Q3 cash.",
         "response": "accepted",
         "answer": "The debt-instrument portfolio is now in the model, not just the prose: F44 takes Rp372.702bn at 30 June 2026 from the S3 balance sheet and note 12 total row, the same face value as the Rp297.271bn at end-2025 that S2 p.4 shows, and valuation.bridge carries it at probability 1.0. Every method credits it (the multiples' bridge becomes -948.881 from cash 703.654 less debt 127.475 less the portfolio), and the rating is re-run: HOLD, target 31,768 against a price of 29,325, a total return of 8.3%. Section 3 and section 4 now say the portfolio is bridged separately from the pack's cash because the two do not overlap."
       },
@@ -2803,9 +2810,9 @@
         "severity": "MATERIAL",
         "category": "bias_and_tone",
         "section": "4. Valuation",
-        "challenge": "Section 4 says the base regime case 'keeps 40% of the log gap', the bear 'keeps 80%', and 'the discount reopens'; the engine's compress.base 0.4 / bear 0.8 are the shares of the log gap that CLOSE (fund record qc prints 'the base case closes 40%'), and the bear's premium_kept is 1.006235, a 0.6% premium, not a discount. The report's own reproducibility claim fails: keeping 40% of the 3.16% premium gives a different number from the printed 32,160.",
+        "challenge": "Section 4 says the base regime case 'keeps 40% of the log gap', the bear 'keeps 80%', and 'the discount reopens'; the engine's compress.base 0.4 / bear 0.8 are the shares of the log gap that CLOSE (the valuation engine qc prints 'the base case closes 40%'), and the bear's premium_kept is 1.006235, a 0.6% premium, not a discount. The report's own reproducibility claim fails: keeping 40% of the 3.16% premium gives a different number from the printed 32,160.",
         "response": "accepted",
-        "answer": "The prose now states the compress values as the shares of the log gap that close in twelve months, as fund record qc prints them: base closes 40% and gives 31,737, bear closes 80% and gives 30,932, bull closes minus 5% and gives 32,667, with premium kept of 1.039, 1.013 and 1.070 respectively. The claim that the discount reopens is deleted; the bear leaves a small premium because 1.0663 to the power 0.2 is above one. The bull case is the premium widening as a sell-down fixes the float."
+        "answer": "The prose now states the compress values as the shares of the log gap that close in twelve months, as the valuation engine qc prints them: base closes 40% and gives 31,737, bear closes 80% and gives 30,932, bull closes minus 5% and gives 32,667, with premium kept of 1.039, 1.013 and 1.070 respectively. The claim that the discount reopens is deleted; the bear leaves a small premium because 1.0663 to the power 0.2 is above one. The bull case is the premium widening as a sell-down fixes the float."
       },
       {
         "id": "C3",
@@ -2814,7 +2821,7 @@
         "section": "4. Valuation",
         "challenge": "Section 4 calls the trailing multiples 'a floor on what a de-rated market will pay, not a valuation', but gives them 40% of the method set; the DCF alone is 39,161 (+33.5%, BUY) and the 60/30/10 weights produce 31,566 (+7.6%) and the 32,174 target (+9.7%), 0.3pp below ADD. No house standard or source pins 60/30/10; the weight is a judgment that decides the rating.",
         "response": "accepted",
-        "answer": "The 60/30/10 set is the house standard, not an analyst choice: operating configuration fixes FOOD_BEVERAGE at dcf_fcff 0.6, pe 0.3, ev_ebitda 0.1 with multiple_source blend. We tested the alternatives the review asked for: 70/20/10 gives 32,482 and 10.8% (ADD), 80/10/10 gives 32,862 and 12.1% (ADD), 100% DCF gives 33,548 and 14.4% (ADD), and the house 60/30/10 gives 31,768 and 8.3% (HOLD). The rating therefore turns on the house weight, which is disclosed in section 4 with the DCF's own value of 36,900, and we do not override the config to reach a preferred label."
+        "answer": "The 60/30/10 set is the house standard, not an analyst choice: the house industry table fixes FOOD_BEVERAGE at dcf_fcff 0.6, pe 0.3, ev_ebitda 0.1 with multiple_source blend. We tested the alternatives the review asked for: 70/20/10 gives 32,482 and 10.8% (ADD), 80/10/10 gives 32,862 and 12.1% (ADD), 100% DCF gives 33,548 and 14.4% (ADD), and the house 60/30/10 gives 31,768 and 8.3% (HOLD). The rating therefore turns on the house weight, which is disclosed in section 4 with the DCF's own value of 36,900, and we do not override the config to reach a preferred label."
       },
       {
         "id": "C4",
@@ -2893,9 +2900,9 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The house card requires valuation.post_bs_review; fund record has none, and the prior review's FIX Q2 was left open at sign-off. The 12 Nov split announcement and the 30 Sep 2026 Q3 balance sheet are exactly the post-balance-sheet events it should cover; the split is value-neutral but the Q3 cash and investments are not.",
+        "challenge": "The house card requires valuation.post_bs_review; the assumptions sheet has none, and the prior review's FIX Q2 was left open at sign-off. The 12 Nov split announcement and the 30 Sep 2026 Q3 balance sheet are exactly the post-balance-sheet events it should cover; the split is value-neutral but the Q3 cash and investments are not.",
         "response": "accepted",
-        "answer": "valuation.post_bs_review is now in fund record with four sources: the 12 November split announcement, which is value-neutral and leaves the register where it was; the 30 September 2026 pack, whose cash of Rp703.7bn sits apart from the debt-instrument portfolio; the H1 net additions of about Rp68.4bn to that portfolio; and no other material event found between the balance-sheet dates and the asof date. The prior FIX Q2 is closed by this entry."
+        "answer": "valuation.post_bs_review is now in the assumptions sheet with four sources: the 12 November split announcement, which is value-neutral and leaves the register where it was; the 30 September 2026 pack, whose cash of Rp703.7bn sits apart from the debt-instrument portfolio; the H1 net additions of about Rp68.4bn to that portfolio; and no other material event found between the balance-sheet dates and the asof date. The prior FIX Q2 is closed by this entry."
       },
       {
         "id": "C13",
@@ -3030,7 +3037,7 @@
       "by": "SECTOR_LEAD_CONSUMER_NON_CYCLICALS",
       "at": "2026-11-13T07:44:44+07:00",
       "verdict": "APPROVED",
-      "notes": "Second round: APPROVED. Every FATAL/MATERIAL challenge from round 1 is answered on substance in the text, not merely marked accepted. C1: the 372.7 investment portfolio is now a stated bridge item [S3]. C2: section 4 now says the regime cases CLOSE 40/80 percent of the log gap and that a premium survives in the bear rather than a discount reopening, matching the engine. C3/C4: the terminal paragraph prints the 8.8x exit EV/EBITDA and tests it against the 11.4x entry, the 7.9x blend and the four-year own average, with terminal ROIC in the low twenties against a band-floor cost of capital; the 60/30/10 set is the industry config rather than a free judgment. C5/C6: FY2026E revenue and capex are built from nine-month actuals (H1 plus a Q4 at the Q3 rate; LTM capex at 28 percent of LTM sales) with the seasonality and the step-down both stated and sourced. C7/C9/C10: the scenarios mirror the operating drivers and the bear carries the 5 percent share-count rise from a discounted primary placement, so the register risk the report itself describes is priced. C8: the margin cap is explained from the nine-month printed quarter. The konglo lens is the engine overlay and is unbent: adj_total 0.10 = hsc 0.05 + ff_deadline 0.05, premium kept 1.114, base 40 percent close, and the report reproduces the engine cases without adjustment; the WARN is explained in section 4. The two outstanding QC FIX items are text and citation only and reach no number: the 3,882-word length against the 3,500 update cap, and the S13 citation in the fund record coe_basis comment (the register facts are correctly sourced to S0/S8/S10/S11 in the body and S13 appears nowhere in the prose). Direction: trim the prose and drop S13 at the next refresh, without another sign-off round. Sector reading: this is a HOLD on a stock trading at a premium to fundamental value, the opposite side of the book from the BUY calls, so no batch-wide tilt is visible in this pair."
+      "notes": "Second round: APPROVED. Every FATAL/MATERIAL challenge from round 1 is answered on substance in the text, not merely marked accepted. C1: the 372.7 investment portfolio is now a stated bridge item [S3]. C2: section 4 now says the regime cases CLOSE 40/80 percent of the log gap and that a premium survives in the bear rather than a discount reopening, matching the engine. C3/C4: the terminal paragraph prints the 8.8x exit EV/EBITDA and tests it against the 11.4x entry, the 7.9x blend and the four-year own average, with terminal ROIC in the low twenties against a band-floor cost of capital; the 60/30/10 set is the industry config rather than a free judgment. C5/C6: FY2026E revenue and capex are built from nine-month actuals (H1 plus a Q4 at the Q3 rate; LTM capex at 28 percent of LTM sales) with the seasonality and the step-down both stated and sourced. C7/C9/C10: the scenarios mirror the operating drivers and the bear carries the 5 percent share-count rise from a discounted primary placement, so the register risk the report itself describes is priced. C8: the margin cap is explained from the nine-month printed quarter. The konglo lens is the engine overlay and is unbent: adj_total 0.10 = hsc 0.05 + ff_deadline 0.05, premium kept 1.114, base 40 percent close, and the report reproduces the engine cases without adjustment; the WARN is explained in section 4. The two outstanding QC FIX items are text and citation only and reach no number: the 3,882-word length against the 3,500 update cap, and the S13 citation in the assumptions sheet coe_basis comment (the register facts are correctly sourced to S0/S8/S10/S11 in the body and S13 appears nowhere in the prose). Direction: trim the prose and drop S13 at the next refresh, without another sign-off round. Sector reading: this is a HOLD on a stock trading at a premium to fundamental value, the opposite side of the book from the BUY calls, so no batch-wide tilt is visible in this pair."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -3076,7 +3083,7 @@
           "id": "Q6",
           "severity": "FIX",
           "area": "text_vs_numbers",
-          "finding": "The report is 3,882 words against the 500-3,500 word range for an update (fund record check lint WARN), up from 3,499 in the previous version, so the round-2 fixes added about 380 words. The house cap is explicit and was met once already; nothing in the analysis needs the extra length.",
+          "finding": "The report is 3,882 words against the 500-3,500 word range for an update (the report check lint WARN), up from 3,499 in the previous version, so the round-2 fixes added about 380 words. The house cap is explicit and was met once already; nothing in the analysis needs the extra length.",
           "response": null,
           "answer": null
         },
@@ -3084,7 +3091,7 @@
           "id": "Q7",
           "severity": "FIX",
           "area": "evidence_and_citations",
-          "finding": "The coe_basis comment in fund record cites [S0, S13] for the 92.4% insider holding and the 8.1% float. S13 is the Bareksa 956-issuer free-float piece and contains no ADES reference (grep returns zero hits); this is the same defect the previous round closed in the report prose under C15/Q2, surviving in the published basis.",
+          "finding": "The coe_basis comment in the assumptions sheet cites [S0, S13] for the 92.4% insider holding and the 8.1% float. S13 is the Bareksa 956-issuer free-float piece and contains no ADES reference (grep returns zero hits); this is the same defect the previous round closed in the report prose under C15/Q2, surviving in the published basis.",
           "response": null,
           "answer": null
         },
@@ -3114,6 +3121,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -3172,18 +3180,18 @@
     {
       "date": "2026-11-12",
       "title": "Pendapatan ADES Cetak Rekor, Tapi Margin Tertekan dan Laba Mulai Melambat",
-      "url": "https://investasi.kontan.co.id/news/pendapatan-ades-cetak-rekor-tapi-margin-tertekan-dan-laba-mulai-melambat",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "ADES reported record Q3-2026 revenue; article flags margin pressure, capex and slowing profit growth."
+      "note": "ADES reported record Q3-2026 revenue; article flags margin pressure, capex and slowing profit growth.",
+      "url": "https://investasi.kontan.co.id/news/pendapatan-ades-cetak-rekor-tapi-margin-tertekan-dan-laba-mulai-melambat"
     },
     {
       "date": "2026-11-12",
       "title": "Penuhi Free Float, Akasha (ADES) Stock Split 1:10",
-      "url": "https://www.idxchannel.com/market-news/penuhi-free-float-akasha-ades-stock-split-110",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Akasha Wira International (ADES) announced a 1:10 stock split to meet free-float requirements. Record and effective dates are not given in the item."
+      "note": "Akasha Wira International (ADES) announced a 1:10 stock split to meet free-float requirements. Record and effective dates are not given in the item.",
+      "url": "https://www.idxchannel.com/market-news/penuhi-free-float-akasha-ades-stock-split-110"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

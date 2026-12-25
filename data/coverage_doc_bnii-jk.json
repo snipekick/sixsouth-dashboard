@@ -18,7 +18,7 @@
         "The franchise earns a fraction of its cost of equity; on warranted P/BV the shares are worth about three tenths of book, not the premium the market pays.",
         "The FY2025 profit jump leans on an unusually strong fourth quarter; the nine-month run-rate points to lower earnings in FY2026 even with loans growing again.",
         "Capital is not the constraint \u2014 the capital ratio is among the highest in the sector \u2014 so the value case rests entirely on lifting returns, which the cost and margin trends do not yet show.",
-        "{'The register is the second problem': 'the controlling shareholder must lift the public float to the exchange minimum, an overhang rather than a catalyst.'}",
+        "The register is the second problem: the controlling shareholder must lift the public float to the exchange minimum, an overhang rather than a catalyst.",
         "Our twelve-month target sits well below the traded price; the house regime lens closes only part of that gap within the year, so the rating stays negative rather than outright short."
       ],
       "catalysts": [
@@ -397,7 +397,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-24T17:27:05+07:00"
+    "rendered_at": "2026-12-25T15:12:39+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -408,6 +408,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -16.19,
+    "split_since_report": null,
     "upside_pct": -19.95,
     "v0": 86.0,
     "tp_base": 90.0,
@@ -647,7 +648,7 @@
         "tp": 90.0,
         "v0": 86.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -658,22 +659,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Dividend payout"
           }
         ]
       },
@@ -686,22 +691,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.006
+            "value": -0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -841,7 +850,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2614,7 +2624,7 @@
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "S8 is over-cited: it holds only the HSC list (BNII at #49) and the IHSG exclusion from 2 Nov 2026, not the 11.18% float, the 12.5% step, the 31 Mar 2027 deadline, the 15% minimum or the MSCI freeze; the registry source (S25) is absent from fund record. The \u00a76 'special monitoring board' claim is unsupported. S14 p.28 also carries two 'aset produktif' tables (174,044.8 consolidated vs 174,529.9) that the report does not distinguish."
+        "note": "S8 is over-cited: it holds only the HSC list (BNII at #49) and the IHSG exclusion from 2 Nov 2026, not the 11.18% float, the 12.5% step, the 31 Mar 2027 deadline, the 15% minimum or the MSCI freeze; the registry source (S25) is absent from the source list. The \u00a76 'special monitoring board' claim is unsupported. S14 p.28 also carries two 'aset produktif' tables (174,044.8 consolidated vs 174,529.9) that the report does not distinguish."
       },
       "valuation_method_fit": {
         "status": "issue",
@@ -2641,7 +2651,7 @@
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-11-10T00:36:34+07:00",
       "verdict": "APPROVED",
-      "notes": "Approved. QC PASS, judge PASS, check PASS (facts + lint), no blocking engine flags. The round-1 blockers (konglo lens arithmetic, COE text, PIKK/perimeter and float-source items) are answered and accepted; the model, the report text and the registry now agree on a 12.5% COE, 5.3% sustainable ROE, 0.28x book and a 2.18x premium to Rp74.6 today value. The two carried FIX items are documentation-only and do not move the REDUCE or the Rp130 target: Q12 is a stale fund record qc_justification (1.95x / Rp83.4) that contradicts the model and the correct report text; Q13 is the missing structured valuation.post_bs_review, whose substance (PIKK transfer at fair value, HSC 22 Oct 2026, MSCI consultation) is already argued in prose. Both must be corrected at the next update - Q13 is a method-card field, not optional - but neither is value-relevant, so the sign-off stands."
+      "notes": "Approved. QC PASS, judge PASS, check PASS (facts + lint), no blocking engine flags. The round-1 blockers (konglo lens arithmetic, COE text, PIKK/perimeter and float-source items) are answered and accepted; the model, the report text and the registry now agree on a 12.5% COE, 5.3% sustainable ROE, 0.28x book and a 2.18x premium to Rp74.6 today value. The two carried FIX items are documentation-only and do not move the REDUCE or the Rp130 target: Q12 is a stale the assumptions sheet qc_justification (1.95x / Rp83.4) that contradicts the model and the correct report text; Q13 is the missing structured valuation.post_bs_review, whose substance (PIKK transfer at fair value, HSC 22 Oct 2026, MSCI consultation) is already argued in prose. Both must be corrected at the next update - Q13 is a method-card field, not optional - but neither is value-relevant, so the sign-off stands."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2687,7 +2697,7 @@
           "id": "Q12",
           "severity": "FIX",
           "area": "evidence_and_citations",
-          "finding": "fund record qc_justifications.konglo.overlay still says the shares trade at 1.95x a fundamental of Rp83.4 today and Rp88 over twelve months, while the model prints premium_ratio 2.1847 on v_fundamental 74.61 and the report correctly says 2.18x of Rp75 today against the Rp79 twelve-month value. The justification contradicts both the model and the report it defends - stale arithmetic, not a wrong source.",
+          "finding": "The assumptions sheet qc_justifications.konglo.overlay still says the shares trade at 1.95x a fundamental of Rp83.4 today and Rp88 over twelve months, while the model prints premium_ratio 2.1847 on v_fundamental 74.61 and the report correctly says 2.18x of Rp75 today against the Rp79 twelve-month value. The justification contradicts both the model and the report it defends - stale arithmetic, not a wrong source.",
           "response": null,
           "answer": null
         },
@@ -2695,7 +2705,7 @@
           "id": "Q13",
           "severity": "FIX",
           "area": "bridge",
-          "finding": "fund record carries no valuation.post_bs_review even though the material post-balance-sheet events are argued only in prose: the PIKK transfer approved at the 29 Jun 2026 RUPSLB [S6], the HSC listing of 22 Oct 2026 [S8] and the MSCI standalone consultation [S19]. The method card requires the structured note with sources.",
+          "finding": "The assumptions sheet carries no valuation.post_bs_review even though the material post-balance-sheet events are argued only in prose: the PIKK transfer approved at the 29 Jun 2026 RUPSLB [S6], the HSC listing of 22 Oct 2026 [S8] and the MSCI standalone consultation [S19]. The method card requires the structured note with sources.",
           "response": null,
           "answer": null
         },
@@ -2725,6 +2735,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2762,50 +2773,50 @@
     {
       "date": "2026-12-24",
       "title": "UUS Maybank (BNII) Ditunjuk Jadi Lembaga Keuangan Syariah Penerima Wakaf Uang",
-      "url": "https://www.idxchannel.com/syariah/uus-maybank-bnii-ditunjuk-jadi-lembaga-keuangan-syariah-penerima-wakaf-uang",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Maybank Indonesia (BNII) sharia business unit appointed as an Islamic financial institution receiving cash waqf."
+      "note": "Maybank Indonesia (BNII) sharia business unit appointed as an Islamic financial institution receiving cash waqf.",
+      "url": "https://www.idxchannel.com/syariah/uus-maybank-bnii-ditunjuk-jadi-lembaga-keuangan-syariah-penerima-wakaf-uang"
     },
     {
       "date": "2026-11-17",
       "title": "Maybank Finance (BNII) Siapkan Rp101,38 Miliar untuk Lunasi Obligasi Jatuh Tempo",
-      "url": "https://www.idxchannel.com/market-news/maybank-finance-bnii-siapkan-rp10138-miliar-untuk-lunasi-obligasi-jatuh-tempo",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Maybank Finance sets aside Rp101.38 billion to repay maturing bonds. Routine debt repayment."
+      "note": "Maybank Finance sets aside Rp101.38 billion to repay maturing bonds. Routine debt repayment.",
+      "url": "https://www.idxchannel.com/market-news/maybank-finance-bnii-siapkan-rp10138-miliar-untuk-lunasi-obligasi-jatuh-tempo"
     },
     {
       "date": "2026-11-17",
       "title": "Maybank Indonesia (BNII) Salurkan Pembiayaan Rp200 Miliar untuk Investasi Satu Hijau",
-      "url": "https://www.idxchannel.com/banking/maybank-indonesia-bnii-salurkan-pembiayaan-rp200-miliar-untuk-investasi-satu-hijau",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Maybank Indonesia provides Rp200 billion financing to Satu Hijau for green investment. Smaller financing contract."
+      "note": "Maybank Indonesia provides Rp200 billion financing to Satu Hijau for green investment. Smaller financing contract.",
+      "url": "https://www.idxchannel.com/banking/maybank-indonesia-bnii-salurkan-pembiayaan-rp200-miliar-untuk-investasi-satu-hijau"
     },
     {
       "date": "2026-11-09",
       "title": "RAJA Raih Fasilitas Pembiayaan Syariah Rp 250 Miliar, Analisi: Dampaknya Terbatas",
-      "url": "https://investasi.kontan.co.id/news/raja-raih-fasilitas-pembiayaan-syariah-rp-250-miliar-analisi-dampaknya-terbatas",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Rukun Raharja (RAJA) and six subsidiaries obtained a Rp250 billion sharia financing facility from PT Bank Maybank Indonesia (BNII). Facility amount and lender disclosed; no terms given."
+      "note": "Rukun Raharja (RAJA) and six subsidiaries obtained a Rp250 billion sharia financing facility from PT Bank Maybank Indonesia (BNII). Facility amount and lender disclosed; no terms given.",
+      "url": "https://investasi.kontan.co.id/news/raja-raih-fasilitas-pembiayaan-syariah-rp-250-miliar-analisi-dampaknya-terbatas"
     },
     {
       "date": "2026-11-01",
       "title": "Catat! Saham HSC Resmi Keluar dari Perhitungan IHSG Mulai Senin (2/11)",
-      "url": "https://investasi.kontan.co.id/news/catat-saham-hsc-resmi-keluar-dari-perhitungan-ihsg-mulai-senin-211",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "HSC-designated shares leave the IHSG calculation from Monday 2 November 2026; IDX president director said the change does not affect the IHSG level."
+      "note": "HSC-designated shares leave the IHSG calculation from Monday 2 November 2026; IDX president director said the change does not affect the IHSG level.",
+      "url": "https://investasi.kontan.co.id/news/catat-saham-hsc-resmi-keluar-dari-perhitungan-ihsg-mulai-senin-211"
     },
     {
       "date": "2026-10-30",
       "title": "Maybank Indonesia Cetak Laba Rp1,43 T, Pendapatan Bunga Tumbuh 4,3%",
-      "url": "https://www.cnbcindonesia.com/market/20261030183546-17-781043/maybank-indonesia-cetak-laba-rp143-t-pendapatan-bunga-tumbuh-43",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Maybank Indonesia booked Rp1.43 trillion profit for the first nine months of 2026, helped by interest income growth of 4.3% and better asset quality."
+      "note": "Bank Maybank Indonesia booked Rp1.43 trillion profit for the first nine months of 2026, helped by interest income growth of 4.3% and better asset quality.",
+      "url": "https://www.cnbcindonesia.com/market/20261030183546-17-781043/maybank-indonesia-cetak-laba-rp143-t-pendapatan-bunga-tumbuh-43"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

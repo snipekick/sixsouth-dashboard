@@ -389,7 +389,7 @@
         "kind": "industry"
       }
     },
-    "rendered_at": "2026-11-07T20:17:46+07:00"
+    "rendered_at": "2026-12-25T15:12:38+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -400,6 +400,7 @@
     "suspended": null,
     "price_date": "2026-11-05",
     "tr_pct": 96.52,
+    "split_since_report": null,
     "upside_pct": 96.52,
     "v0": 518.0,
     "tp_base": 609.0,
@@ -707,7 +708,7 @@
         "tp": 609.0,
         "v0": 518.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -718,22 +719,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.021
+            "value": -0.021,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "a.payout",
             "op": "set",
-            "value": 0.0
+            "value": 0.0,
+            "label": "Dividend payout"
           }
         ]
       },
@@ -746,22 +751,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.021
+            "value": 0.021,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Operating working capital / revenue"
           },
           {
             "target": "a.payout",
             "op": "set",
-            "value": 0.3
+            "value": 0.3,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -905,7 +914,8 @@
       "factor": 0.053125,
       "period": "FY2027E",
       "implied_value": 0.103125,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2688,7 +2698,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The WACC build uses a pre-tax cost of debt of 9.45% while fund record sets cost_of_debt at 11.5% and the model charges Rp42.27bn of FY2026E interest on Rp367.6bn of debt. Using 11.5% raises WACC from 11.97% to about 12.9% and cuts the DCF by roughly 7% (Rp658 toward Rp610). The 11.5% is itself below the 9M2026 annualised run-rate of Rp46.36bn (11.8% of FY2025 debt), so the model also understates interest by about Rp4bn a year.",
+        "challenge": "The WACC build uses a pre-tax cost of debt of 9.45% while the assumptions sheet sets cost_of_debt at 11.5% and the model charges Rp42.27bn of FY2026E interest on Rp367.6bn of debt. Using 11.5% raises WACC from 11.97% to about 12.9% and cuts the DCF by roughly 7% (Rp658 toward Rp610). The 11.5% is itself below the 9M2026 annualised run-rate of Rp46.36bn (11.8% of FY2025 debt), so the model also understates interest by about Rp4bn a year.",
         "response": "accepted",
         "answer": "Accepted on the P&L side and rebutted on the WACC side, with both bases disclosed. Cost of debt is now 11.75%, the nine-month interest expense and finance charges of Rp34.78bn annualised on the debt outstanding [S3 p.8], which corrects the understatement the red team identified. The WACC keeps the reviewed deck's market corporate spread, 9.45%, because a cost of capital should use the marginal rate on new debt while the P&L charges the contractual rate on the existing book; the difference is about a percentage point of WACC. Section 4 states this explicitly and points to the sensitivity grid, where a percentage point of WACC moves the DCF by a low single-digit percentage and the value stays above the price across the whole grid, so the retargeting the challenge implies does not change the rating."
       },
@@ -2751,7 +2761,7 @@
         "severity": "MATERIAL",
         "category": "text_vs_numbers",
         "section": "Investment summary",
-        "challenge": "The investment summary still says the target sits below the undiscounted fundamental value of Rp426 when the target is Rp452, 6.3% above val.v0 of Rp425.69. It is below the DCF of Rp462 and the pre-discount weighted value of Rp565, not the blend. QC finding Q1 required the sentence to be re-pointed; fund record line 39 still points at val.v0 and reads \"sits below\".",
+        "challenge": "The investment summary still says the target sits below the undiscounted fundamental value of Rp426 when the target is Rp452, 6.3% above val.v0 of Rp425.69. It is below the DCF of Rp462 and the pre-discount weighted value of Rp565, not the blend. QC finding Q1 required the sentence to be re-pointed; the report still points at val.v0 and reads \"sits below\".",
         "response": "accepted",
         "answer": "Re-pointed. The summary now says the target sits above the method blend of Rp436 and below both the DCF of Rp477 and the undiscounted probability-weighted value of Rp577, and it says why the blend is the lower number: the two multiple cross-checks are applied to the trough year. The old sentence pointed at val.v0 and read 'sits below', which was wrong in the direction that flattered the call. The sentence is written on placeholders, so it tracks the engine after the opex and debt fixes."
       },
@@ -2760,7 +2770,7 @@
         "severity": "MATERIAL",
         "category": "cross_check",
         "section": "4. Valuation",
-        "challenge": "Section 4 still claims the same EV/EBITDA multiple applied to FY2026E EBITDA would produce a value close to the DCF. On the engine's own bridge 5.418 x Rp105.05bn = Rp569.2bn EV, plus the Rp227.7bn net non-operating bridge, is Rp687 per share, 49% above the Rp462 DCF. QC finding Q3 required this to be corrected or deleted; fund record line 343 is unchanged.",
+        "challenge": "Section 4 still claims the same EV/EBITDA multiple applied to FY2026E EBITDA would produce a value close to the DCF. On the engine's own bridge 5.418 x Rp105.05bn = Rp569.2bn EV, plus the Rp227.7bn net non-operating bridge, is Rp687 per share, 49% above the Rp462 DCF. QC finding Q3 required this to be corrected or deleted; the report is unchanged.",
         "response": "accepted",
         "answer": "Deleted the close-to-the-DCF claim. Section 4 now states that the multiple is fitted to the trough year and that applied to FY2026E EBITDA it would imply an enterprise value above the DCF's and a value per share well above the DCF's, because the FY2026E denominator is far above the FY2025A trough it was fitted on; it then says plainly that buying trough EBITDA at a trough peer multiple is a different question from discounting a fading margin and that the two numbers are not comparable. The Rp687 figure is not typed in prose (the no-typed-numbers law); the reader gets the same arithmetic from the placeholders for the multiple, the two EBITDA figures, the DCF EV and the DCF value."
       },
@@ -2769,7 +2779,7 @@
         "severity": "MATERIAL",
         "category": "scenarios",
         "section": "5. Scenarios",
-        "challenge": "Section 5 still says the scenarios are mirrored on four drivers \u2014 revenue growth, gross margin, working capital and payout \u2014 while payout is 0% in the bear and 30% in the bull, and it prints the FY2027E growth level rather than the -4.0pp shock in fund record (leaving FY2027E at +1.0%). The payout asymmetry has a BLOCK justification on file; the report text contradicts it, so the justification the auditor reads and the prose the reader gets disagree. QC finding Q2 unfixed.",
+        "challenge": "Section 5 still says the scenarios are mirrored on four drivers \u2014 revenue growth, gross margin, working capital and payout \u2014 while payout is 0% in the bear and 30% in the bull, and it prints the FY2027E growth level rather than the -4.0pp shock in the assumptions sheet (leaving FY2027E at +1.0%). The payout asymmetry has a BLOCK justification on file; the report text contradicts it, so the justification the auditor reads and the prose the reader gets disagree. QC finding Q2 unfixed.",
         "response": "accepted",
         "answer": "Section 5 now says the scenarios are mirrored on three drivers - revenue growth, gross margin and working capital - and that payout is the one flagged exception, with the reason: the base case pays nothing and the company has never declared a dividend, so the only possible move is up. The bear is stated as four percentage points off revenue growth, not as the FY2027E level the old placeholder printed, and the gross margin is described as going back to the FY2025A segment trough. The prose now matches the BLOCK justification the auditor reads."
       },
@@ -2777,7 +2787,7 @@
         "id": "L4",
         "severity": "MATERIAL",
         "category": "restatement",
-        "section": "fund record restatement.bs_cash",
+        "section": "The assumptions sheet restatement.bs_cash",
         "challenge": "The restatement.bs_cash justification still says the pack's June cash of Rp372.61bn includes Rp524.05bn of short-term investments. That sentence is arithmetically impossible: June cash is Rp36.84bn and June short-term investments Rp335.78bn (S4 p.5); the Rp524.05bn figure is the 30 September balance (S3 p.5). The restatement itself is right and stays; the published justification is wrong. QC finding Q5 unfixed.",
         "response": "accepted",
         "answer": "Corrected. The justification now reads that the pack's Rp372.61bn is the sum of two separate lines at 30 June 2026 - cash and cash equivalents of Rp36.84bn and short-term investments of Rp335.78bn [S4 p.5] - and that the September LK separates the same two lines at Rp58.31bn and Rp524.05bn [S3 p.5]. The restatement itself is unchanged."
@@ -2795,7 +2805,7 @@
         "id": "L6",
         "severity": "MATERIAL",
         "category": "calibration",
-        "section": "fund record opex_pct",
+        "section": "The assumptions sheet opex_pct",
         "challenge": "opex_pct is still 5.9% with a basis of \"about 5.9% of revenue\" while the nine-month 2026 actual is 5.69% (Rp142.48bn on Rp2,502.95bn). The input implies Q4 opex of 6.45% of revenue, a quarter the report does not source, and it contradicts qc_justifications.calibration.ebitda_margin, which says the fourth quarter is held at the nine-month trend. QC finding Q6 unfixed.",
         "response": "accepted",
         "answer": "Set FY2026E opex to 5.69%, the nine-month ratio of Rp142.48bn on Rp2,502.95bn, and faded it to 5.7% by FY2030E rather than stepping back up to 5.9% in FY2027E. The basis now states the ratio and says the fourth quarter is held at it. qc_justifications.calibration.ebitda_margin is rewritten to say the same thing: opex at the 5.69% nine-month ratio, Q4 held there, FY2026E EBITDA margin at the nine-month level. The calibration gap is now 2.11pp and the gate does not flag it."
@@ -2933,6 +2943,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

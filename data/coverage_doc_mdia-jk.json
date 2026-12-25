@@ -348,6 +348,13 @@
         "date": "2024-12-23",
         "kind": "news"
       },
+      "S5": {
+        "title": "IMC company profile page",
+        "url": "https://www.imc.co.id/profil_perusahaan.php",
+        "publisher": "www.imc.co.id",
+        "date": "2026-11-15",
+        "kind": "company"
+      },
       "S6": {
         "title": "MDIA Annual Report 2025",
         "url": "https://www.imc.co.id/Hubungan%20Investor/Laporan%20Tahunan/Annual%20Report%20MDIA/AR-2025-MDIA-(29Okt)-LOW.pdf",
@@ -410,9 +417,16 @@
         "publisher": "rmol.id",
         "date": "2026-12-10",
         "kind": "news"
+      },
+      "S25": {
+        "title": null,
+        "url": null,
+        "publisher": null,
+        "date": "",
+        "kind": null
       }
     },
-    "rendered_at": "2026-12-10T13:02:27+07:00"
+    "rendered_at": "2026-12-25T15:13:00+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -423,6 +437,7 @@
     "suspended": null,
     "price_date": "2026-11-13",
     "tr_pct": -41.26,
+    "split_since_report": null,
     "upside_pct": -41.26,
     "v0": 1.0,
     "tp_base": 1.0,
@@ -708,7 +723,7 @@
         "tp": 1.0,
         "v0": 1.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -719,17 +734,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "SG&A / revenue"
           }
         ]
       },
@@ -742,17 +760,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "SG&A / revenue"
           }
         ]
       }
@@ -896,7 +917,8 @@
       "factor": 0.293788,
       "period": "FY2027E",
       "implied_value": 0.268788,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2572,9 +2594,9 @@
         "severity": "MATERIAL",
         "category": "missing_bull_case",
         "section": "2. Industry overview and competitive positioning",
-        "challenge": "Investment Summary, \u00a71, \u00a72, and fund record repeatedly cite ANTV FY2025A 5.3% audience share [S6] as proof of sub-scale decline, ignoring archived source S13 (18 Nov 2026) which reports Jan-Oct 2026 Nielsen National Urban Terrestrial audience share rose to 6.4% (rank #6, 9.2% non-Java female 25+, 12.3% Bali-Nusra) alongside September 2026 prime-time drama launches using OTT cost-sharing.",
+        "challenge": "Investment Summary, \u00a71, \u00a72, and the assumptions sheet repeatedly cite ANTV FY2025A 5.3% audience share [S6] as proof of sub-scale decline, ignoring archived source S13 (18 Nov 2026) which reports Jan-Oct 2026 Nielsen National Urban Terrestrial audience share rose to 6.4% (rank #6, 9.2% non-Java female 25+, 12.3% Bali-Nusra) alongside September 2026 prime-time drama launches using OTT cost-sharing.",
         "response": "accepted",
-        "answer": "Updated Investment Summary, \u00a71, \u00a72, and fund record (F38, F46, F47) with Jan-Oct 2026 6.4% audience share (9.2% non-Java F25+, 12.3% Bali-Nusra) and Sept 2026 OTT cost-sharing [S13], while explaining why near-term ad pressure still drives -8.3% FY2026E decline before easing to 1.0% terminal growth [S12][S13]."
+        "answer": "Updated Investment Summary, \u00a71, \u00a72, and the fact sheet (F38, F46, F47) with Jan-Oct 2026 6.4% audience share (9.2% non-Java F25+, 12.3% Bali-Nusra) and Sept 2026 OTT cost-sharing [S13], while explaining why near-term ad pressure still drives -8.3% FY2026E decline before easing to 1.0% terminal growth [S12][S13]."
       },
       {
         "id": "C2",
@@ -2644,7 +2666,7 @@
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "6. Governance and ESG",
-        "challenge": "Section 6 cites S10 for 2 November 2026 IHSG HSC exclusion, whereas the house konglo registry (fund record, S26/S27) states MDIA entered the expanded HSC list on 11 November 2026 and exited IHSG calculation on 13 November 2026; additionally, \u00a73 (the shows) and \u00a74 (The also shows) have broken table-reference phrasing.",
+        "challenge": "Section 6 cites S10 for 2 November 2026 IHSG HSC exclusion, whereas the house konglo registry (the conglomerate lens, S26/S27) states MDIA entered the expanded HSC list on 11 November 2026 and exited IHSG calculation on 13 November 2026; additionally, \u00a73 (the shows) and \u00a74 (The also shows) have broken table-reference phrasing.",
         "response": "accepted",
         "answer": "Aligned \u00a76 HSC dates with the konglo registry (entered HSC 11 Nov 2026, excluded from IHSG 13 Nov 2026 [S10]) and fixed the inline table:dcf phrasing in \u00a73 and \u00a74."
       }
@@ -2684,7 +2706,7 @@
       },
       "calibration": {
         "status": "no_issue",
-        "note": "fund record qc shows zero unaddressed blocking flags; both calibration.ebitda_margin (-8.1pp vs FY2025A) and extreme_call (-43% return) are justified with sourced H1 2026 and PKPU bridge figures."
+        "note": "The valuation engine qc shows zero unaddressed blocking flags; both calibration.ebitda_margin (-8.1pp vs FY2025A) and extreme_call (-43% return) are justified with sourced H1 2026 and PKPU bridge figures."
       }
     },
     "signoff": {
@@ -2727,6 +2749,7 @@
       ],
       "findings": []
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2792,10 +2815,10 @@
     {
       "date": "2026-11-17",
       "title": "Intermedia Capital (MDIA) Targetkan Pendapatan Capai Rp 560 Miliar di Akhir 2026",
-      "url": "https://investasi.kontan.co.id/news/intermedia-capital-mdia-targetkan-pendapatan-capai-rp-560-miliar-di-akhir-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "MDIA targets 2026 revenue of Rp550-560bn amid lower advertising spending, and aims for positive profit. Company guidance."
+      "note": "MDIA targets 2026 revenue of Rp550-560bn amid lower advertising spending, and aims for positive profit. Company guidance.",
+      "url": "https://investasi.kontan.co.id/news/intermedia-capital-mdia-targetkan-pendapatan-capai-rp-560-miliar-di-akhir-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

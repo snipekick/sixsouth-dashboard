@@ -109,6 +109,7 @@
       "role": "JUDGE"
     }
   ],
+  "kill_reason": "At the planned entry price the expected return was negative: -8.3% over 2.5 years.",
   "kill_outcome": {
     "thesis_id": "T-INDO-TAPG-001",
     "ticker": "TAPG.JK",
@@ -118,7 +119,10 @@
     "reason": "valuation",
     "px_now": 1685.0,
     "px_asof": "2026-12-23",
-    "move_pct": -7.9
+    "px_stale": false,
+    "move_pct": -7.9,
+    "bench_pct": -17.3,
+    "rel_pct": 9.4
   },
   "entry_status": null,
   "sections": [
@@ -150,7 +154,7 @@
     {
       "heading": "IDX microstructure & edge",
       "detail": null,
-      "markdown": "Liquidity: 30d ADV IDR 24.6bn (screen 2026-08-19); a max 10% INDO-book position (~IDR 1.5bn) exits in <1 session at 20% participation \u2014 tradeable for this book. Flows: fund record empty/stale \u2192 **flows stale**; no foreign-flow number estimated; institutions ~1.2% (Norges 0.75%, DFA 0.40%). Currency: CPO is USD-linked (ICX/reference), costs and dividend IDR \u2014 model IDR, target IDR, weak-IDR regime (~15,500\u201316,000). Edge (one): coverage-lag discovery on the largest planter by mcap \u2014 thin coverage under-credits top-quartile cost + ~90% payout as a through-cycle dividend machine, not peak-CPO beta. Hurdle note: EV +7.5% over 2.5y \u2248 3%/yr, below the INDO FR carry ~6.5%/yr \u2014 the position clears only via the carry + discovery optionality; size small, PM judgment."
+      "markdown": "Liquidity: 30d ADV IDR 24.6bn (screen 2026-08-19); a max 10% INDO-book position (~IDR 1.5bn) exits in <1 session at 20% participation \u2014 tradeable for this book. Flows: the foreign-flow feed empty/stale \u2192 **flows stale**; no foreign-flow number estimated; institutions ~1.2% (Norges 0.75%, DFA 0.40%). Currency: CPO is USD-linked (ICX/reference), costs and dividend IDR \u2014 model IDR, target IDR, weak-IDR regime (~15,500\u201316,000). Edge (one): coverage-lag discovery on the largest planter by mcap \u2014 thin coverage under-credits top-quartile cost + ~90% payout as a through-cycle dividend machine, not peak-CPO beta. Hurdle note: EV +7.5% over 2.5y \u2248 3%/yr, below the INDO FR carry ~6.5%/yr \u2014 the position clears only via the carry + discovery optionality; size small, PM judgment."
     },
     {
       "heading": "Bear attack",

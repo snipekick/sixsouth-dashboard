@@ -418,7 +418,7 @@
         "kind": "industry"
       }
     },
-    "rendered_at": "2026-11-10T22:43:42+07:00"
+    "rendered_at": "2026-12-25T15:13:00+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -429,6 +429,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": 43.27,
+    "split_since_report": null,
     "upside_pct": 38.12,
     "v0": 301.0,
     "tp_base": 323.0,
@@ -736,7 +737,7 @@
         "tp": 323.0,
         "v0": 301.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -747,17 +748,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.g",
             "op": "add",
-            "value": -0.01
+            "value": -0.01,
+            "label": "Terminal growth"
           }
         ]
       },
@@ -770,17 +774,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.g",
             "op": "add",
-            "value": 0.01
+            "value": 0.01,
+            "label": "Terminal growth"
           }
         ]
       }
@@ -924,7 +931,8 @@
       "factor": -0.038772,
       "period": "FY2027E",
       "implied_value": 0.043228,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2758,6 +2766,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2802,18 +2811,18 @@
     {
       "date": "2026-11-10",
       "title": "Emiten Alfa Group Raih Kinerja Positif Kuartal III-2026, Intip Prospeknya",
-      "url": "https://investasi.kontan.co.id/news/emiten-alfa-group-raih-kinerja-positif-kuartal-iii-2026-intip-prospeknya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Alfa Group retailers AMRT and MIDI posted earnings growth through Q3-2026, per the article's review of third-quarter performance."
+      "note": "Alfa Group retailers AMRT and MIDI posted earnings growth through Q3-2026, per the article's review of third-quarter performance.",
+      "url": "https://investasi.kontan.co.id/news/emiten-alfa-group-raih-kinerja-positif-kuartal-iii-2026-intip-prospeknya"
     },
     {
       "date": "2026-11-04",
       "title": "Emiten Ritel Kompak Catat Rapor Hijau hingga September 2026, Begini Prospek Sahamnya",
-      "url": "https://investasi.kontan.co.id/news/emiten-ritel-kompak-catat-rapor-hijau-hingga-september-2026-begini-prospek-sahamnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Retail issuers ERAA, AMRT, ACES, MAPI, MAPA and MIDI reported performance growth through September 2026 amid weak purchasing power, according to the article."
+      "note": "Retail issuers ERAA, AMRT, ACES, MAPI, MAPA and MIDI reported performance growth through September 2026 amid weak purchasing power, according to the article.",
+      "url": "https://investasi.kontan.co.id/news/emiten-ritel-kompak-catat-rapor-hijau-hingga-september-2026-begini-prospek-sahamnya"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

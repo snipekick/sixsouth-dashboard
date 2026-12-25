@@ -83,7 +83,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "Pakuwon Jati is an integrated property group whose centre of gravity is recurring income. It owns and operates 11.0 count shopping centres with 859,000 square metres of net leasable area, 6.0 count office buildings with 155,000 square metres of gross floor area, and a hotel portfolio of 2,621 rooms at the end of FY2025 [S5 p.60][S5 p.128]. Around those assets sit two townships covering 1,100 hectares, of which 521.7 hectares remained as land bank at the end of FY2025 [S5 p.61][S5 p.123]. The group is therefore three businesses in one balance sheet: a landlord, a hotel operator and a land developer."
+            "text": "Pakuwon Jati is an integrated property group whose centre of gravity is recurring income. It owns and operates 11 count shopping centres with 859,000 square metres of net leasable area, 6 count office buildings with 155,000 square metres of gross floor area, and a hotel portfolio of 2,621 rooms at the end of FY2025 [S5 p.60][S5 p.128]. Around those assets sit two townships covering 1,100 hectares, of which 521.7 hectares remained as land bank at the end of FY2025 [S5 p.61][S5 p.123]. The group is therefore three businesses in one balance sheet: a landlord, a hotel operator and a land developer."
           },
           {
             "type": "para",
@@ -363,7 +363,7 @@
           },
           {
             "type": "para",
-            "text": "**KPIs we monitor.** Marketing sales and the presales\u2011to\u2011revenue recognition ratio; mall occupancy and the reversion rate; retail NLA and the count of malls and hotels (the quantities we track through 11.0 count, 859,000 square metres and 2,621 rooms) [S5 p.60][S5 p.128]; office occupancy, currently 74.0% [S5 p.60]; recurring revenue growth and segment gross margin; net debt and the USD financial\u2011asset offset; and the dividend per share and payout [S6]."
+            "text": "**KPIs we monitor.** Marketing sales and the presales\u2011to\u2011revenue recognition ratio; mall occupancy and the reversion rate; retail NLA and the count of malls and hotels (the quantities we track through 11 count, 859,000 square metres and 2,621 rooms) [S5 p.60][S5 p.128]; office occupancy, currently 74.0% [S5 p.60]; recurring revenue growth and segment gross margin; net debt and the USD financial\u2011asset offset; and the dividend per share and payout [S6]."
           },
           {
             "type": "para",
@@ -451,7 +451,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-20T15:09:14+07:00"
+    "rendered_at": "2026-12-25T15:13:07+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -462,6 +462,7 @@
     "suspended": null,
     "price_date": "2026-11-10",
     "tr_pct": 25.62,
+    "split_since_report": null,
     "upside_pct": 20.85,
     "v0": 282.0,
     "tp_base": 309.0,
@@ -662,7 +663,7 @@
         "tp": 309.0,
         "v0": 282.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -673,17 +674,20 @@
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "a.recurring_gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Recurring gross margin"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.07
+            "value": 0.07,
+            "label": "Target discount to RNAV"
           }
         ]
       },
@@ -696,17 +700,20 @@
           {
             "target": "a.cap_rate",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "Cap rate for investment property (RNAV)"
           },
           {
             "target": "a.recurring_gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Recurring gross margin"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.07
+            "value": -0.07,
+            "label": "Target discount to RNAV"
           }
         ]
       }
@@ -781,7 +788,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -3005,7 +3013,7 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "The extreme_call BLOCK gate is unresolved: cov_engine qc shows blocking [extreme_call] with no qc_justification, so the +40.7% expected return is not explained. The mechanics are a blend of Rp316 rolled one year at the 14.1% COE less the Rp14 DPS, on a static RNAV and a discount held at 69.7%, so the return is mostly the gap between the price of Rp258 and the blend plus the roll convention, not a sourced operating driver. Required: add a qc_justification (>=60 chars citing [S#]) naming the two or three drivers and stating what the price implies (the discount it embeds versus the 69.7% target), or re-anchor the target so the return does not rest on the convention.",
+        "challenge": "The extreme_call BLOCK gate is unresolved: the valuation engine shows blocking [extreme_call] with no qc_justification, so the +40.7% expected return is not explained. The mechanics are a blend of Rp316 rolled one year at the 14.1% COE less the Rp14 DPS, on a static RNAV and a discount held at 69.7%, so the return is mostly the gap between the price of Rp258 and the blend plus the roll convention, not a sourced operating driver. Required: add a qc_justification (>=60 chars citing [S#]) naming the two or three drivers and stating what the price implies (the discount it embeds versus the 69.7% target), or re-anchor the target so the return does not rest on the convention.",
         "response": "accepted",
         "answer": "Added the extreme_call justification naming the three drivers (80% RNAV leg at the held 69.7% discount, 14.1% COE roll, pe/pbv cross-checks) and what the price implies: a c.72% embedded discount to pre-discount RNAV, wider than the 69.7% target. Rewrote the Investment summary and Section 4 so the RNAV leg prints Rp281 against the Rp258 price and the reverse-DCF finding is stated [S0][S2][S7]."
       },
@@ -3171,6 +3179,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -3215,26 +3224,26 @@
     {
       "date": "2026-12-20",
       "title": "Menakar Prospek PWON dan SMRA Setelah BI Rate Naik Lagi Jadi 6,25%",
-      "url": "https://investasi.kontan.co.id/news/menakar-prospek-pwon-dan-smra-setelah-bi-rate-naik-lagi-jadi-625",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Bank Indonesia raised the BI Rate by 25 bps to 6.25% at end-2026, impacting property developers PWON and SMRA."
+      "note": "Bank Indonesia raised the BI Rate by 25 bps to 6.25% at end-2026, impacting property developers PWON and SMRA.",
+      "url": "https://investasi.kontan.co.id/news/menakar-prospek-pwon-dan-smra-setelah-bi-rate-naik-lagi-jadi-625"
     },
     {
       "date": "2026-11-12",
       "title": "Masuk HSC, 3 Saham Dikeluarkan dari Indeks LQ45, Berlaku 18 Nov 2026, Cek Daftarnya",
-      "url": "https://investasi.kontan.co.id/news/masuk-hsc-3-saham-dikeluarkan-dari-indeks-lq45-berlaku-18-nov-2026-cek-daftarnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "IDX replaced MAPI, NCKL and PGEO with ERAA, GGRM and PWON in the LQ45 index, effective 18 Nov 2026."
+      "note": "IDX replaced MAPI, NCKL and PGEO with ERAA, GGRM and PWON in the LQ45 index, effective 18 Nov 2026.",
+      "url": "https://investasi.kontan.co.id/news/masuk-hsc-3-saham-dikeluarkan-dari-indeks-lq45-berlaku-18-nov-2026-cek-daftarnya"
     },
     {
       "date": "2026-11-02",
       "title": "Laba Pakuwon Jati (PWON) Turun Kala Pendapatan Naik per Kuartal III 2026",
-      "url": "https://investasi.kontan.co.id/news/laba-pakuwon-jati-pwon-turun-kala-pendapatan-naik-per-kuartal-iii-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "PWON 9M-2026: revenue Rp5.21tn (+2% YoY), net profit Rp1.33tn (-23.89% YoY), hit by Rp327.69bn other losses; marketing sales Rp811bn (-10%)."
+      "note": "PWON 9M-2026: revenue Rp5.21tn (+2% YoY), net profit Rp1.33tn (-23.89% YoY), hit by Rp327.69bn other losses; marketing sales Rp811bn (-10%).",
+      "url": "https://investasi.kontan.co.id/news/laba-pakuwon-jati-pwon-turun-kala-pendapatan-naik-per-kuartal-iii-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

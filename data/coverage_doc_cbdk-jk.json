@@ -24,12 +24,12 @@
       "catalysts": [
         {
           "date": "2026-12-31",
-          "event": "Full-year marketing sales against the company target of {{fact.F10|money}}, the KPI that leads revenue",
+          "event": "Full-year marketing sales against the company target of IDR563.1bn, the KPI that leads revenue",
           "source": "S3"
         },
         {
           "date": "2027-03-31",
-          "event": "First free-float deadline: the IDX requires a higher public float than the {{mkt.free_float_pct}} held now",
+          "event": "First free-float deadline: the IDX requires a higher public float than the 11.5% held now",
           "source": "S7"
         },
         {
@@ -105,7 +105,7 @@
           },
           {
             "type": "para",
-            "text": "The group structure is straightforward but concentrated. PT Pantai Indah Kapuk Dua is the controlling shareholder with a stake above four-fifths of the shares, the public holds the remainder, and the President Commissioner, Richard Halim Kusuma, is disclosed as the ultimate beneficial owner [S3]. The President Director is Steven Kusumo [S2]. The group employs 161.0 people directly, which underlines how much of the development work is contracted out and how small the fixed cost base is. [S0]"
+            "text": "The group structure is straightforward but concentrated. PT Pantai Indah Kapuk Dua is the controlling shareholder with a stake above four-fifths of the shares, the public holds the remainder, and the President Commissioner, Richard Halim Kusuma, is disclosed as the ultimate beneficial owner [S3]. The President Director is Steven Kusumo [S2]. The group employs 161 people directly, which underlines how much of the development work is contracted out and how small the fixed cost base is. [S0]"
           }
         ]
       },
@@ -428,7 +428,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-12T22:51:33+07:00"
+    "rendered_at": "2026-12-25T15:12:42+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -439,6 +439,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": 4.4,
+    "split_since_report": null,
     "upside_pct": 3.16,
     "v0": 2534.0,
     "tp_base": 2802.0,
@@ -639,7 +640,7 @@
         "tp": 2802.0,
         "v0": 2534.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -650,17 +651,20 @@
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 0.8
+            "value": 0.8,
+            "label": "Landbank value"
           },
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": -0.06
+            "value": -0.06,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Target discount to RNAV"
           }
         ]
       },
@@ -673,17 +677,20 @@
           {
             "target": "p.landbank_value",
             "op": "mult",
-            "value": 1.2
+            "value": 1.2,
+            "label": "Landbank value"
           },
           {
             "target": "a.presales_growth",
             "op": "add",
-            "value": 0.06
+            "value": 0.06,
+            "label": "Presales growth"
           },
           {
             "target": "a.rnav_discount",
             "op": "add",
-            "value": -0.05
+            "value": -0.05,
+            "label": "Target discount to RNAV"
           }
         ]
       }
@@ -758,7 +765,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.presales_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Presales growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2811,7 +2819,7 @@
         "section": "5. Investment risks and scenario analysis",
         "challenge": "Wrong rating statement on the page: section 5, first risk paragraph ends \"that is why the rating is ADD rather than BUY\", but the call is HOLD (target Rp2,816). The word is stale from the earlier ADD revision and contradicts the summary and section 4, which say HOLD rather than BUY.",
         "response": "accepted",
-        "answer": "Section 5 now says the rating is HOLD rather than BUY; the stale ADD clause is gone. Swept the whole report: the closing paragraph said we would cut toward HOLD, which is stale for a HOLD call, and now reads SELL; every other rating sentence reads HOLD rather than BUY and matches {{val.rating}} at {{val.tp_final}}."
+        "answer": "Section 5 now says the rating is HOLD rather than BUY; the stale ADD clause is gone. Swept the whole report: the closing paragraph said we would cut toward HOLD, which is stale for a HOLD call, and now reads SELL; every other rating sentence reads HOLD rather than BUY and matches HOLD at Rp2,816."
       },
       {
         "id": "L2",
@@ -2949,6 +2957,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -3000,10 +3009,10 @@
     {
       "date": "2026-11-01",
       "title": "Laba Bersih Bangun Kosambi Sukses (CBDK) Naik 39% per Kuartal III 2026",
-      "url": "https://investasi.kontan.co.id/news/laba-bersih-bangun-kosambi-sukses-cbdk-naik-39-per-kuartal-iii-2026",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Bangun Kosambi Sukses (CBDK) reported net profit up 39% for the first nine months of 2026, per the Q3 2026 period results."
+      "note": "Bangun Kosambi Sukses (CBDK) reported net profit up 39% for the first nine months of 2026, per the Q3 2026 period results.",
+      "url": "https://investasi.kontan.co.id/news/laba-bersih-bangun-kosambi-sukses-cbdk-naik-39-per-kuartal-iii-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

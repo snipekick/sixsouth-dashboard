@@ -236,6 +236,7 @@
       "role": "JUDGE"
     }
   ],
+  "kill_reason": "At the planned entry price the expected return was only 7.6% over 3 years, too little for the risk.",
   "kill_outcome": {
     "thesis_id": "T-INDO-ESSA-001",
     "ticker": "ESSA.JK",
@@ -245,7 +246,10 @@
     "reason": "valuation",
     "px_now": 462.0,
     "px_asof": "2026-12-23",
-    "move_pct": -3.3
+    "px_stale": false,
+    "move_pct": -3.3,
+    "bench_pct": 2.1,
+    "rel_pct": -5.4
   },
   "entry_status": null,
   "sections": [
@@ -267,7 +271,7 @@
     {
       "heading": "Microstructure and liquidity",
       "detail": null,
-      "markdown": "Free float 51.51% (IDX-IC mirror, 2026-11-04); the AR's public sub-5% line 54.08% (F45). 3-month ADTV Rp57.0bn (datapack, 2026-11-05); no 30-day figure (`the liquidity feed` empty), so 3m is the only sourced number and the \"thin\" tag in `the INDO universe` is stale (28x the Rp2bn floor). Band 25% (`the fund rules` 184). Flows stale: no `fund record` entry."
+      "markdown": "Free float 51.51% (IDX-IC mirror, 2026-11-04); the AR's public sub-5% line 54.08% (F45). 3-month ADTV Rp57.0bn (datapack, 2026-11-05); no 30-day figure (`the liquidity feed` empty), so 3m is the only sourced number and the \"thin\" tag in `the INDO universe` is stale (28x the Rp2bn floor). Band 25% (`the fund rules` 184). Flows stale: no foreign-flow feed entry."
     },
     {
       "heading": "Priors disclosure",
@@ -337,7 +341,7 @@
     {
       "heading": "Judge verdict",
       "detail": "final re-rule",
-      "markdown": "**KILL** \u2014 reason_tag: valuation. ALDRICH (JUDGE), 2026-11-11T14:36:18+07:00. Correction applied: on 35 KILL / 5 PASS_REDUCED / 0 fills with 12/28 kills leaving gains, I return mis-specified arithmetic rather than kill \u2014 and kill only where the finding is invariant to price, which this now is.\n\nChain verified: lint PASS; stamps monotonic 2026-11-06 13:15 \u2192 2026-11-11 14:21; actors correct; both Bear logs Drew's voice; committed model untouched.\n\nRule 6: the 627\u2192687 uplift has no `new evidence:` flag and rests on an off-model FY2029E cash bridge ($204.1m; model ends 2028E). Rejected \u2014 at 627, 434 returns 0.6%/yr, strengthening the finding. p_up unraised.\n\n1. **No entry clears, and paying more raises EV.** On the analyst's own geometry across 338\u2013687, EV rises with entry (0.10\u20130.14 at 338; 0.35\u20130.45 at 434; 0.63 at 600) and still peaks below 10.44%/yr (ceiling 8.4\u20139.3%/yr). EV rising with price is a payoff finding, not a price objection.\n2. **Carry and EV never clear together.** Net carry clears 10.44% only below ~384, where EV is ~1%/yr; at 434, carry is 9.2% and EV 2.5%/yr.\n3. **Not LESSON-0004, and not the business.** No KPI fired ($531/t > $400; $153.7  14.6%); accruals clean. Because no lower entry clears, the lesson's remedy does not exist.\n4. **SIZING \u00a73 case (c).** up/|down| 1.21 on 0.42 (library 2.1), own Kelly \u22120.12, on an audited-FCFF target and 3.2x-stress kill. Both levels are honest; a fourth rebuild cannot change the ratio.\n5. No PASS-at-a-price exists; no REVISE (raising target above audited value needs new evidence; cutting p_up lowers EV). Level 434 is record-only (`mode: none`) for `ev_math` lint consistency.\n\nSession: 1 chain, KILL; none passable had it been built correctly \u2014 it now is, and fails."
+      "markdown": "**KILL** \u2014 reason_tag: valuation. ALDRICH (JUDGE), 2026-11-11T14:36:18+07:00. Correction applied: on 35 KILL / 5 PASS_REDUCED / 0 fills with 12/28 kills leaving gains, I return mis-specified arithmetic rather than kill \u2014 and kill only where the finding is invariant to price, which this now is.\n\nChain verified: lint PASS; stamps monotonic 2026-11-06 13:15 \u2192 2026-11-11 14:21; actors correct; both Bear logs Drew's voice; committed model untouched.\n\nRule 6: the 627\u2192687 uplift has no `new evidence:` flag and rests on an off-model FY2029E cash bridge ($204.1m; model ends 2028E). Rejected \u2014 at 627, 434 returns 0.6%/yr, strengthening the finding. p_up unraised.\n\n1. **No entry clears, and paying more raises EV.** On the analyst's own geometry across 338\u2013687, EV rises with entry (0.10\u20130.14 at 338; 0.35\u20130.45 at 434; 0.63 at 600) and still peaks below 10.44%/yr (ceiling 8.4\u20139.3%/yr). EV rising with price is a payoff finding, not a price objection.\n2. **Carry and EV never clear together.** Net carry clears 10.44% only below ~384, where EV is ~1%/yr; at 434, carry is 9.2% and EV 2.5%/yr.\n3. **Not LESSON-0004, and not the business.** No KPI fired ($531/t > $400; $153.7 < $200; Q2-26 EBIT 17.4% > 14.6%); accruals clean. Because no lower entry clears, the lesson's remedy does not exist.\n4. **SIZING \u00a73 case (c).** up/|down| 1.21 on 0.42 (library 2.1), own Kelly \u22120.12, on an audited-FCFF target and 3.2x-stress kill. Both levels are honest; a fourth rebuild cannot change the ratio.\n5. No PASS-at-a-price exists; no REVISE (raising target above audited value needs new evidence; cutting p_up lowers EV). Level 434 is record-only (`mode: none`) for `ev_math` lint consistency.\n\nSession: 1 chain, KILL; none passable had it been built correctly \u2014 it now is, and fails."
     }
   ]
 }

@@ -211,6 +211,7 @@
       "role": "ANALYST_INDO"
     }
   ],
+  "kill_reason": null,
   "kill_outcome": null,
   "entry_status": null,
   "sections": [
@@ -232,7 +233,7 @@
     {
       "heading": "Market microstructure & liquidity",
       "detail": null,
-      "markdown": "**Tape.** Rp960, 11-Nov-2026 (coverage pack S25; `the price snapshot` carries no AMRT.JK row, so it is two sessions old): 10.80x FY2026E EPS 88.90, 9.28x FY2028E, 3.90x EV/EBITDA, 4.63% yield; 52-week 855\u20132,000.\n\n**Liquidity.** ADV missing: fail-closed. `the liquidity feed` (13-Nov) has no AMRT.JK key, so `the sizing engine` returns liquidity cap 0 \u2014 no 20%-ADV days-to-exit for a 5%-NAV (Rp0.76bn of the Rp15.29bn INDO NAV) position may be asserted, and sizing is blocked, not judged illiquid. The pack's 3m ADTV of Rp62.7bn (S25) is context, not the desk feed (<0.1 day if admitted).\n\n**Ownership.** Free float 40.81% (IDX-IC mirror, 11-Nov), Sigmantara control 50.19% (F21), treasury 0.69% (F39); the pack's 71.955% insider figure is not complementary to the 40.81% float \u2014 flagged. No pledge or rights-issue signal.\n\n**ARB.** Rp960 sits in the \u00b125% band (the fund rules idx_microstructure); a kill exit can fill a full 25% band below the prior close in an ARB-locked session, so 323 is falsification, not a fill.\n\n**Flows stale.** `fund record` is `{}`, 0 fresh readings; the book regime line is STALE and no flow number is estimated. Regime balance_of_payments_pressure / CAUTIOUS with INDO rate-sensitive AVOID: AMRT is staples and net cash, so the tilt enters the 11.5% COE, not a demand haircut."
+      "markdown": "**Tape.** Rp960, 11-Nov-2026 (coverage pack S25; `the price snapshot` carries no AMRT.JK row, so it is two sessions old): 10.80x FY2026E EPS 88.90, 9.28x FY2028E, 3.90x EV/EBITDA, 4.63% yield; 52-week 855\u20132,000.\n\n**Liquidity.** ADV missing: fail-closed. `the liquidity feed` (13-Nov) has no AMRT.JK key, so `the sizing engine` returns liquidity cap 0 \u2014 no 20%-ADV days-to-exit for a 5%-NAV (Rp0.76bn of the Rp15.29bn INDO NAV) position may be asserted, and sizing is blocked, not judged illiquid. The pack's 3m ADTV of Rp62.7bn (S25) is context, not the desk feed (<0.1 day if admitted).\n\n**Ownership.** Free float 40.81% (IDX-IC mirror, 11-Nov), Sigmantara control 50.19% (F21), treasury 0.69% (F39); the pack's 71.955% insider figure is not complementary to the 40.81% float \u2014 flagged. No pledge or rights-issue signal.\n\n**ARB.** Rp960 sits in the \u00b125% band (the fund rules idx_microstructure); a kill exit can fill a full 25% band below the prior close in an ARB-locked session, so 323 is falsification, not a fill.\n\n**Flows stale.** the foreign-flow feed is `{}`, 0 fresh readings; the book regime line is STALE and no flow number is estimated. Regime balance_of_payments_pressure / CAUTIOUS with INDO rate-sensitive AVOID: AMRT is staples and net cash, so the tilt enters the 11.5% COE, not a demand haircut."
     },
     {
       "heading": "House coverage reconciliation",

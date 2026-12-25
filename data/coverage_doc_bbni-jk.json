@@ -137,7 +137,7 @@
           },
           {
             "type": "para",
-            "text": "The external setting is the part we like least. Our macro deck has the rupiah at Rp18,425/USD against the dollar, drifting to Rp18,350/USD by FY2027E, with the dollar index near 106.2. A weaker rupiah constrains how far Bank Indonesia can cut, and every month the policy rate stays at 5.8% [S2] is a month in which the deposit repricing that a margin recovery would need is delayed. That tension, a cheap stock in a sector the house overlay dislikes, is the core of our risk work, and it is why the base case holds the margin rather than expanding it [S0]."
+            "text": "The external setting is the part we like least. Our macro deck has the rupiah at Rp18,004/USD against the dollar, drifting to Rp18,350/USD by FY2027E, with the dollar index near 102.2. A weaker rupiah constrains how far Bank Indonesia can cut, and every month the policy rate stays at 5.8% [S2] is a month in which the deposit repricing that a margin recovery would need is delayed. That tension, a cheap stock in a sector the house overlay dislikes, is the core of our risk work, and it is why the base case holds the margin rather than expanding it [S0]."
           }
         ]
       },
@@ -283,7 +283,7 @@
           },
           {
             "type": "para",
-            "text": "The macro overlay is the risk we weight most heavily, and it cuts against the call. The house view is cautious on rupiah risk assets, with balance-of-payments pressure the dominant concern and rate-sensitive Indonesian names, banks included, tilted to avoid on margin grounds [S0]. We do not dismiss it. If the rupiah weakens further from Rp18,425/USD toward our FY2027E deck path of Rp18,350/USD, Bank Indonesia may hold its policy rate at 5.8% longer than the curve assumes, and the deposit repricing that any margin recovery would need is deferred by exactly that long [S2]. That is one reason the base case holds the margin at the level the bank printed rather than recovering it. The overlay is therefore the bear case's intellectual parent, and the signpost to watch is the policy rate path rather than any company disclosure."
+            "text": "The macro overlay is the risk we weight most heavily, and it cuts against the call. The house view is cautious on rupiah risk assets, with balance-of-payments pressure the dominant concern and rate-sensitive Indonesian names, banks included, tilted to avoid on margin grounds [S0]. We do not dismiss it. If the rupiah weakens further from Rp18,004/USD toward our FY2027E deck path of Rp18,350/USD, Bank Indonesia may hold its policy rate at 5.8% longer than the curve assumes, and the deposit repricing that any margin recovery would need is deferred by exactly that long [S2]. That is one reason the base case holds the margin at the level the bank printed rather than recovering it. The overlay is therefore the bear case's intellectual parent, and the signpost to watch is the policy rate path rather than any company disclosure."
           },
           {
             "type": "para",
@@ -488,7 +488,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-24T17:27:03+07:00"
+    "rendered_at": "2026-12-25T15:12:36+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -499,6 +499,7 @@
     "suspended": null,
     "price_date": "2026-11-05",
     "tr_pct": 82.27,
+    "split_since_report": null,
     "upside_pct": 70.9,
     "v0": 5392.0,
     "tp_base": 5686.0,
@@ -511,7 +512,7 @@
       "board": true
     },
     "version": 1,
-    "report_type": "update",
+    "report_type": "initiation",
     "published_at": "2026-11-07",
     "data_asof": "2026-11-07",
     "model_asof": "2026-11-07",
@@ -738,7 +739,7 @@
         "tp": 5686.0,
         "v0": 5392.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -749,22 +750,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.0025
+            "value": -0.0025,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.035
+            "value": -0.035,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": -0.07
+            "value": -0.07,
+            "label": "Dividend payout"
           }
         ]
       },
@@ -777,22 +782,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.0035
+            "value": -0.0035,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.002
+            "value": 0.002,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.025
+            "value": 0.025,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": 0.07
+            "value": 0.07,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -932,7 +941,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2281,7 +2291,7 @@
         "id": "C1",
         "severity": "FATAL",
         "category": "assumption_realism",
-        "section": "3. Financial analysis and forecasts / fund record loan_growth, deposit_growth",
+        "section": "3. Financial analysis and forecasts / the assumptions sheet loan_growth, deposit_growth",
         "challenge": "F1 (loans 812,200, period FY2025A) and F6 (deposits 934,330, period FY2025A) are 30-Sep-2025 stocks, not 31-Dec-2025 balances: the F1 quote itself says \"periode yang sama tahun sebelumnya sebesar Rp 812,2 triliun\" (S15). The report's claim that no reachable source discloses the December-2025 level is false on its own evidence: S14 says sustainable financing of Rp197tn was \"setara 22% dari total kredit BNI\" in 2025, implying total credit of ~Rp895tn (range Rp876-916tn at 21.5-22.5%), and that cross-checks with the 15.9% FY2025 growth in S6/S14/S17/S18 (Dec-2024 ~Rp773tn x 1.159 = ~Rp896tn). On that base FY2026E loans of Rp1,043.7tn are +16.5% (range +13.9% to +19.2%), not +28.5%, so \"we take that at face value\" is not what the model does, and \"growth rates are unaffected\" is wrong: a Sep-2025-to-Dec-2026 rate contains two Q4 steps. The same period break makes FY2025A earning assets 1.68x loans and FY2026E 1.31x, which is the base the NIM plug is fitted to.",
         "response": "accepted",
         "answer": "Accepted and rebuilt on the 31-Dec-2025 anchors. Loans are now F46 = Rp895,455bn (sustainable financing of Rp197tn stated as 22% of total credit, S14) and deposits F47 = Rp1,018,700bn (that book at the reported 87,9% LDR, S24); F1 and F6 are retained only as 2025Q3 comparatives and relabelled as such. Earning assets were rebuilt on one definition (F37, the 1,31x implied by the reported margin) so FY2025A and FY2026E no longer sit on different bases. FY2026E growth is 13,0% rather than the review's 16,5%: the September book of Rp992,5tn is already +22,2% yoy (S3) but the quarterly pace decelerated to +2,5% in Q3, so reaching Rp1.043,7tn would need +5,2% in a single fourth quarter against an exceptional Q4-2025 step; the top of management's raised 10-13% band (S19) is the most likely outturn. The \"no source discloses December\" sentence now says the level is derived, not undisclosed, and \"growth rates are unaffected\" is deleted."
@@ -2290,7 +2300,7 @@
         "id": "C2",
         "severity": "MATERIAL",
         "category": "conservatism_audit",
-        "section": "3. Financial analysis and forecasts / fund record nim",
+        "section": "3. Financial analysis and forecasts / the assumptions sheet nim",
         "challenge": "The NIM input (3.26% FY2026E rising to 3.41% FY2030E) never reaches the 3.5% the bank reported for 9M-2026 (F9/S4), while \u00a72 and \u00a73 call 3.5% \"closer to a floor than a mid-cycle level\" and cost of funds is falling (2.83% to 2.77%, F10). The \"narrower asset base\" defence is the analyst's own construction, not a disclosed fact: the reported 3.5% on annualised NII of Rp44.3tn implies earning assets of ~Rp1,266tn, or 1.276x loans, not the 1.31x used. On a consistent base the model's interest income per rupiah of loans falls from 4.50% (FY2025A, Rp40.3tn/Rp895tn) to 4.26% (FY2026E) and 4.10% (FY2027E), against 4.47% actual annualised in 9M-2026 \u2014 a 40bp decline through the very trough the report says has been reached. No deposit beta or CASA/TD path is stated, although VAL_BANKS requires both.",
         "response": "accepted",
         "answer": "Accepted. ea_loans is now on one definition: the ratio implied by the bank's own margin (annualised 9M NII of Rp44,3tn at the reported 3,5% gives about Rp1.266tn of earning assets over about Rp966tn of average loans, or 1,31x, S2/S4), applied to FY2025A and the forecast alike (F37). The NIM input is 3,55%, within a few basis points of the reported 3,5% on that base, so the 24bp discount the review objected to is gone. The path is now flat rather than recovering: 3,55% through FY2030E, which is the sector deck's stance adopted rather than argued with, and the \"floor\" language in sections 2 and 3 was replaced by \"holds\". The deposit beta and CASA path are now stated: a realised beta of about 0,15 on the 40bp fall in loan yield (7,3% to 6,9%, S24) with cost of funds down only 6bp (2,83% to 2,77%, S4), CASA at 65,2% of DPK (S4) and held flat."
@@ -2446,7 +2456,7 @@
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-11-07T04:47:00+07:00",
       "verdict": "APPROVED",
-      "notes": "APPROVED. Read as a batch with BBCA.JK and against published BMRI.JK - separate thesis, not a template. 0.68x forward book against a 13.0% sustainable ROE and a 65% payout, with the bear case set at the market's own multiple rather than at a stress multiple, and first-year inputs different from BBCA throughout (NIM 3.55 vs 5.78, credit cost 1.08 vs 0.80, CTI 42.1 vs 30.7, loan growth 13.0 vs 12.0). COE 12.451% is the same build as BBCA and BBRI (10y FR 7.45% + 5.00% ERP, band floor) and is inside the house 5.0-6.0 band, but this report justifies the floor only by the band and by the premium the desk applies to its other large-bank book - there is no BNI-specific beta or volatility argument, so the name with the widest upside carries the same discount rate as the lowest-volatility bank. Recorded as a shared-input caveat, not a return - 12.45% is permitted by the method card, the floor is stated openly, and the call does not hinge on it at 0.68x book. Terminal growth 4.0% sits below both the 5.0% IDR cap and the 4.2% retention-funded rate. The near-term path reconciles to the actuals (FY2026E PPOP within 0.1% of the annualised nine months; credit cost 1.08% against 1.09% derived). All red-team challenges C1 (FATAL) through C14 answered on substance; QC round 2 PASS (judge PASS, bias neutral, confidence 0.90); report lint PASS. Residual - QC Q10 and Q11 are wording errors confined to fund record (0.73% called the bottom of a 0.5-0.8% peer range it sits inside, 3.75% called equal to a 3.8% year-ago level, and extreme_call calling the FY2025A ROE of 12.0% above the 12.45% COE when it is 45bp below, the driver working on the 13.0% sustainable ROE). No model effect; to be corrected in the next revision. No broker research, rating, target or consensus is carried - consensus sentences were stripped at ingest and no broker source appears in fund record."
+      "notes": "APPROVED. Read as a batch with BBCA.JK and against published BMRI.JK - separate thesis, not a template. 0.68x forward book against a 13.0% sustainable ROE and a 65% payout, with the bear case set at the market's own multiple rather than at a stress multiple, and first-year inputs different from BBCA throughout (NIM 3.55 vs 5.78, credit cost 1.08 vs 0.80, CTI 42.1 vs 30.7, loan growth 13.0 vs 12.0). COE 12.451% is the same build as BBCA and BBRI (10y FR 7.45% + 5.00% ERP, band floor) and is inside the house 5.0-6.0 band, but this report justifies the floor only by the band and by the premium the desk applies to its other large-bank book - there is no BNI-specific beta or volatility argument, so the name with the widest upside carries the same discount rate as the lowest-volatility bank. Recorded as a shared-input caveat, not a return - 12.45% is permitted by the method card, the floor is stated openly, and the call does not hinge on it at 0.68x book. Terminal growth 4.0% sits below both the 5.0% IDR cap and the 4.2% retention-funded rate. The near-term path reconciles to the actuals (FY2026E PPOP within 0.1% of the annualised nine months; credit cost 1.08% against 1.09% derived). All red-team challenges C1 (FATAL) through C14 answered on substance; QC round 2 PASS (judge PASS, bias neutral, confidence 0.90); report lint PASS. Residual - QC Q10 and Q11 are wording errors confined to the assumptions sheet (0.73% called the bottom of a 0.5-0.8% peer range it sits inside, 3.75% called equal to a 3.8% year-ago level, and extreme_call calling the FY2025A ROE of 12.0% above the 12.45% COE when it is 45bp below, the driver working on the 13.0% sustainable ROE). No model effect; to be corrected in the next revision. No broker research, rating, target or consensus is carried - consensus sentences were stripped at ingest and no broker source appears in the source list."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2499,9 +2509,9 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "text_vs_numbers",
-          "finding": "RESOLVED (was BLOCK). Three passages describe a margin recovery the model does not contain, and one carries a number that is not in the model at all. The fund record nim basis says \"The path is then set to recover only 8bp by FY2030E, to 3,63%\", but the input values are flat 0,0355 through FY2030E and lt 0,0355; the C2 response and section 3 (\"We hold the margin at 3,55% through FY2030E rather than assuming recovery\") are the correct accounts. Section 5 then contradicts itself within the section: the macro-overlay paragraph says \"the deposit repricing that our margin recovery depends on is deferred by exactly that long\" after the scenario discussion has said the margin \"is held flat rather than recovered\". Section 7 tells the reader the KPI to watch is \"whether the margin recovery we forecast actually happens [S4]\". The whole call is sold on a base case that needs no cycle turn (\"that is the sector overlay's objection adopted rather than argued with\", S0), so prose that reinstates a recovery misdescribes the central assumption, in the bearish direction, in the file the engine prints to readers.",
+          "finding": "RESOLVED (was BLOCK). Three passages describe a margin recovery the model does not contain, and one carries a number that is not in the model at all. The assumptions sheet nim basis says \"The path is then set to recover only 8bp by FY2030E, to 3,63%\", but the input values are flat 0,0355 through FY2030E and lt 0,0355; the C2 response and section 3 (\"We hold the margin at 3,55% through FY2030E rather than assuming recovery\") are the correct accounts. Section 5 then contradicts itself within the section: the macro-overlay paragraph says \"the deposit repricing that our margin recovery depends on is deferred by exactly that long\" after the scenario discussion has said the margin \"is held flat rather than recovered\". Section 7 tells the reader the KPI to watch is \"whether the margin recovery we forecast actually happens [S4]\". The whole call is sold on a base case that needs no cycle turn (\"that is the sector overlay's objection adopted rather than argued with\", S0), so prose that reinstates a recovery misdescribes the central assumption, in the bearish direction, in the file the engine prints to readers.",
           "response": "accepted",
-          "answer": "The stale recovery path is gone from all three passages. The nim basis now says the input is held flat at 3,55% through FY2030E and in perpetuity, with no recovery in it at any point, and that the sector deck's warning is adopted rather than argued with. Section 5's macro paragraph now says the deposit repricing that any recovery would need is deferred, which is one reason the base case holds the margin rather than recovering it, and section 7's revenue KPI is whether the margin holds at the printed level rather than slips below it. The extreme_call justification's \"8bp over five years\" was the same error and is corrected to the flat path. A grep of fund record and fund record for recover/recovery now returns only correct uses: the base holding rather than recovering, the bear \"instead of recovering\", the hypothetical in section 2 and the rupiah-recovery catalyst."
+          "answer": "The stale recovery path is gone from all three passages. The nim basis now says the input is held flat at 3,55% through FY2030E and in perpetuity, with no recovery in it at any point, and that the sector deck's warning is adopted rather than argued with. Section 5's macro paragraph now says the deposit repricing that any recovery would need is deferred, which is one reason the base case holds the margin rather than recovering it, and section 7's revenue KPI is whether the margin holds at the printed level rather than slips below it. The extreme_call justification's \"8bp over five years\" was the same error and is corrected to the flat path. A grep of the report and the assumptions sheet for recover/recovery now returns only correct uses: the base holding rather than recovering, the bear \"instead of recovering\", the hypothetical in section 2 and the rupiah-recovery catalyst."
         },
         {
           "id": "Q2",
@@ -2515,7 +2525,7 @@
           "id": "Q3",
           "severity": "NOTE",
           "area": "scenarios",
-          "finding": "RESOLVED (was FIX). The shocks are not mirrored although section 5 says \"The bull case mirrors the bear\". fund record bear is credit_cost +0,005, nim -0,0025, loan_growth -0,035, payout -0,07; bull is credit_cost -0,0035, nim +0,0020, loan_growth +0,025, payout +0,07. Only the payout is symmetric; the bear moves three of four drivers harder, and no qc_justification covers the asymmetry as the method card requires. Separately the bull narrative states \"Credit cost falls to 0,65%\" while its own shock sets 0,73% (1,08% less 0,35pp), which is the level the C9 response claims. The value impact lands near-symmetric the other way (bear 3,597, bull 7,727 around a 5,686 base, -37%/+36%), which is why this is a FIX and not a BLOCK, but the scenario record contradicts itself as written.",
+          "finding": "RESOLVED (was FIX). The shocks are not mirrored although section 5 says \"The bull case mirrors the bear\". The assumptions sheet bear is credit_cost +0,005, nim -0,0025, loan_growth -0,035, payout -0,07; bull is credit_cost -0,0035, nim +0,0020, loan_growth +0,025, payout +0,07. Only the payout is symmetric; the bear moves three of four drivers harder, and no qc_justification covers the asymmetry as the method card requires. Separately the bull narrative states \"Credit cost falls to 0,65%\" while its own shock sets 0,73% (1,08% less 0,35pp), which is the level the C9 response claims. The value impact lands near-symmetric the other way (bear 3,597, bull 7,727 around a 5,686 base, -37%/+36%), which is why this is a FIX and not a BLOCK, but the scenario record contradicts itself as written.",
           "response": "accepted",
           "answer": "Both halves fixed. The bull narrative's credit cost is corrected from 0,65% to 0,73%, which is what its own -35bp shock computes (1,08% less 0,35pp) and the level the C9 response claims. The asymmetry is now justified in qc_justifications.scenario_asymmetry rather than left implicit: the bear carries a coverage rebuild and a wholesale cycle, the bull only returns to levels the bank or its cleanest peers have printed, and every ratio sits inside the engine's 0.67-1.5 mirror band. Section 5 no longer says the bull mirrors the bear; it says the bull moves the same four drivers and gives the reason the credit-cost relief is the smaller shock."
         },
@@ -2563,15 +2573,15 @@
           "id": "Q9",
           "severity": "NOTE",
           "area": "valuation_method_fit",
-          "finding": "The BANKS card makes residual income the engine and warranted P/BV the cross-check, while operating configuration line 507 sets justified_pbv primary at 50/30/20. The report follows the config and argues the weighting in section 4 (the market prices on P/BV and that is the multiple being disagreed with), and COE now sits at the band floor of 12,45% on the engine's 7,45% risk-free rate, which is the card's requirement. Same card/config conflict already logged as Q4 on BBCA.JK; not a defect of this report.",
+          "finding": "The BANKS card makes residual income the engine and warranted P/BV the cross-check, while the house industry table sets justified_pbv primary at 50/30/20. The report follows the config and argues the weighting in section 4 (the market prices on P/BV and that is the multiple being disagreed with), and COE now sits at the band floor of 12,45% on the engine's 7,45% risk-free rate, which is the card's requirement. Same card/config conflict already logged as Q4 on BBCA.JK; not a defect of this report.",
           "response": "rebutted",
-          "answer": "Not a defect of this report, as the finding itself says. The file follows operating configuration fund record (justified P/BV primary at 50/30/20) and argues the weighting in section 4; the card/config conflict is a house-level question already logged on BBCA.JK and is referred to the Director. No change made here."
+          "answer": "Not a defect of this report, as the finding itself says. The file follows the house industry table the house industry table (justified P/BV primary at 50/30/20) and argues the weighting in section 4; the card/config conflict is a house-level question already logged on BBCA.JK and is referred to the Director. No change made here."
         },
         {
           "id": "Q10",
           "severity": "FIX",
           "area": "scenarios",
-          "finding": "The bull narrative carries two factual overstatements about the levels it returns to. (a) It calls credit cost 0,73% \"the level the cleanest peers run and the bottom of the 0,5-0,8% range they occupy\", but 0,73% is inside that range, not its bottom - the peers the C9 response names are BMRI 0,65% and BBCA 0,80%. The same sentence appears in qc_justifications.scenario_asymmetry (\"credit cost 0.73% at the bottom of the 0.5-0.8% clean-peer range [S4]\"), so the record contradicts itself. (b) NIM \"returns to 3,75%, which is what the bank actually earned a year ago before the 30bp decline\" - the printed 3,5% plus the 30bp decline is 3,8%, and the qc_justifications entry itself says 3,8%; 3,75% is below the year-ago level, not equal to it. Neither moves the model: the shocks compute 0,73% and 3,75% and the bull target is Rp7,727 as stated. The report's section 5 avoids both numbers, so this is confined to fund record.",
+          "finding": "The bull narrative carries two factual overstatements about the levels it returns to. (a) It calls credit cost 0,73% \"the level the cleanest peers run and the bottom of the 0,5-0,8% range they occupy\", but 0,73% is inside that range, not its bottom - the peers the C9 response names are BMRI 0,65% and BBCA 0,80%. The same sentence appears in qc_justifications.scenario_asymmetry (\"credit cost 0.73% at the bottom of the 0.5-0.8% clean-peer range [S4]\"), so the record contradicts itself. (b) NIM \"returns to 3,75%, which is what the bank actually earned a year ago before the 30bp decline\" - the printed 3,5% plus the 30bp decline is 3,8%, and the qc_justifications entry itself says 3,8%; 3,75% is below the year-ago level, not equal to it. Neither moves the model: the shocks compute 0,73% and 3,75% and the bull target is Rp7,727 as stated. The report's section 5 avoids both numbers, so this is confined to the assumptions sheet.",
           "response": null,
           "answer": null
         },
@@ -2593,6 +2603,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2630,162 +2641,162 @@
     {
       "date": "2026-12-24",
       "title": "Aturan Terbaru Saldo Minimum Bank Mandiri-BRI-BNI, Berlaku 2027",
-      "url": "https://www.cnbcindonesia.com/market/20261224110418-17-797002/aturan-terbaru-saldo-minimum-bank-mandiri-bri-bni-berlaku-2027",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Updated minimum account balance rules for Bank Mandiri, BRI, and BNI taking effect in 2027."
+      "note": "Updated minimum account balance rules for Bank Mandiri, BRI, and BNI taking effect in 2027.",
+      "url": "https://www.cnbcindonesia.com/market/20261224110418-17-797002/aturan-terbaru-saldo-minimum-bank-mandiri-bri-bni-berlaku-2027"
     },
     {
       "date": "2026-12-21",
       "title": "BNI Jadi Bank Pertama Integrasikan Auto Collection dengan Pelindo",
-      "url": "https://www.cnbcindonesia.com/market/20261221105307-17-795922/bni-jadi-bank-pertama-integrasikan-auto-collection-dengan-pelindo",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BNI collaborated with Pelindo to integrate Auto Collection services for port-industry financial efficiency and business process digitalization."
+      "note": "BNI collaborated with Pelindo to integrate Auto Collection services for port-industry financial efficiency and business process digitalization.",
+      "url": "https://www.cnbcindonesia.com/market/20261221105307-17-795922/bni-jadi-bank-pertama-integrasikan-auto-collection-dengan-pelindo"
     },
     {
       "date": "2026-12-21",
       "title": "BNI Jaga Pertumbuhan Kredit Produktif di Tengah Kenaikan Suku Bunga",
-      "url": "https://www.cnbcindonesia.com/market/20261221111835-17-795934/bni-jaga-pertumbuhan-kredit-produktif-di-tengah-kenaikan-suku-bunga",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BNI stated it remains optimistic on productive loan growth following the BI-Rate hike, focusing on strategic sectors and disciplined risk management."
+      "note": "BNI stated it remains optimistic on productive loan growth following the BI-Rate hike, focusing on strategic sectors and disciplined risk management.",
+      "url": "https://www.cnbcindonesia.com/market/20261221111835-17-795934/bni-jaga-pertumbuhan-kredit-produktif-di-tengah-kenaikan-suku-bunga"
     },
     {
       "date": "2026-12-14",
       "title": "Pemerintah Tarik SAL Rp82,3 T di Bank BUMN, Sisa Rp200 T per Desember",
-      "url": "https://www.cnbcindonesia.com/news/20261214115816-4-793963/pemerintah-tarik-sal-rp823-t-di-bank-bumn-sisa-rp200-t-per-desember",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Government withdrew Rp82.3T of SAL funds from state-owned banks, leaving Rp200T as of December 2026 with phased withdrawals planned."
+      "note": "Government withdrew Rp82.3T of SAL funds from state-owned banks, leaving Rp200T as of December 2026 with phased withdrawals planned.",
+      "url": "https://www.cnbcindonesia.com/news/20261214115816-4-793963/pemerintah-tarik-sal-rp823-t-di-bank-bumn-sisa-rp200-t-per-desember"
     },
     {
       "date": "2026-12-14",
       "title": "BNI Siapkan Uang Tunai Rp19,88 T untuk Kebutuhan Libur Nataru",
-      "url": "https://www.cnbcindonesia.com/market/20261214123905-17-793940/bni-siapkan-uang-tunai-rp1988-t-untuk-kebutuhan-libur-nataru",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BNI allocated Rp19.88 trillion in cash to meet transaction demand during the 2026 Christmas and 2027 New Year holidays."
+      "note": "BNI allocated Rp19.88 trillion in cash to meet transaction demand during the 2026 Christmas and 2027 New Year holidays.",
+      "url": "https://www.cnbcindonesia.com/market/20261214123905-17-793940/bni-siapkan-uang-tunai-rp1988-t-untuk-kebutuhan-libur-nataru"
     },
     {
       "date": "2026-12-14",
       "title": "BNI Siapkan Uang Tunai Rp19,88 Triliun untuk Kebutuhan Nataru",
-      "url": "https://www.idxchannel.com/banking/bni-siapkan-uang-tunai-rp1988-triliun-untuk-kebutuhan-nataru",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "BBNI prepared Rp19.88 trillion in cash to meet transaction demand during the Christmas and New Year holiday period."
+      "note": "BBNI prepared Rp19.88 trillion in cash to meet transaction demand during the Christmas and New Year holiday period.",
+      "url": "https://www.idxchannel.com/banking/bni-siapkan-uang-tunai-rp1988-triliun-untuk-kebutuhan-nataru"
     },
     {
       "date": "2026-12-02",
       "title": "BNI-Pertamina Kolaborasi demi Transisi Ekonomi Berkelanjutan di COP31",
-      "url": "https://www.cnbcindonesia.com/market/20261202174722-17-790604/bni-pertamina-kolaborasi-demi-transisi-ekonomi-berkelanjutan-di-cop31",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BNI and Pertamina signed a strategic partnership MoU for sustainability and ESG initiatives at COP31."
+      "note": "BNI and Pertamina signed a strategic partnership MoU for sustainability and ESG initiatives at COP31.",
+      "url": "https://www.cnbcindonesia.com/market/20261202174722-17-790604/bni-pertamina-kolaborasi-demi-transisi-ekonomi-berkelanjutan-di-cop31"
     },
     {
       "date": "2026-11-16",
       "title": "Bos Bank Ungkap 5 Modus Penipuan Terbesar: Jadi Petugas Pajak-Kurir",
-      "url": "https://www.cnbcindonesia.com/market/20261116162741-17-785677/bos-bank-ungkap-5-modus-penipuan-terbesar-jadi-petugas-pajak-kurir",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BNI management describes the five largest fraud modus operandi; commentary by the company, no financial fact."
+      "note": "BNI management describes the five largest fraud modus operandi; commentary by the company, no financial fact.",
+      "url": "https://www.cnbcindonesia.com/market/20261116162741-17-785677/bos-bank-ungkap-5-modus-penipuan-terbesar-jadi-petugas-pajak-kurir"
     },
     {
       "date": "2026-11-17",
       "title": "Bank Kliring RMB Perkuat Daya Tahan Ekonomi Indonesia, Ini Alasannya!",
-      "url": "https://www.cnbcindonesia.com/news/20261116171131-4-785712/bank-kliring-rmb-perkuat-daya-tahan-ekonomi-indonesia-ini-alasannya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "BI launches a renminbi clearing bank to support local transactions between Indonesia and China. Launch reported; banks named in related story."
+      "note": "BI launches a renminbi clearing bank to support local transactions between Indonesia and China. Launch reported; banks named in related story.",
+      "url": "https://www.cnbcindonesia.com/news/20261116171131-4-785712/bank-kliring-rmb-perkuat-daya-tahan-ekonomi-indonesia-ini-alasannya"
     },
     {
       "date": "2026-11-18",
       "title": "BI Siapkan Himbara Jadi Bank Kliring Renminbi, Ini Bocorannya!",
-      "url": "https://www.cnbcindonesia.com/market/20261118151343-17-786339/bi-siapkan-himbara-jadi-bank-kliring-renminbi-ini-bocorannya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Reported leak: BI plans to make Himbara state banks the renminbi clearing banks for direct transactions. Unconfirmed plan, not an official decision."
+      "note": "Reported leak: BI plans to make Himbara state banks the renminbi clearing banks for direct transactions. Unconfirmed plan, not an official decision.",
+      "url": "https://www.cnbcindonesia.com/market/20261118151343-17-786339/bi-siapkan-himbara-jadi-bank-kliring-renminbi-ini-bocorannya"
     },
     {
       "date": "2026-11-12",
       "title": "Kredit Murah Sisa Rp36,6 T Tahun Ini, 2027 Naik Jadi Rp386,9 T",
-      "url": "https://www.cnbcindonesia.com/news/20261112084409-4-784509/kredit-murah-sisa-rp366-t-tahun-ini-2027-naik-jadi-rp3869-t",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Government raised the 2027 subsidised credit programme ceiling to Rp386.9tn, with Rp36.6tn remaining for 2026. State banks are the main channel for programme loans."
+      "note": "Government raised the 2027 subsidised credit programme ceiling to Rp386.9tn, with Rp36.6tn remaining for 2026. State banks are the main channel for programme loans.",
+      "url": "https://www.cnbcindonesia.com/news/20261112084409-4-784509/kredit-murah-sisa-rp366-t-tahun-ini-2027-naik-jadi-rp3869-t"
     },
     {
       "date": "2026-11-12",
       "title": "KUR Digenjot Rp325 T, Korban Gempa Bisa Dapat Bunga 0%",
-      "url": "https://www.cnbcindonesia.com/market/20261112090146-17-784513/kur-digenjot-rp325-t-korban-gempa-bisa-dapat-bunga-0",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Government targets Rp325 trillion of KUR microcredit disbursement in 2026, with 0% interest relief for NTT earthquake-affected borrowers."
+      "note": "Government targets Rp325 trillion of KUR microcredit disbursement in 2026, with 0% interest relief for NTT earthquake-affected borrowers.",
+      "url": "https://www.cnbcindonesia.com/market/20261112090146-17-784513/kur-digenjot-rp325-t-korban-gempa-bisa-dapat-bunga-0"
     },
     {
       "date": "2026-10-29",
       "title": "BNI Siap-Siap Buyback Saham, Rogoh Kocek Rp547 Miliar",
-      "url": "https://www.cnbcindonesia.com/market/20261029053722-17-780396/bni-siap-siap-buyback-saham-rogoh-kocek-rp547-miliar",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BNI will buy back Rp547 billion of its shares from 28 October 2026 to maintain liquidity."
+      "note": "BNI will buy back Rp547 billion of its shares from 28 October 2026 to maintain liquidity.",
+      "url": "https://www.cnbcindonesia.com/market/20261029053722-17-780396/bni-siap-siap-buyback-saham-rogoh-kocek-rp547-miliar"
     },
     {
       "date": "2026-10-28",
       "title": "Bos Himbara Kompak Sambut Pelonggaran GWM, Kredit Siap Ngebut",
-      "url": "https://www.cnbcindonesia.com/market/20261028153953-17-780258/bos-himbara-kompak-sambut-pelonggaran-gwm-kredit-siap-ngebut",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Directors of the four Himbara state banks welcomed Bank Indonesia's relaxation of the rupiah GWM and said they are ready to accelerate credit expansion."
+      "note": "Directors of the four Himbara state banks welcomed Bank Indonesia's relaxation of the rupiah GWM and said they are ready to accelerate credit expansion.",
+      "url": "https://www.cnbcindonesia.com/market/20261028153953-17-780258/bos-himbara-kompak-sambut-pelonggaran-gwm-kredit-siap-ngebut"
     },
     {
       "date": "2026-10-27",
       "title": "BNI Cetak Rekor Laba Operasional Rp27,5 Triliun di Kuartal III-2026",
-      "url": "https://www.cnbcindonesia.com/market/20261027102612-18-779754/bni-cetak-rekor-laba-operasional-rp275-triliun-di-kuartal-iii-2026",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BNI posted record 9M-2026 operating profit of Rp 27.5 trillion and grew net profit despite margin and provisioning pressure. Results for BBNI."
+      "note": "BNI posted record 9M-2026 operating profit of Rp 27.5 trillion and grew net profit despite margin and provisioning pressure. Results for BBNI.",
+      "url": "https://www.cnbcindonesia.com/market/20261027102612-18-779754/bni-cetak-rekor-laba-operasional-rp275-triliun-di-kuartal-iii-2026"
     },
     {
       "date": "2026-10-27",
       "title": "Video: 9M-2026, BNI Bukukan Laba Bersih Rp16,12 Triliun",
-      "url": "https://www.cnbcindonesia.com/market/20261027123740-19-779816/video-9m-2026-bni-bukukan-laba-bersih-rp1612-triliun",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BNI booked 9M-2026 net profit of Rp 16.12 trillion, per CNBC Indonesia video. Results figure for BBNI."
+      "note": "BNI booked 9M-2026 net profit of Rp 16.12 trillion, per CNBC Indonesia video. Results figure for BBNI.",
+      "url": "https://www.cnbcindonesia.com/market/20261027123740-19-779816/video-9m-2026-bni-bukukan-laba-bersih-rp1612-triliun"
     },
     {
       "date": "2026-10-27",
       "title": "Kredit BNI (BBNI) Naik 22,2% di Kuartal III, Ditopang Segmen Ini",
-      "url": "https://www.cnbcindonesia.com/market/20261027095346-17-779737/kredit-bni--bbni--naik-222-di-kuartal-iii-ditopang-segmen-ini",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BBNI consolidated loan book reached Rp992.5tn for 9M-2026, up 22.2% YoY in Q3, a material loan-growth (volume) datapoint."
+      "note": "BBNI consolidated loan book reached Rp992.5tn for 9M-2026, up 22.2% YoY in Q3, a material loan-growth (volume) datapoint.",
+      "url": "https://www.cnbcindonesia.com/market/20261027095346-17-779737/kredit-bni--bbni--naik-222-di-kuartal-iii-ditopang-segmen-ini"
     },
     {
       "date": "2026-10-27",
       "title": "Kualitas Kredit BNI (BBNI) Membaik! Biaya Dana dan NPL Turun",
-      "url": "https://www.cnbcindonesia.com/market/20261027101721-17-779748/kualitas-kredit-bni--bbni--membaik-biaya-dana-dan-npl-turun",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "BBNI reports improved credit quality and lower cost of funds and NPL through Q3-2026, a forecast-relevant cost-of-credit and funding-cost input."
+      "note": "BBNI reports improved credit quality and lower cost of funds and NPL through Q3-2026, a forecast-relevant cost-of-credit and funding-cost input.",
+      "url": "https://www.cnbcindonesia.com/market/20261027101721-17-779748/kualitas-kredit-bni--bbni--membaik-biaya-dana-dan-npl-turun"
     },
     {
       "date": "2026-10-27",
       "title": "BNI (BBNI) Cetak Laba Rp16,1 T di Kuartal III-2026",
-      "url": "https://www.cnbcindonesia.com/market/20261027085555-17-779719/bni--bbni--cetak-laba-rp161-t-di-kuartal-iii-2026",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Negara Indonesia (BBNI) posted Q3 2026 profit of Rp16.1 trillion; PPOP Rp27.5 trillion, up 11.6% YoY, with credit and CASA growth rising."
+      "note": "Bank Negara Indonesia (BBNI) posted Q3 2026 profit of Rp16.1 trillion; PPOP Rp27.5 trillion, up 11.6% YoY, with credit and CASA growth rising.",
+      "url": "https://www.cnbcindonesia.com/market/20261027085555-17-779719/bni--bbni--cetak-laba-rp161-t-di-kuartal-iii-2026"
     },
     {
       "date": "2026-10-27",
       "title": "Tabungan BNI Tumbuh Tinggi, Dana Murah Naik 19,6% di Kuartal III-2026",
-      "url": "https://www.cnbcindonesia.com/market/20261027090716-17-779724/tabungan-bni-tumbuh-tinggi-dana-murah-naik-196-di-kuartal-iii-2026",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Negara Indonesia (BBNI) reported double-digit savings growth to Q3 2026, with low-cost funds (dana murah) up 19.6%."
+      "note": "Bank Negara Indonesia (BBNI) reported double-digit savings growth to Q3 2026, with low-cost funds (dana murah) up 19.6%.",
+      "url": "https://www.cnbcindonesia.com/market/20261027090716-17-779724/tabungan-bni-tumbuh-tinggi-dana-murah-naik-196-di-kuartal-iii-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

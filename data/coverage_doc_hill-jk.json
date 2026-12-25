@@ -108,7 +108,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "The industry Hillcon sells into is the Indonesian nickel supply chain, and for a contractor the addressable market is not the nickel price but the approved ore and overburden volumes of a handful of mine owners, which can be cut administratively [S3]. The house metals deck, reviewed for this cycle, carries nickel at US$17,500 a tonne for FY2027E against a spot print of US$16,324, on the view that supply discipline supports the price [deck: d.metals.nickel]. A better nickel price helps the contractor only if it persuades mine owners to move more material, which is a quota question as much as a price one, and the archived record contains no HILL contract book or volume commitment to test it against [S3]."
+            "text": "The industry Hillcon sells into is the Indonesian nickel supply chain, and for a contractor the addressable market is not the nickel price but the approved ore and overburden volumes of a handful of mine owners, which can be cut administratively [S3]. The house metals deck, reviewed for this cycle, carries nickel at US$17,500 a tonne for FY2027E against a spot print of US$16,324, on the view that supply discipline supports the price [house metals deck]. A better nickel price helps the contractor only if it persuades mine owners to move more material, which is a quota question as much as a price one, and the archived record contains no HILL contract book or volume commitment to test it against [S3]."
           },
           {
             "type": "background",
@@ -120,7 +120,7 @@
           },
           {
             "type": "para",
-            "text": "Thermal coal is the second leg, and it is a smaller and more stable business for the group. Coal overburden work is contracted by coal producers whose own economics are set by the Newcastle and HBA price series; the reviewed house coal deck has Newcastle at US$118 a tonne for FY2027E against a spot print of US$150, and the domestic market obligation caps the price on the tonnes sold to the power sector [deck: d.coal.newc] [S3]. For a contractor the coal price matters less than the stripping volume, but a soft coal price reduces the incentive for producers to expand pits, so the coal leg is unlikely to replace the lost nickel work."
+            "text": "Thermal coal is the second leg, and it is a smaller and more stable business for the group. Coal overburden work is contracted by coal producers whose own economics are set by the Newcastle and HBA price series; the reviewed house coal deck has Newcastle at US$118 a tonne for FY2027E against a spot print of US$150, and the domestic market obligation caps the price on the tonnes sold to the power sector [house coal deck] [S3]. For a contractor the coal price matters less than the stripping volume, but a soft coal price reduces the incentive for producers to expand pits, so the coal leg is unlikely to replace the lost nickel work."
           },
           {
             "type": "para",
@@ -278,7 +278,7 @@
           },
           {
             "type": "para",
-            "text": "**Commodity and quota risk (likelihood medium, impact medium).** Nickel at US$17,500 a tonne on the reviewed through-cycle deck is above the spot print of US$16,324, on the view that supply discipline supports price [deck: d.metals.nickel] [S3]. A weaker price or a tighter quota would delay any restart further, and a contractor's revenue is a volume function more than a price function."
+            "text": "**Commodity and quota risk (likelihood medium, impact medium).** Nickel at US$17,500 a tonne on the reviewed through-cycle deck is above the spot print of US$16,324, on the view that supply discipline supports price [house metals deck] [S3]. A weaker price or a tighter quota would delay any restart further, and a contractor's revenue is a volume function more than a price function."
           },
           {
             "type": "para",
@@ -412,18 +412,24 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-10T04:06:59+07:00"
+    "rendered_at": "2026-12-25T15:12:51+07:00"
   },
   "meta": {
-    "rating": "SELL",
-    "tp": 8.0,
+    "rating": "NOT RATED",
+    "tp": null,
     "price": 16.0,
     "tp_fundamental": 8.0,
     "konglo": false,
-    "suspended": null,
+    "suspended": {
+      "at": "2026-12-25T15:12:30+07:00",
+      "reason": "No trade on at least 60 of the last 63 trading days: the last price is not a market price. The rating is withdrawn until trading resumes.",
+      "prior_rating": "SELL",
+      "prior_tp": 8.0
+    },
     "price_date": "2026-11-06",
-    "tr_pct": -52.17,
-    "upside_pct": -52.17,
+    "tr_pct": null,
+    "split_since_report": null,
+    "upside_pct": null,
     "v0": 0.0,
     "tp_base": 0.0,
     "dps12": 0.0,
@@ -708,7 +714,7 @@
         "tp": 0.0,
         "v0": 0.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -719,12 +725,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -737,12 +745,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -886,7 +896,8 @@
       "factor": 0.064067,
       "period": "FY2027E",
       "implied_value": 0.521167,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2381,7 +2392,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The section 4 bridge is wrong by Rp1.9trn. It says the DCF EV of Rp710.2bn is measured against net debt of Rp4,394.4bn on the forecast balance sheet, but fund record valuation.dcf_fcff.net_debt is 2,461.71 = Rp2,476.8bn June-2026 debt less Rp15.1bn cash, and the equity value is -1,615.4 on that basis. Rp4,394.4bn is the FY2026E forecast net debt, whose cash line is -Rp1,732.1bn (model lines, cash FY2026E), and a negative cash balance is not a balance-sheet item; subtracting a post-burn forecast net debt from a DCF that already discounts FY2026E FCFF of -Rp1,324.5bn (pv -Rp667.2bn) double counts the burn.",
+        "challenge": "The section 4 bridge is wrong by Rp1.9trn. It says the DCF EV of Rp710.2bn is measured against net debt of Rp4,394.4bn on the forecast balance sheet, but the company model valuation.dcf_fcff.net_debt is 2,461.71 = Rp2,476.8bn June-2026 debt less Rp15.1bn cash, and the equity value is -1,615.4 on that basis. Rp4,394.4bn is the FY2026E forecast net debt, whose cash line is -Rp1,732.1bn (model lines, cash FY2026E), and a negative cash balance is not a balance-sheet item; subtracting a post-burn forecast net debt from a DCF that already discounts FY2026E FCFF of -Rp1,324.5bn (pv -Rp667.2bn) double counts the burn.",
         "response": "accepted",
         "answer": "Bridge rebuilt on the last reported balance sheet and the forecast net-debt sentence deleted; the forecast cash deficit is funded by borrowing so cash never goes negative, and forecast net debt is no longer subtracted from a DCF that already discounts the same cash flow [S0][S4]"
       },
@@ -2480,7 +2491,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The EV/EBITDA cross-check is arithmetically and methodologically wrong. The report says that at a contractor multiple of five to six times the terminal EBITDA of the base case supports an enterprise value in the same range as the DCF; terminal EBITDA is Rp346.9bn, so 5-6x is Rp1,735-2,082bn, 2.4-2.9x the DCF Rp710.2bn, not the same range. The multiple is uncited and contradicts the only covered peer, MINE.JK at 1.31x EV/EBITDA (cov_publish comps). Applying a terminal-year multiple to a today-date EV is also a horizon mismatch. Lint confirms only one valuation method survives and the weights.changed WARN is unjustified.",
+        "challenge": "The EV/EBITDA cross-check is arithmetically and methodologically wrong. The report says that at a contractor multiple of five to six times the terminal EBITDA of the base case supports an enterprise value in the same range as the DCF; terminal EBITDA is Rp346.9bn, so 5-6x is Rp1,735-2,082bn, 2.4-2.9x the DCF Rp710.2bn, not the same range. The multiple is uncited and contradicts the only covered peer, MINE.JK at 1.31x EV/EBITDA (the publishing check). Applying a terminal-year multiple to a today-date EV is also a horizon mismatch. Lint confirms only one valuation method survives and the weights.changed WARN is unjustified.",
         "response": "accepted",
         "answer": "The uncited five-to-six-times multiple is removed: EBITDA is negative on both bases and the only covered peer trades on a low EV/EBITDA multiple, so the cross-check returns no value and DCF carries the weight [S0]"
       },
@@ -2525,7 +2536,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "4. Valuation",
-        "challenge": "Both sensitivity grids are degenerate: all 25 cells of DCF value per share vs WACC and terminal growth, and all 25 of 12-month value vs revenue growth and gross margin, are 0.0 (fund record sensitivities), because the DCF value is floored at zero per share. The section 4 sensitivity table therefore shows 25 zeros and tells the reader nothing. In a distressed name the sensitivity that matters is EV against net debt: EV must rise 247% to reach Rp2,461.7bn.",
+        "challenge": "Both sensitivity grids are degenerate: all 25 cells of DCF value per share vs WACC and terminal growth, and all 25 of 12-month value vs revenue growth and gross margin, are 0.0 (the company model sensitivities), because the DCF value is floored at zero per share. The section 4 sensitivity table therefore shows 25 zeros and tells the reader nothing. In a distressed name the sensitivity that matters is EV against net debt: EV must rise 247% to reach Rp2,461.7bn.",
         "response": "accepted",
         "answer": "The sensitivity grids now carry a non-zero boundary because the bull clears the conversion floor; the report explains the informative sensitivity is enterprise value against the floor, not WACC against growth [S0][S4]"
       },
@@ -2626,7 +2637,7 @@
       "by": "SECTOR_LEAD_ENERGY",
       "at": "2026-11-10T04:03:24+07:00",
       "verdict": "APPROVED",
-      "notes": "Second sign-off. All three printed-text defects from L1-L3 are corrected and verified in the text: the recovery ladder (2x at 20c, 1.5x at 30c, print at 40c, 0.5x at 50c, crossover ~17c, ~-7% return at 20c) appears in the summary and section 4 and is consistent with the engine bull EV; the bridge no longer prints 975.6 and describes the item as the net-basis extinguished amount (2,461.7 - 1,471.0 = 990.7); FY2024 gross profit is stated as falling by more than a third from the FY2023 peak of F28 (866.7), removing the halved and best-year claims. check passes (facts + lint), QC PASS at fund record, no open FATAL/MATERIAL challenge. Rating SELL, target Rp8 unchanged; SELL vs peer MINE BUY is company-specific distress, not a sector tilt (WACC 12.57% vs 12.55%, g 3.0% both). Next-refresh requirements, not defects now: restate FY2024/25 D&A and EBITDA as flagged facts (C16) and replace the assumed 40c recovery with a cited PKPU docket or homologation once published (C18)."
+      "notes": "Second sign-off. All three printed-text defects from L1-L3 are corrected and verified in the text: the recovery ladder (2x at 20c, 1.5x at 30c, print at 40c, 0.5x at 50c, crossover ~17c, ~-7% return at 20c) appears in the summary and section 4 and is consistent with the engine bull EV; the bridge no longer prints 975.6 and describes the item as the net-basis extinguished amount (2,461.7 - 1,471.0 = 990.7); FY2024 gross profit is stated as falling by more than a third from the FY2023 peak of F28 (866.7), removing the halved and best-year claims. check passes (facts + lint), QC PASS at the review record, no open FATAL/MATERIAL challenge. Rating SELL, target Rp8 unchanged; SELL vs peer MINE BUY is company-specific distress, not a sector tilt (WACC 12.57% vs 12.55%, g 3.0% both). Next-refresh requirements, not defects now: restate FY2024/25 D&A and EBITDA as flagged facts (C16) and replace the assumed 40c recovery with a cited PKPU docket or homologation once published (C18)."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2662,6 +2673,7 @@
       ],
       "findings": []
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

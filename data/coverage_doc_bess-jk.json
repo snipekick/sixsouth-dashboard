@@ -18,7 +18,7 @@
         "H1-2026 revenue fell sharply and the group swung to a pre-tax loss; the fixed cost base (depreciation, crew, inspection, barge rent) did not flex.",
         "Two customers supplied almost all FY2025 revenue, so the volume loss is company-specific and cannot be read as a market cycle alone.",
         "The FY2026 budget is already unreachable; our base case puts FY2026 revenue well below it and recovers only part of the gap by FY2027.",
-        "{'The price discounts a full recovery and more': 'the reverse DCF needs FY2027 growth far above our base case.'}",
+        "The price discounts a full recovery and more: the reverse DCF needs FY2027 growth far above our base case.",
         "Net cash and a small dividend support the floor, but not the current valuation."
       ],
       "catalysts": [
@@ -114,7 +114,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "Indonesian coal output was 790 Mt Mt in 2025, down from the prior year, with exports the majority of the mix and the Domestic Market Obligation at 254 Mt Mt [S4]. The company's own review notes that ICI 4 prices fell 20.0% in the first half of 2025 before a modest second-half recovery [S4]. Our coal deck carries a Newcastle marker of US$118/t a tonne for FY2027E and a long-run marker of US$105/t, against a spot print of US$150/t \u2014 the war-premium carry that the desk does not expect to persist (house coal deck, reviewed)."
+            "text": "Indonesian coal output was 790 Mt in 2025, down from the prior year, with exports the majority of the mix and the Domestic Market Obligation at 254 Mt [S4]. The company's own review notes that ICI 4 prices fell 20.0% in the first half of 2025 before a modest second-half recovery [S4]. Our coal deck carries a Newcastle marker of US$118/t for FY2027E and a long-run marker of US$105/t, against a spot print of US$150/t \u2014 the war-premium carry that the desk does not expect to persist (house coal deck, reviewed)."
           },
           {
             "type": "para",
@@ -360,9 +360,16 @@
         "publisher": "sumbar.antaranews.com",
         "date": "Fri, 30 Oc",
         "kind": "news"
+      },
+      "S6": {
+        "title": "BESS LK FY2024 audited",
+        "url": "https://batulicinnusantaramaritim.com/wp-content/uploads/2025/03/114_Final-Report-PT-Batulicin-Nusantara-Maritim-Tbk-Des-2024.pdf",
+        "publisher": "batulicinnusantaramaritim.com",
+        "date": "2026-10-30",
+        "kind": "filing"
       }
     },
-    "rendered_at": "2026-10-30T07:57:03+07:00"
+    "rendered_at": "2026-12-25T15:12:37+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -373,6 +380,7 @@
     "suspended": null,
     "price_date": "2026-10-27",
     "tr_pct": -73.99,
+    "split_since_report": null,
     "upside_pct": -73.99,
     "v0": 194.0,
     "tp_base": 218.0,
@@ -669,7 +677,7 @@
         "tp": 218.0,
         "v0": 194.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -680,12 +688,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.12
+            "value": -0.12,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Gross margin at base input costs"
           }
         ]
       },
@@ -698,12 +708,14 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.08
+            "value": 0.08,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.05
+            "value": 0.05,
+            "label": "Gross margin at base input costs"
           }
         ]
       }
@@ -847,7 +859,8 @@
       "factor": 0.268015,
       "period": "FY2027E",
       "implied_value": 0.428015,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2548,7 +2561,7 @@
         "section": "3. Financial analysis and forecasts",
         "challenge": "tax_rate of 10% of PBT books a tax credit in the FY2026E loss year, whereas the LK shows Article 15 final tax at 1.2% of gross revenue (4.24bn in FY2025) payable regardless of profit. The model understates trough cash tax by ~4bn (a 1.2bn credit instead of a 2.8bn charge); the report flags the issue but does not fix it.",
         "response": "accepted",
-        "answer": "Tax is now set to reproduce the 1.2%-of-revenue Article 15 final tax at each forecast year (rate falls as margins recover). The engine tax line cannot levy a charge in the FY2026E loss year; that residual understatement is disclosed in section 3 and flagged to OPS as an engine limitation, not worked around in fund record."
+        "answer": "Tax is now set to reproduce the 1.2%-of-revenue Article 15 final tax at each forecast year (rate falls as margins recover). The engine tax line cannot levy a charge in the FY2026E loss year; that residual understatement is disclosed in section 3 and flagged to OPS as an engine limitation, not worked around in the company model."
       },
       {
         "id": "C6",
@@ -2602,7 +2615,7 @@
         "section": "4. Valuation",
         "challenge": "Load-bearing inputs are attributed to sources that do not contain them: the Newcastle marker (US$118/t, long-run US$105/t) and the house COAL_LOGISTICS weights are cited to S3 (the FY2025 LK); the DCF and Rp266 target to S4 (AR2025); the US$150 spot to S3. The daily turnover is written 'IDR197,693,785.7bn a day' where the model value is Rp197.7mn/day, a 1e9 unit error that also underpins the 20% liquidity discount.",
         "response": "accepted",
-        "answer": "Deck markers now cite the house coal deck rather than S3; house method weights cite config; scenario targets cite the model. Turnover now uses the idrm format (IDR197.7m/day), removing the 1e9 unit error. The unit error was report formatting, not an engine defect; no script or fund record edit."
+        "answer": "Deck markers now cite the house coal deck rather than S3; house method weights cite config; scenario targets cite the model. Turnover now uses the idrm format (IDR197.7m/day), removing the 1e9 unit error. The unit error was report formatting, not an engine defect; no script or the company model edit."
       },
       {
         "id": "C12",
@@ -2728,7 +2741,7 @@
           "id": "Q4",
           "severity": "FIX",
           "area": "valuation_mechanics",
-          "finding": "Section 4 and valuation.weights_basis say the EV/EBITDA cross-check is \"still evaluated and displayed\", but the engine returns no EV/EBITDA method (fund record valuation.methods.ev_ebitda = null) and the gate lint warns \"only 2 valuation methods available (house standard: primary + two cross-checks)\". The blend rests on two methods, not three.",
+          "finding": "Section 4 and valuation.weights_basis say the EV/EBITDA cross-check is \"still evaluated and displayed\", but the engine returns no EV/EBITDA method (the company model valuation.methods.ev_ebitda = null) and the gate lint warns \"only 2 valuation methods available (house standard: primary + two cross-checks)\". The blend rests on two methods, not three.",
           "response": null,
           "answer": null
         },
@@ -2782,6 +2795,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

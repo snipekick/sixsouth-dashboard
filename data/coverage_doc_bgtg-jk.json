@@ -369,7 +369,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-11-12T04:06:23+07:00"
+    "rendered_at": "2026-12-25T15:12:37+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -380,6 +380,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -62.86,
+    "split_since_report": null,
     "upside_pct": -62.86,
     "v0": 29.0,
     "tp_base": 33.0,
@@ -608,7 +609,7 @@
         "tp": 33.0,
         "v0": 29.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -619,22 +620,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Change in share count"
           }
         ]
       },
@@ -647,22 +652,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Change in share count"
           }
         ]
       }
@@ -802,7 +811,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2629,7 +2639,7 @@
           "id": "Q8",
           "severity": "FIX",
           "area": "valuation_mechanics",
-          "finding": "valuation.post_bs_review is absent from fund record although the method card requires a note and sources for what was searched after the 30 September 2026 balance-sheet date. The substance (30 October results release S11, HSC announcement S12, AGM payout S14) is discussed in the report but is not recorded in the field the engine and reviewers read.",
+          "finding": "valuation.post_bs_review is absent from the assumptions sheet although the method card requires a note and sources for what was searched after the 30 September 2026 balance-sheet date. The substance (30 October results release S11, HSC announcement S12, AGM payout S14) is discussed in the report but is not recorded in the field the engine and reviewers read.",
           "response": null,
           "answer": null
         },
@@ -2651,6 +2661,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {

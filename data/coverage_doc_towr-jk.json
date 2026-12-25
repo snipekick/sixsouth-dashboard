@@ -88,7 +88,7 @@
           },
           {
             "type": "para",
-            "text": "The customer base is the whole story. Three operators account for the overwhelming majority of revenue: PT XLSMART Telecom Sejahtera at 42.0% of FY2025 revenue and 38.0% of nine-month revenue, with PT Indosat and PT Telekomunikasi Selular making up most of the rest [S3][S4]. That concentration is the structural weakness. When two of your three customers merge, the combined network has duplicate sites and the duplicates are the ones that do not renew; the company itself names consolidation among its customers, and the resulting fall in the tenancy ratio, as its principal operating challenge [S3]. The counterweight is contractual: the largest customer's take-or-pay agreement signed in mid-2024 runs for a stated term of 10.0 years years, so a renewal round cannot take that book at will [S3]. The Berca master lease is structured differently, site by site for 10.0 years years with two further extensions of the same length [S3]."
+            "text": "The customer base is the whole story. Three operators account for the overwhelming majority of revenue: PT XLSMART Telecom Sejahtera at 42.0% of FY2025 revenue and 38.0% of nine-month revenue, with PT Indosat and PT Telekomunikasi Selular making up most of the rest [S3][S4]. That concentration is the structural weakness. When two of your three customers merge, the combined network has duplicate sites and the duplicates are the ones that do not renew; the company itself names consolidation among its customers, and the resulting fall in the tenancy ratio, as its principal operating challenge [S3]. The counterweight is contractual: the largest customer's take-or-pay agreement signed in mid-2024 runs for a stated term of 10 years, so a renewal round cannot take that book at will [S3]. The Berca master lease is structured differently, site by site for 10 years with two further extensions of the same length [S3]."
           },
           {
             "type": "para",
@@ -96,7 +96,7 @@
           },
           {
             "type": "para",
-            "text": "Ownership is concentrated and stable, and it reconciles to the annual report rather than to the data pack. PT Sapta Adhikari Investama holds 45.3% and PT Dwimuria Investama Andalan 19.9%, the public 33.3% and treasury shares 1.5% [S3]. The controller took its rights at Rp680 a share in the July 2025 issue and stood as standby buyer, which is the insider signal that matters more than the current price [S3]. The company employs 2,306.0 people and the shares turn over IDR34.2bn a day [S0]."
+            "text": "Ownership is concentrated and stable, and it reconciles to the annual report rather than to the data pack. PT Sapta Adhikari Investama holds 45.3% and PT Dwimuria Investama Andalan 19.9%, the public 33.3% and treasury shares 1.5% [S3]. The controller took its rights at Rp680 a share in the July 2025 issue and stood as standby buyer, which is the insider signal that matters more than the current price [S3]. The company employs 2,306 people and the shares turn over IDR34.2bn a day [S0]."
           }
         ]
       },
@@ -118,7 +118,7 @@
           },
           {
             "type": "para",
-            "text": "The contracts are the part the tower method card asks us to state plainly. The largest customer's take-or-pay agreement has a stated term of 10.0 years years from its mid-2024 signature, and the Berca master lease runs 10.0 years years per site with two further extension periods of the same length [S3]. The LK discloses no inflation-linked escalator inside the material agreements, so we assume none: our rent growth is calibrated to the observed lease-income rate rather than to an inflation formula, and the renewal cliff that matters sits beyond our explicit forecast [S3][S4]. Because the quarterly LK discloses revenue by type but not the tower count, the model carries no separate tenancy driver; we grow consolidated revenue on the arithmetic the two reported lines support and use the tenancy ratio as a monitoring signpost [S4]."
+            "text": "The contracts are the part the tower method card asks us to state plainly. The largest customer's take-or-pay agreement has a stated term of 10 years from its mid-2024 signature, and the Berca master lease runs 10 years per site with two further extension periods of the same length [S3]. The LK discloses no inflation-linked escalator inside the material agreements, so we assume none: our rent growth is calibrated to the observed lease-income rate rather than to an inflation formula, and the renewal cliff that matters sits beyond our explicit forecast [S3][S4]. Because the quarterly LK discloses revenue by type but not the tower count, the model carries no separate tenancy driver; we grow consolidated revenue on the arithmetic the two reported lines support and use the tenancy ratio as a monitoring signpost [S4]."
           },
           {
             "type": "para",
@@ -318,7 +318,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-12T02:36:58+07:00"
+    "rendered_at": "2026-12-25T15:13:14+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -329,6 +329,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": 100.82,
+    "split_since_report": null,
     "upside_pct": 96.87,
     "v0": 551.0,
     "tp_base": 625.0,
@@ -614,7 +615,7 @@
         "tp": 625.0,
         "v0": 551.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.2,
@@ -625,17 +626,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": 0.005
+            "value": 0.005,
+            "label": "WACC"
           }
         ]
       },
@@ -648,17 +652,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "val.wacc",
             "op": "add",
-            "value": -0.005
+            "value": -0.005,
+            "label": "WACC"
           }
         ]
       }
@@ -802,7 +809,8 @@
       "factor": -0.018729,
       "period": "FY2027E",
       "implied_value": 0.021271,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2599,6 +2607,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2657,50 +2666,50 @@
     {
       "date": "2026-12-11",
       "title": "Berburu Dividen Interim Akhir Tahun 2026, Investor Waspadai Risiko Dividend Trap",
-      "url": "https://investasi.kontan.co.id/news/berburu-dividen-interim-akhir-tahun-2026-investor-waspadai-risiko-dividend-trap",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "GEMS, NCKL, and TOWR are offering interim dividends next week; investors note post-ex-date price adjustment risk."
+      "note": "GEMS, NCKL, and TOWR are offering interim dividends next week; investors note post-ex-date price adjustment risk.",
+      "url": "https://investasi.kontan.co.id/news/berburu-dividen-interim-akhir-tahun-2026-investor-waspadai-risiko-dividend-trap"
     },
     {
       "date": "2026-11-17",
       "title": "Grup Djarum Rombak Bisnis Menara, 2 Perusahaan Dilebur",
-      "url": "https://www.cnbcindonesia.com/market/20261117133202-17-785947/grup-djarum-rombak-bisnis-menara-2-perusahaan-dilebur",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "minor",
-      "note": "Djarum group plans to merge KIN and DNT into Protelindo, effective 1 January 2027, citing efficiency and synergy. Adds effective date to the TOWR merger."
+      "note": "Djarum group plans to merge KIN and DNT into Protelindo, effective 1 January 2027, citing efficiency and synergy. Adds effective date to the TOWR merger.",
+      "url": "https://www.cnbcindonesia.com/market/20261117133202-17-785947/grup-djarum-rombak-bisnis-menara-2-perusahaan-dilebur"
     },
     {
       "date": "2026-11-17",
       "title": "TOWR Bakal Merger Protelindo dengan 2 Anak Usaha Lain",
-      "url": "https://www.idxchannel.com/market-news/towr-bakal-merger-protelindo-dengan-2-anak-usaha-lain",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "TOWR plans to merge Protelindo with PT Komet Infra Nusantara (KIN) and PT Darmanusa Tritunggal (DNT)."
+      "note": "TOWR plans to merge Protelindo with PT Komet Infra Nusantara (KIN) and PT Darmanusa Tritunggal (DNT).",
+      "url": "https://www.idxchannel.com/market-news/towr-bakal-merger-protelindo-dengan-2-anak-usaha-lain"
     },
     {
       "date": "2026-11-06",
       "title": "Pendapatan TOWR Tumbuh Solid, Begini Prospek Sahamnya",
-      "url": "https://investasi.kontan.co.id/news/pendapatan-towr-tumbuh-solid-begini-prospek-sahamnya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "TOWR recorded revenue growth of 14.18% through September 2026, according to the report."
+      "note": "TOWR recorded revenue growth of 14.18% through September 2026, according to the report.",
+      "url": "https://investasi.kontan.co.id/news/pendapatan-towr-tumbuh-solid-begini-prospek-sahamnya"
     },
     {
       "date": "2026-10-26",
       "title": "Sarana Menara (TOWR) Akan Terima Dividen Interim Rp 176 Miliar, Simak Rekomendasinya",
-      "url": "https://investasi.kontan.co.id/news/sarana-menara-towr-akan-terima-dividen-interim-rp-176-miliar-simak-rekomendasinya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "TOWR will receive an interim dividend of Rp 176 billion from one of its subsidiaries, per the company."
+      "note": "TOWR will receive an interim dividend of Rp 176 billion from one of its subsidiaries, per the company.",
+      "url": "https://investasi.kontan.co.id/news/sarana-menara-towr-akan-terima-dividen-interim-rp-176-miliar-simak-rekomendasinya"
     },
     {
       "date": "2026-10-25",
       "title": "Sarana Menara (TOWR) Bakal Terima Dividen Interim Rp 176 Miliar dari Protelindo",
-      "url": "https://investasi.kontan.co.id/news/sarana-menara-towr-bakal-terima-dividen-interim-rp-176-miliar-dari-protelindo",
       "publisher": "investasi.kontan.co.id",
       "materiality": "minor",
-      "note": "Protelindo pays Rp176bn 2026 interim dividend; TOWR holds 99.99%. Intra-group upstream dividend with no change to TOWR dividend."
+      "note": "Protelindo pays Rp176bn 2026 interim dividend; TOWR holds 99.99%. Intra-group upstream dividend with no change to TOWR dividend.",
+      "url": "https://investasi.kontan.co.id/news/sarana-menara-towr-bakal-terima-dividen-interim-rp-176-miliar-dari-protelindo"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

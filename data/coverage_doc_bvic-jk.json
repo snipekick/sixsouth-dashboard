@@ -78,7 +78,7 @@
         "blocks": [
           {
             "type": "para",
-            "text": "Bank Victoria International is a commercial bank listed on the Indonesia Stock Exchange and controlled by PT Victoria Investama, which holds 64.2% of the voting rights after its November 2026 purchase [S5]. It is a conventional bank only: the remaining stake in Bank Victoria Syariah was sold in FY2025, a transaction that produced a one-off gain of IDR100.7bn inside other operating income [S7]. The bank employs 736.0 people and operates from Jakarta with a branch network serving corporate, commercial and consumer customers [S0][S4]."
+            "text": "Bank Victoria International is a commercial bank listed on the Indonesia Stock Exchange and controlled by PT Victoria Investama, which holds 64.2% of the voting rights after its November 2026 purchase [S5]. It is a conventional bank only: the remaining stake in Bank Victoria Syariah was sold in FY2025, a transaction that produced a one-off gain of IDR100.7bn inside other operating income [S7]. The bank employs 736 people and operates from Jakarta with a branch network serving corporate, commercial and consumer customers [S0][S4]."
           },
           {
             "type": "para",
@@ -405,7 +405,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-23T11:56:49+07:00"
+    "rendered_at": "2026-12-25T15:12:42+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -416,6 +416,7 @@
     "suspended": null,
     "price_date": "2026-11-11",
     "tr_pct": -48.84,
+    "split_since_report": null,
     "upside_pct": -48.84,
     "v0": 35.0,
     "tp_base": 39.0,
@@ -644,7 +645,7 @@
         "tp": 39.0,
         "v0": 35.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -655,17 +656,20 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           }
         ]
       },
@@ -678,17 +682,20 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.006
+            "value": -0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           }
         ]
       }
@@ -828,7 +835,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2401,7 +2409,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The target is not derived from one consistent terminal assumption. Justified P/BV (60% weight) uses a 'sustainable' ROE of 3.209% \u2014 the engine's average of FY2026E-FY2028E, i.e. the forecast trough \u2014 while the residual-income run uses the model's rising path to 4.416% (FY2035E). Separately, g=2.0% against a 4.42% terminal ROE implies a ~55% terminal payout, yet payout and lt are 0.0 in fund record and dps is zero to FY2035E; that 55% appears only in the terminal_growth prose. \u00a74 explains the -38.7% divergence as compounding, not as this terminal mismatch. At the model's own 4.42% the justified P/B is 0.223x and the method value ~Rp54, lifting the target to at least ~Rp37.",
+        "challenge": "The target is not derived from one consistent terminal assumption. Justified P/BV (60% weight) uses a 'sustainable' ROE of 3.209% \u2014 the engine's average of FY2026E-FY2028E, i.e. the forecast trough \u2014 while the residual-income run uses the model's rising path to 4.416% (FY2035E). Separately, g=2.0% against a 4.42% terminal ROE implies a ~55% terminal payout, yet payout and lt are 0.0 in the assumptions sheet and dps is zero to FY2035E; that 55% appears only in the terminal_growth prose. \u00a74 explains the -38.7% divergence as compounding, not as this terminal mismatch. At the model's own 4.42% the justified P/B is 0.223x and the method value ~Rp54, lifting the target to at least ~Rp37.",
         "response": "accepted",
         "answer": "One terminal assumption now drives both methods: sustainable ROE 3.6% (mid-cycle, FY2026E-FY2035E path, not the 2.6% trough), terminal payout 55%, so g = 3.6% x 45% = 1.64% by construction. Warranted P/BV is 0.17x book = Rp42 and residual income Rp30; weights moved to RI 60% (the method card's engine) and P/BV 40%. Target Rp37, still SELL."
       },
@@ -2545,9 +2553,9 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "valuation.post_bs_review is absent from fund record although the method card requires a note and sources on what was searched after the 30-Sep-2026 balance-sheet date. The prose covers the controller purchase at Rp80 and the free-float rule, but the required field is not there.",
+        "challenge": "valuation.post_bs_review is absent from the assumptions sheet although the method card requires a note and sources on what was searched after the 30-Sep-2026 balance-sheet date. The prose covers the controller purchase at Rp80 and the free-float rule, but the required field is not there.",
         "response": "accepted",
-        "answer": "Added valuation.post_bs_review to fund record: searched 1 October to 13 November 2026 and found the Rp80 controller purchase [S5], the 15pct minimum free float [S13] and the MSCI consultation [S14]. No dividend, rights issue, tender or buyback is in the record, so the bridge stays empty; section 4 names the same three events."
+        "answer": "Added valuation.post_bs_review to the assumptions sheet: searched 1 October to 13 November 2026 and found the Rp80 controller purchase [S5], the 15pct minimum free float [S13] and the MSCI consultation [S14]. No dividend, rights issue, tender or buyback is in the record, so the bridge stays empty; section 4 names the same three events."
       },
       {
         "id": "L5",
@@ -2612,7 +2620,7 @@
       },
       "calibration": {
         "status": "issue",
-        "note": "The ROE calibration gap (-0.15pp) passes only because np_parent and equity are facts; it never tests revenue. Model FY2025A NII is 555.6 (F13 558.7) and NOII 304.9 (F17 533.3), so FY2025A TOI is 860.5 against the LK's 1,092.0 (-21%) while F12/F13/F16/F17 sit unused in fund record and `restated` is empty. C2, C3."
+        "note": "The ROE calibration gap (-0.15pp) passes only because np_parent and equity are facts; it never tests revenue. Model FY2025A NII is 555.6 (F13 558.7) and NOII 304.9 (F17 533.3), so FY2025A TOI is 860.5 against the LK's 1,092.0 (-21%) while F12/F13/F16/F17 sit unused in the fact sheet and `restated` is empty. C2, C3."
       }
     },
     "signoff": {
@@ -2703,6 +2711,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2761,26 +2770,26 @@
     {
       "date": "2025-06-09",
       "title": "Prabowo bakal Tentukan Nama Baru BTN Syariah Usai Akuisisi Bank Victoria Syariah",
-      "url": "https://www.tempo.co/ekonomi/prabowo-bakal-tentukan-nama-baru-btn-syariah-usai-akuisisi-bank-victoria-syariah-1673413",
       "publisher": "www.tempo.co",
       "materiality": "minor",
-      "note": "President Prabowo to decide the new name for merged BTN Syariah and Bank Victoria Syariah (published 2025-06-09)."
+      "note": "President Prabowo to decide the new name for merged BTN Syariah and Bank Victoria Syariah (published 2025-06-09).",
+      "url": "https://www.tempo.co/ekonomi/prabowo-bakal-tentukan-nama-baru-btn-syariah-usai-akuisisi-bank-victoria-syariah-1673413"
     },
     {
       "date": "2026-12-09",
       "title": "Bank Victoria siapkan dana bayar kupon obligasi subordinasi Rp 12,5 miliar",
-      "url": "https://www.msn.com/id-id/ekonomi/other/bank-victoria-siapkan-dana-bayar-kupon-obligasi-subordinasi-rp-12-5-miliar/ar-AA2j9f52",
       "publisher": "www.msn.com",
       "materiality": "minor",
-      "note": "Bank Victoria prepared Rp 12.5 billion for the sixth coupon payment of Subordinated Bond III Phase II."
+      "note": "Bank Victoria prepared Rp 12.5 billion for the sixth coupon payment of Subordinated Bond III Phase II.",
+      "url": "https://www.msn.com/id-id/ekonomi/other/bank-victoria-siapkan-dana-bayar-kupon-obligasi-subordinasi-rp-12-5-miliar/ar-AA2j9f52"
     },
     {
       "date": "2026-12-16",
       "title": "Bank Victoria bayar kupon tiga obligasi Rp 31,68 miliar pada Januari 2027",
-      "url": "https://www.msn.com/id-id/ekonomi/investasi/bank-victoria-bayar-kupon-tiga-obligasi-rp-31-68-miliar-pada-januari-2027/ar-AA2jFt28",
       "publisher": "www.msn.com",
       "materiality": "minor",
-      "note": "Bank Victoria prepared Rp 31.68 billion for coupon payments on three bond series due 4 January 2027."
+      "note": "Bank Victoria prepared Rp 31.68 billion for coupon payments on three bond series due 4 January 2027.",
+      "url": "https://www.msn.com/id-id/ekonomi/investasi/bank-victoria-bayar-kupon-tiga-obligasi-rp-31-68-miliar-pada-januari-2027/ar-AA2jFt28"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

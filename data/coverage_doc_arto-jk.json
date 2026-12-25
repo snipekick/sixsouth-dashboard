@@ -464,7 +464,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-20T05:20:20+07:00"
+    "rendered_at": "2026-12-25T15:12:34+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -475,6 +475,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": -16.5,
+    "split_since_report": null,
     "upside_pct": -16.5,
     "v0": 358.0,
     "tp_base": 413.0,
@@ -703,7 +704,7 @@
         "tp": 413.0,
         "v0": 358.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -714,22 +715,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.008
+            "value": 0.008,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.004
+            "value": -0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Change in share count"
           }
         ]
       },
@@ -742,22 +747,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.008
+            "value": -0.008,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.004
+            "value": 0.004,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.share_change",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Change in share count"
           }
         ]
       }
@@ -897,7 +906,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2305,7 +2315,7 @@
         "section": "4. Valuation",
         "challenge": "COE 12.45% is the denominator of both methods and of the roll-forward, but the build is never disclosed: rf 7.45%, an effective ERP of ~4.9% (at or below the house 5.0-6.0% IDR band), an unexplained 60bp premium, and an unlevered beta of 0.9 taken as a default because \"no 3y weekly regression exists\" - for a stock that fell from Rp2,220 to Rp496. The engine's own grid puts the 12-month value near Rp568 with COE 1pp higher and ~Rp480 at 2pp higher, i.e. the Rp515 price is the model's value at a ~14% COE.",
         "response": "accepted",
-        "answer": "The COE build is now fully disclosed in section four: rf is the house ten-year IDR sovereign yield (7.45%), less the sovereign default spread (1.62%), plus beta x (ERP 4.23% + CRP 2.46%), plus a 0.60% small-cap premium. The regression was run: three years of weekly returns to the JCI, 154 observations to 2 November 2026, raw beta 1.49, Blume-adjusted 1.33, R-squared 0.31; the 2y and 1y windows give 1.33 and 1.24. Beta is now 1.33, which lifts COE to 15.33% - above the house band. That exception is argued explicitly in the report, which also states that at the top of the band the value is near the current price. The COE sensitivity grid is in the report as {{table:sensitivity}}, not only in the model."
+        "answer": "The COE build is now fully disclosed in section four: rf is the house ten-year IDR sovereign yield (7.45%), less the sovereign default spread (1.62%), plus beta x (ERP 4.23% + CRP 2.46%), plus a 0.60% small-cap premium. The regression was run: three years of weekly returns to the JCI, 154 observations to 2 November 2026, raw beta 1.49, Blume-adjusted 1.33, R-squared 0.31; the 2y and 1y windows give 1.33 and 1.24. Beta is now 1.33, which lifts COE to 15.33% - above the house band. That exception is argued explicitly in the report, which also states that at the top of the band the value is near the current price. The COE sensitivity grid is in the report as the sensitivity table, not only in the model."
       },
       {
         "id": "C6",
@@ -2438,14 +2448,14 @@
           "item": "Residual-income method weight (fraction)",
           "model": 0.65,
           "filing": 0.65,
-          "source": "fund record",
+          "source": "The company model",
           "ok": true
         },
         {
           "item": "Method blend 0.35 x Rp445.25 + 0.65 x Rp310.55 (IDR)",
           "model": 357.69,
           "filing": 357.69,
-          "source": "fund record",
+          "source": "The company model",
           "ok": true
         },
         {
@@ -2496,7 +2506,7 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "text_versus_numbers",
-          "finding": "RESOLVED (was BLOCK). The investment summary and \u00a74 render the residual-income weight as 0.7% ({{val.methods.residual_income.weight|pctv}}); the engine's weight is 0.65, i.e. 65% (fund record valuation.methods.residual_income.weight), and the blend 0.35 x Rp445 + 0.65 x Rp311 = Rp358 confirms it. The published sentence says the RI method carries 0.7% when it carries 65% - a material misstatement of how the Rp430 target is built.",
+          "finding": "RESOLVED (was BLOCK). The investment summary and \u00a74 render the residual-income weight as 0.7% (65.0%); the engine's weight is 0.65, i.e. 65% (the company model valuation.methods.residual_income.weight), and the blend 0.35 x Rp445 + 0.65 x Rp311 = Rp358 confirms it. The published sentence says the RI method carries 0.7% when it carries 65% - a material misstatement of how the Rp430 target is built.",
           "response": "accepted",
           "answer": "Both uses now render 65%. The cause was the format filter, not the weight: pctv treats the stored number as already in percent, so the engine's 0.65 fraction printed as 0.7%. The investment summary and \u00a74 now use pct0, which multiplies by 100 and renders 65%; the rendered text of both sentences has been checked and the blend still reads 0.35 x Rp445 + 0.65 x Rp311 = Rp358 before the one-year roll-forward to the Rp430 target. The model, the weights and the target are unchanged; only the rendering and the two sentences changed."
         },
@@ -2504,23 +2514,23 @@
           "id": "Q2",
           "severity": "NOTE",
           "area": "text_versus_numbers",
-          "finding": "RESOLVED (was BLOCK). \u00a74 says \"The previous note used the BANKS industry default of 1.33\" using the same placeholder as the new beta, so it states the prior default and the new beta as the same number. The BANKS default is 0.90 (operating configuration beta_unlevered_default: 0.9; fund record: \"The BANKS industry default of 0.9\"). As rendered, the COE section claims the beta did not change, which undercuts the documented reason the COE is above the band.",
+          "finding": "RESOLVED (was BLOCK). \u00a74 says \"The previous note used the BANKS industry default of 1.33\" using the same placeholder as the new beta, so it states the prior default and the new beta as the same number. The BANKS default is 0.90 (the house industry table beta_unlevered_default: 0.9; the assumptions sheet: \"The BANKS industry default of 0.9\"). As rendered, the COE section claims the beta did not change, which undercuts the documented reason the COE is above the band.",
           "response": "accepted",
-          "answer": "The duplicated placeholder is gone. \u00a74 now states that the previous note used the BANKS industry default, which is just under one, and reserves the placeholder for the measured beta, which renders 1.33; the two numbers are no longer the same value in the prose. The exact prior default is 0.90 (operating configuration beta_unlevered_default: 0.9) and is stated as such in fund record params_basis. It is given in words in the report because the no-typed-number law applies to prose and the linter masks only placeholders, and no placeholder exposes the industry default; the assumptions file carries the exact figure. Section four's argument that the COE is above the band now rests on a beta that visibly changed, as intended."
+          "answer": "The duplicated placeholder is gone. \u00a74 now states that the previous note used the BANKS industry default, which is just under one, and reserves the placeholder for the measured beta, which renders 1.33; the two numbers are no longer the same value in the prose. The exact prior default is 0.90 (the house industry table beta_unlevered_default: 0.9) and is stated as such in the assumptions sheet params_basis. It is given in words in the report because the no-typed-number law applies to prose and the linter masks only placeholders, and no placeholder exposes the industry default; the assumptions file carries the exact figure. Section four's argument that the COE is above the band now rests on a beta that visibly changed, as intended."
         },
         {
           "id": "Q3",
           "severity": "NOTE",
           "area": "calibration",
-          "finding": "RESOLVED (was FIX). The COE beta cannot be verified from the archive. The 15.33% COE rests on a 3-year weekly ARTO/JCI regression (raw 1.49, Blume 1.33, R-squared 0.31, 154 observations to 2 Nov 2026) cited to S0, but the datapack carries only 61 monthly prices and market-data snapshot contains no ARTO series, so the regression is not reproducible. The build arithmetic recomputes exactly and the same COE is applied in P/BV, RI and all three scenarios (tp/v0 = 1.153277 in each).",
+          "finding": "RESOLVED (was FIX). The COE beta cannot be verified from the archive. The 15.33% COE rests on a 3-year weekly ARTO/JCI regression (raw 1.49, Blume 1.33, R-squared 0.31, 154 observations to 2 Nov 2026) cited to S0, but the datapack carries only 61 monthly prices and the benchmark record contains no ARTO series, so the regression is not reproducible. The build arithmetic recomputes exactly and the same COE is applied in P/BV, RI and all three scenarios (tp/v0 = 1.153277 in each).",
           "response": "accepted",
-          "answer": "Taken as an evidence gap, not papered over. Section four now states that the weekly ARTO and JCI return series and the regression output are not in the evidence archive, that the beta is therefore carried as a company parameter (the engine's own beta_source), and that it is disclosed as an evidence gap rather than as a figure a reader can rebuild from the archived sources. S0 is now cited only for the fifty-two-week high and low used in the same paragraph, not as the home of the regression. The same correction is made in fund record params_basis and in qc_justifications.valuation.beta, which no longer claims a series that feeds the data pack. A weekly series could not be registered in the time available; the COE arithmetic itself was confirmed by the audit and is unchanged."
+          "answer": "Taken as an evidence gap, not papered over. Section four now states that the weekly ARTO and JCI return series and the regression output are not in the evidence archive, that the beta is therefore carried as a company parameter (the engine's own beta_source), and that it is disclosed as an evidence gap rather than as a figure a reader can rebuild from the archived sources. S0 is now cited only for the fifty-two-week high and low used in the same paragraph, not as the home of the regression. The same correction is made in the assumptions sheet params_basis and in qc_justifications.valuation.beta, which no longer claims a series that feeds the data pack. A weekly series could not be registered in the time available; the COE arithmetic itself was confirmed by the audit and is unchanged."
         },
         {
           "id": "Q4",
           "severity": "NOTE",
           "area": "calibration",
-          "finding": "RESOLVED (was FIX). fund record terminal_growth basis misdescribes the model. It says \"PV of TV is negative and near zero\" and that g moves the target \"a few rupiah, not tens\", and labels 4% \"conservative\". The model's pv_tv is -Rp1,537.4bn (~36% of the Rp4,305bn RI equity value); the published sensitivity grid moves the target about Rp16-27 per 1pp of g (about Rp73 from 4% to the 8.6% nominal anchor); and because RI is negative a lower g raises value (g 3% -> Rp427, 4% -> Rp413, 5% -> Rp395), so 4% is less conservative than the anchor, not more.",
+          "finding": "RESOLVED (was FIX). The assumptions sheet terminal_growth basis misdescribes the model. It says \"PV of TV is negative and near zero\" and that g moves the target \"a few rupiah, not tens\", and labels 4% \"conservative\". The model's pv_tv is -Rp1,537.4bn (~36% of the Rp4,305bn RI equity value); the published sensitivity grid moves the target about Rp16-27 per 1pp of g (about Rp73 from 4% to the 8.6% nominal anchor); and because RI is negative a lower g raises value (g 3% -> Rp427, 4% -> Rp413, 5% -> Rp395), so 4% is less conservative than the anchor, not more.",
           "response": "accepted",
           "answer": "The basis is rewritten to the model's own numbers. It now states that the PV of the terminal value is about minus Rp1,537bn, roughly 36% of the residual-income equity value; that the sensitivity grid moves the target by about Rp16-27 per point of g and about Rp73 between 4% and the 8.6% nominal anchor; and that because residual income is negative a LOWER g raises the target, so 4% (about Rp413) is less conservative than 3% (about Rp427) and than the anchor, not more conservative as the previous note said. The input is retained at the house default on the stated ground that a franchise earning below its cost of equity should not be assumed to compound at nominal GDP in perpetuity, not on the claim that the choice is small or safe. No value changed; the engine was re-run and the target is unchanged."
         },
@@ -2558,6 +2568,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2602,26 +2613,26 @@
     {
       "date": "2026-12-10",
       "title": "Bank Jago Ubah Cara Kerja Para Karyawannya",
-      "url": "https://www.suara.com/bisnis/2026/12/10/190126/bank-jago-ubah-cara-kerja-para-karyawannya",
       "publisher": "www.suara.com",
       "materiality": "minor",
-      "note": "Bank Jago discusses adapting employee working methods and HR development amid digital banking competition."
+      "note": "Bank Jago discusses adapting employee working methods and HR development amid digital banking competition.",
+      "url": "https://www.suara.com/bisnis/2026/12/10/190126/bank-jago-ubah-cara-kerja-para-karyawannya"
     },
     {
       "date": "2026-12-12",
       "title": "Nasabah Bank Jago Syariah Bisa Nabung buat Umrah Rp 1.000/Hari",
-      "url": "https://finance.detik.com/moneter/d-8794976/nasabah-bank-jago-syariah-bisa-nabung-buat-umrah-rp-1-000-hari",
       "publisher": "finance.detik.com",
       "materiality": "minor",
-      "note": "Bank Jago Syariah highlights an umrah savings feature allowing customers to save from Rp1,000 per day."
+      "note": "Bank Jago Syariah highlights an umrah savings feature allowing customers to save from Rp1,000 per day.",
+      "url": "https://finance.detik.com/moneter/d-8794976/nasabah-bank-jago-syariah-bisa-nabung-buat-umrah-rp-1-000-hari"
     },
     {
       "date": "2026-10-28",
       "title": "Laba Bank Jago (ARTO) Naik 49,7% di Kuartal III-2026, Ini Faktornya",
-      "url": "https://www.cnbcindonesia.com/market/20261028105128-17-780122/laba-bank-jago--arto--naik-497-di-kuartal-iii-2026-ini-faktornya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Jago (ARTO) booked net profit of Rp298.08 billion in Q3 2026, up 49.7% year on year; the article lists contributing factors."
+      "note": "Bank Jago (ARTO) booked net profit of Rp298.08 billion in Q3 2026, up 49.7% year on year; the article lists contributing factors.",
+      "url": "https://www.cnbcindonesia.com/market/20261028105128-17-780122/laba-bank-jago--arto--naik-497-di-kuartal-iii-2026-ini-faktornya"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

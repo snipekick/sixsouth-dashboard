@@ -448,7 +448,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-03T22:32:47+07:00"
+    "rendered_at": "2026-12-25T15:12:38+07:00"
   },
   "meta": {
     "rating": "ADD",
@@ -459,6 +459,7 @@
     "suspended": null,
     "price_date": "2026-12-02",
     "tr_pct": 16.37,
+    "split_since_report": null,
     "upside_pct": 6.96,
     "v0": 532.0,
     "tp_base": 551.0,
@@ -698,7 +699,7 @@
         "tp": 551.0,
         "v0": 532.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -709,22 +710,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.006
+            "value": 0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.0045
+            "value": -0.0045,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": -0.1
+            "value": -0.1,
+            "label": "Dividend payout"
           }
         ]
       },
@@ -737,22 +742,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.006
+            "value": -0.006,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.0045
+            "value": 0.0045,
+            "label": "Net interest margin"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "Loan growth"
           },
           {
             "target": "a.payout",
             "op": "add",
-            "value": 0.1
+            "value": 0.1,
+            "label": "Dividend payout"
           }
         ]
       }
@@ -892,7 +901,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2251,7 +2261,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "6. Governance and ESG",
-        "challenge": "\u00a76 cites [S10] for free float 20.6% with insiders holding 80.6% (sums to 101.2%) and \u00a7Summary cites [S10] for the Rp510 close. Archived S10 (idnfinancials.com) actually shows Rp492 and unrendered template placeholders ({{row.percentage}}, Loading... No data found).",
+        "challenge": "\u00a76 cites [S10] for free float 20.6% with insiders holding 80.6% (sums to 101.2%) and \u00a7Summary cites [S10] for the Rp510 close. Archived S10 (idnfinancials.com) actually shows Rp492 and unrendered template placeholders (row.percentage, Loading... No data found).",
         "response": "accepted",
         "answer": "Replaced broken S10 citations with S25 Note 30 (79.48% regional government Series A + 20.43% public Series B + 0.09% management = 100.00%) and S0 for the Rp510 close and ADTV."
       },
@@ -2260,7 +2270,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "fund record F15 (earning_assets FY2025A = 144,000 IDR bn) cites [S12] with a quote for total assets (Rp 168,855 triliun), not earning assets. ea_loans (1.29x) is back-solved from S2 (total assets of Rp163.37tn less cash, fixed assets and receivables leaves about Rp144tn), but S2 does not disclose cash, fixed assets, or receivables.",
+        "challenge": "The fact sheet F15 (earning_assets FY2025A = 144,000 IDR bn) cites [S12] with a quote for total assets (Rp 168,855 triliun), not earning assets. ea_loans (1.29x) is back-solved from S2 (total assets of Rp163.37tn less cash, fixed assets and receivables leaves about Rp144tn), but S2 does not disclose cash, fixed assets, or receivables.",
         "response": "accepted",
         "answer": "Sourced FY25A (Rp155,902bn) and 9M26 (Rp146,924bn) gross earning assets directly from S25 consolidated balance sheet per Note 2o, updating F15, adding F75, setting ea_loans to 1.33x, and recalibrating FY26E NIM to 6.35%."
       },
@@ -2269,7 +2279,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "3. Financial analysis / 4. Valuation",
-        "challenge": "Three fund record / fund record output-contract items are missing: (1) deposit beta and CASA/TD mix path against the house BI rate path (5.75% flat); (2) parent-only CET1/Tier-1 headroom vs OJK minimum (citing 27.87% group CAR [S25] conflates Rp8.86tn of NCI equity that cannot absorb parent losses); and (3) verification of whether parent equity (Rp13.45tn) includes PSAK 16 fixed-asset revaluation surplus.",
+        "challenge": "Three the method card output-contract items are missing: (1) deposit beta and CASA/TD mix path against the house BI rate path (5.75% flat); (2) parent-only CET1/Tier-1 headroom vs OJK minimum (citing 27.87% group CAR [S25] conflates Rp8.86tn of NCI equity that cannot absorb parent losses); and (3) verification of whether parent equity (Rp13.45tn) includes PSAK 16 fixed-asset revaluation surplus.",
         "response": "accepted",
         "answer": "Added parent-only CAR 24.42% and CET1 23.29% from S25 Note 65i (vs 9-10% OJK PK-2 minimum), disclosed Rp819.0bn PSAK 16 revaluation surplus in parent equity [S25], and quantified ~70% CASA / ~30% TD mix and deposit beta vs flat 5.75% BI rate [S25][S0]."
       },
@@ -2354,14 +2364,14 @@
       },
       "calibration": {
         "status": "issue",
-        "note": "FY25A ROE gap is -1.49pp (within tolerance) and extreme_call is justified, but FY25A pack NII/NOII misclassification remains in fund record and FY26E BVPS (Rp948.3) ignores Rp424.5bn 9M26 OCI loss (9M26 BVPS Rp895.5 [S25])."
+        "note": "FY25A ROE gap is -1.49pp (within tolerance) and extreme_call is justified, but FY25A pack NII/NOII misclassification remains in the company model and FY26E BVPS (Rp948.3) ignores Rp424.5bn 9M26 OCI loss (9M26 BVPS Rp895.5 [S25])."
       }
     },
     "signoff": {
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-12-03T22:31:41+07:00",
       "verdict": "APPROVED",
-      "notes": "Sector Lead sign-off APPROVED for BJTM.JK (BANKS). All 8 MATERIAL and 2 MINOR challenges (C1-C10) are resolved on substance: 9M26 post-consolidation minority share raised to 41.1%, gross earning assets and parent-only CAR/CET1 (24.4%/23.3%) sourced from S25, loan growth aligned with deposits (4.5%/4.0%) with 15bp/yr NIM fade, and the Dec-2026 Kediri fraud update (Rp45.1bn alleged across 70 accounts; Rp35.5bn reimbursed to 46 customers, 24 accounts / ~Rp9.6bn under Kejati Jatim investigation [S27][S29]) is properly disclosed with reputational CASA risk monitored. Model is fresh, fund record check passes with 0 QC blockers, and valuation (ADD, TP Rp546, +16.4% TR, COE 12.45%, sustainable ROE 9.1%) is consistent with BPD peer BJBR.JK (ADD, TP Rp757, COE 12.45%). Non-blocking QC NOTE Q1 (52.9% vs 51.9% FY25 CTI typo in \u00a73 prose) noted."
+      "notes": "Sector Lead sign-off APPROVED for BJTM.JK (BANKS). All 8 MATERIAL and 2 MINOR challenges (C1-C10) are resolved on substance: 9M26 post-consolidation minority share raised to 41.1%, gross earning assets and parent-only CAR/CET1 (24.4%/23.3%) sourced from S25, loan growth aligned with deposits (4.5%/4.0%) with 15bp/yr NIM fade, and the Dec-2026 Kediri fraud update (Rp45.1bn alleged across 70 accounts; Rp35.5bn reimbursed to 46 customers, 24 accounts / ~Rp9.6bn under Kejati Jatim investigation [S27][S29]) is properly disclosed with reputational CASA risk monitored. Model is fresh, the report check passes with 0 QC blockers, and valuation (ADD, TP Rp546, +16.4% TR, COE 12.45%, sustainable ROE 9.1%) is consistent with BPD peer BJBR.JK (ADD, TP Rp757, COE 12.45%). Non-blocking QC NOTE Q1 (52.9% vs 51.9% FY25 CTI typo in \u00a73 prose) noted."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2400,12 +2410,13 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "text_vs_numbers",
-          "finding": "fund record \u00a73 states FY2025 CTI was 52.9%, whereas fund record and audited S24 (4,302.614 / 8,291.790) give 51.9%.",
+          "finding": "The report \u00a73 states FY2025 CTI was 52.9%, whereas the assumptions sheet and audited S24 (4,302.614 / 8,291.790) give 51.9%.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [],
       "calibration": {
@@ -2442,10 +2453,10 @@
     {
       "date": "2026-12-01",
       "title": "Pegawai Terjerat Dugaan Korupsi Dana Nasabah, Bank Jatim Buka Suara",
-      "url": "https://www.cnbcindonesia.com/market/20261201111141-17-790016/pegawai-terjerat-dugaan-korupsi-dana-nasabah-bank-jatim-buka-suara",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Pembangunan Daerah Jawa Timur (BJTM) issued a clarification regarding an employee alleged corruption case involving misuse of customer funds."
+      "note": "Bank Pembangunan Daerah Jawa Timur (BJTM) issued a clarification regarding an employee alleged corruption case involving misuse of customer funds.",
+      "url": "https://www.cnbcindonesia.com/market/20261201111141-17-790016/pegawai-terjerat-dugaan-korupsi-dana-nasabah-bank-jatim-buka-suara"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

@@ -246,7 +246,7 @@
           },
           {
             "type": "para",
-            "text": "Scenario probabilities are base 0.50, bear 0.25 and bull 0.25, and each case shocks the same three drivers. The bull is not a wedge added to the growth rate: it adds two points to every year of the fade, which is the capacity headroom the company already owns \u2014 1.6 million units a month running against 2.0 million of nameplate \u2014 converted one year sooner, taking FY2027 to double the glove-demand rate rather than the threefold wedge the arithmetic of a ten-point add produced, and fading to six per cent by FY2035 [S3][F50][F18][S6]. On top of that it adds two points of gross margin, less than the 51.3% Q3 2026 actually printed, and a net FX gain of IDR19.6bn a year, the size the nine-month actual already prints [S6][F26][F52]. The bear takes eight points off the same growth series, so FY2027 is flat after the restock and the following years decline rather than grow, as revenue did in FY2025, gives up three points of gross margin \u2014 the FY2023 trough, when margin fell to 47.1% \u2014 and reverses the FX gain [S3]."
+            "text": "Scenario probabilities are base 0.50, bear 0.25 and bull 0.25, and each case shocks the same three drivers. The bull is not a wedge added to the growth rate: it adds two points to every year of the fade, which is the capacity headroom the company already owns \u2014 1.6 million units a month running against 2.0 million of nameplate \u2014 converted one year sooner, taking FY2027 to double the glove-demand rate rather than the threefold wedge the arithmetic of a ten-point add produced, and fading to six per cent by FY2035 [S3][S3][S6][S6]. On top of that it adds two points of gross margin, less than the 51.3% Q3 2026 actually printed, and a net FX gain of IDR19.6bn a year, the size the nine-month actual already prints [S6][S6][S6]. The bear takes eight points off the same growth series, so FY2027 is flat after the restock and the following years decline rather than grow, as revenue did in FY2025, gives up three points of gross margin \u2014 the FY2023 trough, when margin fell to 47.1% \u2014 and reverses the FX gain [S3]."
           },
           {
             "type": "para",
@@ -372,7 +372,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-23T11:56:54+07:00"
+    "rendered_at": "2026-12-25T15:12:59+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -383,6 +383,7 @@
     "suspended": null,
     "price_date": "2026-12-21",
     "tr_pct": 33.79,
+    "split_since_report": null,
     "upside_pct": 24.88,
     "v0": 1215.0,
     "tp_base": 1283.0,
@@ -690,7 +691,7 @@
         "tp": 1283.0,
         "v0": 1215.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -701,17 +702,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.08
+            "value": -0.08,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.other_nonop",
             "op": "add",
-            "value": -20.0
+            "value": -20.0,
+            "label": "Other non-operating items"
           }
         ]
       },
@@ -724,17 +728,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.other_nonop",
             "op": "add",
-            "value": 20.0
+            "value": 20.0,
+            "label": "Other non-operating items"
           }
         ]
       }
@@ -878,7 +885,8 @@
       "factor": -0.052185,
       "period": "FY2027E",
       "implied_value": 0.027815,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2581,7 +2589,7 @@
         "severity": "MATERIAL",
         "category": "missing_bear_case",
         "section": "6. Governance and ESG",
-        "challenge": "OJK fined MARK Rp75m on 21 Nov 2026 for violating Art. 4(1)(a),(c), Art. 10(b),(c), and Art. 22(1) of POJK 42/POJK.04/2020 on ADI Rp10.0bn acquisition of AGM [S8][S10]. Crucially, 9M2026 LK Note 1b (S4 p.14) describes the sellers (Jumadi and Sutarmo) without disclosing any related-party affiliation. Under fund record, an undisclosed affiliated deal that skipped independent appraisal is a governance red flag in an 81.6%-insider-owned name [S0][S3], not mere immaterial optics.",
+        "challenge": "OJK fined MARK Rp75m on 21 Nov 2026 for violating Art. 4(1)(a),(c), Art. 10(b),(c), and Art. 22(1) of POJK 42/POJK.04/2020 on ADI Rp10.0bn acquisition of AGM [S8][S10]. Crucially, 9M2026 LK Note 1b (S4 p.14) describes the sellers (Jumadi and Sutarmo) without disclosing any related-party affiliation. Under the method card, an undisclosed affiliated deal that skipped independent appraisal is a governance red flag in an 81.6%-insider-owned name [S0][S3], not mere immaterial optics.",
         "response": "accepted",
         "answer": "Updated \u00a76 and Investment summary to document Note 1b sellers (Jumadi, Sutarmo) without disclosed affiliation, the -Rp1.91bn retained-earnings charge on consolidation, and OJK 21 Nov 2026 Rp75m POJK 42/POJK.04/2020 sanction; justified keeping the 150bp COE premium without an extra haircut given ~1% of equity size and verifiable export cash flows, while flagging repeat deals for an explicit discount [S4][S8][S10][S11]."
       },
@@ -2610,25 +2618,25 @@
         "section": "3. Financial analysis and forecasts",
         "challenge": "Model projects revenue growing +53.6% from FY2026E (Rp1,214.9bn) to FY2035E (Rp1,865.7bn) while holding capex_pct at 4.0% against da_pct of 3.1-3.3% (under 1% net expansion capex). Given operating capacity of 1.6m/mo and nameplate of 2.0m/mo (+25% headroom [S3][S6][F18][F50]), +54% revenue growth requires greenfield/brownfield capacity capex beyond 4.0% of sales.",
         "response": "accepted",
-        "answer": "Reconciled FY2026E-FY2035E +53.6% cumulative revenue growth in fund record and \u00a73 into +25% volume headroom (1.6m operating to 2.0m/month nameplate, ~2.5% p.a.) plus ~2.3% p.a. nominal ASP/FX pricing, and tied 4.0% capex_pct (~Rp130bn cumulative net expansion capex above 3.1-3.3% D&A) to selective kiln additions [S3][S4][S6]."
+        "answer": "Reconciled FY2026E-FY2035E +53.6% cumulative revenue growth in the assumptions sheet and \u00a73 into +25% volume headroom (1.6m operating to 2.0m/month nameplate, ~2.5% p.a.) plus ~2.3% p.a. nominal ASP/FX pricing, and tied 4.0% capex_pct (~Rp130bn cumulative net expansion capex above 3.1-3.3% D&A) to selective kiln additions [S3][S4][S6]."
       },
       {
         "id": "C7",
         "severity": "MINOR",
         "category": "evidence_and_citations",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "fund record (other_nonop basis) cites USD/IDR spot of 18,228 vs the current house macro deck spot of 18,440 (asof 2026-12-19), and cov_engine qc reports two stale orphan_justifications (calibration.ebitda_margin, extreme_call).",
+        "challenge": "The assumptions sheet (other_nonop basis) cites USD/IDR spot of 18,228 vs the current house macro deck spot of 18,440 (asof 2026-12-19), and the valuation engine reports two stale orphan_justifications (calibration.ebitda_margin, extreme_call).",
         "response": "accepted",
-        "answer": "Updated the macro USD/IDR spot reference in fund record (gross_margin and other_nonop bases) to 18,440 (asof 2026-12-19) and removed the two stale orphan_justifications from qc_justifications [S6]."
+        "answer": "Updated the macro USD/IDR spot reference in the assumptions sheet (gross_margin and other_nonop bases) to 18,440 (asof 2026-12-19) and removed the two stale orphan_justifications from qc_justifications [S6]."
       },
       {
         "id": "C8",
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "Two method-fit defects: (1) Valuation bridge adds +Rp9.999bn at cost for AGM [S4][F36], which was acquired in April 2026\u2014five months BEFORE the 30 Sep 2026 balance sheet date\u2014so its cash outflow is already in net debt (Rp23.7bn [F48]) and its assets/P&L are already consolidated in 9M2026 [S4], risking double-counting and valuing an unappraised affiliated deal [S8] at 100% of cost; (2) fund record Output Contract requires stating reinvestment rate, ROIIC, fade year, and an owner-earnings bridge from reported NI, all omitted in \u00a74.",
+        "challenge": "Two method-fit defects: (1) Valuation bridge adds +Rp9.999bn at cost for AGM [S4][F36], which was acquired in April 2026\u2014five months BEFORE the 30 Sep 2026 balance sheet date\u2014so its cash outflow is already in net debt (Rp23.7bn [F48]) and its assets/P&L are already consolidated in 9M2026 [S4], risking double-counting and valuing an unappraised affiliated deal [S8] at 100% of cost; (2) the method card Output Contract requires stating reinvestment rate, ROIIC, fade year, and an owner-earnings bridge from reported NI, all omitted in \u00a74.",
         "response": "accepted",
-        "answer": "Removed AGM (Rp9.999bn) from valuation.bridge (closed April 2026, 5 months pre-30 Sep 2026 BS, already in net debt and consolidated accounts) and added the full fund record output contract (reinvestment rate, ROIIC, fade year 10, terminal g vs nominal GDP, and owner-earnings bridge from np_parent) to \u00a74 [S3][S4]."
+        "answer": "Removed AGM (Rp9.999bn) from valuation.bridge (closed April 2026, 5 months pre-30 Sep 2026 BS, already in net debt and consolidated accounts) and added the full the method card output contract (reinvestment rate, ROIIC, fade year 10, terminal g vs nominal GDP, and owner-earnings bridge from np_parent) to \u00a74 [S3][S4]."
       },
       {
         "id": "C9",
@@ -2655,7 +2663,7 @@
       },
       "evidence_and_citations": {
         "status": "issue",
-        "note": "fund record cites USD/IDR spot of 18,228 vs current house macro deck spot 18,440; cov_engine qc shows two stale orphan_justifications (calibration.ebitda_margin, extreme_call)."
+        "note": "The assumptions sheet cites USD/IDR spot of 18,228 vs current house macro deck spot 18,440; the valuation engine shows two stale orphan_justifications (calibration.ebitda_margin, extreme_call)."
       },
       "valuation_method_fit": {
         "status": "issue",
@@ -2675,7 +2683,7 @@
       },
       "calibration": {
         "status": "no_issue",
-        "note": "cov_engine qc passes with 0 unaddressed BLOCKs, model_fresh true, and FY2025A EBITDA margin calibration gap of -1.10pp (45.5% actual vs 44.4% FY2026E); only orphan_justifications cleanup needed."
+        "note": "The valuation engine passes with 0 unaddressed BLOCKs, model_fresh true, and FY2025A EBITDA margin calibration gap of -1.10pp (45.5% actual vs 44.4% FY2026E); only orphan_justifications cleanup needed."
       }
     },
     "signoff": {
@@ -2721,12 +2729,13 @@
           "id": "Q1",
           "severity": "NOTE",
           "area": "prose",
-          "finding": "Report length is 6,887 words vs house update range of 500-3,500 words (cov_report lint warning).",
+          "finding": "Report length is 6,887 words vs house update range of 500-3,500 words (the report check warning).",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2785,18 +2794,18 @@
     {
       "date": "2026-12-07",
       "title": "Didenda OJK Gegara Transaksi Afiliasi, Ini Profil GOOD dan MARK",
-      "url": "https://www.cnbcindonesia.com/market/20261207103318-17-791599/didenda-ojk-gegara-transaksi-afiliasi-ini-profil-good-dan-mark",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "OJK imposed sanctions on 10 issuers, including GOOD and MARK, over affiliated transactions."
+      "note": "OJK imposed sanctions on 10 issuers, including GOOD and MARK, over affiliated transactions.",
+      "url": "https://www.cnbcindonesia.com/market/20261207103318-17-791599/didenda-ojk-gegara-transaksi-afiliasi-ini-profil-good-dan-mark"
     },
     {
       "date": "2026-11-05",
       "title": "Mark Dynamics (MARK) Tebar Dividen Rp 76 Miliar, Potensi Yield Capai 2,02%",
-      "url": "https://investasi.kontan.co.id/news/mark-dynamics-mark-tebar-dividen-rp-76-miliar-potensi-yield-capai-202",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Mark Dynamics declared a second interim dividend for FY2026 of Rp20 per share, totalling Rp76 billion, payable 4 December 2026."
+      "note": "Mark Dynamics declared a second interim dividend for FY2026 of Rp20 per share, totalling Rp76 billion, payable 4 December 2026.",
+      "url": "https://investasi.kontan.co.id/news/mark-dynamics-mark-tebar-dividen-rp-76-miliar-potensi-yield-capai-202"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

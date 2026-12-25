@@ -15,7 +15,7 @@
       "title": "Bank Mayapada: a balance sheet earning nothing",
       "summary": "FTSE Russell deletes Mayapada from its global indices at the December 2026 review, adding to the passive exit already under way after the IHSG and MSCI removals. The flow is mechanical, not fundamental: earnings, capital and funding are unchanged. Bank Mayapada still earns a negligible return on equity on a book the market prices richly. SELL, target Rp110, -31.8% below the last close.",
       "thesis": [
-        "The bank earns almost nothing: FY2025 net profit was IDR30.0bn, a return of 0.0% on the book, and the first-half 2025 BOPO on the report's own gross-income definition was 99.6%; nine months of 2026 have produced IDR87.0bn but on flat revenue and a lower provision charge.",
+        "The bank earns almost nothing: FY2025 net profit was IDR30.0bn, a return of 0.2% on the book, and the first-half 2025 BOPO on the report's own gross-income definition was 99.6%; nine months of 2026 have produced IDR87.0bn but on flat revenue and a lower provision charge.",
         "The 2026 profit jump is a provisioning story, not a franchise story: 9M2026 net profit of IDR87.0bn on flat revenue, with NII down year on year and credit cost near 0.2%.",
         "Book value is real but unproductive: the further controller capital planned for 2026 adds equity the bank cannot lend out at a spread, with LDR at 77.5%.",
         "At Rp161 the market pays 0.2x book for a bank whose sustainable ROE we put near 0.2%; the justified P/BV is 0.02 on our COE of 11.9%.",
@@ -68,7 +68,7 @@
           },
           {
             "type": "para",
-            "text": "PT Bank Mayapada Internasional Tbk is a KBMI three commercial bank with 2,623.0 employees, a loan book of IDR114,253.2bn and deposits of IDR147,400.0bn at 30 September 2026, controlled by Dato' Sri Prof. Dr. Tahir through the Mayapada group [S10]. It reports FY2025 net profit of IDR30.0bn, a return of 0.0% on the book, and equity of IDR19,079.0bn at the September 2026 reporting date [S0][S2]. At Rp161 the equity is valued at 0.2x times our FY2026E book and 38.1x times our FY2026E earnings, with no dividend [S0][S5]."
+            "text": "PT Bank Mayapada Internasional Tbk is a KBMI three commercial bank with 2,623 employees, a loan book of IDR114,253.2bn and deposits of IDR147,400.0bn at 30 September 2026, controlled by Dato' Sri Prof. Dr. Tahir through the Mayapada group [S10]. It reports FY2025 net profit of IDR30.0bn, a return of 0.2% on the book, and equity of IDR19,079.0bn at the September 2026 reporting date [S0][S2]. At Rp161 the equity is valued at 0.2x times our FY2026E book and 38.1x times our FY2026E earnings, with no dividend [S0][S5]."
           },
           {
             "type": "para",
@@ -124,7 +124,7 @@
           },
           {
             "type": "para",
-            "text": "The moat is thin [S0]. A bank licence, a deposit base and 2,623.0 employees are real assets, but they do not confer pricing power. On the five forces: supplier power (depositors) is high because CASA is leaving; buyer power (borrowers) is high because credit demand is weak; substitutes (securities, fintech lending) are strong; new entrants are constrained by capital but not eliminated; and rivalry is intense at the mid-cap end. The one structural support is the licence scarcity value in a consolidating market, which is a control value, not an earnings value, and we do not put it in the fundamental number."
+            "text": "The moat is thin [S0]. A bank licence, a deposit base and 2,623 employees are real assets, but they do not confer pricing power. On the five forces: supplier power (depositors) is high because CASA is leaving; buyer power (borrowers) is high because credit demand is weak; substitutes (securities, fintech lending) are strong; new entrants are constrained by capital but not eliminated; and rivalry is intense at the mid-cap end. The one structural support is the licence scarcity value in a consolidating market, which is a control value, not an earnings value, and we do not put it in the fundamental number."
           },
           {
             "type": "para",
@@ -372,13 +372,13 @@
       },
       "S15": {
         "title": "Konglo registry and IDX universe snapshot \u2014 MAYA.JK",
-        "url": "coverage/universe/konglo.yaml",
+        "url": null,
         "publisher": "Six South registry (IDX / konglo deck)",
         "date": "2026-11-14",
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-11-14T18:24:16+07:00"
+    "rendered_at": "2026-12-25T15:12:59+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -389,6 +389,7 @@
     "suspended": null,
     "price_date": "2026-11-09",
     "tr_pct": -31.76,
+    "split_since_report": null,
     "upside_pct": -31.76,
     "v0": 7.0,
     "tp_base": 8.0,
@@ -617,7 +618,7 @@
         "tp": 8.0,
         "v0": 7.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -628,22 +629,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": 0.003
+            "value": 0.003,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": -0.003
+            "value": -0.003,
+            "label": "Net interest margin (on total assets)"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.cti",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Cost-to-income"
           }
         ]
       },
@@ -656,22 +661,26 @@
           {
             "target": "a.credit_cost",
             "op": "add",
-            "value": -0.003
+            "value": -0.003,
+            "label": "Credit cost"
           },
           {
             "target": "a.nim",
             "op": "add",
-            "value": 0.003
+            "value": 0.003,
+            "label": "Net interest margin (on total assets)"
           },
           {
             "target": "a.loan_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Loan growth"
           },
           {
             "target": "a.cti",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Cost-to-income"
           }
         ]
       }
@@ -811,7 +820,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.credit_cost",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Credit cost"
     },
     "multiples": {
       "FY2025A": {
@@ -2643,7 +2653,7 @@
       },
       "consistency_with_sector_deck": {
         "status": "issue",
-        "note": "params_basis states 13.9% public, below the 15% minimum, calling the free-float step a dated catalyst, while the report and the registry say 24.5% and compliant; on the registry mcap<Rp5tn tier the next step is 2029-03-31, outside the 18-month window (C4). HSC adjustment, compress drivers and probabilities otherwise follow fund record"
+        "note": "params_basis states 13.9% public, below the 15% minimum, calling the free-float step a dated catalyst, while the report and the registry say 24.5% and compliant; on the registry mcap<Rp5tn tier the next step is 2029-03-31, outside the 18-month window (C4). HSC adjustment, compress drivers and probabilities otherwise follow the house conglomerate deck."
       },
       "conservatism_audit": {
         "status": "issue",
@@ -2658,7 +2668,7 @@
       "by": "SECTOR_LEAD_FINANCIALS",
       "at": "2026-11-14T18:18:54+07:00",
       "verdict": "APPROVED",
-      "notes": "Second sign-off. All five L1-L5 fixes verified as rendered: section 4 dates the HSC flag to the registry snapshot of 11 November 2026 (domestic exclusion effective 13 November) and matches section 6; section 1 names the filed 11.1% CAR at September 2026 and the thirteen-to-fourteen per cent range as pro forma, with the misplaced F6 placeholder gone; thesis bullet 6 matches section 4 (dated flow, no rupiah estimate, no small-flow claim); section 3 states the modelled one-tenth-of-a-point provision step, 0.3% to 0.4%, and the Rp489.5bn total FY2028E charge against Rp460.4bn pre-provision profit; section 4 derives the Rp22 spot fundamental from printed values (Rp7/Rp0/Rp96 at 50/25/25, 20%% liquidity discount, 27.5 x 0.8 = 22), so 161/22 = 7.3x is auditable. fund record check PASS: facts PASS, lint PASS, engine QC no blocking. Konglo arithmetic re-verified: 0.25x40 + 0.50x90 + 0.25x220 = Rp110, premium-kept 4.476 on the Rp25 twelve-month value, spot 0.8x(0.5x7 + 0.25x96) = Rp22; the three regime targets are consistent with 75%%/35%%/-10%% of the log gap. View SELL, target 110 vs price 161, is consistent with the house macro regime (balance_of_payments_pressure, CAUTIOUS, rate-sensitive names AVOID) and the BANKS peer set is not one-sided (BBCA ADD, BBRI BUY), so no shared-input tilt. The three residual NOTEs do not block publication: Q8 length (6,301 words vs the 500-3,500 update band) is a readability lint warning, not a factual defect, and the over-band text is reconciliation work the auditor required this round; Q9 the FY2025A equity label carrying the 30 September 2026 book (F20) is disclosed in section 3 and worth about Rp2 a share on a Rp110 target, immaterial to the rating - correct the label in the next scheduled pass; Q10 the roughly 20%% cover is implied and described rather than printed, but the 3.36%% gross and 2.67%% net NPL ratios and the 0.3%% to 0.4%% step are printed, so the C7 substance answer stands. Approving for publication."
+      "notes": "Second sign-off. All five L1-L5 fixes verified as rendered: section 4 dates the HSC flag to the registry snapshot of 11 November 2026 (domestic exclusion effective 13 November) and matches section 6; section 1 names the filed 11.1% CAR at September 2026 and the thirteen-to-fourteen per cent range as pro forma, with the misplaced F6 placeholder gone; thesis bullet 6 matches section 4 (dated flow, no rupiah estimate, no small-flow claim); section 3 states the modelled one-tenth-of-a-point provision step, 0.3% to 0.4%, and the Rp489.5bn total FY2028E charge against Rp460.4bn pre-provision profit; section 4 derives the Rp22 spot fundamental from printed values (Rp7/Rp0/Rp96 at 50/25/25, 20%% liquidity discount, 27.5 x 0.8 = 22), so 161/22 = 7.3x is auditable. The report check PASS: facts PASS, lint PASS, engine QC no blocking. Konglo arithmetic re-verified: 0.25x40 + 0.50x90 + 0.25x220 = Rp110, premium-kept 4.476 on the Rp25 twelve-month value, spot 0.8x(0.5x7 + 0.25x96) = Rp22; the three regime targets are consistent with 75%%/35%%/-10%% of the log gap. View SELL, target 110 vs price 161, is consistent with the house macro regime (balance_of_payments_pressure, CAUTIOUS, rate-sensitive names AVOID) and the BANKS peer set is not one-sided (BBCA ADD, BBRI BUY), so no shared-input tilt. The three residual NOTEs do not block publication: Q8 length (6,301 words vs the 500-3,500 update band) is a readability lint warning, not a factual defect, and the over-band text is reconciliation work the auditor required this round; Q9 the FY2025A equity label carrying the 30 September 2026 book (F20) is disclosed in section 3 and worth about Rp2 a share on a Rp110 target, immaterial to the rating - correct the label in the next scheduled pass; Q10 the roughly 20%% cover is implied and described rather than printed, but the 3.36%% gross and 2.67%% net NPL ratios and the 0.3%% to 0.4%% step are printed, so the C7 substance answer stands. Approving for publication."
     },
     "qc": {
       "by": "COVERAGE_QC",
@@ -2719,6 +2729,7 @@
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {
@@ -2770,18 +2781,18 @@
     {
       "date": "2026-11-14",
       "title": "FTSE Russell Coret 14 Saham RI dari Indeks Global, Ini Daftarnya",
-      "url": "https://www.cnbcindonesia.com/market/20261114103044-17-785206/ftse-russell-coret-14-saham-ri-dari-indeks-global-ini-daftarnya",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "FTSE Russell will drop 14 Indonesian stocks from its global indices after the December 2026 review, effective 21 December; BRIS, MTEL, TBIG, MAPI, TKIM and nine micro caps are affected."
+      "note": "FTSE Russell will drop 14 Indonesian stocks from its global indices after the December 2026 review, effective 21 December; BRIS, MTEL, TBIG, MAPI, TKIM and nine micro caps are affected.",
+      "url": "https://www.cnbcindonesia.com/market/20261114103044-17-785206/ftse-russell-coret-14-saham-ri-dari-indeks-global-ini-daftarnya"
     },
     {
       "date": "2026-11-04",
       "title": "Fundamental Bisnis Kuat, Laba Bank Mayapada Melesat 107%",
-      "url": "https://www.cnbcindonesia.com/market/20261104202152-17-782398/fundamental-bisnis-kuat-laba-bank-mayapada-melesat-107",
       "publisher": "www.cnbcindonesia.com",
       "materiality": "material",
-      "note": "Bank Mayapada recorded net profit of Rp87 billion through September 2026, up 107% year-on-year, with asset and equity growth."
+      "note": "Bank Mayapada recorded net profit of Rp87 billion through September 2026, up 107% year-on-year, with asset and equity growth.",
+      "url": "https://www.cnbcindonesia.com/market/20261104202152-17-782398/fundamental-bisnis-kuat-laba-bank-mayapada-melesat-107"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

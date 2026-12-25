@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-25T15:00:15.834555+07:00",
+  "asof": "2026-12-25T15:15:52.652642+07:00",
   "limits": {
     "books": {
       "GLOBAL": {
@@ -31,15 +31,42 @@
         }
       }
     },
+    "position_limits": {
+      "max_position_pct_nav_at_cost": 10.0,
+      "max_single_trade_pct_nav": 5.0,
+      "max_sector_pct_nav": 30.0,
+      "max_names": 15,
+      "max_gross_exposure_pct": 100.0
+    },
+    "turnover": {
+      "max_trades_per_book_per_week": 10
+    },
+    "exits": {
+      "judge_kill_cooldown_days": 30
+    },
     "drawdown_governors": {
       "review_trigger_pct": -8.0,
       "degross_trigger_pct": -15.0
     },
+    "deployment": {
+      "target_band_pct": [
+        60.0,
+        95.0
+      ]
+    },
+    "coverage": {
+      "ratings": {
+        "buy_min_pct": 25.0,
+        "add_min_pct": 10.0,
+        "reduce_max_pct": -10.0,
+        "sell_max_pct": -25.0
+      }
+    },
     "pipeline": {
       "max_new_theses_per_book_per_week": 5,
       "max_new_theses_by_book": {
-        "GLOBAL": null,
-        "INDO": null
+        "GLOBAL": 5,
+        "INDO": 8
       }
     }
   }

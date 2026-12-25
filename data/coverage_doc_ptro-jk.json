@@ -3,7 +3,7 @@
   "ticker": "PTRO.JK",
   "code": "PTRO",
   "name": "PT Petrosea Tbk",
-  "desk": "BASIC_MATERIALS",
+  "desk": "ENERGY",
   "industry": "MINING_CONTRACTORS",
   "industry_name": "Mining contractors & coal services",
   "report": {
@@ -306,34 +306,34 @@
       },
       "S10": {
         "title": "House konglo and concentrated-ownership regime deck (lens parameters)",
-        "url": "fund record",
+        "url": null,
         "publisher": "South Research (house deck)",
         "date": "2026-10-27",
         "kind": "house"
       },
       "S11": {
         "title": "Konglo registry (groups, HSC list, free float, index and enforcement flags)",
-        "url": "coverage/universe/konglo.yaml",
+        "url": null,
         "publisher": "South Research (house registry)",
         "date": "2026-10-27",
         "kind": "house"
       },
       "S12": {
         "title": "House macro deck (risk-free rate, ERP, country risk premium, corporate debt spread)",
-        "url": "fund record",
+        "url": null,
         "publisher": "South Research (house deck)",
         "date": "2026-10-31",
         "kind": "house"
       },
       "S13": {
         "title": "House coal deck (Newcastle 6,000 kcal/kg NAR path and spot)",
-        "url": "fund record",
+        "url": null,
         "publisher": "South Research (house deck)",
         "date": "2026-10-15",
         "kind": "house"
       }
     },
-    "rendered_at": "2026-11-29T21:22:14+07:00"
+    "rendered_at": "2026-12-25T15:13:06+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -344,6 +344,7 @@
     "suspended": null,
     "price_date": "2026-11-04",
     "tr_pct": -8.23,
+    "split_since_report": null,
     "upside_pct": -8.23,
     "v0": 687.0,
     "tp_base": 790.0,
@@ -651,7 +652,7 @@
         "tp": 790.0,
         "v0": 687.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -662,22 +663,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.06
+            "value": -0.06,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.025
+            "value": -0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Cost of debt (on opening debt)"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": 0.075
+            "value": 0.075,
+            "label": "Operating working capital / revenue"
           }
         ]
       },
@@ -690,22 +695,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.06
+            "value": 0.06,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.025
+            "value": 0.025,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Cost of debt (on opening debt)"
           },
           {
             "target": "a.nwc_pct",
             "op": "add",
-            "value": -0.075
+            "value": -0.075,
+            "label": "Operating working capital / revenue"
           }
         ]
       }
@@ -849,7 +858,8 @@
       "factor": 0.129936,
       "period": "FY2027E",
       "implied_value": 0.209936,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2574,7 +2584,7 @@
         "severity": "FATAL",
         "category": "evidence_and_citations",
         "section": "1. Business description",
-        "challenge": "The thesis and sections 1 and 6 call the two 23 July 2026 Kapuas contracts (PBC US$431.2m, CBP US$89.6m) SINI-linked / SINI-affiliated entities and SINI a customer. S3 p.165 identifies PBC and CBP only as counterparties with no SINI link, the H1 related-party revenue note (F67) lists PBP/CUAN/ INPEX/TP and not PBC/CBP, and coverage/universe/konglo.yaml puts SINI in the Hapsoro group, not the Barito group. The affiliation is uncited and contradicted by the record.",
+        "challenge": "The thesis and sections 1 and 6 call the two 23 July 2026 Kapuas contracts (PBC US$431.2m, CBP US$89.6m) SINI-linked / SINI-affiliated entities and SINI a customer. S3 p.165 identifies PBC and CBP only as counterparties with no SINI link, the H1 related-party revenue note (F67) lists PBP/CUAN/ INPEX/TP and not PBC/CBP, and the conglomerate registry puts SINI in the Hapsoro group, not the Barito group. The affiliation is uncited and contradicted by the record.",
         "response": "accepted",
         "answer": "Deleted every SINI attribution. Section 1 and section 6 now describe the 23 July 2026 Kapuas contracts as third-party awards: the LK contract note names PBC and CBP only as counterparties with no affiliate, and the H1 2026 related-party revenue note lists other group counterparties and not them [S3]. The thesis no longer carries any affiliation [S3][S11]."
       },
@@ -2583,7 +2593,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "1. Business description",
-        "challenge": "Section 1 says the SINI transaction is an intra-group asset sale and cross-holding rather than an arms-length third-party deal. SINI is a Happy Hapsoro group company (fund record HAPSORO members include SINI), not a Prajogo/Barito affiliate; the KMS sale was a cross-group deal that created a 19.88% associate stake, and the related-party flag applies only to the post-deal relationship.",
+        "challenge": "Section 1 says the SINI transaction is an intra-group asset sale and cross-holding rather than an arms-length third-party deal. SINI is a Happy Hapsoro group company (the conglomerate registry HAPSORO members include SINI), not a Prajogo/Barito affiliate; the KMS sale was a cross-group deal that created a 19.88% associate stake, and the related-party flag applies only to the post-deal relationship.",
         "response": "accepted",
         "answer": "Section 1 and section 6 now state the KMS sale is a cross-group deal, SINI being a Hapsoro-group company rather than a Barito affiliate, and confine the related-party flag to the post-deal associate stake and the KMS receivable [S11][S3]."
       },
@@ -2700,7 +2710,7 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "3. Financial analysis and forecasts",
-        "challenge": "\u00a73 still says 'the link exposes 0.1 of COGS to Brent' via the raw {{in.link1_share}} token, but link1_share is 0.05 with 0.50 pass-through (fund record; packet basis). The prose therefore doubles the modelled cost exposure (QC Q1; judge NOTE, confidence 0.95).",
+        "challenge": "\u00a73 still says 'the link exposes 0.1 of COGS to Brent' via the raw 0.1 token, but link1_share is 0.05 with 0.50 pass-through (the assumptions sheet; packet basis). The prose therefore doubles the modelled cost exposure (QC Q1; judge NOTE, confidence 0.95).",
         "response": "accepted",
         "answer": "Section 3 now renders the input as 5.0% of COGS to Brent with a 50.0% pass-through via the pct filter, matching link1_share 0.05 and link1_pass 0.50 in assumptions and the engine [S4]."
       },
@@ -2709,16 +2719,16 @@
         "severity": "MATERIAL",
         "category": null,
         "section": "2. Industry overview and competitive positioning",
-        "challenge": "\u00a72 states 'The house coal deck assumes a lower forward Newcastle path than today's spot' with no [S#], and fund record carries no coal-deck entry (S0-S12 only). The claim is substantively true (fund record newc FY2027E 118.0 vs spot 150.35) but it part-justifies the 8/7/5/4% growth moderation on an uncitable input, against the commodity card's requirement to state the through-cycle marker with a number and a source (QC Q2).",
+        "challenge": "\u00a72 states 'The house coal deck assumes a lower forward Newcastle path than today's spot' with no [S#], and the source list carries no coal-deck entry (S0-S12 only). The claim is substantively true (the house coal deck newc FY2027E 118.0 vs spot 150.35) but it part-justifies the 8/7/5/4% growth moderation on an uncitable input, against the commodity card's requirement to state the through-cycle marker with a number and a source (QC Q2).",
         "response": "accepted",
-        "answer": "Registered the house coal deck as S13 (fund record newc FY2027E 118.0 vs spot 150.35) and cited it in section 2 and in the revenue-growth basis; the post-2026 growth moderation now rests on cited RPO conversion plus the deck [S13]."
+        "answer": "Registered the house coal deck as S13 (the house coal deck, newc FY2027E 118.0 vs spot 150.35) and cited it in section 2 and in the revenue-growth basis; the post-2026 growth moderation now rests on cited RPO conversion plus the deck [S13]."
       },
       {
         "id": "L3",
         "severity": "MATERIAL",
         "category": null,
         "section": "4. Valuation",
-        "challenge": "\u00a74 and fund record post_bs_review both say the current KMS receivable is excluded because 'the matching Time Loan is already in net debt'. S3 pp.104-105 shows Time Loan 2 was drawn only 13/17 July 2026 (US$84m) and repaid 24 July 2026, so it is not on the 30 June balance sheet and not in net debt. The bridge outcome is right but the stated reason is false, and the ~US$18.9m collection residual (about Rp34/share of DCF value) is left outside the bridge without a stated treatment (QC Q3).",
+        "challenge": "\u00a74 and the assumptions sheet post_bs_review both say the current KMS receivable is excluded because 'the matching Time Loan is already in net debt'. S3 pp.104-105 shows Time Loan 2 was drawn only 13/17 July 2026 (US$84m) and repaid 24 July 2026, so it is not on the 30 June balance sheet and not in net debt. The bridge outcome is right but the stated reason is false, and the ~US$18.9m collection residual (about Rp34/share of DCF value) is left outside the bridge without a stated treatment (QC Q3).",
         "response": "accepted",
         "answer": "Section 4 and post_bs_review now give the actual sequence: the US$84.677m current receivable was collected 24 July 2026, the US$65.8m SINI subscription was paid 23 July, and the US$84m time loan drawn 13/17 July was repaid 24 July so it is not in 30 June net debt; the US$18.877m residual is in the bridge [S3]."
       },
@@ -2848,7 +2858,7 @@
           "id": "Q2",
           "severity": "FIX",
           "area": "report_consistency",
-          "finding": "fund record qc_justifications.konglo.overlay quotes pre-fix lens figures: price 2.40x a probability-weighted fundamental today of Rp935.7 (log 0.88), base regime Rp1,983, target Rp2,076 and twelve-month fundamental Rp1,073. After SINI is carried at cost the engine gives 2.47x, Rp912.1 (log 0.90), base regime Rp1,967, target Rp2,065 and twelve-month fundamental Rp1,046, and sections 4-5 match the engine. A justification answering a house-law gate must state what the gate now produces.",
+          "finding": "The assumptions sheet qc_justifications.konglo.overlay quotes pre-fix lens figures: price 2.40x a probability-weighted fundamental today of Rp935.7 (log 0.88), base regime Rp1,983, target Rp2,076 and twelve-month fundamental Rp1,073. After SINI is carried at cost the engine gives 2.47x, Rp912.1 (log 0.90), base regime Rp1,967, target Rp2,065 and twelve-month fundamental Rp1,046, and sections 4-5 match the engine. A justification answering a house-law gate must state what the gate now produces.",
           "response": null,
           "answer": null
         },
@@ -2886,6 +2896,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -2937,10 +2948,10 @@
     {
       "date": "2026-11-17",
       "title": "Petrosea (PTRO) Kantongi Kontrak Backlog USD5,36 Miliar di Semester I-2026",
-      "url": "https://www.idxchannel.com/market-news/petrosea-ptro-kantongi-kontrak-backlog-usd536-miliar-di-semester-i-2026",
       "publisher": "www.idxchannel.com",
       "materiality": "minor",
-      "note": "Petrosea (PTRO) reports US$5.36bn contract backlog at H1-2026."
+      "note": "Petrosea (PTRO) reports US$5.36bn contract backlog at H1-2026.",
+      "url": "https://www.idxchannel.com/market-news/petrosea-ptro-kantongi-kontrak-backlog-usd536-miliar-di-semester-i-2026"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."

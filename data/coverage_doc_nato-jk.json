@@ -178,8 +178,44 @@
             "text": "The reported history is that of the legacy hotel company. Revenue rose from IDR4.9bn in FY2022A to IDR16.7bn in FY2025A, with a gross margin that was healthy on the small base but an operating result that barely broke even [S0]. The group paid no dividend in any year of the price history [S0]. The data pack depreciation line is materially understated: the FY2025 audited depreciation charge is IDR2.5bn, several times the figure in the pack, because the direct-method cash-flow presentation obscures the real charge [S4]. We have restated FY2025 depreciation from the audited filing, and that restatement rebuilds the historical EBITDA line."
           },
           {
-            "type": "para",
-            "text": "| | FY2022A | FY2023A | FY2024A | FY2025A | |---|---|---|---|---| | Revenue | IDR4.9bn | IDR12.5bn | IDR17.9bn | IDR16.7bn | | Gross profit | IDR2.8bn | IDR7.4bn | IDR10.2bn | IDR9.9bn | | EBITDA | IDR-2.9bn | IDR0.7bn | IDR2.2bn | IDR2.9bn | | Net profit to parent | IDR-1.3bn | IDR0.7bn | IDR1.2bn | IDR0.1bn |"
+            "type": "table",
+            "head": [
+              "",
+              "FY2022A",
+              "FY2023A",
+              "FY2024A",
+              "FY2025A"
+            ],
+            "rows": [
+              [
+                "Revenue",
+                "IDR4.9bn",
+                "IDR12.5bn",
+                "IDR17.9bn",
+                "IDR16.7bn"
+              ],
+              [
+                "Gross profit",
+                "IDR2.8bn",
+                "IDR7.4bn",
+                "IDR10.2bn",
+                "IDR9.9bn"
+              ],
+              [
+                "EBITDA",
+                "IDR-2.9bn",
+                "IDR0.7bn",
+                "IDR2.2bn",
+                "IDR2.9bn"
+              ],
+              [
+                "Net profit to parent",
+                "IDR-1.3bn",
+                "IDR0.7bn",
+                "IDR1.2bn",
+                "IDR0.1bn"
+              ]
+            ]
           },
           {
             "type": "subhead",
@@ -470,7 +506,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-13T05:51:37+07:00"
+    "rendered_at": "2026-12-25T15:13:03+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -481,6 +517,7 @@
     "suspended": null,
     "price_date": "2026-10-30",
     "tr_pct": -79.02,
+    "split_since_report": null,
     "upside_pct": -79.02,
     "v0": 120.0,
     "tp_base": 135.0,
@@ -766,7 +803,7 @@
         "tp": 135.0,
         "v0": 120.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.3,
@@ -777,17 +814,20 @@
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.15
+            "value": -0.15,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": 0.04
+            "value": 0.04,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Capex / revenue"
           }
         ]
       },
@@ -800,17 +840,20 @@
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.15
+            "value": 0.15,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.opex_pct",
             "op": "add",
-            "value": -0.04
+            "value": -0.04,
+            "label": "SG&A / revenue"
           },
           {
             "target": "a.capex_pct",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Capex / revenue"
           }
         ]
       }
@@ -954,7 +997,8 @@
       "factor": 0.317787,
       "period": "FY2027E",
       "implied_value": 0.357787,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2682,7 +2726,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The DCF consolidates 100% of the coal subsidiary's FCFF but attributes it all to the parent. Terracom is only 45.84% owned (S5 p12), so 54.16% of the operating value belongs to the NCI; the bridge instead subtracts the minority's negative BOOK value (fund record dcf_fcff: minority -99.205, added as +99.2) and adds 100% of the Rp980.6bn equity-method associates that sit INSIDE that 45.84%-owned subsidiary. The model's own minority_bs line grows to Rp1,700.6bn by FY2035E, so the analyst's projection contradicts the Rp99bn the bridge uses. Correcting it: equity = 3,865.6 + 412.7 net cash - 2,093.5 (54.16% of EV) + 449.5 (45.84% of associates) = Rp2,634bn, or ~Rp329/share, ~Rp368 rolled forward - far below the Rp529 base and the Rp518 target.",
+        "challenge": "The DCF consolidates 100% of the coal subsidiary's FCFF but attributes it all to the parent. Terracom is only 45.84% owned (S5 p12), so 54.16% of the operating value belongs to the NCI; the bridge instead subtracts the minority's negative BOOK value (the company model dcf_fcff: minority -99.205, added as +99.2) and adds 100% of the Rp980.6bn equity-method associates that sit INSIDE that 45.84%-owned subsidiary. The model's own minority_bs line grows to Rp1,700.6bn by FY2035E, so the analyst's projection contradicts the Rp99bn the bridge uses. Correcting it: equity = 3,865.6 + 412.7 net cash - 2,093.5 (54.16% of EV) + 449.5 (45.84% of associates) = Rp2,634bn, or ~Rp329/share, ~Rp368 rolled forward - far below the Rp529 base and the Rp518 target.",
         "response": "accepted",
         "answer": "Bridge rebuilt: valuation.bridge now deducts 54.16pct of the DCF EV (-382.0 at EV 705.4), deducts 54.16pct of the Rp980.6bn associates (-531.1) and removes the negative minority add-back (-99.2). DCF per share falls from Rp670 to Rp148 and the target to Rp232. [S5]"
       },
@@ -2691,7 +2735,7 @@
         "severity": "FATAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The EV/EBITDA leg carries 25% of the configured weight (29.4% after P/E drops) but its model value is a hard zero: fund record methods.ev_ebitda shows metric = -230.1bn EBITDA, a 6.8985x peer median from the LEISURE_TOURISM peer set (BUVA, ARTA, BOLA, etc.), equity_value -95.1 and floored: true. That zero mechanically cuts the DCF's Rp670 to Rp473 and the target to Rp518, yet section 4 calls the method 'not meaningful', describes the metric as a 'near-zero EBITDA base' and quotes '155.1x FY2026E' - neither matches the model. A hospitality multiple on a negative coal EBITDA is not a cross-check; it is an arbitrary 29% haircut.",
+        "challenge": "The EV/EBITDA leg carries 25% of the configured weight (29.4% after P/E drops) but its model value is a hard zero: the company model methods.ev_ebitda shows metric = -230.1bn EBITDA, a 6.8985x peer median from the LEISURE_TOURISM peer set (BUVA, ARTA, BOLA, etc.), equity_value -95.1 and floored: true. That zero mechanically cuts the DCF's Rp670 to Rp473 and the target to Rp518, yet section 4 calls the method 'not meaningful', describes the metric as a 'near-zero EBITDA base' and quotes '155.1x FY2026E' - neither matches the model. A hospitality multiple on a negative coal EBITDA is not a cross-check; it is an arbitrary 29% haircut.",
         "response": "accepted",
         "answer": "EV/EBITDA leg dropped to a zero weight as P/E was, so the DCF carries the whole target; the report now states the leg was unusable on a leisure median against negative coal EBITDA and no longer quotes the 155.1x or the floored zero. DCF-only target Rp232. [S5]"
       },
@@ -2718,7 +2762,7 @@
         "severity": "MATERIAL",
         "category": "assumption_realism",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "The first forecast year's free cash flow is an accounting artefact, not earnings. fund record lines.delta_nwc FY2026E = -245.44bn and fcff = 212.51bn; without the working-capital release FY2026E FCFF is -32.9bn. The 'release' is simply the acquired payables appearing between FY2025A NWC of -1.5bn and FY2026E NWC of -247.0bn (nwc_pct -15% of revenue), i.e. the consolidation of Rp1.10tn of trade and other payables, and the model then reverses it (+41.5, +27.4, +31.3 in FY2027-29). Treating a one-off balance-sheet consolidation as recurring FCFF overstates the DCF.",
+        "challenge": "The first forecast year's free cash flow is an accounting artefact, not earnings. The company model lines.delta_nwc FY2026E = -245.44bn and fcff = 212.51bn; without the working-capital release FY2026E FCFF is -32.9bn. The 'release' is simply the acquired payables appearing between FY2025A NWC of -1.5bn and FY2026E NWC of -247.0bn (nwc_pct -15% of revenue), i.e. the consolidation of Rp1.10tn of trade and other payables, and the model then reverses it (+41.5, +27.4, +31.3 in FY2027-29). Treating a one-off balance-sheet consolidation as recurring FCFF overstates the DCF.",
         "response": "accepted",
         "answer": "nwc_pct held at zero across the forecast: the negative working capital at 31 March 2026 is an acquisition-date level, not a release. FY2026E FCFF falls from +212.5 to -264.9, and the reversal years are gone. [S5]"
       },
@@ -2727,7 +2771,7 @@
         "severity": "MATERIAL",
         "category": "assumption_realism",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "tax_rate is 0.0% in every forecast year (fund record tax_rate; fund record lines.tax all zero), justified by a Rp371.0bn accumulated deficit. But cumulative FY2027-35 PBT in the model is ~Rp3,278bn (128.6 + 239.5 + 306.2 + 350.8 + 381.4 + 413.9 + 448.4 + 485.1 + 524.1), so the deficit is absorbed by FY2029. The mine is held in an Australian entity (S5 p32 cites the Queensland Blair Athol environmental authority), where a 30% rate applies and Indonesian loss carry-forwards do not. Zero tax for a decade is an unjustified optimism that inflates FCFF and terminal value.",
+        "challenge": "tax_rate is 0.0% in every forecast year (the assumptions sheet tax_rate; the company model lines.tax all zero), justified by a Rp371.0bn accumulated deficit. But cumulative FY2027-35 PBT in the model is ~Rp3,278bn (128.6 + 239.5 + 306.2 + 350.8 + 381.4 + 413.9 + 448.4 + 485.1 + 524.1), so the deficit is absorbed by FY2029. The mine is held in an Australian entity (S5 p32 cites the Queensland Blair Athol environmental authority), where a 30% rate applies and Indonesian loss carry-forwards do not. Zero tax for a decade is an unjustified optimism that inflates FCFF and terminal value.",
         "response": "accepted",
         "answer": "Tax steps to the 30pct Australian rate from FY2029E once the Rp371.0bn deficit is absorbed, instead of zero for a decade; FY2035E tax is now 24.2 on PBT of 89.9. [S5]"
       },
@@ -2736,7 +2780,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The classification argument and the model do not agree. Sections 1-2 argue the company is a thermal-coal consolidator and the leisure template is retained 'only because the desk and configuration require it', yet the model's template is corporate/LEISURE_TOURISM with the 0.90 industry-default beta (fund record valuation.coc.beta_source 'industry default (config)'), the 6.8985x leisure peer median, and 3% terminal growth on a finite reserve. There is no holdings/SOTP block for a self-described holding company, no params.licence, no calorific_value fact and no royalty line (grep: no 'holdings', 'licence', 'calorific' or 'royalt' anywhere in fund record).",
+        "challenge": "The classification argument and the model do not agree. Sections 1-2 argue the company is a thermal-coal consolidator and the leisure template is retained 'only because the desk and configuration require it', yet the model's template is corporate/LEISURE_TOURISM with the 0.90 industry-default beta (the company model valuation.coc.beta_source 'industry default (config)'), the 6.8985x leisure peer median, and 3% terminal growth on a finite reserve. There is no holdings/SOTP block for a self-described holding company, no params.licence, no calorific_value fact and no royalty line (grep: no 'holdings', 'licence', 'calorific' or 'royalt' anywhere in the assumptions sheet).",
         "response": "accepted",
         "answer": "Disclosed and partly fixed. Industry code, template and peer set are config-locked and cannot be edited from this desk; the beta of 0.90 is stated in section 4 as too low for a marginal coal producer. The royalty and calorific demand is rebutted: the mine is the Blair Athol operation under a Queensland environmental authority, not an IUP, PKP2B or HBA-priced Indonesian asset, so the IUPK royalty schedule does not apply. No SOTP because the filing does not split the segment balance sheet. [S5]"
       },
@@ -2772,7 +2816,7 @@
         "severity": "MATERIAL",
         "category": "missing_bull_case",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "The bull case never tests the one thing the market may actually be paying for: repeated nominal-price asset injections into a listed shell. The group bought 100% of a vehicle with Rp3.51tn of total assets for Rp133.5m (S5 pp12-13), and the report itself credits 'a controlling shareholder willing to inject assets' as the only structural advantage - then dismisses it as 'a financing advantage, not an operating one' with no valuation. A bull scenario should either value further injections (accretion per share at a nominal price is mathematically enormous) or show why they are worthless to minorities. Separately, section 5's bull narrative promises a 'hotel re-rating' but the bull shocks (fund record scenarios.bull) contain only three margin/opex/capex moves.",
+        "challenge": "The bull case never tests the one thing the market may actually be paying for: repeated nominal-price asset injections into a listed shell. The group bought 100% of a vehicle with Rp3.51tn of total assets for Rp133.5m (S5 pp12-13), and the report itself credits 'a controlling shareholder willing to inject assets' as the only structural advantage - then dismisses it as 'a financing advantage, not an operating one' with no valuation. A bull scenario should either value further injections (accretion per share at a nominal price is mathematically enormous) or show why they are worthless to minorities. Separately, section 5's bull narrative promises a 'hotel re-rating' but the bull shocks (the assumptions sheet scenarios.bull) contain only three margin/opex/capex moves.",
         "response": "accepted",
         "answer": "Bull narrative rewritten: the hotel re-rating promise is deleted and the roll-up option is valued at zero with a numbers argument, because the one observed injection brought a Rp779.9bn rehabilitation liability and a loss-making quarter, so its earnings accretion to minorities is negative. [S5]"
       },
@@ -2799,7 +2843,7 @@
         "severity": "MATERIAL",
         "category": "conservatism_audit",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "The bear case is milder than its own narrative. The bear narrative says the Rp779.9bn rehabilitation provision is drawn, the hotels absorb cash and margins never recover, but the implemented shocks are only gross margin -8pp, opex +2pp and capex +1pp (fund record scenarios.bear) - no provision draw, no impairment of the Rp980.6bn associates, no restricted-cash haircut. The mirror is equally incomplete: the bull moves +8/-2/-1, so the pair is arithmetically symmetrical but economically under-shocks the downside the report itself describes. The rating should be tested with the bear probability doubled per the checklist.",
+        "challenge": "The bear case is milder than its own narrative. The bear narrative says the Rp779.9bn rehabilitation provision is drawn, the hotels absorb cash and margins never recover, but the implemented shocks are only gross margin -8pp, opex +2pp and capex +1pp (the assumptions sheet scenarios.bear) - no provision draw, no impairment of the Rp980.6bn associates, no restricted-cash haircut. The mirror is equally incomplete: the bull moves +8/-2/-1, so the pair is arithmetically symmetrical but economically under-shocks the downside the report itself describes. The rating should be tested with the bear probability doubled per the checklist.",
         "response": "accepted",
         "answer": "Shocks widened symmetrically to plus and minus 15pp gross margin, 4pp opex and 2pp capex, so the provision draw and associate impairment bite through cost. At bear 0.60 the probability-weighted target falls to about Rp113 against Rp232 at 0.30; base probability is held at 0.45 because the base case is the most likely path. [S5]"
       },
@@ -2808,7 +2852,7 @@
         "severity": "MATERIAL",
         "category": "evidence_and_citations",
         "section": "1. Business description",
-        "challenge": "The forecast balance sheet never consolidates the acquired asset base, and the report then cites the model's output as a fact. fund record lines.ppe runs FY2025A 657.9, FY2026E 575.6 and turns NEGATIVE from FY2034E (-47.2) and FY2035E (-134.8), because capex is 4-5% of revenue against D&A of 8-10% and the Rp844.9bn of PPE added by the acquisition (S5 p4: 1,502.85 vs 657.90) is never brought on. Section 1 then states the group's 'property, plant and equipment is IDR575.6bn', which is the model's FY2026E forecast, not the Rp1,502.9bn in the filing - and it contradicts the analyst's own assumption basis ('against property, plant and equipment of Rp1.50tn').",
+        "challenge": "The forecast balance sheet never consolidates the acquired asset base, and the report then cites the model's output as a fact. The company model lines.ppe runs FY2025A 657.9, FY2026E 575.6 and turns NEGATIVE from FY2034E (-47.2) and FY2035E (-134.8), because capex is 4-5% of revenue against D&A of 8-10% and the Rp844.9bn of PPE added by the acquisition (S5 p4: 1,502.85 vs 657.90) is never brought on. Section 1 then states the group's 'property, plant and equipment is IDR575.6bn', which is the model's FY2026E forecast, not the Rp1,502.9bn in the filing - and it contradicts the analyst's own assumption basis ('against property, plant and equipment of Rp1.50tn').",
         "response": "accepted",
         "answer": "F29 records PPE of Rp1,502.85bn at 31 March 2026 and section 1 now cites that sourced figure, not the model forecast. The forecast PPE line cannot be seeded from a 2026Q1 actual because the engine history is FY-only, so it still runs off the Rp657.9bn pre-acquisition base; this is now disclosed in section 3 and does not affect FCFF because D&A is revenue-driven. [S5]"
       },
@@ -2927,7 +2971,7 @@
           "id": "Q2",
           "severity": "FIX",
           "area": "text_vs_numbers",
-          "finding": "fund record qc_justifications.extreme_call now says the reverse DCF implies FY2027E revenue growth of 35.3%, but the engine reverse_dcf.implied_value is 35.78% and section 4 prints 35.8%. The justification was rewritten for the -79% expected return but carries a stale third figure.",
+          "finding": "The assumptions sheet qc_justifications.extreme_call now says the reverse DCF implies FY2027E revenue growth of 35.3%, but the engine reverse_dcf.implied_value is 35.78% and section 4 prints 35.8%. The justification was rewritten for the -79% expected return but carries a stale third figure.",
           "response": null,
           "answer": null
         },
@@ -2959,12 +3003,13 @@
           "id": "N3",
           "severity": "NOTE",
           "area": "judge",
-          "finding": "The house judgment model was called once and returned an empty reply (unparseable, 0 output tokens, model kimi-k3.1-pro); recorded as a skip, no second call made.",
+          "finding": "The second model check was not available for this version; approval rests on the QC audit. Recorded as a skip, no second call made.",
           "response": null,
           "answer": null
         }
       ]
     },
+    "second_review": "not run for this version",
     "gates": {
       "flags": [
         {

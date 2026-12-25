@@ -179,7 +179,7 @@
           },
           {
             "type": "para",
-            "text": "**Earnings-quality flags** (pre-thesis gate, fund record):"
+            "text": "**Earnings-quality flags** (pre-thesis gate, the method card):"
           },
           {
             "type": "list",
@@ -379,7 +379,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-14T12:29:35+07:00"
+    "rendered_at": "2026-12-25T15:13:11+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -390,6 +390,7 @@
     "suspended": null,
     "price_date": "2026-11-12",
     "tr_pct": -12.91,
+    "split_since_report": null,
     "upside_pct": -12.91,
     "v0": 156.0,
     "tp_base": 182.0,
@@ -697,7 +698,7 @@
         "tp": 182.0,
         "v0": 156.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.25,
@@ -708,22 +709,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.015
+            "value": -0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Cost of debt (on opening debt)"
           },
           {
             "target": "a.other_nonop",
             "op": "add",
-            "value": -15.0
+            "value": -15.0,
+            "label": "Other non-operating items"
           }
         ]
       },
@@ -736,22 +741,26 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.015
+            "value": 0.015,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "a.cost_of_debt",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Cost of debt (on opening debt)"
           },
           {
             "target": "a.other_nonop",
             "op": "add",
-            "value": 15.0
+            "value": 15.0,
+            "label": "Other non-operating items"
           }
         ]
       }
@@ -891,7 +900,8 @@
     "reverse_dcf": {
       "available": false,
       "target": "a.revenue_growth",
-      "note": "price not bracketed"
+      "note": "price not bracketed",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2602,7 +2612,7 @@
         "severity": "MATERIAL",
         "category": "valuation_method_fit",
         "section": "4. Valuation",
-        "challenge": "The 30% liquidity discount is the line that turns a base value of Rp176 into a Rp126 target, and it depends on an ADTV of Rp59.3m/day from S0 (Yahoo), which is 0.007% of the Rp794bn market cap and should be verified against IDX volume data. At the 20% bracket in fund record the target is Rp144 and the rating is HOLD. Separately, the peer medians of 11.74x EBITDA and 13.48x P/E are 1.6-1.8x SPMA's own 8.3x and 7.5x, drawn from a set spanning IGAR at 1.9x to IPOL at 17.1x, with no argument for why SPMA re-rates to the median.",
+        "challenge": "The 30% liquidity discount is the line that turns a base value of Rp176 into a Rp126 target, and it depends on an ADTV of Rp59.3m/day from S0 (Yahoo), which is 0.007% of the Rp794bn market cap and should be verified against IDX volume data. At the 20% bracket in the fund rules the target is Rp144 and the rating is HOLD. Separately, the peer medians of 11.74x EBITDA and 13.48x P/E are 1.6-1.8x SPMA's own 8.3x and 7.5x, drawn from a set spanning IGAR at 1.9x to IPOL at 17.1x, with no argument for why SPMA re-rates to the median.",
         "response": "accepted",
         "answer": "ADTV of Rp59.3m per day is below the Rp100m threshold, so the 30% liquidity bracket is correct. multiple_source switched to own_history: SPMA's own five-year P/E and EV/EBITDA averages replace the peer medians. The report states the ADTV bracket and explains the multiple choice."
       },
@@ -2744,6 +2754,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [],
       "calibration": {

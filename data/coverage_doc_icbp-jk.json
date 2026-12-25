@@ -267,7 +267,7 @@
           },
           {
             "type": "para",
-            "text": "The bull deserves its arithmetic. A full reversion of the deck's wheat series to the deck's own spot, at our modelled flour share and pass-through, is worth about half a point of gross margin. The bull's two points are therefore not a wheat trade; they carry volume fill, operating leverage and a better mix from the new plants on top. The balance sheet is a separate upside we do not model: the model has net cash by FY2028E and a growing cash balance after that, while payout is held at 40.0%. A larger special distribution or buyback than the 750 IDR bn bn programme is possible but is the board's decision, not an owned asset, so it stays out of the base and the scenarios [S9]."
+            "text": "The bull deserves its arithmetic. A full reversion of the deck's wheat series to the deck's own spot, at our modelled flour share and pass-through, is worth about half a point of gross margin. The bull's two points are therefore not a wheat trade; they carry volume fill, operating leverage and a better mix from the new plants on top. The balance sheet is a separate upside we do not model: the model has net cash by FY2028E and a growing cash balance after that, while payout is held at 40.0%. A larger special distribution or buyback than the IDR750bn programme is possible but is the board's decision, not an owned asset, so it stays out of the base and the scenarios [S9]."
           },
           {
             "type": "para",
@@ -378,7 +378,7 @@
         "kind": "filing"
       }
     },
-    "rendered_at": "2026-11-08T13:10:42+07:00"
+    "rendered_at": "2026-12-25T15:12:52+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -389,6 +389,7 @@
     "suspended": null,
     "price_date": "2026-11-06",
     "tr_pct": 130.92,
+    "split_since_report": null,
     "upside_pct": 124.97,
     "v0": 13162.0,
     "tp_base": 14498.0,
@@ -696,7 +697,7 @@
         "tp": 14498.0,
         "v0": 13162.0,
         "narrative": "",
-        "shocks": null
+        "shocks": []
       },
       "bear": {
         "prob": 0.35,
@@ -707,17 +708,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": -0.03
+            "value": -0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": -0.02
+            "value": -0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "m.usd_idr",
             "op": "mult",
-            "value": 1.1
+            "value": 1.1,
+            "label": "IDR per USD"
           }
         ]
       },
@@ -730,17 +734,20 @@
           {
             "target": "a.revenue_growth",
             "op": "add",
-            "value": 0.03
+            "value": 0.03,
+            "label": "Revenue growth"
           },
           {
             "target": "a.gross_margin",
             "op": "add",
-            "value": 0.02
+            "value": 0.02,
+            "label": "Gross margin at base input costs"
           },
           {
             "target": "m.usd_idr",
             "op": "mult",
-            "value": 0.9
+            "value": 0.9,
+            "label": "IDR per USD"
           }
         ]
       }
@@ -884,7 +891,8 @@
       "factor": -0.098721,
       "period": "FY2027E",
       "implied_value": -0.028721,
-      "method": "dcf_fcff"
+      "method": "dcf_fcff",
+      "label": "Revenue growth"
     },
     "multiples": {
       "FY2025A": {
@@ -2762,7 +2770,7 @@
         "severity": "MATERIAL",
         "category": "calibration",
         "section": "3. Financial analysis and forecasts",
-        "challenge": "cov_engine qc reports an unresolved calibration gap of -1.18pp: FY2025A EBITDA margin 23.69% versus 22.51% for FY2026E re-priced at last-year benchmark and volume, and no qc_justification answers it (the only two entries are orphaned restatement.da.* keys). The gap is the cost-link effect: implied FY2026E gross margin is about 34.1% (EBITDA 18,705 + opex 11,715 - D&A 2,077 = GP 28,343 on revenue 83,085), yet the gross_margin key input and \u00a73 both say 35.2% is held.",
+        "challenge": "The valuation engine reports an unresolved calibration gap of -1.18pp: FY2025A EBITDA margin 23.69% versus 22.51% for FY2026E re-priced at last-year benchmark and volume, and no qc_justification answers it (the only two entries are orphaned restatement.da.* keys). The gap is the cost-link effect: implied FY2026E gross margin is about 34.1% (EBITDA 18,705 + opex 11,715 - D&A 2,077 = GP 28,343 on revenue 83,085), yet the gross_margin key input and \u00a73 both say 35.2% is held.",
         "response": "accepted",
         "answer": "The gross-margin input is held at the FY2025A 35.2% and the realised FY2026E margin is now 35.0%; the path is sourced, not a haircut. The nine-month 2026 operating margin of 21.2% is level with the FY2025A full-year 21.2%, which shows the raw-material, packaging and logistics increase was recovered in price [S2]. We reset pass-through to 95%/97% to match that evidence and the calibration gap narrowed from -1.18pp to -0.24pp, inside the QC band."
       },
@@ -2807,9 +2815,9 @@
         "severity": "MINOR",
         "category": "bias_and_tone",
         "section": "5. Investment risks and scenario analysis",
-        "challenge": "\u00a75 says 'the bear case (probability 0.2)' and 'the bull case (probability 0.2)', while fund record and fund record both hold bear 0.25, base 0.50, bull 0.25. On the report's own stated weights the target would be Rp13,644, not Rp13,691, so a reader cannot reproduce the published target. \u00a74's claim that the conclusion is 'robust to any plausible pair of inputs' also sits badly with 55.2% of DCF value in the terminal and a 122% gap to price.",
+        "challenge": "\u00a75 says 'the bear case (probability 0.2)' and 'the bull case (probability 0.2)', while the assumptions sheet and the company model both hold bear 0.25, base 0.50, bull 0.25. On the report's own stated weights the target would be Rp13,644, not Rp13,691, so a reader cannot reproduce the published target. \u00a74's claim that the conclusion is 'robust to any plausible pair of inputs' also sits badly with 55.2% of DCF value in the terminal and a 122% gap to price.",
         "response": "accepted",
-        "answer": "The section 5 text now takes probabilities from the scenario placeholders, so it reads 35% bear and 20% bull, matching fund record and fund record. The robustness claim is softened from any plausible pair of inputs to the tested WACC and terminal-growth grid, and the report notes that more than half of DCF value sits in the terminal [S0]."
+        "answer": "The section 5 text now takes probabilities from the scenario placeholders, so it reads 35% bear and 20% bull, matching the assumptions sheet and the company model. The robustness claim is softened from any plausible pair of inputs to the tested WACC and terminal-growth grid, and the report notes that more than half of DCF value sits in the terminal [S0]."
       },
       {
         "id": "C11",
@@ -2936,7 +2944,7 @@
           "id": "Q1",
           "severity": "FIX",
           "area": "assumption_realism",
-          "finding": "fund record sets other_nonop to zero from FY2026E with basis engine default constant and sources empty, against actuals of -Rp808.1bn in FY2025A, -3,640.3bn in FY2024A, -1,947.6bn in FY2023A and -3,201.9bn in FY2022A [S0]; section 5 itself says foreign-exchange revaluation noise below the operating line drove the 2026 profit decline [S3]. The zero is the main reason FY2026E attributable profit of Rp10,980.9bn implies Q4-2026 of Rp4,881bn against Rp2,125bn in Q4-2025 (FY2025A 9,224.9 less 9M2025 7,100), a step-up the report does not bridge. It is largely offset by minority_pct of 17.1% (FY2023-25 average) against 14.2% actual in FY2025A, so the net-profit line is roughly neutral, but the input is still an unsourced departure from the last actual.",
+          "finding": "The assumptions sheet sets other_nonop to zero from FY2026E with basis engine default constant and sources empty, against actuals of -Rp808.1bn in FY2025A, -3,640.3bn in FY2024A, -1,947.6bn in FY2023A and -3,201.9bn in FY2022A [S0]; section 5 itself says foreign-exchange revaluation noise below the operating line drove the 2026 profit decline [S3]. The zero is the main reason FY2026E attributable profit of Rp10,980.9bn implies Q4-2026 of Rp4,881bn against Rp2,125bn in Q4-2025 (FY2025A 9,224.9 less 9M2025 7,100), a step-up the report does not bridge. It is largely offset by minority_pct of 17.1% (FY2023-25 average) against 14.2% actual in FY2025A, so the net-profit line is roughly neutral, but the input is still an unsourced departure from the last actual.",
           "response": null,
           "answer": null
         },
@@ -2960,7 +2968,7 @@
           "id": "Q4",
           "severity": "FIX",
           "area": "valuation_method_fit",
-          "finding": "Section 4 says the terminal return on capital fades toward the cost of capital over the explicit horizon. The engine has no return-on-capital fade: the FCFF line holds margins and returns flat and fades only revenue growth (7% to a 4.7% FCFF CAGR), and fund record contains no fade parameter. The sentence describes a discipline the DCF does not implement, which matters for a 55.5% terminal-value share under the compounder card.",
+          "finding": "Section 4 says the terminal return on capital fades toward the cost of capital over the explicit horizon. The engine has no return-on-capital fade: the FCFF line holds margins and returns flat and fades only revenue growth (7% to a 4.7% FCFF CAGR), and the valuation engine contains no fade parameter. The sentence describes a discipline the DCF does not implement, which matters for a 55.5% terminal-value share under the compounder card.",
           "response": null,
           "answer": null
         },
@@ -3006,6 +3014,7 @@
         }
       ]
     },
+    "second_review": "passed",
     "gates": {
       "flags": [
         {
@@ -3043,34 +3052,34 @@
     {
       "date": "2026-11-07",
       "title": "INDF-ICBP Pastikan Aksi Buyback Saham Tidak Langgar Aturan Free Float",
-      "url": "https://www.idxchannel.com/market-news/indf-icbp-pastikan-aksi-buyback-saham-tidak-langgar-aturan-free-float",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "Indofood Sukses Makmur (INDF) and Indofood CBP Sukses Makmur (ICBP) are both buying back shares and say the buybacks do not breach free-float rules."
+      "note": "Indofood Sukses Makmur (INDF) and Indofood CBP Sukses Makmur (ICBP) are both buying back shares and say the buybacks do not breach free-float rules.",
+      "url": "https://www.idxchannel.com/market-news/indf-icbp-pastikan-aksi-buyback-saham-tidak-langgar-aturan-free-float"
     },
     {
       "date": "2026-10-30",
       "title": "Laba Produsen Indomie (ICBP) Turun 14 Persen Jadi Rp6,1 Triliun hingga Kuartal III",
-      "url": "https://www.idxchannel.com/market-news/laba-produsen-indomie-icbp-turun-14-persen-jadi-rp61-triliun-hingga-kuartal-iii",
       "publisher": "www.idxchannel.com",
       "materiality": "material",
-      "note": "ICBP profit fell 14% to Rp6.1trn through the third quarter of 2026."
+      "note": "ICBP profit fell 14% to Rp6.1trn through the third quarter of 2026.",
+      "url": "https://www.idxchannel.com/market-news/laba-produsen-indomie-icbp-turun-14-persen-jadi-rp61-triliun-hingga-kuartal-iii"
     },
     {
       "date": "2026-10-30",
       "title": "Indofood CBP (ICBP) Raup Pendapatan Rp 64,45 Triliun per September 2026, Tumbuh 15%",
-      "url": "https://investasi.kontan.co.id/news/indofood-cbp-icbp-raup-pendapatan-rp-6445-triliun-per-september-2026-tumbuh-15",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "ICBP posted sales of Rp64.45trn to September 2026, up 15%, with operating profit up 7% amid rising production costs."
+      "note": "ICBP posted sales of Rp64.45trn to September 2026, up 15%, with operating profit up 7% amid rising production costs.",
+      "url": "https://investasi.kontan.co.id/news/indofood-cbp-icbp-raup-pendapatan-rp-6445-triliun-per-september-2026-tumbuh-15"
     },
     {
       "date": "2026-10-25",
       "title": "Tiga Emiten Grup Salim Siapkan Buyback Saham, Simak Pergerakan Harganya",
-      "url": "https://investasi.kontan.co.id/news/tiga-emiten-grup-salim-siapkan-buyback-saham-simak-pergerakan-harganya",
       "publisher": "investasi.kontan.co.id",
       "materiality": "material",
-      "note": "Salim-group issuers ICBP, INDF and LSIP each plan share buybacks of up to Rp750 billion through December 2026."
+      "note": "Salim-group issuers ICBP, INDF and LSIP each plan share buybacks of up to Rp750 billion through December 2026.",
+      "url": "https://investasi.kontan.co.id/news/tiga-emiten-grup-salim-siapkan-buyback-saham-simak-pergerakan-harganya"
     }
   ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."
