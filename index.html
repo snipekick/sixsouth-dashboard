@@ -894,8 +894,9 @@ let S,N,L,SL,RO,AN,ST,OS,MT,FL=null,MR=null,SI=null,MM=null,RI=null,CI=null,TR=[
 async function boot(){
   const generation=++bootGeneration;let completed=false;if(bootTimer){clearTimeout(bootTimer);bootTimer=null;}
   try{
+    const held=Promise.all([api('holdings_GLOBAL'),api('holdings_INDO')]);      // asked for with the rest, so that the first drawing waits for one answer and not for two
     const feeds=await Promise.all([api('summary'),api('nav_history'),api('limits'),api('sleeves'),api('roster'),api('analytics'),api('structure'),api('office_state'),api('market_tape')]);
-    const holdings=await Promise.all([api('holdings_GLOBAL'),api('holdings_INDO')]);
+    const holdings=await held;
     if(generation!==bootGeneration)return;
     [S,N,L,SL,RO,AN,ST,OS,MT]=feeds;H.GLOBAL=records(holdings[0]);H.INDO=records(holdings[1]);
     if(!summaryReady(S)){S=null;note('The fund’s data is still loading. This page tries again by itself.');return;}
