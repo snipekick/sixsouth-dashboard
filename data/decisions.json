@@ -11,6 +11,11 @@
     "persona": ""
   },
   {
+    "meta": {},
+    "body": "# IDEATION \u2014 2026-12-25 (launched 11:01:50 WIB, journal 2026-12-25T11:08:26+07:00)\n\n## Session summary\n- **Step 1 brief:** QC `WARN` (11 flags total, stale `published cash-rate policy` > 60d). `kill_actions_due: []`, `reviews_open: []`, `governor: NONE` in both books (`GLOBAL` cash `100.0%`, `INDO` cash `79.9%` / `20.06%` gross / 6 live names). Five pending INDO orders (`AALI.JK`, `AKRA.JK`, `GJTL.JK`, `ICBP.JK`, `SMSM.JK`), `judged_unticketed` (`T-INDO-BBRI-001`, `T-GLOBAL-TSM-002`, `T-GLOBAL-NVO-002`, `T-INDO-ANTM-001`, `T-INDO-PTBA-002`, `T-INDO-AUTO-001`, `T-INDO-TINS-001`, `T-INDO-UNTR-001`), and `revise_queue` (`T-INDO-AMRT-001`) belong to trading/CONSTRUCT sessions, not IDEATION. INDO `flow_regime`: `STALE (n=0)`. `HUMAN_ATTENTION` head carries `COVERAGE/dashboard_push rc=1` (`2026-12-25T09:40+07:00`).\n- **Step 2 ingestion:** `data/fundamentals_inbox/` holds no raw exports (only `fund record`, `fund record`, `fund record`). Skipped.\n- **Step 3 screens:** `fund record` frontmatter read (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-19`); memo not edited.\n  - `fund record --book GLOBAL`: 79 names, 12 `MOMENTUM` rows (`0` `WASHOUT`, `0` `NEGLECTED`), `0.0%` fetch\u2026",
+    "persona": ""
+  },
+  {
     "meta": {
       "date": "2026-12-24T08:45:58.765856+07:00",
       "book": "INDO",
@@ -948,11 +953,6 @@
   {
     "meta": {},
     "body": "# CONSTRUCT Session Journal \u2014 2026-12-07 (Mon)\n\nSession launched `2026-12-07T13:00:35+07:00` WIB; journal written `2026-12-07T13:31:23+07:00` WIB. **Queue worked strictly in runbook order: queues `(a)`, `(b)`, and `(d)` were empty (`[]`); queue `(c)` held only `T-INDO-AMRT-001` (`status: attacked`, `verdict: REVISE`, cured by judged `T-INDO-AMRT-002` per `2026-11-27`/`11-30`/`12-02`/`12-04` precedent, left untouched); queue `(e)` built the sole universe- and feed-eligible `ADVANCE` card (`fund record` -> `fund record`) through isolated Phase 1/2 construction, Bear `MAJOR_REVISION`, Revision, Judge `REVISE` (`LESSON-0005` hurdle), round-2 `REVISE` cure, Judge `PASS_REDUCED 0.5x`, Voss `CLEAR_WITH_NOTES`, and Gunawan `PM_INDO` sizing (`pm_pct: 5.0%` NAV, `entry_plan: 2,700`, `0` shares ticketed while live `T-INDO-PTBA-001` holds `4.619%` cost).** No manual orders typed or staged.\n\n## Queue and outcome (one line per thesis)\n\n| thesis | queue | stage reached | verdict | ticket |\n|---|---|---|---|---|\n| T-INDO-PTBA-002 | (e) ADVANCE (`fund record` -> `PROMOTED`) | Phase 1 -> Phase 2 (1,100w) -> Bear `MAJOR_REV` (391w) -> Rev (284w) -> Judge `REVISE` (277w) -> Rev-2 cure (116w) -> Judge\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# WEEKLY_DEEP Session Journal \u2014 2026-12-05 (Sat)\n\nSession launched `2026-12-05T10:00:38+07:00` WIB; journal written `2026-12-05T10:27:25+07:00` WIB. **Macro FULL calendar rebuild completed and co-signed (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`, `next_full_rebuild: 2027-01-02`) alongside `fund record` alignment (`0` validation errors). Four isolated deep-dives built and all four judged `KILL`: INDO `T-INDO-TKIM-001` (`base_rate`, filling `8/8` W49 quota) and `T-INDO-MAPA-001` (`valuation`); GLOBAL `T-GLOBAL-MSFT-002` (`valuation`, `supersedes: T-GLOBAL-MSFT-001`) and `T-GLOBAL-BAC-002` (`fragile_estimates`, `supersedes: T-GLOBAL-BAC-001`). Zero new `PASS`es, so Step 8 was skipped; Step 9 portfolio reviews completed for both books (`4` live INDO theses stamped `last_reviewed: 2026-12-05`; GLOBAL `0.0%` deployed, `+4.35pp` vs benchmark since inception).**\n\n## State at entry\n- **QC:** `WARN`, 9 flags (including `published cash-rate policy` `cash_yield_proxy_annual_pct.GLOBAL` `2026-10-02` >60d and `fx_carry_rates` `USD`, `EUR`, `JPY`, `GBP` >60d). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0 open\u2026",
     "persona": ""
   }
 ]
