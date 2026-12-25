@@ -1,6 +1,17 @@
 [
   {
     "meta": {
+      "date": "2026-12-25T08:46:55.572163+07:00",
+      "book": "INDO",
+      "title": "IDX_PREOPEN 2026-12-25: triggers reviewed, no new staged entries, no action",
+      "thesis": "",
+      "kind": "other"
+    },
+    "body": "[2026-12-25T08:46:52+07:00] QC WARN (qc_flags_total 11; stale >60d published cash-rate policy cash_yield_proxy_annual_pct.GLOBAL/INDO and fx_carry_rates.USD/EUR/JPY; not CRITICAL, no trading gate). Kill exits: none fired (kill_actions_due empty, kill_monitoring_suspended empty); all 6 live INDO positions remain above kill levels (CPIN.JK +17.8%, ERAA.JK +11.0%, PTBA.JK +16.2%, LSIP.JK +21.8%, JPFA.JK +13.8%, MEDC.JK +20.7%; none stale). Governor NONE on INDO (NAV IDR 15,002,185,660.89, dd_pct -2.85%, gross_pct 20.06%, cash_pct 79.9%, n_names 6, week_trades 0/10, flow_regime STALE), no de-gross tickets. Entry staging INDO (asof 2026-12-25T08:45:34+07:00): staged 0, blocked 0. Prior 5 pending buy orders remain pending with risk PASS (ORD-20261222084522-AALI.JK-d963, ORD-20261223084520-AKRA.JK-ddc0, ORD-20261224084522-GJTL.JK-9f75, ORD-20261224084522-ICBP.JK-9bce, ORD-20261224084522-SMSM.JK-3e17; all confirmed against theses in 2026-12-22..24 IDX_PREOPEN entries). Waiting for price: 5 theses (T-INDO-ANTM-001, T-INDO-AUTO-001, T-INDO-BBRI-001, T-INDO-TINS-001, T-INDO-UNTR-001; price triggers, no fault, no action). Kill revisits informational only. No tickets created or cancelled by\u2026",
+    "persona": ""
+  },
+  {
+    "meta": {
       "date": "2026-12-24T08:45:58.765856+07:00",
       "book": "INDO",
       "title": "IDX_PREOPEN 2026-12-24: triggers reviewed; GJTL, ICBP, SMSM staged entries confirmed, no other action",
@@ -942,11 +953,6 @@
   {
     "meta": {},
     "body": "# WEEKLY_DEEP Session Journal \u2014 2026-12-05 (Sat)\n\nSession launched `2026-12-05T10:00:38+07:00` WIB; journal written `2026-12-05T10:27:25+07:00` WIB. **Macro FULL calendar rebuild completed and co-signed (`balance_of_payments_pressure` / `CAUTIOUS`, `asof: 2026-12-05`, `next_full_rebuild: 2027-01-02`) alongside `fund record` alignment (`0` validation errors). Four isolated deep-dives built and all four judged `KILL`: INDO `T-INDO-TKIM-001` (`base_rate`, filling `8/8` W49 quota) and `T-INDO-MAPA-001` (`valuation`); GLOBAL `T-GLOBAL-MSFT-002` (`valuation`, `supersedes: T-GLOBAL-MSFT-001`) and `T-GLOBAL-BAC-002` (`fragile_estimates`, `supersedes: T-GLOBAL-BAC-001`). Zero new `PASS`es, so Step 8 was skipped; Step 9 portfolio reviews completed for both books (`4` live INDO theses stamped `last_reviewed: 2026-12-05`; GLOBAL `0.0%` deployed, `+4.35pp` vs benchmark since inception).**\n\n## State at entry\n- **QC:** `WARN`, 9 flags (including `published cash-rate policy` `cash_yield_proxy_annual_pct.GLOBAL` `2026-10-02` >60d and `fx_carry_rates` `USD`, `EUR`, `JPY`, `GBP` >60d). Governor `NONE` both books; `kill_actions_due: []`; `reviews_open: []`; `postmortem_queue`: 0 open\u2026",
-    "persona": ""
-  },
-  {
-    "meta": {},
-    "body": "# SESSION_MONTHLY_IC \u2014 2026-12-05\n\n- **Timestamp:** 2026-12-05T10:37:08+07:00\n- **Session:** `SESSION_MONTHLY_IC` (launched `2026-12-05T10:29:51+07:00`)\n- **Precedent note:** `ls -t fund record` returned no prior `MONTHLY_IC` journal entry; `fund report` and `2026-11-07` entries in `fund record` served as the session precedent.\n\n## 1. Packet & Calibration (Steps 1\u20132)\n- Ran `venv/bin/python3 calculation engine`, `venv/bin/python3 calculation engine ic-packet`, and `venv/bin/python3 calculation engine report`.\n- **Books:** `GLOBAL` NAV `$1,015,669.55` (`0.0%` deployed / `100.0%` cash, `+1.57%` vs `-2.78%` benchmark = `+4.35pp` active, `0` live, `2` waiting below spot); `INDO` NAV `Rp15,296,407,870.94` (`19.6%` gross / `80.4%` cash, `+1.98%` vs `-5.77%` benchmark = `+7.74pp` active, `4` live, `3` pending orders, `7` waiting below spot). Governor `NONE` in both books.\n- **Calibration:** `n=0` (zero closed positions with realized outcomes).\n- **Kill ledger:** ITD `n=61` (`-0.0%` avg missed, `29` avoided loss, `27` missed gain, `5` flat). Month window `2026-11-07..2026-12-05` `n=18` (`+2.38%` avg missed, `2` avoided, `11` missed, `5` flat; `\"other\"` parser artifact fell to `1/18`).\n\u2026",
     "persona": ""
   }
 ]
