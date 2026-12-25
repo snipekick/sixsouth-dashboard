@@ -708,6 +708,11 @@ function rpMarket(C){
   out.vol=q>.97&&q<1.6?`million ${m[1]}`:q>.00097&&q<.0016?`thousand ${m[1]}`:'';return out;
 }
 const rpUnit=(unit,C,key)=>unit==='price'&&rpPerUnit.has(key)?rpMarket(C).price:unit==='vol'&&(key==='volume'||key==='reserves')?rpMarket(C).vol:unit==='ps'?`${C.ccy==='USD'?'US$':'Rp'} per share`:!unit||['pct','x','money','price','ratio','vol','count','path'].includes(unit)?'':String(unit);
+// Older reports could move an input the company's model does not have. Such a step changed nothing, and the page says so.
+function rpReads(target,C){
+  const t=String(target||'').replace('d.macro.','m.'),k=t.replace(/^\w+\./,'');
+  return /^val\./.test(t)?/^(wacc|coe|g)$/.test(k):/^a\./.test(t)?!!C.assume[k]:/^p\./.test(t)||t in asRecord(C.T.drivers)||t==='m.usd_idr'&&C.ccy!=='IDR';
+}
 // "add 0.02" on a rate means two points, "mult 0.8" means a fifth less, "set" names the value itself
 function rpShock(s,C){
   const v=Number(s.value),key=String(s.target||''),a=C.assume[key.replace(/^a\./,'')],unit=a?a.unit:/^val\./.test(key)?'pct':'';
@@ -896,11 +901,12 @@ const rpHome={summary:['chart:revenue'],s2:['table:drivers'],s3:['table:fin_summ
 
 function rpReverse(C){                            // what the price takes for granted
   const r=C.T.reverse_dcf;if(!isRecord(r)||!r.available||!validNumber(r.implied_value))return'';
-  const key=String(r.target||''),a=C.assume[key.replace(/^a\./,'')],dv=rpDriver(key),v=Number(r.implied_value),unit=a?a.unit:'price',f=Number(r.factor);
-  const shown=dv?`${fmt(v,v>=1000?0:1)}${dv.unit?` ${esc(dv.unit)}`:''}`:rpValue(v,unit,C),l=esc(rpLow(rpPlain(r.label,C)));
-  const off=!validNumber(r.factor)?'':r.op==='mult'?(Math.abs(f-1)<.0005?'':`, ${fmt(Math.abs(f-1)*100,1)}% ${f>1?'above':'below'} the desk\u2019s plan`):unit==='pct'?(Math.abs(f)<.00005?'':`, ${fmt(Math.abs(f)*100,1)} points ${f>0?'above':'below'} the desk\u2019s plan`):'';
+  const key=String(r.target||''),own=/^p\./.test(key),a=C.assume[key.replace(/^a\./,'')],dv=rpDriver(key),v=Number(r.implied_value),unit=a?a.unit:own?'money':'price',f=Number(r.factor),mult=r.op==='mult';
+  const shown=dv?`${fmt(v,v>=1000?0:1)}${dv.unit?` ${esc(dv.unit)}`:''}`:own?(C.ccy==='USD'?`US$${fmt0(v)} million`:`Rp${fmt0(v)} billion`):rpValue(v,unit,C)+(a&&rpUnit(unit,C,key.slice(2))?` ${esc(rpUnit(unit,C,key.slice(2)))}`:''),l=esc(rpLow(rpPlain(r.label,C)));
+  const pts=!validNumber(r.factor)||unit!=='pct'?null:mult?f?v-v/f:null:f;                                     // a rate moves by points, whichever way it was shifted
+  const off=!validNumber(r.factor)?'':pts!=null?(Math.abs(pts)<.00005?'':`, ${fmt(Math.abs(pts)*100,1)} points ${pts>0?'above':'below'} the desk\u2019s plan`):mult?(Math.abs(f-1)<.0005?'':`, ${fmt(Math.abs(f-1)*100,1)}% ${f>1?'above':'below'} the desk\u2019s ${own?'figure':'plan'}`):'';
   const odd=v<0&&!/growth|change|discount|margin|roe/i.test(key+r.label);
-  return `What the price at the report takes for granted: ${l} of ${shown} in ${esc(rpYear(r.period).replace('E',''))}${off}.${odd?' That is not realistic, so this input alone cannot explain the price.':''}`;
+  return `What the price at the report takes for granted: ${l} of ${shown}${own?'':` in ${esc(rpYear(r.period).replace('E',''))}`}${off}.${odd?' That is not realistic, so this input alone cannot explain the price.':''}`;
 }
 const rpAlone=C=>C.m.konglo?'These cases value the business alone. The target also counts the premium or discount at which the market trades shares of large groups, so it can lie outside them. The bear and bull case on the first page include it.':'';
 function rpWeighted(C){
@@ -908,11 +914,17 @@ function rpWeighted(C){
   const cut=Number(C.m.liquidity_discount)||0,w=ks.reduce((n,k)=>n+Number(s[k].tp)*Number(s[k].prob),0),v=w*(1-cut);if(Math.abs(v-tgt)>Math.max(1,Math.abs(tgt)*.01))return'';
   return `Weighted by these odds the three values give ${rpRp(w)}${cut?`, and ${rpRp(tgt)} after taking off ${fmt(cut*100,0)}% because the share trades thinly`:''}${C.m.konglo?', before the group premium or discount':''}.`;
 }
+function rpStill(C){                              // the inputs along which a published table of this report does not move at all
+  const flat=r=>r.length>1&&r.every(v=>validNumber(v)&&Math.abs(v-r[0])<=Math.abs(r[0])*1e-6),out=new Set(),moves=new Set();
+  asArray(C.T.sensitivity).filter(g=>isRecord(g)&&g.metric==='tp').forEach(g=>{const G=asArray(g.grid).map(asArray);if(!G.length)return;[['x',G],['y',G[0].map((_,j)=>G.map(r=>r[j]))]].forEach(([k,L])=>(L.every(flat)?out:moves).add(asRecord(g[k]).target));});
+  moves.forEach(t=>out.delete(t));return out;
+}
 function rpScenes(C){
+  const still=rpStill(C);
   const s=asRecord(C.T.scenarios),now=C.price==null?null:C.price*C.k,defs=[['bear','Bear case'],['base','Base case'],['bull','Bull case']].filter(([k])=>isRecord(s[k]));if(!defs.length)return'';
-  return `<div class="cr-scenes">${defs.map(([k,l])=>{const x=s[k],v=rpN(x.tp),g=now?(v/now-1)*100:null,sh=records(x.shocks).map(y=>rpShock(y,C)).filter(y=>y.text),n=String(x.narrative||'').trim();
+  return `<div class="cr-scenes">${defs.map(([k,l])=>{const x=s[k],v=rpN(x.tp),g=now?(v/now-1)*100:null,sh=records(x.shocks).map(y=>({...rpShock(y,C),out:y.op==='mul'||!rpReads(y.target,C),idle:y.idle||still.has(y.target)})).filter(y=>y.text),n=String(x.narrative||'').trim();
     return `<div class="cr-sc${n.length+sh.length*70<700?' a4-keep':''}"><div class="cr-sch"><b>${l}</b><span class="cr-scv num">${esc(rpRp(v))}</span><span class="cr-u">${rpOdds(x.prob)}${g==null?'':`${rpOdds(x.prob)?'<br>':''}${Math.abs(g)<.5?'at':fmt(Math.abs(g),0)+'% '+(g<0?'below':'above')} the price of ${esc(dayShort(C.priceDate))}`}</span></div>`+
-      `<div class="cr-sct">${sh.length?`<ul class="cr-shk">${sh.map(y=>`<li>${esc(y.label)}: <b>${esc(y.text)}</b></li>`).join('')}</ul>`:''}${n?`<p class="cr-p">${rpInline(n,C)}</p>`:!sh.length?'<p class="cr-p">The desk\u2019s own plan, with no change to its inputs.</p>':''}</div></div>`;}).join('')}</div>`;
+      `<div class="cr-sct">${sh.length?`<ul class="cr-shk">${sh.map(y=>`<li>${esc(y.label)}: <b>${esc(y.text)}</b>${y.out?'. The model did not take up this step, so the value of the case leaves it out.':y.idle?'. The value does not move with it.':''}</li>`).join('')}</ul>`:''}${n?`<p class="cr-p">${rpInline(n,C)}</p>`:!sh.length?'<p class="cr-p">The desk\u2019s own plan, with no change to its inputs.</p>':''}</div></div>`;}).join('')}</div>`;
 }
 function rpAxis(a,C){                             // "Benchmark price (x deck)" with 0.8, 0.9 ... reads "Benchmark price" with -20%, -10% ...
   const add=a.op==='add',label=rpPlain(a.label,C).replace(/\s*\((?:\+\/-|\+\/\u2212)?[^)]*\)\s*$/,'').replace('IDR per USD','Rupiah per dollar').replace('WACC','Cost of capital').replace(' / ',' or ');
@@ -921,6 +933,14 @@ function rpAxis(a,C){                             // "Benchmark price (x deck)" 
 function rpGrid(g,C){
   const x=rpAxis(asRecord(g.x),C),y=rpAxis(asRecord(g.y),C),px=Number(C.m.price),all=asArray(g.grid).flatMap(r=>asArray(r)).filter(validNumber).map(Number);
   if(all.length&&all.every(v=>v===all[0]))return `<div class="cr-grid"><h4>${esc(g.metric==='tp'?'Value in twelve months':'Cash flow value today')}</h4><p class="cr-p">${esc(`${rpRp(all[0])} at every step of ${rpLow(x.label)} and ${rpLow(y.label)} that was tried.`)}</p></div>`;
+  const G=asArray(g.grid).map(asArray),near=t=>r=>r.length>1&&r.every(v=>validNumber(v)&&Math.abs(v-r[0])<=Math.max(.5,Math.abs(r[0])*t)),same=near(.008),col=j=>G.map(r=>r[j]),mids=[x,y].map(a=>Math.max(0,a.steps.indexOf('plan')));
+  // a holding company's stakes are worth what they are worth: a dearer cost of equity only carries the value further into the year
+  const parts=['x','y'].some(k=>asRecord(g[k]).target==='a.holdco_discount'),rises=r=>parts&&r.length>1&&r.every(validNumber)&&r[r.length-1]>r[0],coe=k=>asRecord(g[k]).target==='val.coe',carryX=coe('x')&&rises(asArray(G[mids[1]])),carryY=!carryX&&coe('y')&&rises(col(mids[0]));
+  const idleX=carryX||!carryY&&G.length>1&&G.every(same),idleY=carryY||!idleX&&asArray(G[0]).length>1&&G[0].every((_,j)=>same(col(j)));
+  if(idleX||idleY){                               // one of the two inputs moves nothing: show the other one alone
+    const live=idleX?y:x,idle=idleX?x:y,cells=idleX?col(mids[0]):G[mids[1]],flat=(idleX?G:G[0].map((_,j)=>col(j))).every(r=>r.every(v=>Math.abs(v-r[0])<=Math.abs(r[0])*1e-6));
+    return `<div class="cr-grid"><h4>${esc(g.metric==='tp'?'Value in twelve months':'Cash flow value today')}</h4><p class="cr-u">${esc(`${rpCap(live.label)}${live.unit?`, ${live.unit}`:''}. ${carryX||carryY?'The cost of equity does not enter this value, it only carries it a year forward, so it is left out.':`The value ${flat?'does not move':'hardly moves'} with ${rpLow(idle.label)}, so that input is left out.`}`)}</p>${rpTable([''].concat(live.steps.map(t=>({t,num:true}))),[['Value'].concat(cells.map((v,i)=>{const n=rpN(v);return `<span class="${n==null||!px?'':n>=px?'up':'down'}${live.steps[i]==='plan'?' cr-mid':''}">${fmt0(v)}</span>`;}))],{cls:'cr-gridt'})}</div>`;
+  }
   return `<div class="cr-grid"><h4>${esc(g.metric==='tp'?'Value in twelve months':'Cash flow value today')}</h4><p class="cr-u">Across: ${esc(rpLow(x.label))}${x.unit?`, ${x.unit}`:''}. Down: ${esc(rpLow(y.label))}${y.unit?`, ${y.unit}`:''}.</p>${rpTable([''].concat(x.steps.map(t=>({t,num:true}))),asArray(g.grid).map((r,i)=>[esc(y.steps[i]||'')].concat(asArray(r).map((v,j)=>{const mid=x.steps[j]==='plan'&&y.steps[i]==='plan',n=Number(v);
     return `<span class="${!validNumber(v)||!px?'':n>=px?'up':'down'}${mid?' cr-mid':''}">${fmt0(v)}</span>`;}))),{cls:'cr-gridt'})}</div>`;
 }
@@ -1092,7 +1112,7 @@ const rpLean={neutral:'no lean in either direction',too_bearish:'a lean towards 
 function rpGate(id,C){
   const t=String(id||''),k=t.split('.'),l=x=>rpLow(C.keys[x]||String(x||'').replace(/_/g,' '));
   if(k[0]==='weights')return'Weights of the methods were changed';if(k[0]==='extreme_call')return'Far from the market price';if(k[0]==='calibration')return'Fit with the last reported year';
-  if(k[0]==='drift')return `Drift: ${l(k[1])}`;if(k[0]==='konglo')return'Group premium';if(k[0]==='scenario')return k[1]==='symmetry'?`Bear and bull are uneven: ${l(k[3]||k[2])}`:'Bear and bull are not mirrored';
+  if(k[0]==='drift')return `Drift: ${l(k[1])}`;if(k[0]==='konglo')return'Group premium';if(k[0]==='scenario')return k[1]==='symmetry'?`Bear and bull are uneven: ${l(k[3]||k[2])}`:({idle:'A step that changes nothing',unread:'A step that changes nothing',count:'Many steps in one case',bounds:'A large step in a case',price_driver:'A case without the main price',probabilities:'Odds of the cases',order:'Order of the cases'})[k[2]||k[1]]||'Bear and bull are not mirrored';
   if(k[0]==='horizon')return'Reserves and forecast years';if(k[0]==='royalty')return'Royalty rate';if(k[0]==='restatement')return `Restated: ${l(String(k[1]).replace(/^bs_/,''))}`;return words(t.replace(/\./g,' '));
 }
 const rpUp=h=>h.replace(/^[a-z]/,x=>x.toUpperCase());

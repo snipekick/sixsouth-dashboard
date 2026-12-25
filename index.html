@@ -996,7 +996,9 @@ function renderBanners(){
   const hb=S.heartbeat||{},liveAge=ageHours(hb.ended);
   const heartbeatMs=parseTime(hb.ended),invalidHeartbeat=Boolean(hb.ended)&&(heartbeatMs==null||heartbeatMs>Date.now()+6e4);
   const effectiveAge=liveAge!=null?liveAge:(validNumber(hb.age_hours)?Number(hb.age_hours):null);
-  const seen=invalidHeartbeat?'invalid future timestamp':(heartbeatMs!=null?ago(heartbeatMs):'time unavailable');
+  const desk=asRecord(OS),deskMs=desk.status==='complete'?parseTime(desk.observed_at):null;      // a research session ends without a heartbeat of its own
+  const lastMs=deskMs!=null&&deskMs>heartbeatMs&&deskMs<=Date.now()+6e4?deskMs:heartbeatMs;
+  const seen=invalidHeartbeat?'invalid future timestamp':(heartbeatMs!=null?ago(lastMs):'time unavailable');
   // late means five hours past the next session the calendar promised, so weekends and holidays stay quiet
   const dueMs=parseTime(hb.next_due);
   const heartbeatStale=invalidHeartbeat||effectiveAge==null||(dueMs!=null?Date.now()>dueMs+5*36e5:Boolean(hb.stale)||effectiveAge>26);
@@ -1097,7 +1099,7 @@ function renderDay(){
     (next?`Next, in ${dur<60?plural(dur,'minute'):plural(Math.round(dur/60),'hour')}, ${meets(next.crew)} for the ${lower(next.name)}. `:nx?`${nxDay-1===1?'Tomorrow':'On '+DAYS[(wd+nxDay-1)%7]} at ${nx.t}, ${meets(nx.crew)} for the ${lower(nx.name)}. `:'')+
     'South Research works between sessions.';
 }
-const lower=s=>{const t=String(s||'');return /^(North|South)/.test(t)?t:t.toLowerCase();};
+const lower=s=>String(s||'').replace(/\b[A-Z][a-z]+\b/g,w=>/^(North|South)$/.test(w)?w:w.toLowerCase());      // the names of the books and short forms such as IDX stay
 
 // ---- lazy feeds ----
 async function loadIntel(generation){
