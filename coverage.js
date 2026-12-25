@@ -56,7 +56,7 @@ if(PAGE&&PAGE.addEventListener&&window.addEventListener){
 async function render(sub){
   if(!PAGE||!view())return;sub=String(sub||'');
   const s=own(()=>CI),fresh=!s||!CV.index||s===CV.index||s.asof===CV.index.asof,busy=view().contains(PAGE.activeElement)&&/^(INPUT|SELECT)$/.test(PAGE.activeElement.tagName);
-  if(CV.at===sub&&view().childElementCount&&!CV.failed&&(fresh||busy))return;       // the five-minute refresh leaves the reader alone
+  if(CV.at===sub&&view().childElementCount&&!CV.failed&&(fresh||busy)){if(CV.named&&CV.named[0]===sub)PAGE.title=CV.named[1];return;}       // the five-minute refresh leaves the reader alone
   CV.failed=false;if(!fresh)CV.busy.clear();                            // newer records: ask for everything again
   const my=++CV.nav,back=followed?0:CV.at===sub?window.scrollY:places.get(sub)||0;CV.at=sub;if(followed)jump(0);followed=false;
   const [path,qs]=sub.split('?'),seg=path.split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x);}catch(_e){return x;}}),q=query(qs),top=seg[0]||'';
@@ -1261,7 +1261,7 @@ function rpShow(my,d,cases,mode,focus){
   const A=rpA4(),paper=mode==='a4'&&!!A,C=rpContext(d,cases,{paper});rpStyle();
   if(!put(my,paper?rpPaper(C):rpReading(C)))return;
   const v=view(),keep=rpNow&&rpNow.d===d?rpNow.at:null;rpNow={my,d,cases,at:null};
-  if(/^#coverage\//.test(location.hash))PAGE.title=`${C.code}, ${C.name}, report of ${day(C.date)}, Six South Capital`;
+  if(/^#coverage\//.test(location.hash)){PAGE.title=`${C.code}, ${C.name}, report of ${day(C.date)}, Six South Capital`;CV.named=[CV.at,PAGE.title];}
   v.querySelectorAll('[data-cr]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.cr;if(k==='print'){rpPrint();return;}if(A)A.setView(rpKEY,k);address('report/'+encodeURIComponent(d.ticker),{});rpShow(my,d,cases,k,k);}));
   v.querySelectorAll('.cr-toc a').forEach(a=>a.addEventListener('click',e=>{const t=a.closest('details'),s=PAGE.getElementById(a.getAttribute('href').slice(1));if(!s)return;e.preventDefault();e.stopPropagation();
     if(t&&!rpWideToc(C))t.open=false;if(!s.hasAttribute('tabindex'))s.setAttribute('tabindex','-1');s.scrollIntoView({block:'start'});s.focus({preventScroll:true});}));
@@ -1282,7 +1282,7 @@ if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){win
 async function pageReport(my,ticker,q){
   rpStyle();let t=String(ticker||'').toUpperCase().trim();if(t&&!t.includes('.'))t+='.JK';
   const back='<div class="cr-top"><nav class="rcrumb"><a href="#coverage/screener">All companies</a></nav></div>',head=x=>`${back}<div class="pagehead"><div><h1>${esc(x)}</h1></div></div>`;
-  put(my,back+wait(`Opening the report on ${code(t)||'the company'}.`));if(typeof window.scrollTo==='function')window.scrollTo(0,0);
+  put(my,back+wait(`Opening the report on ${code(t)||'the company'}.`));jump(0);
   const [d,,,cases]=await Promise.all([t?loadDoc(t):null,loadIndex(),loadDrivers(),t?rpCases(t).catch(()=>[]):[],own(()=>L)||CV.limits?null:feed('limits').then(v=>{CV.limits=v;},()=>{})]);if(!live(my))return;
   if(!d||!isRecord(d.report)||!records(d.report.sections).length){
     const r=rowOf(t),n=r?nameOf(r):code(t)||'Company report',more=' <a href="#coverage/screener">See all companies</a>';
@@ -1373,6 +1373,7 @@ const rpCSS=`
 @media (max-width:1079px){${rpTocTop('.cr-page')}}
 @media (max-width:1023px){.cr-gd{columns:1}.cr-side{float:none;width:auto}.cr-figs{grid-template-columns:minmax(0,1fr)}.cr-first{display:flex;flex-direction:column}.cr-first>*{order:3}.cr-first>.cr-open{order:1}.cr-first>.cr-px{order:2}.cr-first>.cr-side:not(.cr-px){order:4}.cr-beside{display:none}.cr-web :is(.cr-run,.cr-first)>:is(.cr-p,.cr-ul,h3,.cr-t){max-width:70ch}.cr-scenes,.cr-duel{grid-template-columns:minmax(0,1fr);gap:22px}.cr-duel{gap:0}}
 @media (max-width:859px){.cr-paper .a4-toolbar{display:none}}
+.a4 .cr-own th{white-space:normal;vertical-align:bottom}
 @media (max-width:760px){.cr-web .cr-fig .cr-years:not(.cr-n1) :is(th,td).num{padding-left:9px}.cr-qc td.cr-l{overflow-wrap:anywhere}.cr-own :is(th,td){padding-left:4px!important;padding-right:4px!important;overflow-wrap:anywhere}:is(.cr-few,.cr-qc) th{white-space:normal;vertical-align:bottom}.cr-web :is(.cr-wide,.cr-far,.cr-old){display:none}.cr-strip .cell:last-child:nth-child(odd){grid-column:1/-1}.cr-inp summary,.cr-ih{grid-template-columns:minmax(0,1fr);gap:3px}.cr-ih .cr-il{display:none}.cr-iv{padding-left:14px;font-size:13px}.cr-head h1{font-size:26px}.cr-line{font-size:18px}.cr-two{grid-template-columns:minmax(0,1fr)}.cr-fig{padding:12px 12px}.cr-toc a{padding-top:8px;padding-bottom:8px}.cr-top .rcrumb{flex-basis:100%}.cr-top .rcrumb a{padding:6px 0}}
 /* the same pieces on a sheet */
 .a4 .cr-p,.a4 .cr-ul{font-family:var(--voice);font-size:10pt;line-height:1.46;color:var(--ink)}

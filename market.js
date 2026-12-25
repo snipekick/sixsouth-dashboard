@@ -337,6 +337,7 @@ function weekChart(host,b,weeks,lo,hi){
   const spot=e=>{const r=host.getBoundingClientRect(),x=e.clientX-r.left;let i=slots.findIndex(s=>x>=X(s.from)&&x<X(s.to));return i;};
   const open=i=>{const s=slots[i];if(s&&s.r){M.byLink=true;location.hash=reportLink(s.r);}};
   fitted(host,W=>{
+    if(W<90)return;                    // the page is not on screen yet
     const H=W<480?210:236,L=40,R=2,T=8,B=30,iw=W-L-R,ih=H-T-B;st.W=W;st.i=null;
     X=ms=>L+(ms-start)/(at-start)*iw;const Y=v=>T+(hi-v)/(hi-lo)*ih,step=niceStep((hi-lo)/6),ticks=[];
     for(let v=Math.ceil(lo/step)*step;v<=hi+step*1e-6&&ticks.length<14;v+=step)ticks.push(Math.abs(v)<step*1e-6?0:v);
@@ -664,8 +665,8 @@ async function lettersPage(el,slug,q,live,link){
     const before=st.by;st.by=groups.some(g=>g[0]===by)?by:'';st.open=all.find(x=>x.slug===slug_)||null;if(st.open&&st.by&&st.open.d.source!==st.by)st.by='';
     const long=nav.querySelectorAll('a').length;if(before!==st.by||!long||rows().indexOf(now())>=long){if(before!==st.by)st.n=FIRST;drawList();}
     mark();const on=nav.querySelector('a.on');if(on&&(on.offsetTop<nav.scrollTop||on.offsetTop+on.offsetHeight>nav.scrollTop+nav.clientHeight))nav.scrollTop=Math.max(0,on.offsetTop-40);
-    if(window.innerWidth<=860){window.scrollTo(0,st.open?read.getBoundingClientRect().top+window.scrollY-12:(M.place.get(M.key)||0));}
-    else if(byLink&&read.getBoundingClientRect().top<64)window.scrollTo(0,read.getBoundingClientRect().top+window.scrollY-72);
+    if(window.innerWidth<=860){jump(st.open?read.getBoundingClientRect().top+window.scrollY-12:(M.place.get(M.key)||0));}
+    else if(byLink&&read.getBoundingClientRect().top<64)jump(read.getBoundingClientRect().top+window.scrollY-72);
   };
   main.querySelector('.mk-pick').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(!b)return;st.by=b.dataset.by;st.open=null;st.n=FIRST;setAddress(address(null));drawList();mark();nav.scrollTop=0;});
   nav.addEventListener('click',e=>{if(!e.target.closest('[data-more]'))return;const at=st.n;st.n+=20;drawList();mark();const a=nav.querySelectorAll('a')[at];if(a)a.focus();});

@@ -22,6 +22,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="sixsouth-sans-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="sixsouth-sans-600.woff" as="font" type="font/woff" crossorigin>
+<!-- behind the security header the browser would fetch the scripts one after another; asked for here they come together -->
+<link rel="preload" href="office-floor.js?v=20261224-chart" as="script">
+<link rel="preload" href="a4.js?v=20261224-chart" as="script">
+<link rel="preload" href="research.js?v=20261224-chart" as="script">
+<link rel="preload" href="coverage.js?v=20261224-chart" as="script">
+<link rel="preload" href="learning.js?v=20261224-chart" as="script">
+<link rel="preload" href="market.js?v=20261224-chart" as="script">
+<link rel="preload" href="insight.js?v=20261224-chart" as="script">
 <script>try{var t0=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t0==='day'?'day':'night');}catch(_){}
 if(/^#(south|north|coverage|research|market|learning|desk|about|structure)(\/|$)/.test(location.hash))document.documentElement.classList.add('deep');</script>
 <style>
@@ -183,7 +191,8 @@ a.lrow{color:inherit;text-decoration:none}a.lrow:hover{background:var(--panel2)}
 /* a link to an inner page never shows the overview first, and the first screen keeps its height while the figures arrive */
 .deepwait{display:none;padding:32px 0}.deep .deepwait{display:block}.deep #view-monitor{display:none}
 @media screen{main>[id^="view-"],.deepwait{min-height:calc(100vh - 120px)}}#strip{min-height:107px}#story:empty{min-height:67px}#banners:empty{min-height:43px}#chTotal:empty{min-height:440px}#dayLead:empty{min-height:67px}#day:empty{min-height:199px}
-@media (max-width:1240px){#chTotal:empty{min-height:330px}}@media (max-width:760px){#story:empty{min-height:93px}#banners:empty{min-height:66px}#chTotal:empty{min-height:402px}#dayLead:empty{min-height:116px}#day:empty{min-height:330px}}
+@media (max-width:1240px){#chTotal:empty{min-height:330px}}@media (max-width:359px){#strip :is(th,td){padding-left:6px;font-size:13px}#strip thead th{white-space:normal;vertical-align:bottom}}
+@media (max-width:760px){#story:empty{min-height:93px}#banners:empty{min-height:66px}#chTotal:empty{min-height:402px}#dayLead:empty{min-height:116px}#day:empty{min-height:330px}}
 .face{display:inline-block;width:var(--fs,32px);height:var(--fs,32px);background:var(--panel3) no-repeat 0 31.25%/100% 200%;image-rendering:pixelated;border-radius:var(--r);flex:none;vertical-align:middle;overflow:hidden;text-align:center;line-height:var(--fs,32px);font-size:13px;color:var(--muted)}
 .stand{display:inline-block;width:var(--fs,32px);height:calc(var(--fs,32px)*2);background:no-repeat 0 0/100% 100%;image-rendering:pixelated;flex:none;color:transparent;overflow:hidden}
 /* stop-to-target track: a neutral rail, the stop on the left, the target on the right */
@@ -306,7 +315,7 @@ a.lrow{color:inherit;text-decoration:none}a.lrow:hover{background:var(--panel2)}
 .steps li::before{content:counter(s);font:600 20px/1.4 var(--cond);color:var(--muted)}
 .steps b{display:block}.steps p{color:var(--ink2);max-width:62ch}
 .steps .face-pair{display:block}
-.crewgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));border-top:1px solid var(--hair)}
+.crewgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));border-top:1px solid var(--hair)}
 .crewgrid .m1{display:flex;gap:14px;padding:14px 16px 14px 0;border-bottom:1px solid var(--hair2);align-items:flex-start}
 .crewgrid .m1 b{display:block}.crewgrid .m1 .ro{color:var(--muted);font-size:13px;display:block}
 .crewgrid .m1 p{color:var(--ink2);font-size:13.5px;margin-top:3px}
@@ -314,7 +323,7 @@ a.lrow{color:inherit;text-decoration:none}a.lrow:hover{background:var(--panel2)}
 .item.dec{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 12px;align-items:start}.item.dec .meta{margin:0}.item.dec .face{--fs:32px}
 .item.dec summary{cursor:pointer;list-style:none}.item.dec summary::-webkit-details-marker{display:none}.item.dec details>summary>.sub1::after{content:"  Read the note";color:var(--link);white-space:pre}.item.dec details[open]>summary>.sub1::after{content:"  Close the note"}
 #weekTable td:last-child{white-space:normal}.show-s{display:none!important}
-.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 32px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 32px}
 .gloss div{padding:11px 0;border-bottom:1px solid var(--hair2)}.gloss dt{font-weight:600}.gloss dd{color:var(--ink2);font-size:14px}
 
 /* office canvas */
@@ -929,7 +938,7 @@ function route(){
       if(sub!==SUBPATH[key]||previousWorkspace!==key){SUBPATH[key]=sub;window[mod].render(sub);}}
     else if(cur!==key)SUBPATH[key]=null;
   }
-  if(previousWorkspace!==null&&previousWorkspace!==cur&&typeof window.scrollTo==='function')window.scrollTo(0,0);
+  if(previousWorkspace!==null&&previousWorkspace!==cur&&typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'instant'});
   const left=fresh?placeLeft():0;
   if(cur==='coverage'&&window.SixSouthCoverage){
     const sub=h.slice('coverage'.length).replace(/^\//,'');

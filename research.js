@@ -1160,7 +1160,8 @@ const rdPut=(my,html)=>{const ok=put(my,html),a=ok&&inside('.rnav a.on');if(a)a.
 const rdBar=(href,label,tools)=>`<div class="rs-top"><div class="rcrumb"><a href="${esc(href)}">${esc(label)}</a></div><div class="rd-tools">${tools||''}</div></div>`;
 async function pageCase(my,id){
   const want=String(id||'').toUpperCase();if(!rdPut(my,`${tabs('theses')}${rdBar('#research/theses','All cases')}<div id="rsBody">${wait('Loading the case…')}</div>`))return;
-  const ix=await start(my);if(!ix)return;const row=records(ix.theses).find(x=>String(x.id).toUpperCase()===want),[d]=await Promise.all([loadDoc(row&&row.doc||`research_doc_thesis_${want.toLowerCase()}`),getLedger()]);if(!live(my))return;const body=inside('#rsBody');if(!body)return;
+  const file=`research_doc_thesis_${want.toLowerCase()}`,text=loadDoc(file),record=getLedger();              // asked for together with the index, not after it
+  const ix=await start(my);if(!ix)return;const row=records(ix.theses).find(x=>String(x.id).toUpperCase()===want),[d]=await Promise.all([row&&row.doc&&docName(row.doc)!==file?loadDoc(row.doc):text,record]);if(!live(my))return;const body=inside('#rsBody');if(!body)return;
   if(!d){titled(row?nm(row):'Case');body.innerHTML=`<div class="rd-head"><h1>${esc(row?`${nm(row)}`:'Case not found')}</h1>${row?`<p class="r">${esc(rdVerdict(row))}</p><p>The text of this case cannot be read right now. Please try again later.</p>`:'<p>There is no case under this address. The list of all cases shows every one the fund has argued.</p>'}</div>`;return;}
   if(row&&held(row)){await rdBooks();if(!live(my))return;}
   const t=rdCase(row,d),A=SixA4(),paper=!!A&&A.getView('reportView')==='a4';titled(`${nm(t)}, investment case`);
@@ -1719,13 +1720,13 @@ async function pageNames(my,q){
 const live=my=>my===RS.nav;
 function put(my,html){if(!live(my))return false;const v=view();if(!v)return false;v.innerHTML=html;return true;}
 async function start(my){                // the index, then the company names if they come soon
-  const ix=await getIndex();if(!live(my))return null;
+  const names=coverage()?null:getCoverage(),ix=await getIndex();if(!live(my))return null;
   if(!ix){const b=inside('#rsBody');if(b)b.innerHTML=wait(NOFEED);return null;}
-  if(!coverage())await Promise.race([getCoverage(),sleep(900)]);
+  if(!coverage())await Promise.race([names||getCoverage(),sleep(900)]);
   return live(my)?ix:null;
 }
 const jump=y=>{try{window.scrollTo({top:y,behavior:'instant'});}catch(_e){window.scrollTo(0,y);}};
-function titled(t){if(t&&/^#research/.test(location.hash))PAGE.title=`${t}, Six South Capital`;}
+function titled(t){if(t&&/^#research/.test(location.hash)){PAGE.title=`${t}, Six South Capital`;RS.named=[RS.at,PAGE.title];}}
 const query=q=>{const o={};new URLSearchParams(q||'').forEach((v,k)=>{o[k]=v;});return o;};
 function address(path,o){                // filters live in the address, so a filtered list can be shared
   const p=new URLSearchParams();Object.keys(o).forEach(k=>{if(o[k])p.set(k,o[k]);});const s=p.toString(),sub=path+(s?'?'+s:'');
@@ -1734,7 +1735,7 @@ function address(path,o){                // filters live in the address, so a fi
 async function render(sub){
   if(!PAGE||!view())return;styles();sub=String(sub||'');
   const own=shell(()=>RI),fresh=!own||!RS.index||own===RS.index||own.asof===RS.index.asof,busy=view().contains(PAGE.activeElement)&&/^(INPUT|SELECT)$/.test(PAGE.activeElement.tagName);
-  if(RS.at===sub&&view().childElementCount&&(fresh||busy))return;                  // the five-minute refresh leaves the reader alone
+  if(RS.at===sub&&view().childElementCount&&(fresh||busy)){if(RS.named&&RS.named[0]===sub)PAGE.title=RS.named[1];return;}                  // the five-minute refresh leaves the reader alone
   const my=++RS.nav,st=history.state,known=st&&st.rs;RS.entry=known||`${Date.now()}-${++RS.id}`;RS.at=sub;
   if(!known)try{history.replaceState({...(isRecord(st)?st:{}),rs:RS.entry},'');}catch(_e){}
   const [path,qs]=sub.split('?'),seg=path.split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x);}catch(_e){return x;}}),q=query(qs),top=seg[0]||'overview';
