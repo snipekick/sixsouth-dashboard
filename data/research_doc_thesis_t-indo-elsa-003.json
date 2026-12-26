@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-ELSA-003",
+  "title": "Elnusa (ELSA.JK)",
+  "meta": {
+    "id": "T-INDO-ELSA-003",
+    "book": "INDO",
+    "ticker": "ELSA.JK",
+    "name": "Elnusa",
+    "sector": "ENERGY",
+    "factors": [
+      "oil_gas",
+      "energy"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "commodity_capex_turnaround",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-INDO-ELSA-002",
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-26T10:33:49+07:00",
+    "drafted": "2026-12-26T10:45:34+07:00",
+    "judged": "2026-12-26T11:15:08+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 600.0,
+    "target": 947.0,
+    "kill": 368.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Locked Phase-1 Bear DCF (1.22x BVPS, 2.82x FY26E EV/EBITDA, 7.4x P/E); embeds a 41% captive-governance discount to Base DCF Rp1,593 while remaining above 45%-payout DDM Rp641",
+    "price": 600.0,
+    "price_asof": "2026-12-23"
+  },
+  "ev": {
+    "p_up": 0.42,
+    "up_pct": 57.8,
+    "p_down": 0.58,
+    "down_pct": -38.7,
+    "net_div_yield_pct_pa": 8.67,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 11.8,
+    "horizon_years": 3.0,
+    "carry_pct": 26.01,
+    "kelly_full_pct": 35.8
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.42,
+    "source": "the base-rate library commodity_capex_turnaround (Chancellor 2004-2014; n=40, 3.0y, +75/-35)",
+    "library": {
+      "rate": 0.42,
+      "base_up_pct": 75.0,
+      "base_down_pct": -35.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 368.0,
+      "action": "exit_full",
+      "note": "Own 4y avg P/BV (0.63x, Rp490; 52w low Rp492) less 1x 25% IDX ARB gap; thesis-invalidating, NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-06-30",
+      "action": "review",
+      "condition": "FY26 audited LK lacks unqualified opinion / restates D&A materially lower, or AGM cuts FY26 DPS below Rp44.29 (payout <40%)"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 26.0,
+      "action": "review",
+      "name": "upstream_segment_rev_share_pct",
+      "source": "IDX quarterly/annual LK segment note"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 0.7,
+      "action": "review",
+      "name": "ocf_to_ni_ratio_ltm",
+      "source": "IDX quarterly/annual LK cash flow statement"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        13393.0,
+        14500.0,
+        16528.0,
+        17850.0,
+        19010.0
+      ],
+      "ebit": [
+        814.0,
+        869.7,
+        1025.0,
+        1089.0,
+        1141.0
+      ],
+      "net_income": [
+        713.7,
+        718.0,
+        936.5,
+        990.1,
+        1054.9
+      ],
+      "eps": [
+        97.8,
+        98.4,
+        128.4,
+        135.8,
+        144.7
+      ],
+      "dps": [
+        39.11,
+        44.29,
+        57.8,
+        61.1,
+        65.1
+      ]
+    },
+    "valuation": {
+      "method": "10y FCFF DCF (WACC 13.19%, tg 4.0%, 7,291.88m sh); DDM cross-check Rp641",
+      "bear": {
+        "value": 947.0,
+        "basis": "-5pp g, GM 8.1%, NWC 6.5%, tg 2.5% (sym NWC 4.5%/tg 4.0%: 1,003)"
+      },
+      "base": {
+        "value": 1593.0,
+        "basis": "GM 9.6%, NWC 4.5%, capex 3.9%->4.3%, tg 4.0% (ex-Mega: 1,568)"
+      },
+      "bull": {
+        "value": 2564.0,
+        "basis": "+5pp g, GM 11.1%, upstream >33% of mix"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-26T10:45:34+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-26T10:58:10+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revised",
+      "at": "2026-12-26T11:14:00+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-26T11:15:08+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_reason": "A key assumption behind the estimates did not hold up when it was checked.",
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 2026-12-26T10:33:49+07:00, before any market number",
+      "markdown": "Locked verbatim from an internal file; zero post-price edits.\n- **EARNINGS_QUALITY_FLAGS:** Accruals `(NI\u2212OCF)/avg assets`: FY23 **\u22129.6%**, FY24 **\u221210.2%**, FY25 **\u22129.0%** (OCF Rp1,700bn, 2.35\u00d7 NI `F2`/`F5`), LTM 3Q26 **\u22126.6%** (`S0`). **9M26 cash drag:** OCF fell to **Rp523bn (0.77\u00d7 NI)** after \u2212Rp281bn (2Q26) and \u2212Rp238bn (3Q26); NWC jumped to Rp863.5bn (`S0`). **Affiliated concentration (OPTICS):** 1H26 related-party trade receivables **Rp3,999bn** (`F34`) vs Rp136.36bn third-party (`F35`, **96.7%** affiliated), **+Rp911bn YoY (+29.5%, `F41`)** vs 1H26 rev +8.9%; affiliated rev **78%** (`F33`; non-affiliated 22%, `F42`). 9M26 GM 9.5% vs FY25 9.98%; D&A restated EBITDA\u2212EBIT (`F6`/`F7`/`F37`\u2013`F40`: FY25 Rp630.3bn vs capex Rp566bn, `F8`). Unqualified audit, no special notation, PEFINDO **`idAA+`**, **LQ45 entrant** (2 Nov 2026, 0.17%, `F36`). Post-BS: **Bank Mega Rp180.1bn** cash (`F43`, optics flag on halting execution); buyback **Rp84.5bn** (`F46`); BPK Petrofin Rp536mn penalty / Rp16.8bn foregone rev (`F47`/`F48`, immaterial). FY25 DPS **Rp44.29** (45% payout, `F9`/`F10`). Zero manipulation-class flags.\n- **Macro tilt & WACC:** Brent **90.8** (`FY26E 96 / FY27E 84 / lt 75`, the house oil deck; +8.1% vs FY27E); SKK Migas capex **US$17.9bn** (+20% vs FY25 US$14.9bn, `F24`/`F25`). Oil lifts upstream tenders, not fixed-tariff haulage margins (`VAL_COMMODITY_CYCLICAL` / `LESSON-0001`). Damodaran IDR (`rf_idr 8.1204%`, `erp_mature 4.23%`, `crp_id 2.46%`, `default_spread 1.62%`, `\u03b2_u 1.00`, `\u03b2_L 1.0514`, `tax 22%`): **CoE 13.53%**, **Kd pre-tax 10.12%**, **WACC 13.19%** (vs prior `rf 7.45%`: 12.52%).\n- **10y FCFF DCF & cross-checks:** 30 Sep 2026 bridge: Cash Rp2,198.8bn + Bank Mega Rp180.1bn \u2212 Debt Rp373.2bn \u2212 Min. Rp1.6bn = **Net Cash Rp2,004.1bn (Rp275/sh)**. Base (FY26E/27E/28E FCFF **Rp421/905/959bn**; `GM 9.6%`, `NWC 4.5%`, `tg 4.0%`): **Bear (25%) Rp947** | **Base (50%) Rp1,593** (EV Rp9,611bn [54% explicit / 46% TV] + Net Cash; \u2212Rp103 vs `rf 7.45%`; ex-Mega Rp1,568) | **Bull (25%) Rp2,564** | **Prob-weighted Rp1,674**. Cross-checks: **BVPS Rp777/sh**; **45%-payout DDM Rp641/sh** (`Rp61.1 / (13.53% \u2212 4.0%)`)."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "I believe the market views Elnusa as a captive Pertamina fuel-haulage subsidiary with a permanent SOE discount, overlooking upstream mix recovery and net-cash compounding."
+    },
+    {
+      "heading": "New evidence",
+      "detail": null,
+      "markdown": "Prior kill **`T-INDO-ELSA-002`** (`2026-08-05`, `process`, `px_at_kill: Rp695.0`; now **\u221213.7%** lower, `143d` past 30d cooldown) omitted 1H26 upstream \u221211% YoY. **9M26 LK** (`S6`/`S7`, 27 Oct 2026) reverses the trend: rev **Rp12,130bn (+15.8% YoY, `F11`)**, NP **Rp681.55bn (+29.4%, `F12`)**, EBITDA **Rp1,300bn (+28%, `F13`)**, upstream **30%** (`F20`) vs **28%** FY25 (`F22`, ~+19.5% annualized). Backlog Jun-26 **Rp18.8T** (`F17`) post **Rp11.6T** 1H26 awards; LQ45 added ELSA (2 Nov 2026, `F36`)."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "South Research (the ELSA coverage file, `2026-12-25`) carries house rating **BUY** at **`tp_final` Rp1,687** (`+190.8%` TR from `Rp600`), blending 60% DCF (`Rp1,676`), 25% EV/EBITDA (`Rp1,559`, 6.24\u00d7 peer median), and 15% P/BV (`Rp534`, 0.687\u00d7) into `v0 Rp1,476`, rolled 12m with scenario weights. Our standalone Phase-1 Base DCF (**`Rp1,593`**) sits **Rp83 (\u22125.0%)** below `1,676` on lower explicit EV (`Rp9,611bn` vs `Rp10,212bn`) and uses **`Rp936\u20131,055bn`** implied NI (no cash-yield compounding; `7,291.88m` sh). The sharp gap is **governance**: we publish **45% DDM `Rp641/sh`** alongside **`96.7%`** affiliated receivables (`+29.5%` YoY) and **0.77\u00d7** 9M26 OCF, so we do **not** underwrite `Rp1,687`. Our trade target locks **`Rp947`** (Bear DCF, 41% below Base) and uses conservative `the liquidity feed` **`Rp6.49bn/d`** (vs coverage `Rp10.39bn/d`)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At **`Rp600`** (`0.77\u00d7` P/BV, `4.7\u00d7` FY26E P/E, `1.37\u00d7` FY26E EV/EBITDA incl. Mega, net cash **45.8%** of mcap), ELSA is a Pertamina-trapped vendor whose **55% retained earnings** never reach minorities \u2014 validating the **`Rp641`** DDM (+6.8% vs spot) and house reverse-DCF **\u221218.6%/yr** revenue shrinkage from FY27E.\n**Why wrong:** **9M26** broke the upstream decline (30% share, EBITDA +28%) against an **Rp18.8T** backlog (`F17`), **US$17.9bn** SKK Migas capex, and `Brent 90.8`. Meanwhile `Rp947` needs **zero** payout hike, **zero** Base-case growth, and **only 2.82\u00d7 FY26E EV/EBITDA / 1.22\u00d7 P/BV** \u2014 still a **41% discount** to Base DCF (`1,593`) and below the `Rp1,000` 52w high \u2014 while **LQ45** passive demand (`F36`) and the **Rp84.5bn** buyback (`F46`) support price discovery.\n**What proves us wrong:** Upstream drops below 26% of mix, LTM OCF stays under 0.70\u00d7 NI (trapped receivables), or Pertamina cuts the payout / absorbs PDSI at a non-arm's-length price."
+    },
+    {
+      "heading": "Microstructure, EV math & rupiah hurdle",
+      "detail": null,
+      "markdown": "- **Governance tension (DCF vs DDM):** Unreconciled **Rp1,593** DCF (+165%) vs **Rp641** 45%-DDM (+6.8%) is the core debate. Rather than pretending minorities own 100% of retained cash or shading `p_up` down twice (`SIZING \u00a71`), we move conservatism into **levels**: `target = Rp947` (Phase-1 Bear DCF, **+48% above DDM**, **\u221241% vs Base DCF**), `kill = Rp368` (own 4y avg P/BV `0.631\u00d7` = `Rp490` / 52w low `Rp492` less **1\u00d7 25% IDX ARB gap**).\n- **Momentum filter, liquidity & flows:** `MOMENTUM #11`, `mom12 +30.17%`, `mom6 +13.21%`, **`mom1 \u22121.64%`** (passes 1m-reversal filter; \u221235.3% off 52w high), vol `53.41%`, corr `0.62`, INDO governor `NONE` (dd \u22122.84%). `the liquidity feed` **`Rp6.49bn/d`** caps 7d exit at `Rp9.09bn` (60.6% of `Rp15.0bn` NAV; 10% cap = 1.2d at 20% ADV, 4.6d at 5% panic; board lot Rp60k). **Flows stale** (the foreign-flow feed empty; no flow claim). IDX free float `42.51%`.\n- **EV math (up-leg-only carry, `SIZING \u00a71`):** `entry 600`, `target 947` (`+57.8%`), `kill 368` (`\u221238.7%`). `net_div_yield_pct_pa` = **`8.67%`** (Phase-1 FY26E DPS `57.8 \u00d7 0.90` WHT / `600`). At unshaded `momentum_continuation` prior **`p_up 0.50`** (`0.75y` horizon), drag `1.0%`: `0.50 \u00d7 (57.8 + 8.67 \u00d7 0.75) + 0.50 \u00d7 (\u221238.7) \u2212 1.0` = **`+11.8%`**.\n- **Rupiah hurdle (`11.31%/yr`, the government bond curve `2026-12-23`, 5y 8.05%, 10y 8.12%):** **CLEARS** \u2014 **`+15.8%/yr` simple** (+4.5pp) / **`+16.1%/yr` CAGR** (+4.8pp). Zero-div price-only: `+8.5%` (`+11.4%/yr`); trailing FY25A DPS (`44.29`, `6.64%` net): `+11.0%` (`+14.7%/yr`). **Knife-edge:** breakeven **`p_up = 0.467`** (simple); shading `p_up` to `0.45` drops EV to `+6.7%` (**`+8.9%/yr` \u2014 FAILS**).\n- **Asymmetry & Kelly:** `up/|down|` = **`1.59`** vs library **`1.36`** (no symmetry trap). Own-Kelly **`+47.0%`** (qK `11.7%`) vs library-Kelly **`+60.6%`**. Existing `oil_gas`/`energy` load (`10%` NAV) adds a `16.1%` correlation haircut (`the sizing engine` ref: `9.85%` NAV; `sizing:` left for PM). Macro: `balance_of_payments_pressure / CAUTIOUS`, `BI_RATE 6.25%`, `commodity bloc: NEUTRAL` (`2026-12-26`)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **96.7% affiliated receivables surging faster than sales:** Related-party AR **Rp3,999bn** (`F34`, +Rp911bn YoY, **+29.5%**, `F41`) vs 1H26 rev +8.9%; 78% affiliated rev (`F33`) leaves minorities blind to transfer pricing.\n2. **9M26 cash-conversion drop:** OCF slid to **Rp523bn (0.77\u00d7 NI)** after \u2212Rp281bn (2Q26) and \u2212Rp238bn (3Q26); FY26E NWC absorbs **\u2212Rp486bn** (`S0`/`S7`).\n3. **DDM ceiling & SOE consolidation risk:** 45%-payout DDM is **`Rp641/sh`** (+6.8% vs spot) while Pertamina/Danantara consolidation (PDSI absorption) threatens the Rp2.0T net-cash pillar.\n4. **No audited FY25\u201326 annual report:** IR site WAF-blocked; D&A (`F7`/`F37`\u2013`F40`) is derived EBITDA\u2212EBIT until FY26 audited LK (Mar 2027)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is September 2027 and this position lost 30\u201340%. Related-party AR stayed bloated, OCF stuck below 0.70\u00d7 NI, and Pertamina directed a non-arm's-length PDSI merger consuming the Rp2.0T net cash and cutting DPS below Rp44.29. Upstream fell back under 26% as SKK Migas awards slipped; the stock broke `Rp490` and gapped one 25% ARB band into **`Rp368`** on thin selloff liquidity (`Rp6.49bn/d` ADV), where 5% panic participation stretched exit past four sessions."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "(Drew appends verbatim; survives the Judge verdict \u2014 never edited by a later stage)"
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "Drew (2026-12-26)",
+      "markdown": "1. **Fact-check & timestamps (`S6`/`S7`/`S12`/`S16`/`S22`/`S23`):** Load-bearing numbers verify; `estimates_committed_at` (`10:33:49`) precedes `draft` (`10:45:34`). Precision: `S7` rounds 30 Sep cash to Rp2.1T (pack Rp2,199bn); Rp1,000 is intraday high \u2014 screen `\u221235.34%` implies ~Rp928 close high, so **Rp947** demands a *new close high* inside 9m. `[MINOR]`\n2. **Disconfirming fact \u2014 tax refund masks weak OCF (`S22`/`S23`):** 1H26 OCF (Rp761bn) held a **Rp526.96bn tax restitution** (`S22`/`S23`; `S23` cites Rp391bn ex-refund vs Rp234bn raw diff). After **2Q26 \u2212Rp281bn** and **3Q26 \u2212Rp238bn** (pack), 9M26 ex-refund OCF is **\u2212Rp4bn to +Rp153bn** vs **Rp682bn NP** (cash fell Rp2.88T\u2192Rp2.20T in Q3). Kill #4 (`LTM<0.70\u00d7`) is masked by 4Q25\u2019s **+Rp1.10T** OCF. `[MATERIAL]`\n3. **Disconfirming fact \u2014 backlog & GM erosion (`S6`/`S22`/`S23`):** 1H26 GM fell **90bp** (10.4%\u21929.5%, `S23`); 9M26 gross profit grew **+6.8%** vs COGS **+16.8%** (`S6`). NP (+29.4%) rode SG&A cuts (\u221210.3%), finance cost (\u221237.8%), and other income (+124%). Backlog **shrank \u221213%** Jan\u2013Jun 2026 (Rp21.6T\u2192Rp18.8T, `S22`); upstream took only **Rp1.6T (13.8%)** of new awards vs Rp9.0T distribution. `[MATERIAL]`\n4. **Archetype & hurdle cliff (`the base-rate library`):** `\u221235.3%` off high (`\u221240%` intraday), `mom1 \u22121.64%`, `vol 53.4%`, `flow_stale: True` is a drawdown chart, not clean `momentum_continuation` (`0.50`). At `commodity_capex_turnaround` (`0.42`), EV falls to **+3.6% (+4.8%/yr)**, failing the **11.31%/yr** hurdle. Breakeven `p_up` is **0.467** (0.474 FY25A DPS Rp44.29; 0.499 zero-div). `0.75\u00d78.67%` assumes unapproved FY26E DPS (+30.5%); June-27 payout (ex 18 Jun) is binary. `[MATERIAL]`\n5. **DDM gap & governance (`S16`/`S22`):** **Rp947** is **+48%** above FY27E DDM (Rp641), **+104%** above trailing DDM (Rp465), needing **1.22\u00d7 P/BV** (**1.9\u00d7** 4y avg `0.63\u00d7`, **+79%** over peak `0.68\u00d7`) and **7.4\u00d7 P/E** (range 4.4\u20136.0\u00d7) in 9m. With 96.7% affiliated AR (+29.5% YoY), 78% Pertamina rev, and Bank Mega backlash (Mampang HGB 95/97 lifted post-MA, `S16`), `LQ45` (0.17%) and Rp84.5bn buyback (1.9% mcap) cannot force re-rating. `[MATERIAL]`\n6. **Overlap & pre-mortem:** `kill: 368` (\u221238.7%) and `up/|down| 1.59` are coherent, but `INDO` holds **10% NAV** `oil_gas`/`energy` (`T-INDO-MEDC-001`) while Brent (90.8) fades \u22127.5% to FY27E 84.0 (`CAUTIOUS`, 10y SBN 8.12%). Pre-mortem: weak 4Q26 unwinds 4Q25\u2019s OCF base, exposing Rp492 on thin Rp6.49bn/d exits. `[MATERIAL]`\n7. **Stop-objecting price:** **Rp490/sh** (0.63\u00d7 BVPS) or **4Q26 ex-refund OCF >0.8\u00d7 NI**.\n\n**Verdict: `MAJOR_REVISION`** \u2014 Reconcile ex-refund 9M26 OCF, \u221213% backlog shrinkage, and a 1.9\u00d7-average P/BV target on a \u221235% drawdown chart before clearing the 11.31%/yr hurdle."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Dani (2026-12-26)",
+      "markdown": "1. **Fact-check:** Accepted. `S7` rounds cash to Rp2.1T (pack Rp2,199bn); `\u221235.3%` implies ~Rp928 close high, so `Rp947` needs a new close high.\n2. **Tax refund (`S22`/`S23`):** Conceded \u2014 material miss. 1H26 OCF (Rp761bn) included **Rp526.96bn** restitution (`S23`: Rp391bn ex-refund vs Rp234bn raw). Post Q2 (\u2212Rp281bn) and Q3 (\u2212Rp238bn), **9M26 ex-refund OCF is \u2212Rp4bn to +Rp153bn vs Rp682bn NP (0.00\u20130.23\u00d7 NI)** \u2014 gutting `0.77\u00d7` and FY26E DPS (`Rp57.8`). Kill #4 (`LTM<0.70\u00d7`) is masked by `4Q25` (+Rp1.10T); seasonal Q4 collections may rescue FY26, unverified today.\n3. **Backlog & GM (`S6`/`S22`/`S23`):** Conceded. Backlog fell **\u221213%** (Rp21.6T\u2192Rp18.8T); upstream won **13.8%** (Rp1.6T) vs Rp9.0T distribution. 1H26 GM fell **90bp** (10.4%\u21929.5%); 9M26 GP (+6.8%) trailed COGS (+16.8%), NP (+29.4%) leaning on SG&A (\u221210.3%), finance (\u221237.8%), other income (+124%). Offset: 9M rev accelerated (+15.8%), upstream 30%.\n4. **Archetype (`p_up 0.50\u21920.42`, bought by #4):** Conceded. Drawdown chart (`\u221235.3%`, `mom1 \u22121.64%`, `vol 53.4%`, `flow_stale`) fits `commodity_capex_turnaround` (`0.42`, `3.0y`). At **Rp600**, EV fails **11.31%/yr**: **+3.6% (+4.8%/yr)** over 0.75y; **+11.8% (+3.9%/yr)** over 3.0y (FY25A DPS: +3.1%/yr).\n5. **DDM & governance (`S16`):** Conceded. `Rp947` (1.22\u00d7 BVPS, 1.9\u00d7 4y avg `0.63\u00d7`, +48% vs DDM `Rp641`, +104% vs `Rp465`) lacks forcing catalysts alongside 96.7% affiliated AR and Mampang HGB 95/97 settlement. Locked DCF untouched.\n6. **Overlap:** Accepted. `INDO` holds 10% energy (`MEDC-001`); Brent fades to FY27E `84.0` (`CAUTIOUS`).\n7. **Decision \u2014 recommend `KILL` (`fragile_estimates`/`valuation`):** At **Rp490** (`0.63\u00d7` BVPS, kill `368`, `3.0y`, `p_up 0.42`), EV yields **+34.0%** FY25A DPS (11.33%/yr simple, **10.24% CAGR**) or **+37.1%** FY26E DPS (12.37%/yr simple, **11.09% CAGR**; zero-div 7.9%/yr). Do not rest a blind Rp490 limit; **revisit** post-FY26 audited LK (ex-refund OCF >0.8\u00d7 NI) or spot \u2264Rp490. `ev_math` shifts \u00b116% (`expected_pct` flat); no re-attack trigger."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Aldrich (2026-12-26)",
+      "markdown": "**Verdict: `KILL` | `reason_tag: fragile_estimates` | No `size_multiplier`.**\n\n*Calibration & pipeline:* Applying the standing correction (test `PASS_REDUCED` at a price or `REVISE` before killing; avoid vague `other`). `the thesis linter` passes (`problems: []`); `estimates_committed_at` (`10:33:49`) \u2192 `draft` \u2192 `attacked` (Drew, verbatim) \u2192 `revised` are monotonic and adversarial.\n\n1. **Prior kill re-test (`LESSON-0004`):** `T-INDO-ELSA-002` (`process`, `Rp695`, `2026-08-05`) is stale \u2014 ELSA-003 fixes process and captures 9M26 rev (+15.8%). This re-kill at `Rp600` (`\u221213.7%`) is **not** a price-only objection because printed quality deteriorated materially inside the filings (`S6`/`S22`/`S23`).\n2. **Dispositive flaw \u2014 masked cash conversion:** 1H26 OCF (`Rp761bn`) embedded a one-off `Rp526.96bn` tax restitution (`S22`/`S23`). Post 2Q26 (`\u2212Rp281bn`) and 3Q26 (`\u2212Rp238bn`), **9M26 ex-refund OCF is `\u2212Rp4bn` to `+Rp153bn` vs `Rp681.55bn` NP (`0.00\u20130.23\u00d7 NI`)** \u2014 invalidating headline `0.77\u00d7` and unverified FY26E DPS (`Rp57.8`). Cash dropped `Rp2.88T \u2192 Rp2.20T` in Q3; Kill #4 (`LTM < 0.70\u00d7`) is masked only by 4Q25's `+Rp1.10T`.\n3. **Backlog, margin & optics:** Backlog shrank **`\u221213.0%`** Jan\u2013Jun 2026 (`Rp21.6T \u2192 Rp18.8T`, `S22`; upstream only `13.8%` of awards). 1H26 GM eroded **`90bp`** (`10.4% \u2192 9.5%`, `S23`); 9M26 GP (`+6.8%`) trailed COGS (`+16.8%`), NP leaning below gross profit. Affiliated AR (`96.7%`, `+29.5%` YoY) and `78%` related-party revenue heighten governance optics.\n4. **Hurdle failure (`LESSON-0005`):** Up-leg-only carry vs **`11.31%/yr`** sovereign hurdle (the government bond curve, `2026-12-23`, 10y `8.12%`). Under `commodity_capex_turnaround` (`p_up 0.42`, `3.0y`) at `Rp600`, EV returns **`+11.8%` (`+3.9%/yr` simple / `+3.8%` CAGR)** \u2014 failing by **\u22127.4pp** (`FY25A` DPS: `+3.1%/yr`; zero-div: `+0.3%/yr`). Even at `Rp490`, CAGR fails (`+10.2%` `FY25A`, `+11.1%` `FY26E`).\n5. **Coverage & revisit:** Reconciles explicitly with house coverage (`BUY` `Rp1,687`, `2026-12-25`); South Research should review restitution-adjusted OCF and backlog. Revisit only on FY26 audited LK proving ex-refund OCF `>0.8\u00d7 NI`.\n\n*Session close:* 1 chain judged (`1 KILL`); not passable today \u2014 cash-flow impairment fails quality and hurdle even at `Rp490`."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block above records the sizing engine output; deviation only downward)"
+    }
+  ]
+}

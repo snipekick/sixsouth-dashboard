@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-LPPF-001",
+  "title": "Matahari Department Store (LPPF.JK)",
+  "meta": {
+    "id": "T-INDO-LPPF-001",
+    "book": "INDO",
+    "ticker": "LPPF.JK",
+    "name": "Matahari Department Store",
+    "sector": "CONSUMER",
+    "factors": [
+      "domestic_cycle",
+      "idr_defensive"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "derated_compounder_rerating",
+    "status": "judged",
+    "verdict": "PASS_REDUCED",
+    "size_multiplier": 0.25,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-26T10:27:31+07:00",
+    "drafted": "2026-12-26T10:34:54+07:00",
+    "judged": "2026-12-26T10:58:06+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 1400.0,
+    "target": 2881.0,
+    "kill": 1123.0,
+    "max_chase_pct": 2.0,
+    "entry_mode": "limit",
+    "target_rationale": "Phase-1 Base pre-IFRS-16 DCF (13.19% WACC, 0.80x non-op, 75% payout); implied exit EV/EBIT 7.1x",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 105.8,
+    "p_down": 0.6,
+    "down_pct": -19.8,
+    "net_div_yield_pct_pa": 14.59,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 47.0,
+    "horizon_years": 3.0,
+    "carry_pct": 43.77,
+    "kelly_full_pct": 151.9
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": "HOLD (Voss VETO: missing the LPPF dossier & the price snapshot; script_pct=10.0, 0.25x ceiling=2.50% NAV)"
+  },
+  "base_rate": {
+    "rate": 0.4,
+    "source": "the base-rate library derated_compounder_rerating (house prior; n=15, 3y, +50/-30)",
+    "library": {
+      "rate": 0.4,
+      "base_up_pct": 50.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 1123.0,
+      "action": "exit_full",
+      "note": "Phase-1 Bear at 14.81% WACC (IDR 1,497) less 1x 25% ARB band (the fund rules L184) for Rp2.15bn/d ADV; thesis-invalidating, NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-04-15",
+      "action": "review",
+      "condition": "Audited FY26 LK lacks unqualified opinion, economic FCF falls below Rp550bn, or AGM sets FY26 DPS < Rp175 (below 50% payout)"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": -3.5,
+      "action": "review",
+      "name": "annual_sssg_pct",
+      "source": "IDX audited/quarterly LK & results deck"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 6.0,
+      "action": "review",
+      "name": "pre16_ebit_margin_pct",
+      "source": "IDX LK ex-cash lease outflow"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "gross_sales": [
+        12297.4,
+        11027.8,
+        10850.0,
+        10796.0,
+        10850.0
+      ],
+      "ebit": [
+        1295.8,
+        1024.7,
+        857.0,
+        842.0,
+        857.0
+      ],
+      "net_income": [
+        827.7,
+        725.4,
+        749.0,
+        674.1,
+        689.0
+      ],
+      "eps": [
+        366.3,
+        321.2,
+        336.3,
+        302.7,
+        309.3
+      ],
+      "dps": [
+        300.0,
+        250.0,
+        252.0,
+        227.0,
+        232.0
+      ]
+    },
+    "valuation": {
+      "method": "Pre-IFRS-16 FCFF DCF (WACC 13.19%, 10y fade, g 1.8%, non-op 0.80x)",
+      "bear": {
+        "value": 1648.0,
+        "basis": "GS -3.5%->-1.0%, pre-16 EBIT 6.0%, 0.50x non-op, 50% payout (14.81% sens: 1,497)"
+      },
+      "base": {
+        "value": 2881.0,
+        "basis": "GS -0.5%->+1.8%, pre-16 EBIT 7.9%, 0.80x non-op, 75% payout (14.81% sens: 2,549)"
+      },
+      "bull": {
+        "value": 3815.0,
+        "basis": "GS +2.5%->+2.5%, pre-16 EBIT 9.2%, 1.00x non-op, 80% payout (14.81% sens: 3,344)"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-26T10:34:54+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-26T10:42:14+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revised",
+      "at": "2026-12-26T10:55:43+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-26T10:56:37+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-26T10:58:06+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    },
+    {
+      "stage": "risk_checked",
+      "at": "2026-12-26T11:09:15+07:00",
+      "actor": "Voss",
+      "role": "RISK_OFFICER"
+    }
+  ],
+  "kill_reason": null,
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 2026-12-26T10:27:31+07:00, before any market number",
+      "markdown": "Locked verbatim from an internal file (quarantine: the assumptions sheet leaked a Nov-14 price; discarded and unused).\n- **WACC:** `rf_idr` **8.1204%** (the house macro deck, 2026-12-23), default spread 1.62%, ERP 4.23%, CRP 2.46%, \u03b2=1.00 \u2192 **13.19%** (+19bp above 11\u201313% card band; raw additive sensitivity **14.81%**).\n- **Pre-IFRS-16 fix & owner earnings:** `S4` Note 28 shows cash lease outflows of Rp541.4bn (9M26, `F56`) and Rp729.5bn (FY25, `F73`); all lease cash is expensed in opex. Economic FCF (`CFO\u2212capex\u2212lease cash\u2212interest`) was **Rp894.5bn** (FY24, 108% of NI) and **Rp780.2bn** (FY25, 108%), covering dividends Rp668.2bn (`F59`) and Rp556.8bn (`F5`). Ex-lease net cash is **+Rp43.7bn** (`F16`/`F74`\u2013`F75`). Sloan accruals normalize from \u221218.3% to **\u22124.1%** (FY25). PwC FY25 unqualified (`S2` p.191; fee Rp2.53bn, `F33`).\n- **DCF drivers:** Base GS \u22120.5%\u2192+1.8%, pre-16 EBIT **7.8\u20137.9%**, FA capex 1.7% vs ex-ROU D&A 1.6% (+0.1% net), NWC \u22127.0% GS, 10y fade to terminal g **+1.8%** (<3.28% CPI). Implied exit EV/EBIT **7.1x**. Non-op assets: IP Rp195.5bn (`F48`) + Nobu Bank level-1 FV Rp364.0bn (`F49`, `S4` Note 8) = Rp559.5bn (Rp251/sh), haircut 0.80x Base.\n- **Fair values (13.19% / 14.81%):** Bear (25%) **1,648 / 1,497**; Base (50%) **2,881 / 2,549**; Bull (25%) **3,815 / 3,344**; Prob-weighted **2,806 / 2,485**. Sensitivities (13.19%): WACC 12.0% \u2192 **3,192**; EBIT 6.0% \u2192 **2,243**; EBIT 9.5% \u2192 **3,425**. Note FY26E NI (Rp749bn) includes Rp75.5bn non-recurring other gain (`F70`)."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "Mid-market department stores face e-commerce and soft wage headwinds; LPPF is a mature high-payout cash generator gated by lease renewals, private-label margins, and controller distribution."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "South Research (the LPPF coverage file, asof 2026-12-25) rates **BUY** at house target **Rp4,235** (`+175.1%` TR), down from the Nov-15 published the shared memory summary (**Rp5,085**, stale pre-hike `rf_idr` 6.95%/7.45%) after lifting `rf_idr` to 8.12%. Our Base **Rp2,881** sits **32% below Rp4,235** for two reasons: (1) we deduct all cash lease outflows pre-IFRS-16 rather than adding back ROU depreciation in `fcff` (`Rp1,414.6bn` FY25 engine vs `Rp780.2bn` economic FCF) and valuing against lease-inclusive net debt; and (2) we use **13.19%** WACC (vs engine `12.55%`) and 0.80x non-op haircut. **Audit catch:** the report \u00a76/`F68` misread Multipolar's Series C shares (`164.8m`, 7.40%) as a >20% sale; `S4` Note 14 p.62 proves Multipolar still holds **209.992m shares (9.43%)** across A/B/C. On discarded card `INDO-LPPF`, filings close the anchor gap, though macro `AVOID` stands."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At Rp1,640 (4.9x Phase-1 FY26E EPS; 12.5% net FY27E yield), LPPF is a melting ice cube facing `balance_of_payments_pressure` / `CAUTIOUS`, `BI_RATE 6.25%`, and `consumer discretionary: AVOID` (`the macro regime memo`), forcing a structural wind-down.\n**Why wrong:** Even holding flat-to-negative real gross sales (\u22121.6% FY26E, \u22120.5% FY27E), economic FCF covers 75% payouts while DP mix (34.4%, 41.5% margin vs 31.6% CV, `F34`/`F53`\u2013`F54`) buffers margins and inventory normalized to +0.5% yoy (`F19`/`F52`). House reverse DCF prices \u221212.5%/yr shrinkage; actual 9M26 SSSG is **+0.3%** (`F12`). Thin sell-side coverage (`NEGLECTED #2`) leaves the 31m treasury retirement and intact Multipolar register under-appreciated.\n**What proves us wrong:** Structural mall traffic erosion pushes SSSG below \u22123.5%, pre-16 EBIT margin falls under 6.0%, or lease renewals/controller cuts break the payout below 50%."
+    },
+    {
+      "heading": "Microstructure, EV math & rupiah hurdle",
+      "detail": null,
+      "markdown": "- **Liquidity & flows:** Screen (`2026-12-26`) prints `Rp1,640`, `ADV Rp2.15bn/d` (coverage `Rp2.39bn/d`), vol 17.01%, corr 0.57, mom12 +12.4%, mom1 \u22120.3%, off-52w \u22124.68%. Liquidity barely clears the Rp2bn floor: `20% ADV \u00d7 7d` caps exitable size at **Rp3.02bn** (board lot Rp164k; 2.3d per Rp1bn). **Flows stale** (the foreign-flow feed empty; no flow claim made). Auric holds 43.1% (`F50`, no pledge disclosed in `S2`); Multipolar 9.43% (`S4` Note 14). CIMB Facility 3 (`Rp100bn`, `F75`) pledges cash/inventory (`S4` Note 13).\n- **EV math (up-leg-only carry, SIZING \u00a71):** `entry 1,640`, `target 2,881` (`+75.7%`), `kill 1,272` (`\u221222.4%`, Bear `1,497` less 1\u00d7 15% ARB gap). `net_div_yield_pct_pa` = **12.46%** (FY27E DPS Rp227 \u00d7 0.90 WHT / 1,640, avoiding FY26E's one-off gain). `fee_tax_drag_pct` = **1.0%** (`the fund rules` `IDX_equity`). At `neglected_midcap_discovery` prior **`p_up 0.44`** (unshaded; 2.5y horizon): `expected_pct = 0.44\u00d7(75.7 + 12.46\u00d72.5) + 0.56\u00d7(\u221222.4) \u2212 1.0` = **`+33.5%`**.\n- **Rupiah hurdle (`11.31%/yr`, the government bond curve 2026-12-23, 5y 8.05%, 10y 8.12%):** **CLEARS tightly** at `entry 1,640` \u2014 **`13.4%/yr` simple** (+208bp) and **`12.2%/yr` CAGR** (+92bp). Breakeven `p_up` = **0.400** (simple) / **0.419** (CAGR). **Stresses that FAIL 11.31%:** raw additive `14.81%` WACC (`target 2,549` \u2192 `+24.5%`, `9.8%/yr` simple); zero-dividend price-only (`+19.7%`, `7.9%/yr`). Carry is load-bearing. A patient limit at Rp1,550 would lift EV to `+41.2%` (`16.5%/yr` simple).\n- **Asymmetry & Kelly:** `up/|down|` = **4.51** vs library **1.83** (no symmetry trap). Own-Kelly **`134.8%`** vs library-Kelly **`44.8%`**; quarter-Kelly is far above the **Rp3.02bn** liquidity ceiling. 100-bet check: comfortable only at liquidity-capped starter sizing given macro `AVOID`."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **FY25 top-line & SSSG contraction:** FY25 gross sales fell \u221210.3% to Rp11,027.8bn (`F60`) with SSSG \u22127.5% (`F1`); 3Q26 SSSG slipped back to \u22120.1% (`F55`).\n2. **Macro tightening & rate-sensitive `AVOID`:** `BI_RATE` hit 6.25% (`12-16`), PHEI 10y SBN 8.12% (`12-23`), pushing `needed_pct_a_year` to 11.31% and squeezing discretionary credit (`the macro regime memo`).\n3. **Working-capital & cash drawdown:** April 2026 dividend pulled cash from Rp448.3bn to Rp143.7bn (`F74`) alongside a new Rp100bn bank loan (`F75`), showing tight intra-year headroom.\n4. **FY25 inventory spike & unaudited 9M26:** Inventory jumped +31.2% in FY25 (`F62`\u2013`F63`) before normalizing (+0.5% 3Q26, `F19`/`F52`); 9M26 LK is unaudited (Q4 true-up risk)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is mid-2029 and this position lost 30%. Higher `BI_RATE` and e-commerce drove sustained \u22124% SSSG while mall landlords raised lease renewals above the Rp729.5bn FY25 cash baseline (`F73`). Pre-16 EBIT dropped below 6%, management cut FY26\u201327 DPS below Rp150 to fund cash needs, and the thesis broke below Rp1,497 \u2014 where Rp2.15bn/d liquidity turned an exit into two ARB-locked sessions filling near Rp1,150\u20131,272."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log Bear Attack \u2014 Drew (2026-12-26)",
+      "markdown": "**Verdict: `KILL_RECOMMENDED`.** Thin, cache-absent liquidity (`Rp2.15bn/d`) plus rising fabric/FX COGS fails the `11.31%/yr` rupiah hurdle under `the fund rules`'s real 25% ARB band, raw `14.81%` COE, or the 50% payout floor.\n\n1. **Fact-check & anti-gaming [MINOR]:** `S4` Note 28 confirms `Rp541.4bn` 9M26 lease cash (`2,569.9+0.6+149.4\u2212541.4\u22129.0=2,169.6`), `S2` p.207 confirms `Rp729.5bn` FY25 (`780.2bn` econ FCF), and `S4` Note 14 p.62 confirms Multipolar holds `209.992m` (9.43%). Pipeline clean (`10:27:31\u219210:34:54`; leak disclosed). Nuance: `Rp75.5bn` other gain (`S4` Note 20) includes `Rp50.5bn` recurring bazaar income (9M25 `Rp52.7bn`); `3Q26` NI rounded to `Rp0bn` (`S3` p.5), pushing ~13% of FY26E onto Q4.\n2. **Cache omission & liquidity [FATAL]:** `the liquidity feed` and `the price snapshot` omit `LPPF.JK` \u2014 blocking `the risk checker`/`the entry stager` fail-closed today (Constitution \u00a77), unflagged by analyst. Screen `ADV Rp2.15bn/d` sits `Rp0.15bn/d` (+7.7%) over the `Rp2.0bn/d` floor (`RALS-001` killed on `liquidity`). `the sizing engine` caps at `10%` (`Rp1.5bn`), ~3.5 exit days at 20% ADV; zero fills through ARB lock.\n3. **25% ARB & hurdle fragility [FATAL]:** `the fund rules` L184 sets **25% ARB** (`Rp>200\u20135,000`), not 15%: `1,497\u00d70.75=Rp1,123` (`\u221231.5%`). With all Base inputs intact, EV drops to `+28.3%` (**`10.50%` CAGR**, <`11.31%`). Single-assumption breaks kill it: raw `14.81%` COE (`2,549`; engine the company model uses `\u03b2_L=1.336`, COE `15.44%`) \u2192 `9.81%` simple/`9.17%` CAGR (`7.36%` at `1,123`); 50% minimum payout (`Rp151/sh`, `S2` p.84; `8.29%` net) \u2192 `10.67%` CAGR (`8.90%` at `1,123`).\n4. **Archetype & macro [MATERIAL]:** `neglected_midcap_discovery` (`0.44`) demands a concrete catalyst; thesis names none (`catalyst_date: null`, flows stale). FY25 GS `\u221210.3%`, SSSG `\u22127.5%`, 7 closures (`S2`), and 3Q26 SSSG `\u22120.1%` fit `derated_compounder_rerating` (`0.40`\u2192`10.47%` CAGR) or `turnaround_restructuring` (`0.32`\u2192`6.82%`). Macro holds `consumer discretionary: AVOID`; live `ERAA.JK` triggers a 17% correlation haircut.\n5. **Omitted disconfirming facts [MATERIAL]:** `S3` p.4 flags Cotton `+16.3%`, PTA `+30.3%`, IDR `+6.5%` weaker avg (`18,425` spot = `+11.8%` vs 2025): lifting DP mix (`31.2%\u219234.4%`) puts that COGS hit on LPPF's balance sheet. `S3` p.2: 3Q26 clothing sales `\u22123.8%`, CCI `127.2\u2192117.8`. `S4` Note 4/13 pledges *all* bank accounts plus inventory for CIMB Facility 3 (`Rp100bn` drawn; cash fell `Rp448bn\u2192Rp144bn`).\n6. **Non-op & governance [MATERIAL]:** `Rp364bn` Nobu Bank (`S4` Note 8, unmonetized since 2023, `\u2212Rp7.3bn` OCI) and `Rp195.5bn` IP sit under Auric (`43.1%`) + Multipolar (`9.43%`, Lippo IT/leases, Note 24); `0.80x` overstates minority value by ~`Rp100/sh` vs `0.40x`.\n7. **Pre-mortem steelman [MINOR]:** Cotton/PTA reflates DP inventory, forcing markdowns that cut FY27 DPS `<Rp150` while `Rp2.15bn/d` gaps through `Rp1,123`.\n\n**Stop-objecting condition:** `the liquidity feed`/`the price snapshot` carry `LPPF.JK` (`ADV\u2265Rp2.0bn/d`) AND entry `\u2264Rp1,400`."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Dani (2026-12-26)",
+      "markdown": "1. **Fact-check \u2014 accept.** Note 20 confirms `Rp50.5bn` recurring bazaar income inside `Rp75.5bn` other gain; Q4 holds ~13% of FY26E NI. Phase-1 estimates stay locked.\n2. **Cache/liquidity \u2014 partial concede.** `the liquidity feed` (`10:41`) now carries `LPPF.JK` (`Rp2.15bn/d`), while `the price snapshot` (`10:00`) omits it \u2014 same gap as `AALI.JK` (`12-19`). Fail-closed `HOLD` until refresh, not a permanent veto at `ADV>=Rp2.0bn/d`; `Rp1.5bn` cap (~3.5 exit days) retains ARB risk.\n3. **25% ARB & hurdle \u2014 concede `1,640`; test `1,400`.** `the fund rules` L184 sets 25% ARB: `kill=1,497\u00d70.75=Rp1,123` (vs `1,272`). At `1,640`, Base drops to `10.50%` CAGR (`7.81%` at `0.40/3y`) \u2014 dead. At **`entry=1,400`** (locked `2,881` unchanged): `up +105.8%`, `down \u221219.8%`, `net_div 14.59%`, `EV +47.0%` (`15.65%` simple, `13.69%` CAGR, +238bp vs `11.31%`, breakeven `p_up 0.347`). Survives `50%` payout (`12.16%` CAGR) and `0.40x` non-op (`12.95%`); `14.81%` raw COE (`2,549`) sits at `11.19%` CAGR (`12.49%` simple). Combined `14.81%+50%` (`9.59%`) and `2\u00d7ARB 842` (`10.50%`) fail CAGR.\n4. **Archetype/macro \u2014 concede.** Cut `neglected_midcap_discovery` (`0.44`, 2.5y) to `derated_compounder_rerating` (`0.40`, 3.0y; lib-Kelly `13.3%`, own `145.4%`, `up/|dn| 5.35` vs `1.67`) \u2014 no catalyst claimed. `turnaround_restructuring` (`0.32/2.5y`) clears (`11.43%` CAGR). Macro `AVOID`/`ERAA.JK` haircut stay.\n5. **Cotton/PTA/CIMB \u2014 partial concede.** Higher DP mix exposes COGS to Cotton/PTA/IDR; Note 4/13 pledges cash/inventory. Tolerable at `<=1,400` with `pre16_ebit<6.0%`/`SSSG<\u22123.5%` kills.\n6. **Non-op \u2014 partial concede.** `0.40x` (`2,781`, `\u2212Rp100/sh`) trims EV `\u22122.9pp` (`12.95%` CAGR).\n7. **Pre-mortem \u2014 accept.** `1,400` cuts 1\u00d7ARB loss (`\u221219.8%` vs `\u221231.5%`), not `2\u00d7ARB` (`842`).\n\n**Proposal: `PASS_AT_A_PRICE` at `Rp1,400`** (`1,640` is `+17.1%` above, past `stage_within_pct 10%` ceiling `1,540`; refresh `the price snapshot`). `up_pct` (`+39.8%` rel) and `expected_pct` (`+40.0%` rel) moved >20% strictly via `1,640\u21921,400` cut (no `new evidence:`) \u2192 **Drew re-attack before Judge.**"
+    },
+    {
+      "heading": "Bear re-attack",
+      "detail": "Drew (2026-12-26)",
+      "markdown": "**Verdict: `SURVIVES_WITH_SCARS`.** Cutting entry to my exact stop-objecting price (`Rp1,400`, vs `Rp1,640` live `+17.1%`) with `the fund rules`'s 25% ARB `kill: 1,123` (`1,497\u00d70.75`) flips the thesis from fatal to **size-shrinking** under V4.\n\n1. **Math verified:** `up +105.8%`, `down \u221219.8%`, `net_div 14.59%` (`227\u00d70.9/1,400`), `p_up 0.40`, `3.0y` \u2192 `EV +47.0%` (`15.65%` simple, **`13.69%` CAGR**, `+238bp` vs `11.31%`). Standalone `50%` payout (`12.17%`), `0.40x` non-op (`12.95%`), and `turnaround` `0.32/2.5y` (`11.43%`) all clear.\n2. **Residual scars (size, not kill):** Raw `14.81%` COE (`2,549`) sits at `11.19%` CAGR (`\u221212bp`; `12.49%` simple). Combined `14.81%+50%` (`9.59%`) and `2\u00d7ARB 842` (`10.50%` CAGR) fail, while Cotton/PTA/IDR DP COGS, CIMB's cash/inventory pledge, macro `AVOID`, and `~3.5d` exit liquidity (`Rp2.15bn/d`) remain unmitigated.\n3. **Cache gate (still half-open):** `the liquidity feed` now carries `LPPF.JK` (`Rp2.15bn/d`), satisfying ADV, but `the price snapshot` **still omits it** \u2014 blocking fail-closed staging today until refreshed.\n\n**For Judge:** `PASS_REDUCED` (`0.25x\u20130.50x`) **only at `\u2264Rp1,400`**, gated on `the price snapshot` carrying `LPPF.JK`; never chase above `1,400`."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Judge Verdict \u2014 Aldrich (2026-12-26)",
+      "markdown": "**Verdict: `PASS_REDUCED` \u00b7 `size_multiplier: 0.25` \u2014 strictly at `<= Rp1,400`, gated on `the price snapshot` carrying `LPPF.JK`.** Standing correction: inception\u2192Oct-15 produced 35/40 kills (12/28 left gains); under V4, uncertainty shrinks size rather than forcing a cooldown.\n\n1. **Process & lint:** `the thesis linter` passed (`problems: []`; 2,104w > 1,600w warning). Phase-1 committed `10:27:31` before draft `10:34:54`; `attacked \u2192 revised \u2192 attacked` chain monotonic with verbatim Bear logs. Post-attack EV lift comes solely from cutting `entry` `1,640\u21921,400` (`target 2,881` locked), not an unflagged estimate raise.\n2. **Base rate & citations (`a`\u2013`b`):** `derated_compounder_rerating` (`p_up 0.40`, `3.0y`) matches `the base-rate library` unshaded. Load-bearing inputs cite archived filings (`S2`\u2013`S4`); pre-IFRS-16 lease cash (`Rp729.5bn` FY25, `Rp541.4bn` 9M26) and Multipolar's `209.992m` shares (`S4` Note 14) reconcile `Rp2,881` (\u221232% vs the company model `Rp4,235`: IFRS-16 FCFF & `12.55%` WACC; Nov-15 `Rp5,085` used stale `rf_idr`).\n3. **Math & Drew's strongest point (`c`):** Per `LESSON-0005` (up-leg-only carry, `25%` ARB `kill: 1,123`), `entry 1,400` yields `up +105.8%`, `down \u221219.8%`, `net_div 14.59%`, **`EV +47.0%`**, `15.65%` simple / **`13.69%` CAGR** (`+238bp` vs `11.31%` hurdle). Drew's strongest point\u2014razor-thin liquidity (`Rp2.15bn/d`, +7.7% over floor), `the price snapshot` omission, and macro/DP COGS fragility\u2014is real, yet positive EV at `<= Rp1,400` (`50%` payout `12.16%`, `0.40x` non-op `12.95%`) makes it price-and-size risk, not a dispositive flaw.\n4. **Why `0.25` (starter):** Caps exposure for `the price snapshot` gap (blocks staging today), unaudited 9M26/Q4 (~13% FY26E NI), `Rp2.15bn/d` exit risk, raw `14.81%` COE (`11.19%` CAGR, \u221212bp), Cotton/PTA/IDR DP COGS, CIMB cash/inventory pledge, Auric/Multipolar minority control, and `consumer discretionary: AVOID` / `ERAA.JK` correlation. Never chase above `1,400`.\n\n*Session close:* 1 chain judged \u2014 1 `PASS_REDUCED` (0.25), 0 `KILL`."
+    },
+    {
+      "heading": "Risk check",
+      "detail": "Risk Review \u2014 Voss (2026-12-26)",
+      "markdown": "**Verdict: `VETO` (fail-closed today on two missing hard gates; clearable at `<=2.50%` NAV once resolved and price `<=1,400`).**\n\n- **Fail-closed gates (BLOCK):** (1) the LPPF dossier missing \u2192 `the risk checker` `_dossier_frozen()` deterministically VETOs any buy ticket until a valid, fresh dossier (`fundamentals_complete: true`) exists. (2) `the price snapshot` omits `LPPF.JK` (blocks staging). Screen `1,640` (`12-23`) sits `+17.1%` above `1,400` (`+14.8%` vs `1,428` max fill, past `stage_within_pct 10%`).\n- **Taxonomy & inputs:** `the INDO universe` (`CONSUMER`, `domestic_cycle`/`idr_defensive`, `main`) valid in `factor_taxonomy`; `mcap` Rp3.61T (`>1.0T`, `12-19`), `the liquidity feed` Rp2.15bn/d (`>2.0bn/d`, `+7.7%` margin). *Layer 2:* `idr_defensive` misfits discretionary retail under `consumer discretionary: AVOID`; `domestic_cycle` (`-5%`) already binds stress \u2014 review `factor2` at Monthly investment review.\n- **Concentration (pro-forma `2.50%` / `Rp375.1m`):** `CONSUMER` `10.15%\u219212.65%` live (`15.15%` w/ `ICBP`, cap `30%`); `domestic_cycle` `10.15%\u219212.65%` (`23.13%` w/ `ICBP/GJTL/SMSM/AALI`, `25.63%` w/ `AKRA`; `40%/60%` caps); `idr_defensive` `6.25%\u21928.75%` (`21.25%` w/ pending). Names `6\u21927` live (`12/15` pending). Shared discretionary/`BI_RATE 6.25%` exposure with `ERAA.JK`.\n- **Heat & liquidity:** Heat `1.33%\u21921.45%` live at `2.50%` (`+0.125pp`; `the sizing engine` `1.83%` at `10%`), `2.45%` incl. 5 pending (`<<12.0%` budget). DD `-2.84%`, headroom `5.16pp` to `-8%` REVIEW / `12.16pp` to `-15%` DEGROSS (`5.03pp`/`12.03pp` post-stress). Exit: `0.87d` at 20% ADV (`<=7d`; `1.74d` fill at 10%). Real tail is ARB lock (`25%` = `-0.63%` NAV).\n- **Kills & sizing:** `price<1,123` (`-0.49%` NAV), `2027-04-15` LK/FCF/DPS review, `SSSG<-3.5%`, `pre16_ebit<6.0%` \u2014 machine-checkable. PM ceiling `2.50%` (`0.25\u00d710.0%`). Short-horizon `NORM` gap unforced."
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block above records the sizing engine output; deviation only downward)"
+    },
+    {
+      "heading": "PM Sizing Review \u2014 Gunawan",
+      "detail": null,
+      "markdown": "**Decision: HOLD (fail-closed; no ticket staged).** `the sizing engine` returns `recommended_pct: 10.0` (`constitution_cap`; 16.9% correlation haircut, 20.11% liquidity cap, heat `1.33%\u21921.83%`). Judge `PASS_REDUCED 0.25x` caps pro-forma sizing at **<= 2.50% NAV (`Rp375.1m`, ~0.87d exit)**. Blocked by Voss's hard `VETO`: missing the LPPF dossier and `the price snapshot` entry; screen `Rp1,640` sits `+14.8%` above max fill `Rp1,428` (`+17.1%` vs `1,400`). Flows `STALE`; INDO `20.05%` gross (`79.9%` cash), macro `CAUTIOUS` / discretionary `AVOID`. Per AALI precedent, `sizing.script_pct`/`pm_pct` remain `null` and `stage_log: sized` is omitted. **Preconditions:** fresh the LPPF dossier, `the price snapshot` populated, price within 10% of `1,428`."
+    }
+  ]
+}

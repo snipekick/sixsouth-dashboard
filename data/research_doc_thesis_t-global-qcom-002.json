@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-GLOBAL-QCOM-002",
+  "title": "Qualcomm (QCOM)",
+  "meta": {
+    "id": "T-GLOBAL-QCOM-002",
+    "book": "GLOBAL",
+    "ticker": "QCOM",
+    "name": "Qualcomm",
+    "sector": "SEMIS",
+    "factors": [
+      "semis_ai",
+      "us_tech"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "derated_compounder_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-GLOBAL-QCOM-001",
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-26T10:33:26+07:00",
+    "drafted": "2026-12-26T10:34:22+07:00",
+    "judged": "2026-12-26T10:48:13+07:00",
+    "analyst": "Sloane"
+  },
+  "levels": {
+    "entry": 66.0,
+    "target": 110.65,
+    "kill": 45.24,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Phase-1 locked 5y Damodaran FCFF DCF Base ($110.65; WACC 9.61%, g 2.75%, ROIC_t 25%, FY27-29E EBIT $8.2-11.4bn, 13.0x avg EV/EBIT). Spot $164.86 exceeds even Phase-1 Bull ($161.53); entry $66.00 is the minimum cash-clearing limit (no trade at spot).",
+    "price": 164.86000061035156,
+    "price_asof": "2026-12-24"
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 67.65,
+    "p_down": 0.6,
+    "down_pct": -31.45,
+    "net_div_yield_pct_pa": 4.7,
+    "fee_tax_drag_pct": 0.25,
+    "expected_pct": 13.58,
+    "horizon_years": 3.0,
+    "carry_pct": 14.1,
+    "kelly_full_pct": 52.6
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.4,
+    "source": "derated_compounder_rerating (the base-rate library): +50%/-30%, 3y, n=15",
+    "library": {
+      "rate": 0.4,
+      "base_up_pct": 50.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 45.24,
+      "action": "exit_full",
+      "note": "Phase-1 Bear DCF ($45.24): structural Apple/MediaTek loss + sticky OpEx/capex; falsifies cyclical recovery"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-02-15",
+      "action": "review",
+      "condition": "Verify FY26 10-K ingested (Q2-26 +$5.1bn NI anomaly, +$2.1bn OpEx, capex/assets jump, QCT/QTL splits) and FY27 Q1 margin"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 18.0,
+      "action": "review",
+      "name": "quarterly EBIT margin (%)",
+      "source": "FY27 Q1 10-Q"
+    }
+  ],
+  "model": {
+    "currency": "USD",
+    "unit": "bn",
+    "years": [
+      "FY2025A",
+      "FY2026A",
+      "FY2027E",
+      "FY2028E",
+      "FY2029E"
+    ],
+    "lines": {
+      "revenue": [
+        44.3,
+        43.1,
+        41.0,
+        43.5,
+        46.5
+      ],
+      "ebit": [
+        12.4,
+        8.7,
+        8.2,
+        10.0,
+        11.4
+      ],
+      "net_income": [
+        5.5,
+        13.6,
+        6.49,
+        8.03,
+        9.21
+      ],
+      "eps": [
+        9.39,
+        6.48,
+        6.08,
+        7.52,
+        8.62
+      ],
+      "dps": [
+        3.54,
+        3.65,
+        3.75,
+        3.85,
+        4.0
+      ],
+      "fcff": [
+        12.8,
+        8.7,
+        7.28,
+        8.64,
+        9.77
+      ]
+    },
+    "valuation": {
+      "method": "5y Damodaran FCFF DCF (FY27E-FY31E, 15% norm tax, term reinv g/ROIC, ND $10.5bn, 1,067.8m sh)",
+      "bear": {
+        "value": 45.24,
+        "basis": "WACC 10.11%, g 1.50%, ROIC_t 15%, FY27-29E EBIT $6.0-6.4bn (16.0-17.5%); 9.6x avg EV/EBIT"
+      },
+      "base": {
+        "value": 110.65,
+        "basis": "WACC 9.61%, g 2.75%, ROIC_t 25%, FY27-29E EBIT $8.2-11.4bn (20.0-24.5%); 13.0x avg EV/EBIT"
+      },
+      "bull": {
+        "value": 161.53,
+        "basis": "WACC 9.31%, g 3.00%, ROIC_t 28%, FY27-29E EBIT $10.6-14.6bn (24.0-27.5%); 14.5x avg EV/EBIT"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-26T10:34:22+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-26T10:42:36+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revised",
+      "at": "2026-12-26T10:43:37+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-26T10:48:13+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_reason": "A key assumption behind the estimates did not hold up when it was checked.",
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "Locked from Phase-1 (an internal file, `estimates_committed_at: 2026-12-26T10:33:26+07:00`) before viewing any price, market cap, or multiple. Zero revisions after unlocking spot.\n\n- **EARNINGS_QUALITY_FLAGS gate:** Sloan accruals swung `-3.95%` FY24 to `-16.14%` FY25 to `+4.51%` FY26 (`CFO/NI`: `1.20x -> 2.53x -> 0.82x`), while `FCF/EBIT` held `100-111%` \u2014 non-operating/tax distortion, not working-capital fraud. **Unverified:** FY25 NI `$5.5bn` vs EBIT `$12.4bn`, FY26 NI `$13.6bn` vs EBIT `$8.7bn` (Q2-26 NI `$7.4bn` vs EBIT `$2.3bn`). No QCOM 10-K/10-Q/8-K exists in the disclosure archive.\n- **Margin, OpEx & balance-sheet shock (the QCOM dossier, `asof: 2026-12-21`):** EBIT margin fell `27.9%` FY25 to `20.1%` FY26, collapsing sequentially `27.6% Q1 -> 21.7% Q2 -> 16.2% Q3 -> 13.6% Q4`. Implied OpEx jumped `+$2.1bn` (`+17.4%`) on `-2.7%` revenue. Capex doubled (`$1.2bn -> $2.5bn`, `5.8%` of rev); assets jumped `+$10.7bn` (`+21.4%`); net debt rose `$9.3bn -> $10.5bn` (`0.94x` EBITDA).\n- **Damodaran FCFF DCF:** `rf_usd 5.028%` (`^TNX`, `2026-12-24`), `beta 1.20 x erp 4.23%` = `CoE 10.10%`, `Kd_at 5.12%`, `10% D/V` -> `WACC 9.61%`, tax `15%`, NWC `5%` of delta rev, ND `$10.5bn`, `1,067.8m` shares. **Bear `$45.24`** (`16.0-17.5%` EBIT), **Base `$110.65`** (`20.0-24.5%` FY27-29E, `25.0%` FY31E; pure-CoE sensitivity **`$102.47`**), **Bull `$161.53`** (`24.0-27.5%` EBIT).\n- **VAL_SEMIS_AI_COMPLEX & LESSON-0003 gap:** Mid-cycle 4y avg EBIT is `$9.98bn` (`24.6%`); ROIC at 15% tax ran `27.8% / 33.1% / 20.7%`. **Missing in repo:** dated hyperscaler capex-guide sum (four cloud providers), accelerator/HBM tightness, foundry utilization, cycle-quartile inventory days/book-to-bill, QCT/QTL/QSI splits, Apple modem/license bridge, and China/export-control revenue share. Per LESSON-0003 (TSM/AMD rebounds after standalone P&L kills), this card explicitly flags the missing AI-capex complex data rather than pretending complex beta does not exist; it cannot, however, fabricate an unverified upward adjustment."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "I believe the market treats QCOM as a mature handset/modem franchise facing Apple in-house modem runoff and MediaTek competition, doubting that Auto/IoT/AI-edge growth offsets licensing and margin risk until FY27 guidance clears."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At **`$164.86`** (`2026-12-24`, `prev $164.19`, `+0.41%`; mcap `$176.0bn`, EV **`$186.5bn`**), the tape prices QCOM at `21.4x` FY26 EBIT, `22.7x` FY27E EBIT (`27.1x` norm EPS `$6.08`), `16.4x` FY29E EBIT, `4.9%` FY26 FCF yield (`4.1%` FY27E FCFF/mcap \u2014 **89bp below `^TNX 5.028%`**), and `1.88%` net div yield (`$3.65 x 0.85`). That pays **+$3.5bn above Phase-1 Bull EV (`$183.0bn`, `$161.53/sh`)**, assuming rapid rebound above FY25 peak margins plus unmodeled AI-edge/data-center optionality.\n\n**Why wrong (honest verdict \u2014 NO TRADE at spot):** Phase-1 fundamentals contradict the priced-in Bull case. Spot sits **+2.1% above Bull (`$161.53`)**, **+49.0% above Base (`$110.65`)**, and **+54.1% above 25/50/25 probability-weighted value (`$107.02`, `-35.1%` implied)**. Even an aggressive 50% Bull / 50% Base blend yields `-14.9%` over 3y (incl. dividends). With `EFFR 4.14%` (`FED 4.00-4.25%`), `DXY 106.06`, and `balance_of_payments_pressure` / `CAUTIOUS` (`the macro regime memo`), investors earn zero risk premium for absorbing Q4-26's `13.6%` EBIT margin collapse. **Recommendation:** **DO NOT BUY at spot (`PASS_AT_A_PRICE: $66.00` or `KILL` pending FY26 10-K + AI-capex complex data).** Zero-EV entry is `$74.94`; cash-clearing entry (`12.94%` 3y compounded EFFR) is `$66.37` (modeled at `$66.00`, `-60.0%` vs spot \u2014 well outside `the entry stager`'s `10%` staging band).\n\n**What proves us wrong:** (a) FY26 10-K confirms `+$2.1bn` OpEx/doubled capex are temporary AI-edge launches and Q2-26 NI is benign; (b) FY27 EBIT margin rebounds `>=24%` with hyperscaler AI-capex spillover; or (c) Apple/QTL renewal lands above historical run-rate."
+    },
+    {
+      "heading": "New evidence",
+      "detail": null,
+      "markdown": "Kill revisit of `T-GLOBAL-QCOM-001` (`2026-09-28`, `reason: base_rate`, `px_at_kill: $201.97`, now `$164.86`, `-18.4%`, `89d` past 30d cooldown; dropped off Dec `screen_GLOBAL_*.csv`, last seen `2026-10-28` at `$184.17`). New data: the QCOM dossier now exists (fixing prior missing dossier) and ADV verifies at **`$1.89bn/d`** (`the liquidity feed`, `2026-12-26`, fixing prior `$17.8m` error). However, fundamental news **worsened**: Q4-26 EBIT margin fell to **`13.6%`** (below Q3-26's `16.2%`), keeping the prior kill's margin-recovery objection intact."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **Sequential EBIT margin collapse:** `27.6%` (`2025-12`) -> `21.7%` (`2026-03`) -> `16.2%` (`2026-06`) -> **`13.6%`** (`2026-09`), EBIT `$3.4bn -> $1.4bn` (the QCOM dossier quarterly table).\n2. **OpEx & capex jump on shrinking revenue:** FY26 revenue `-2.7%` (`$44.3bn -> $43.1bn`), yet implied OpEx rose `+$2.1bn` (`+17.4%`) and capex doubled `$1.2bn -> $2.5bn` (the QCOM dossier).\n3. **Unexplained NI/EBIT swings without 10-K:** FY25 NI `$5.5bn` vs EBIT `$12.4bn`; FY26 NI `$13.6bn` vs EBIT `$8.7bn`, driven by Q2-26 NI `$7.4bn` vs EBIT `$2.3bn` (the QCOM dossier); no filing in the disclosure archive.\n4. **Spot exceeds Phase-1 Bull:** `$164.86` (`the price snapshot`, `2026-12-24`) sits `+$3.33` above Bull `$161.53` and `+$54.21` above Base `$110.65`; FY27E FCFF yield (`4.1%`) trails `^TNX` (`5.028%`) by `89bp`.\n5. **Leverage rising as cash fell:** Cash declined `$8.4bn` FY23 to `$4.6bn` FY26; net debt/EBITDA rose `0.54x` FY24 to `0.94x` FY26 (the QCOM dossier)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and a QCOM long lost 30%+. If entered near spot (`$164.86`), loss came from paying Bull EV for a business stuck at `16-18%` EBIT margins under Apple modem loss and sticky OpEx. If filled at the `$66.00` limit (`-60%`), adverse selection struck: a `60%` drawdown almost certainly meant the Bear case (`$45.24`) materialized \u2014 structural QCT/QTL erosion \u2014 gapping through the kill.\n\n**Sizing / EV / Kelly (`SIZING_EV_BASE_RATES`, V5.4 up-leg-only carry):** Anchored strictly to `entry $66.00` (cash-clearing limit), `target $110.65` (Base), `kill $45.24` (Bear), `p_up 0.40` (unshaded `derated_compounder_rerating` prior), `net_div 4.70%/yr` (`$3.65 x 0.85 / $66.00`, `3y = +14.10%` on up leg only), `drag 0.25%` (`the fund rules` US equity): `expected_pct = +13.58%` (`+4.53%/yr` simple) vs `12.94%` 3y compounded USD cash (`+0.64pp` excess). `up/|down|` (V5.4 legs) = **`2.57`** vs library `1.67`. **Own-Kelly `52.6%`** (`38.5%` price-only; quarter-Kelly `13.1%`) vs **library-Kelly `13.3%`** \u2014 driven solely by the `-40.4%` discount below Base DCF required to beat cash. Liquidity trivial (`$1.89bn/d` ADV; 7d @ 20% = `$2.65bn`). **At spot `$164.86`: do not size (`0%`).**"
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "(Drew appends verbatim; survives the Judge verdict \u2014 never edited by a later stage)"
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "Drew (2026-12-26)",
+      "markdown": "1. **Fact-check & 10-K hole:** Dossier figures (the QCOM dossier, `asof: 2026-12-21`) verify \u2014 rev `$44.3\u2192$43.1bn`, EBIT `$12.4\u2192$8.7bn`, implied OpEx `+$2.1bn` (`+17.4%`), capex `$1.2\u2192$2.5bn`, assets `+$10.7bn` (`+21.4%`), Q4 EBIT `13.6%`, ND `$10.5bn`; `stage_log` monotonic (`10:33:26 \u2192 10:34:22`). Zero QCOM 10-K/10-Q/8-K sits in the disclosure archive (only an internal file), leaving Q2-26 `+$5.1bn` NI\u2212EBIT anomaly, OpEx/asset surges, capex doubling, and QCT/QTL/QSI splits completely unverified. **[MATERIAL]**\n2. **Dead `$66` limit & adverse selection:** `$66.00` sits `-60.0%` vs spot `$164.86` (`6x` outside `the fund rules` `stage_within_pct: 10.0%`), unstageable phantom math dressing a non-trade to pass `the thesis linter`. If QCOM drops `-60%`, Apple modem loss, QTL breach, China export ban, or AI-edge failure broke the franchise; Base `$110.65` and Bear `$45.24` do not survive intact. **[FATAL]**\n3. **Single-assumption fragility:** Sequential EBIT margins collapsed `27.6% \u2192 21.7% \u2192 16.2% \u2192 13.6%` (`$5.6bn` annualized vs `$8.2bn` FY27E Base, `+46%` rebound with zero segment proof). Holding Q4 run-rate collapses Base toward Bear `$45.24`. Unmet `derated_compounder_rerating` admission test (no share/unit-economics data). **[FATAL]**\n4. **EV & hurdle break on dividend risk:** `ev_math` (`13.58%`) clears `12.94%` 3y USD cash (`EFFR 4.14%`) by just `+0.64pp`, carried entirely by `4.70%/yr` net dividend (`+14.10%` 3y). In a `-60%` distress fill, a 50% payout cut drops EV to `10.76%` (`-2.18pp` vs cash); suspension yields `7.94%`. Spot `$164.86` sits `+2.1%` above Bull (`$161.53`) and `4.14%` FY27E FCFF yield trails `^TNX 5.028%` by `89bp`. **[FATAL]**\n5. **Disconfirming facts & `LESSON-0003`:** Last screen hit (the idea screen, `$184.17`) printed `vol 43.76%`, `mom1 -1.77%`, `off_52w_high -25.96%` before falling `-10.5%` more and exiting the idea screen (`0` hits) \u2014 invalidating `sleeve: MOMENTUM`. Q4-26 annualized NI (`$5.2bn`) covers the `$3.9bn` dividend just `1.33x` (`FCF\u2212div` fell `-47%` FY25\u2192FY26). Missing hyperscaler AI-capex guides and cycle quartiles violate `VAL_SEMIS_AI_COMPLEX` and `LESSON-0003`: flagging a gap does not fill it. **[MATERIAL]**\n6. **Pre-mortem steelman:** A `$66` fill hits on a catastrophic QTL/China filing gap, skipping `$45.24` before the dividend is cut. **[MATERIAL]**\n\n**Stop objecting at:** Verified FY26 10-K + QCT/QTL/AI-capex data clearing the `+$2.1bn` OpEx/Q2 NI holes, margin stabilization `>=20%`, and a cash-clearing entry `<= $66` *without* distress.\n\n**Verdict: `KILL_RECOMMENDED`** (`valuation` / `fragile_estimates`, not `PASS_AT_A_PRICE`) \u2014 A `-60%` unstageable limit that barely beats cash via an uninsured dividend while Q4 EBIT collapses to `13.6%` without a 10-K is a dead trade, not a thesis."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "(analyst answers each numbered Bear point)"
+    },
+    {
+      "heading": "Revision",
+      "detail": "Sloane (2026-12-26)",
+      "markdown": "1. **10-K hole \u2014 concede.** Zero QCOM filings in the disclosure archive leave Q2-26's `+$5.1bn` NI\u2013EBIT gap, `+$2.1bn` OpEx jump, `+$10.7bn` asset surge, doubled capex, and QCT/QTL/QSI splits unverified. Primary-source underwriting is blocked.\n2. **Dead `$66` limit \u2014 concede.** `$66.00` (`-60.0%` vs `$164.86`, `6x` outside `stage_within_pct: 10%`) is unstageable; a `-60%` fill implies Apple/QTL/China distress breaking locked Base `$110.65` and Bear `$45.24`. It only marked where cash clears, not a live bid.\n3. **Single-assumption fragility \u2014 concede.** Q4 annualized EBIT (`$5.6bn`) needs a `+46%` rebound to FY27E Base (`$8.2bn`) with no segment proof; `derated_compounder_rerating` lacks share/unit-economics proof. Phase-1 `$110.65` anchors to 4y mid-cycle EBIT (`$9.98bn`), not spot, so locked estimates stay untouched \u2014 the flaw is unverified recovery timing.\n4. **EV/dividend break \u2014 concede.** Verified: a 50% dividend cut drops EV to `10.76%` (`-2.18pp` vs `12.94%` cash); suspension yields `7.94%`. Spot `$164.86` exceeds Bull (`$161.53`), with FY27E FCFF yield `89bp` below `^TNX`.\n5. **Disconfirming facts & `LESSON-0003` \u2014 concede.** Zero Dec screen hits kill `sleeve: MOMENTUM`; `1.33x` Q4 NI dividend cover (`FCF\u2212div -47%`) confirms payout strain. Flagging missing hyperscaler capex guides and cycle quartiles does not satisfy `VAL_SEMIS_AI_COMPLEX` or `LESSON-0003`.\n6. **Pre-mortem \u2014 concede.** A QTL/China filing gap hitting at `$66` can skip `$45.24` before any payout cut clears.\n\n**Recommendation: `KILL` (no trade)** \u2014 `valuation` / `fragile_estimates`, not `PASS_AT_A_PRICE`. Retire the phantom `$66` limit. Revisit only after FY26 10-K, QCT/QTL splits, and AI-capex complex data land with EBIT margin `>=20%` (or non-distressed cash-clearing entry)."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "(Aldrich; also sets verdict: frontmatter)"
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Aldrich (2026-12-26)",
+      "markdown": "**Verdict: `KILL` \u2014 `reason_tag: fragile_estimates`.** Standing correction applied: GLOBAL holds 100% cash, so I re-tested for a passable price or `REVISE` before spending a 30d cooldown; the printed deterioration bars both.\n\n1. **Chain & lint clean:** `the thesis linter` passes (`problems: []`); `stage_log` monotonic (`10:33 \u2192 10:34 \u2192 10:42 \u2192 10:43`), Bear verbatim, consensus clean.\n2. **`LESSON-0004` re-kill test:** Prior `T-GLOBAL-QCOM-001` (`$201.97`, `base_rate`) gaps on missing dossier and `$17.8m` ADV are fixed (the QCOM dossier, `$1.89bn/d`). However, at `$164.86` (`-18.4%`), this is **not** a price-only objection: printed EBIT margin fell `27.9% \u2192 20.1%` FY26 (`27.6% \u2192 21.7% \u2192 16.2% \u2192 13.6%` Q4-26), breaching the prior `20%` KPI floor, while `FCF\u2212div` fell `-47%` and net debt/EBITDA rose `0.63x \u2192 0.94x`.\n3. **Dispositive flaw (`fragile_estimates`):** the disclosure archive holds zero QCOM filings (an internal file only). Implied OpEx jumped `+$2.1bn` (`+17.4%`) on `-2.7%` revenue, capex doubled (`$1.2\u2192$2.5bn`), assets jumped `+$10.7bn`, `CFO/NI` dropped `2.53x \u2192 0.82x`, and Q2-26's `+$5.1bn` NI\u2013EBIT gap lacks a 10-K. Required `VAL_SEMIS_AI_COMPLEX` / `LESSON-0003` AI-capex guides, cycle quartiles, and QCT/QTL splits are absent. Annualized Q4 EBIT (`$5.6bn`) requires an uncited `+46%` rebound to FY27E Base `$8.2bn`.\n4. **Why not `PASS_REDUCED` or `REVISE`:** `ev_math` (`+13.58%`, `LESSON-0005` up-leg-only compliant) clears `12.94%` 3y cash (`EFFR 4.14%`) by just `+0.64pp` at an unstageable `-60%` `$66.00` limit and breaks to `10.76%` (`-2.18pp`) on a 50% dividend cut (Q4 NI cover `1.33x`). Spot `$164.86` exceeds Bull `$161.53`. Rewriting cannot supply missing filings.\n5. **Drew's strongest sentence:** A `-60%` distress bid leaning on an uninsured dividend while Q4 EBIT hits `13.6%` without a 10-K is dead trade math. Revisit post-FY26 10-K and AI-capex data (`supersedes: T-GLOBAL-QCOM-002`)."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block records the sizing engine output)"
+    }
+  ]
+}

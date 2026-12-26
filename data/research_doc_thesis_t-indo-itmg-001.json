@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-ITMG-001",
+  "title": "Indo Tambangraya Megah (ITMG.JK)",
+  "meta": {
+    "id": "T-INDO-ITMG-001",
+    "book": "INDO",
+    "ticker": "ITMG.JK",
+    "name": "Indo Tambangraya Megah",
+    "sector": "COAL",
+    "factors": [
+      "coal_china",
+      "energy"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "commodity_capex_turnaround",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-26T10:27:31+07:00",
+    "drafted": "2026-12-26T10:40:15+07:00",
+    "judged": "2026-12-26T10:57:16+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 15000.0,
+    "target": 29185.0,
+    "kill": 3558.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Locked Phase-1 probability-weighted NAV (20/55/25: Bear Rp3,558 / Base Rp23,349 / Bull Rp62,524); captures cyclical right tail vs spot Rp76,099.",
+    "price": null,
+    "price_asof": null
+  },
+  "ev": {
+    "p_up": 0.42,
+    "up_pct": 94.6,
+    "p_down": 0.58,
+    "down_pct": -76.3,
+    "net_div_yield_pct_pa": 12.03,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 9.6,
+    "horizon_years": 3.0,
+    "carry_pct": 36.09,
+    "kelly_full_pct": 9.6
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.42,
+    "source": "the base-rate library#commodity_capex_turnaround",
+    "library": {
+      "rate": 0.42,
+      "base_up_pct": 75.0,
+      "base_down_pct": -35.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 3558.0,
+      "action": "exit_full",
+      "note": "Phase-1 Bear shut-in+ARO NAV, NOT a stop"
+    },
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 10566.0,
+      "action": "review",
+      "note": "below net-cash + non-coal bridge (Rp10,566/sh); negative implied mine value"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 0.58,
+      "action": "review",
+      "name": "realised_asp_pct_newc",
+      "source": "LK coal rev / sales Mt vs Newcastle"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2028-03-31",
+      "action": "review",
+      "condition": "Indominco CCoW expiry; verify IUPK terms and profit share"
+    }
+  ],
+  "model": {
+    "currency": "USD",
+    "unit": "m",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        2304.5,
+        1881.1,
+        2228.2,
+        2126.8,
+        2002.0
+      ],
+      "ebit": [
+        478.2,
+        266.7,
+        321.2,
+        269.2,
+        189.4
+      ],
+      "net_income": [
+        375.6,
+        194.7,
+        217.1,
+        204.5,
+        150.4
+      ],
+      "eps": [
+        0.3311,
+        0.1699,
+        0.2116,
+        0.1993,
+        0.1466
+      ],
+      "dps": [
+        0.1787,
+        0.0572,
+        0.1186,
+        0.1196,
+        0.0892
+      ]
+    },
+    "valuation": {
+      "method": "Life-of-mine DCF (USD WACC 11.72%, 381.9 Mt JORC reserves) + 30-Sep-2026 bridge; FX 18,425->18,350->19,000",
+      "bear": {
+        "value": 3558.0,
+        "basis": "0.73x NEWC, IMM Mar-2028 exit (21.5/20.3 Mt), +$1.9/t DSI fee, SR 10.9x, FY29 shut-in, -$90.7m ARO; Eq $198m"
+      },
+      "base": {
+        "value": 23349.0,
+        "basis": "The house coal deck NEWC $118->$105/t lt, 26.0 Mt, capex $3.00/t, ETR 28%, royalty 11.7->12.7->11.7%; PV $712m + bridge $588.4m"
+      },
+      "bull": {
+        "value": 62524.0,
+        "basis": "1.27x NEWC (FY27E $149.9), 27.5 Mt, SR 9.9x, capex $2.75/t, ETR 25%; Eq $3,482m"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2026-12-26T10:40:15+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-26T10:44:22+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revised",
+      "at": "2026-12-26T10:53:42+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-26T10:57:16+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_reason": "At the planned entry price the expected return was only 9.6% over 3 years, too little for the risk.",
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "Committed 2026-12-26T10:27:31+07:00 in an internal file; unedited post-price. **EQ gate (`EARNINGS_QUALITY_FLAGS`):** Pass, optics-class only. FY25 audit unqualified (`S3`), no special notation/pledge; Banpu Minerals (SG) owns 65.14% (`F25`). Accruals `(NI\u2212CFO)/Avg TA`: FY23 +11.5%, FY24 \u22123.3%, FY25 \u22123.8% (`F22`), 9M26 +2.45% (`F63`, tax-refund timing `$7.2m` vs `$177.0m`, `F71\u2013F74`; ex-refunds CFO +9.1% YoY). Optics flags: deferred stripping NBV `$325.8m` (`S10` Note 12), 9M26 AR +26.6% / inv. +34.9% (`F70`/`F81`), one-off **`\u2212$19.2m` PPE impairment** (`S10` Note 29, normalized to `$0` FY27E+), ARO `$90.7m` (`S10` Note 18), COGS D&A `$1.59/t` vs capex `$2.54/t` (`F64\u2013F66`/`F92`), Banpu coal sales 3.33% (`$53.4m`) & marketing fee `$18.8m` (`S10` Note 30).\n\n**Deck & bridge:** Stale the house coal deck: `newc 150.35`/`hba 126.81` (`10-15`, 72d), `ici4 65.06` (`09-01`, 116d); `FY27E newc 118.0\u2192lt 105.0`. The house macro deck (`12-26`): `rf_idr 8.1204%`, `BI_RATE 6.25%`, `rf_usd 5.028%`, `erp 4.23%`, `crp 2.46%` \u2192 **USD WACC 11.72%** (`\u03b2=1.0`, FX `18,425\u219218,350\u219219,000`). Reserves **381.9 Mt** JORC (`F11`); IMM 30.5 Mt expires Mar-2028; DMO capped ~**15%** (`$70/t`, `F95\u2013F96`, `S15`). **30-Sep\u219226-Dec bridge:** cash `$798.7m` \u2212 loans `$56.4m` \u2212 interim div `$74.2m` \u2212 buyback `$125.4m` + solar `$34.6m` + NICE `$11.0m` = **`$588.4m` (`Rp 10,566/sh` on `1,026m` proforma sh)**.\n\nBase (86.5% own-mined / 13.5% purchased, 30% Brent fuel `$3.68\u21923.38/bcm`, royalty `11.7\u219212.7\u219211.7%`, ETR `32.5\u219229\u219228%`, capex `$3.00/t`, 60% payout): FY26E\u201328E Vol `26.0 Mt`, ASP `$85.7/81.8/77.0`, CashC `$52.5/50.9/49.5`, EBITDA `$362.5/310.5/230.7m`, NP `$217.1/204.5/150.4m`, FCFF `$93.1/184.1/109.4m`, DPS `Rp 2,186/2,194/1,636`. **Locked NAV/sh:** Bear (20%) **`Rp 3,558`**, Base (55%) **`Rp 23,349`**, Bull (25%) **`Rp 62,524`**, **Prob-weighted `Rp 29,185`**, **Spot `$150.35` NAV `Rp 76,099`**. Dividend anchor (FY27E DPS `Rp 2,194`, 10\u201312% yield): `Rp 18,287\u201321,945/sh`."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "Market views ITMG as a net-cash high-CV coal dividend play facing post-war-premium fade, deeper strip ratios, and Indominco's Mar-2028 CCoW expiry."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At **`Rp 24,925`** (`MOMENTUM #12`, `mom12 +15.9%`, `-13.8%` off 52w high), ITMG is fairly priced as a 7.9%-net-yield coal producer digesting normalized Newcastle (`$118\u2192$105/t`) and Indominco's Mar-2028 expiry.\n**Why wrong:** **Only on the right tail \u2014 NOT at spot.** Spot sits **`+6.7%` above Phase-1 Base (`Rp 23,349`)** and `-14.6%` below Prob-weighted (`Rp 29,185`), while Spot `$150.35` NAV is `Rp 76,099`. On 3-scenario total return (`20/55/25` + 80%\u00d73y net DPS `Rp 4,332` \u2212 1% drag), spot earns **`+10.1%/yr`**, **missing** the **`11.31%/yr`** Rupiah hurdle (the government bond curve, `2026-12-23`, 5y `8.05%` / 10y `8.12%`). Mispricing only opens on a washout toward **`Rp 15,000`** (`42%` cash-backed at spot vs `70%` at `Rp 15,000`).\n**What proves us wrong:** Structural NEWC break `<0.73\u00d7` deck (FY27E `<$86/t`), IMM non-extension, and FY29 shut-in burning cash toward `Rp 3,558` (Bear); conversely, persistent `$150/t` coal turns a missed `Rp 15,000` bid into foregone upside (`Rp 76,099`)."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Phase-1 Base **`Rp 23,349`** / PW **`Rp 29,185`** sit below live the ITMG coverage file (`asof 2026-12-25`: **`tp_final Rp 33,091`**, `dcf_life Rp 27,144`, `div_yield Rp 19,688`, Bear `11,018` / Base `26,458` / Bull `65,340`; vs published v16 `v7` `2026-12-07` **`Rp 31,013`**, where Bull was `57,278` \u2014 the entire `+$2,078` live drift is Bull + tiny `rf`/FX move). Gaps: (1) **WACC** `11.72%` (`\u03b2=1.0`) vs `10.38%` (`\u03b2=0.81`); (2) **Costs/capex/tax:** `$3.00/t` capex vs `$2.54/t`, `30%` Brent fuel (`$3.68\u21923.38/bcm`) vs `15%` (`$3.31/bcm`, `other_cost_unit $14.18/t`), normalized `$0` FY27E+ after `\u2212$19.2m` PPE impairment, sticky **`28%` ETR vs `25%`** (reversing capex/ETR lifts Base to `Rp 25,710`); (3) **Bridge:** 30-Sep `$588.4m` (`\u2212$3.1m` NICE OCI) vs 30-Jun `$566.7m` + Q3 DCF stub; (4) **Bear:** `Rp 3,558` adds `10.9x` SR, FY29 shut-in & `\u2212$90.7m` ARO."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **Stale coal deck (72\u2013116d):** `newc 150.35`/`hba 126.81` (`10-15`), `ici4 65.06` (`09-01`) \u2014 unrefreshed Q4 spot risks inflating spot-persistence optionality (the house coal deck).\n2. **Working-capital & capex creep:** 9M26 deferred stripping NBV reached `$325.8m` (`S10` Note 12), AR +26.6%, inv. +34.9% (`F70`/`F81`), and cash capex `$2.54/t` beat COGS D&A `$1.59/t` (`F64\u2013F66`/`F92`).\n3. **Sticky tax & concession risk:** 9M26 ETR lifted by PP 15/2022 & PP 18/2025 (`F62`); Indominco's 30.5 Mt CCoW expires Mar-2028 (`S2`) and 1 Jan 2027 PT DSI export clearance adds fee risk (`S6`).\n4. **Related-party shift:** Banpu coal sales rose from 0.97% FY25 (`F30`) to 3.33% 9M26 (`$53.4m`) alongside `$18.8m` marketing fee (13.96% of selling exp, `S10` Note 30).\n5. **Sector headwinds & coal kills:** `T-INDO-AADI-002` killed on valuation (`2026-12-21`); `T-INDO-PTBA-001` already holds live `COAL` exposure; macro tilt is `thermal coal: NEUTRAL` under `CAUTIOUS` BoP pressure."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is late 2029 and ITMG lost >30%. Post-war supply returned and lifted quotas, driving NEWC below `$86/t` (`0.73\u00d7` deck). Indominco exited at Mar-2028 without IUPK extension, stripping rose to `10.9x`, PT DSI added `$1.9/t`, and negative FCF shut mines in FY29 while `\u2212$90.7m` ARO and WC unwind burned cash. The dividend ceased; the stock fell below `Rp 3,558` \u2014 a 25% IDX ARB gap (`\u2264Rp 5,000` band) fills near `Rp 2,670` (`-82.2%` from `Rp 15,000`)."
+    },
+    {
+      "heading": "EV, sizing, liquidity & output contract",
+      "detail": null,
+      "markdown": "**Recommendation: DO NOT BUY at spot `Rp 24,925`; park a patient `limit` bid at `Rp 15,000` (`-39.8%` below spot; no chase) \u2014 or PASS if competing for coal budget alongside live `T-INDO-PTBA-001`.**\n|Entry|2-pt EV (p=0.42)|u/d|Kelly|3-scen TR/yr|vs 11.31% hurdle|\n|---|---|---|---|---|---|\n|Spot `24,925`|`\u221234.4pp`|`0.44`|`\u2212105%`|`+10.1%`|MISS (`\u22121.2pp`)|\n|Lim `21,000`|`\u221222.0pp`|`0.76`|`\u221241%`|`+16.6%`|clear (3-sc only)|\n|Lim `18,000`|`\u22128.8pp`|`1.12`|`\u221212%`|`+22.8%`|clear (3-sc only)|\n|**Lim `15,000`**|**`+9.6pp`**|**`1.68`**|**`+9.6%`**|**`+30.5%`**|clear|\n\n**EV & Kelly (`commodity_capex_turnaround`, `hz=3y`, `rate=0.42`, `drag=1.0%`):** Un-shaded `p_up=0.42`. From kill `3,558` / entry `15,000` / target `29,185`: `up=+94.6%`, `down=\u221276.3%`, net div `12.03%/yr` (`FY26\u201328E` avg DPS `Rp 2,005` \u00d7 0.9 WHT = `Rp 1,805`; **up leg only**, V5.4), `carry=+36.1pp`, **`EV=+9.6pp`**, `u/d=1.68` vs library `2.14`. **Own-Kelly `+9.6%` (`1/4=2.4%`)** vs **library-Kelly `+42.7%` (`1/4=10.7%`)** \u2014 the gap is purely our wider cyclical Bear tail (`\u221276.3%` vs `\u221235%`). *1-ARB stress (`Rp 2,670`, `\u221282.2%`):* `EV=+6.2pp`, `Kelly=+5.7%`. Note why `Rp 15,000` beats `Rp 18\u201321k`: 2-point EV assigns `p_down=0.58` to the `20%`-prob shut-in tail, so `Rp 18\u201321k` fail `u/d \u2265 1.3` on strict two-point math even though they clear `11.31%/yr` on the 3-scenario distribution.\n\n**Liquidity & cache flag (Voss/PM):** `MOMENTUM #12`, `adv_value Rp 25.19bn/d` (20% = `Rp 5.0bn/d`, <0.3d exit), `vol 29.92%`, `corr_bench 0.52`, `konglo: false`, `hsc: false`, free float `29.34%` (compliant). **BLOCKER/DATA GAP:** `ITMG.JK` is **absent** from `the price snapshot`, `the liquidity feed`, and the foreign-flow feed (`flow_stale: True`, no flow claim) \u2014 populate caches before any ticket/sizing.\n\n**Output contract (`VAL_COMMODITY_CYCLICAL`):** Through-cycle Base `Rp 23,349`, PW `Rp 29,185`, Spot NAV `Rp 76,099` (the house coal deck NEWC); Q2\u2013Q3 seaborne cost-curve; `381.9 Mt` (`~14.7y` at 26 Mt; IMM Mar-2028); `~15%` DMO cap, no default haircut; net cash `Rp 10,566/sh`; div anchor `Rp 18,287\u201321,945` vs NAV; `COAL` overlap with `T-INDO-PTBA-001`; macro `NEUTRAL` / `CAUTIOUS`, weak-IDR tailwind."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "Drew (2026-12-26)",
+      "markdown": "1. **Fact-check & bridge defect:** `S10` verifies deferred stripping `$325.8m` (Note 12), ARO `$90.7m` (Note 18 `$85.7m` + decomm. `$5.1m`), AR `+26.6%`, inv. `+34.9%`, Banpu RPT sales `3.33%`/fee `$18.8m` (Note 30), NICE OCI `-$3.1m`, and restricted cash `$75.7m` (Note 31g, outside `$798.7m`). **Defect:** the bridge mixes 30-Sep cash (`$798.7m`) with 4-Nov proforma shares (`1,026m`, `S7`), omitting cash spent retiring `21.9m` shares between 30-Sep (`1,069.1m`, Note 19) and 10-Nov (`1,047.2m`, `F88`). `[MATERIAL]`\n2. **Sub-hurdle EV (`LESSON-0005`):** Even at the fantasy `-39.8%` limit **`Rp 15,000`**, 2-pt `EV +9.6pp`/3y = **`+3.2%/yr` simple** vs **`11.31%/yr`** Rupiah hurdle (the government bond curve 10y `8.12%` net+4%; 3y `11.08%`) \u2014 short **`~8pp/yr`**. Spot `Rp 24,925` is **`-34.4pp`** 2-pt (`Kelly -105%`) and `+10.1%/yr` 3-scen (`-1.2pp/yr` short). No actionable entry clears the hurdle. `[FATAL]`\n3. **Bear-tail & IMM binary:** Mapping `p_down=0.58` onto the `20%`-prob IMM-loss/FY29-shutin tail (`Rp 3,558`, `-76.3%`) crushes `u/d` (`1.68` vs `2.14`) and Kelly (`+9.6%` vs `+42.7%`). Yet IMM Mar-2028 expiry (`7.1 Mt` target, `30.5 Mt` reserves, `12.8\u201314.0x` SR, `S2`) is 15 months away, and `1 Jan 2027` PT DSI clearance (`S6`) adds unquantified fee/delay risk. Either the 2-pt tree is mis-built or binary expiry kills it. `[MATERIAL]`\n4. **Stale coal deck:** `newc 150.35`/`hba 126.81` (`10-15`, 72d) and `ici4 65.06` (`09-01`, 116d) leave FY27E `$118/t` unanchored to any December print (`thermal coal: NEUTRAL`/`CAUTIOUS`). Fragile \u2014 one `0.73x` break destroys equity value. `[MATERIAL]`\n5. **New disconfirming fact:** `S10` Note 34c flags **`$13.4m` coal-swap derivative liabilities** (vs `$0.3m` YE25) and **`$68.2m` lease liabilities** (vs `$50.2m` YE25) \u2014 unmentioned hedge drag and fixed commitments omitted from the bridge/EQ review. `[MATERIAL]`\n6. **Sleeve, caches & overlap:** Pairing `MOMENTUM #12` (`mom12 +15.9%`) with 3y `commodity_capex_turnaround` and a `-39.8%` limit mislabels the trade (the desk playbook \u00a74). `ITMG.JK` is absent from `the price snapshot`, `the liquidity feed`, and the foreign-flow feed (`flow_stale: True`) \u2014 untradeable until cached. Live `T-INDO-PTBA-001` fills `COAL`; `AADI-002` died `2026-12-21` (`valuation`). `[FATAL]`\n7. **Anti-gaming & pre-mortem:** `estimates_committed_at` (`10:27:31`) precedes `draft` (`10:40:15`). Added failure: Banpu (`65.14%`) collects RPT fees while executing the `Rp 2.311tn` buyback (`S7`), burning cash before a 2028 IMM exit gaps through `-25%` ARB (`Rp 2,670`, `-82.2%`). `[MINOR]`\n8. **Stop-objecting price:** `<= Rp 10,800` after cache refresh, fresh Dec coal deck, and non-distorted 2-pt Bear.\n9. **Verdict: `KILL_RECOMMENDED`.** Even at `-39.8%` (`Rp 15,000`), ITMG trails the `11.31%/yr` Rupiah hurdle by `~8pp/yr`, lacks price/ADV caches, and duplicates live `COAL` risk in `PTBA-001`."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Dani (2026-12-26)",
+      "markdown": "1. **Bridge defect (`[MATERIAL]`):** Conceded. Retiring `21.9m` shares (`S10` Note 19 `1,069.1m`\u2192`F88` `1,047.2m`) omits **`~$29.5m`** (`$0.029/sh`, `-Rp 529/sh` on `1,026m` sh at 9M26 buyback avg `$1.348/sh`). *Offset:* `S7` (`F41`/`F43`) deducted `$125.4m` (`1,114m\u21921,026m` Jun-30 base) off Sep-30 cash, double-counting `44.9m` Q3 shares already paid; net bridge awaits Q4 treasury reconciliation. Phase-1 stays locked.\n2. **Hurdle shortfall (`[FATAL]`):** Conceded (`LESSON-0005`). `Rp 15,000` yields `+9.6pp`/3y = **`+3.2%/yr`** simple vs **`11.31%/yr`** Rupiah hurdle (`~8pp/yr` short); spot is `-34.4pp` 2-pt / `+10.1%/yr` 3-scen (`-1.2pp/yr` short). No entry clears.\n3. **Bear-tail & IMM (`[MATERIAL]`):** Partially conceded. Mapping `p_down=0.58` onto the `20%` shut-in tail compresses `u/d` (`1.68`), yet IMM Mar-2028 (`30.5 Mt`, `S2`) and 1 Jan 2027 PT DSI (`S6`) remain real unpriced binaries.\n4. **Stale coal deck (`[MATERIAL]`):** Conceded. 72\u2013116d prints (`newc 150.35`, `ici4 65.06`) leave FY27E `$118/t` unanchored to December.\n5. **Derivatives & leases (`[MATERIAL]`):** Conceded. `S10` Note 34c adds **`$13.4m`** gross coal-swap liabilities (`$0.013/sh`; `$10.6m` net = **`$0.010/sh` / `-Rp 190/sh`**; 5% move swings `$9.1m`); Note 11 leases total **`$68.2m`** (`$0.066/sh` / `-Rp 1,225/sh`, if debt).\n6. **Sleeve, caches, overlap (`[FATAL]`):** Conceded. `MOMENTUM #12` mismatches a 3y turnaround (`-39.8%` limit); missing `the price snapshot`/`the liquidity feed`/the foreign-flow feed block sizing; live `T-INDO-PTBA-001` fills `COAL`.\n7. **Anti-gaming & pre-mortem (`[MINOR]`):** Noted; timestamp clean. RPT fees plus buyback burn into Mar-2028 ARB gap stand.\n8. **Stop-objecting price:** Agreed \u2014 revisit only **`<= Rp 10,800`** after cache refresh, Dec coal deck, and Q4 cash/share audit.\n9. **Recommendation: `KILL` (`(c) no trade`).** Not `REVISE` \u2014 no entry above net-cash clears `11.31%/yr` alongside `PTBA-001` overlap and missing caches."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Aldrich (2026-12-26)",
+      "markdown": "**Verdict: `KILL` (`reason_tag: valuation`).** First thesis (not a re-kill; `LESSON-0004` inapplicable). Standing correction applied: tested `REVISE` and `PASS_REDUCED` at a price first; neither clears given missing caches, omitted liabilities, and sub-hurdle math at every actionable entry.\n\n1. **Sub-hurdle EV (`LESSON-0005`, dispositive):** Lint passes (`problems: []`); `stage_log` is monotonic and adversarial. Spot `Rp 24,925` exceeds Phase-1 Base (`Rp 23,349`), earning `-34.4pp` 2-pt EV and `+10.1%/yr` 3-scen TR \u2014 **`-1.2pp/yr` short** of the `11.31%/yr` rupiah hurdle (the government bond curve 10y `8.12%`, `2026-12-23`; up-leg carry `7.24%/yr`). Live coverage (`tp Rp 33,091`/Bear `11,018`) also prints `-10.5pp` 2-pt at spot. Even the `-39.8%` limit `Rp 15,000` yields `+9.6pp`/3y = **`+3.2%/yr` simple** (`~8.1pp/yr` short).\n2. **Bridge & omitted liabilities (Drew's strongest point):** Mixing Sep-30 cash with Nov-4 proforma shares omits `~$29.5m` (`21.9m` shares, `S10` Note 19/`F88`) while `S7` double-counts Q3 retirements. `S10` Note 34c/11 omit `$13.4m` coal-swap liabilities (`-Rp 190/sh` net) and `$68.2m` leases (`-Rp 1,225/sh` if debt). The house coal deck is 72\u2013116d stale (`FY27E $118/t`).\n3. **Bear-tail & coverage:** Coverage gaps are explicitly reconciled (WACC, capex/ETR/fuel, bridge, shut-in Bear), so no V5 unexplained contradiction. Putting `p_down=0.58` on the `20%` IMM/FY29 shut-in tail (`Rp 3,558`) over-weights it (`u/d 1.68` vs `2.14`), though IMM Mar-2028 (`30.5 Mt`, `S2`) and PT DSI (`S6`) stay live binaries.\n4. **Sleeve, caches & overlap:** `MOMENTUM #12` mismatches a 3y turnaround (`-39.8%` limit); `ITMG.JK` lacks `the price snapshot`, `the liquidity feed`, and the foreign-flow feed (fail-closed block); `T-INDO-PTBA-001` already holds `COAL` under `NEUTRAL`/`CAUTIOUS`.\n\n**Resubmission bar (`supersedes: T-INDO-ITMG-001`):** fresh Dec coal deck, Q4 cash/share/lease/swap audit, populated caches, entry `<= Rp 10,800` (2-pt EV `+17.6%/yr`) or non-distorted Bear.\n\n*Session close:* 1 judged (`1 KILL`); passable only post-audit at `<= Rp 10,800`."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(Gunawan)"
+    }
+  ]
+}
