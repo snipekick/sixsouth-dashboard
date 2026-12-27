@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "asof": "2026-12-26T19:20:21+07:00",
+  "asof": "2026-12-27T16:01:07+07:00",
   "decks": {
     "agri": {
       "title": "Agricultural & soft-commodity deck",
       "owner": "SECTOR_LEAD_CONSUMER_NON_CYCLICALS",
-      "asof": "2026-12-26",
+      "asof": "2026-12-27",
       "variables": {
         "cpo": {
           "label": "Crude palm oil (benchmark)",
@@ -44,7 +44,7 @@
           },
           "lt": 1093.67,
           "spot": {
-            "value": 1278.4607,
+            "value": 1292.3498,
             "asof": "2026-12-24",
             "source": "Yahoo Finance ZL=F"
           },
@@ -113,7 +113,7 @@
           },
           "lt": 449.67,
           "spot": {
-            "value": 378.3128,
+            "value": 381.1788,
             "asof": "2026-12-24",
             "source": "Yahoo Finance ZM=F"
           },
@@ -1058,7 +1058,7 @@
     "macro": {
       "title": "House macro deck",
       "owner": "MACRO_FX",
-      "asof": "2026-12-26",
+      "asof": "2026-12-27",
       "variables": {
         "usd_idr": {
           "label": "IDR per USD",
@@ -1076,8 +1076,8 @@
           },
           "lt": 19000.0,
           "spot": {
-            "value": 18347.0,
-            "asof": "2026-12-26",
+            "value": 18425.0,
+            "asof": "2026-12-27",
             "source": "Yahoo Finance IDR=X"
           },
           "status": "reviewed",
@@ -1341,7 +1341,7 @@
     "metals": {
       "title": "Metals deck",
       "owner": "SECTOR_LEAD_BASIC_MATERIALS",
-      "asof": "2026-12-26",
+      "asof": "2026-12-27",
       "variables": {
         "gold": {
           "label": "Gold",
@@ -1382,7 +1382,7 @@
           },
           "lt": 42.5,
           "spot": {
-            "value": 42.424,
+            "value": 42.753,
             "asof": "2026-12-24",
             "source": "Yahoo Finance SI=F"
           },
@@ -1405,7 +1405,7 @@
           },
           "lt": 11000,
           "spot": {
-            "value": 12026.2162,
+            "value": 12155.1873,
             "asof": "2026-12-24",
             "source": "Yahoo Finance HG=F"
           },
@@ -1419,21 +1419,21 @@
             "FY2023A": 2266.294,
             "FY2024A": 2394.5546,
             "FY2025A": 2561.1345,
-            "FY2026E": 3319,
-            "FY2027E": 3000,
-            "FY2028E": 3000,
-            "FY2029E": 3000,
+            "FY2026E": 3231.46,
+            "FY2027E": 2650,
+            "FY2028E": 2650,
+            "FY2029E": 2650,
             "FY2021A": 2498.3601,
             "FY2022A": 2706.1195
           },
-          "lt": 3000,
+          "lt": 2650,
           "spot": {
-            "value": 2735.5,
+            "value": 2644.5,
             "asof": "2026-12-24",
             "source": "Yahoo Finance ALI=F"
           },
           "status": "reviewed",
-          "basis": "Actuals from the World Bank Pink Sheet (S2, October-2026 edition): aluminium LME unalloyed primary ingots, annual averages FY2023A 2,256, FY2024A 2,419, FY2025A 2,632 US$/t; 2026 tape Q1 3,193, Q2 3,568, Q3 3,232, September 2026 monthly 3,283 (S2). Spot is the Sep-2026 Pink Sheet monthly (US$3,283/t, S2). FY2026E 3,319 is the four 2026 Pink Sheet averages (Q4 proxied by the Sep print). FY2027E 3,000 is the World Bank CMO April 2026 2027f (S4) \u2014 the sourced through-cycle anchor; FY2028E/FY2029E/lt 3,000 hold it in real terms. lt_escalation usd: USD-denominated price against USD costs."
+          "basis": "Actuals from the World Bank Pink Sheet (S5, December-2026 edition, published 2026-12-02; supersedes S2): aluminium LME unalloyed primary ingots (cash), annual averages FY2023A 2,256, FY2024A 2,419, FY2025A 2,632 US$/t; 2026 tape Q1 3,193, Q2 3,568, Q3 3,232, Sep 3,283, Oct 3,061 and Nov 3,093 US$/t (S5). Spot is Yahoo Finance ALI=F 2,644.5 US$/t (2026-12-24), consistent with the Reuters-reported LME 3-month benchmark of 2,667 US$/t on 2026-12-23 (intraday low 2,634.50, near a 15-month low, S10) and down from 2,790 US$/t on 2026-11-30 (S9). The Nov-2026 Pink Sheet cash print (3,093 US$/t, S5) was elevated by acute LME inventory tightness (stocks ~223,925 t) and steep backwardation (cash-to-3M premium >200 US$/t earlier in the week, narrowing to 105 US$/t on 2026-12-23, S10). FY2026E 3,231.46 blends Q1\u2013Q3 Pink Sheet averages with Q4 proxied by Oct 3,061, Nov 3,093 and Dec-24 spot 2,644.5 (Q4 2,932.83). The stale April-2026 WB CMO 2027f anchor (3,000, S4) is superseded: keeping it would assume an unsourced +13.4% rebound above spot (+12.5% above Dec-23 LME 3M) into a projected 2027 surplus. S&P Global Market Intelligence projects the global primary balance shifting from a 995,000-mt deficit in 2026 to a 273,000-mt surplus in 2027 (with some Chinese industry estimates of 700,000\u20131,000,000+ mt), driven by 1.0\u20131.2 mt/yr of Indonesian smelter commissioning (e.g. Bintan Electrolytic, Kayong Aluminium, Bosai) and Middle East restarts (~2.1 mt/yr initially curtailed: EGA Al Taweelah 75% restored and Qatalum ~70% ramped, both targeting full output in Q1 2027; Alba progressively restoring, S9). CIF Japan P1020 spot premiums fell 66.2% from 385 US$/t (Jun 23) to 130 US$/t (Dec 1, S9), Iran-war risk premiums eased (S10), and the USD remains strong (DXY near a 21-month high, S10; house macro DXY FY2027E 106.0). FY2027E 2,650 is anchored to the current market clearing price (+0.2% vs spot 2,644.5; -0.6% vs Dec-23 LME 3M 2,667; +0.7% vs FY2025A Pink Sheet 2,632). FY2028E/FY2029E/lt 2,650 hold that level in real terms (lt_escalation usd), balanced between near-term Asian/Gulf supply growth and constructive demand (IAI expects global semi-fabricated shipments +3.1% to 119.8 mt in 2027) plus elevated energy costs halting idled European smelter restarts (S9)."
         },
         "iron_ore": {
           "label": "Iron ore 62% Fe",
@@ -1551,13 +1551,25 @@
           "url": "https://upstox.com/news/market-news/commodities/gold-down-8-silver-loses-shine-as-steel-zinc-crude-oil-defy-broader-selloff-how-did-top-commodities-perform-in-2026/article-205231/",
           "publisher": "upstox.com",
           "published": null
+        },
+        "S9": {
+          "title": "Aluminum prices face pressure from projected oversupply | Hellenic Shipping News Worldwide",
+          "url": "https://www.hellenicshippingnews.com/aluminum-prices-face-pressure-from-projected-oversupply/",
+          "publisher": "www.hellenicshippingnews.com",
+          "published": null
+        },
+        "S10": {
+          "title": "Aluminum price slumps to nearly 15-month low as surplus looms - MINING.COM",
+          "url": "https://www.mining.com/web/aluminum-price-slumps-to-nearly-15-month-low-as-surplus-looms/",
+          "publisher": "www.mining.com",
+          "published": null
         }
       }
     },
     "oil": {
       "title": "Oil & gas deck",
       "owner": "SECTOR_LEAD_ENERGY",
-      "asof": "2026-12-26",
+      "asof": "2026-12-27",
       "variables": {
         "brent": {
           "label": "Brent crude",
@@ -1575,7 +1587,7 @@
           },
           "lt": 75.0,
           "spot": {
-            "value": 90.8,
+            "value": 87.94,
             "asof": "2026-12-24",
             "source": "Yahoo Finance BZ=F"
           },
@@ -1598,7 +1610,7 @@
           },
           "lt": 69.0,
           "spot": {
-            "value": 80.93,
+            "value": 80.63,
             "asof": "2026-12-24",
             "source": "Yahoo Finance CL=F"
           },
@@ -1621,7 +1633,7 @@
           },
           "lt": 3.1,
           "spot": {
-            "value": 3.444,
+            "value": 3.126,
             "asof": "2026-12-24",
             "source": "Yahoo Finance NG=F"
           },
