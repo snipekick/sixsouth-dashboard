@@ -624,7 +624,8 @@ function rpCaps(m){
 }
 const rpRoots='weights|valuation|calibration|drift|konglo|scenarios?|restatement|market|params|model|rev|mkt|val|coc|compress|coal|agri|oil|metals|macro|horizon|royalty|direction|investable|hsc|capex|inputs|lines|methods|coverage|bridge';
 const rpWord={coe:'cost of equity',wacc:'cost of capital',cti:'cost to income',kd_pre_tax:'cost of debt before tax',bs_date:'balance sheet date',mcap_idr:'market value',mcap_rep:'market value',mcap:'market value',tp:'target',tp_final:'published target',tp_base:'base value',tp_weighted:'weighted value',
-  tr_pct:'expected return',v0:'value today',post_bs_review:'review of events after the balance sheet',adtv_3m_value_idr:'value traded a day',qc_justifications:'answers to the alarms',qc_justification:'answer to the alarm',np_parent:'net profit to parent',da:'depreciation',konglo:'group',hsc:'concentrated ownership',ok:'accepted'};
+  tr_pct:'expected return',v0:'value today',post_bs_review:'review of events after the balance sheet',adtv_3m_value_idr:'value traded a day',qc_justifications:'answers to the alarms',qc_justification:'answer to the alarm',np_parent:'net profit to parent',da:'depreciation',konglo:'group',hsc:'concentrated ownership',ok:'accepted',
+  nwc:'working capital',bs_nwc:'working capital on the balance sheet',nwc_pct:'working capital in % of sales',scale_basis:'planned size',coe_premium:'extra premium in the cost of equity',cost_of_debt:'cost of debt',nii:'net interest income',noii:'other income of the bank'};
 function rpKeyWord(m,C){
   m=String(m==null?'':m);const p=m.replace(/^[adm]\./,'').split('.').filter(Boolean),look=x=>rpLow(C&&C.keys&&C.keys[x]||rpWord[x]||'')||x.replace(/^bs_/,'').replace(/_+/g,' '),l=C&&C.keys&&(C.keys[m]||C.keys[p.join('.')]);if(l)return rpLow(l);
   const v=rpDriver(m)||(p.length>1?rpDriver(`d.${p[0]}.${p[1]}`):null);if(v)return rpLow(v.label);
@@ -860,16 +861,16 @@ const rpPiece={
     const rows=[row('Risk-free rate',w.rf,p),Number(w.default_spread)?row('Less the state\u2019s default spread',w.default_spread,p):null,row('Premium for shares',w.erp_mature,p),row('Premium for Indonesia',w.crp,p),row('Beta without debt',w.beta_unlevered,x),
       row('Debt to equity',w.de,x),row('Beta with debt',w.beta_levered,x),Number(w.coe_premium)?row('Extra premium',w.coe_premium,p):null,row('Cost of equity',w.coe,p,'cr-sum'),row('Cost of debt before tax',w.kd_pre_tax,p),row('Tax rate',w.tax,p),
       validNumber(w.we)&&validNumber(w.wd)?{cells:['Weight of equity and debt',`${p(w.we,0)} and ${p(w.wd,0)}`]}:null,row('Cost of capital',w.wacc,p,'cr-sum'),validNumber(C.T.g)&&Number(C.T.g)?row('Growth after the forecast',C.T.g,p):null].filter(Boolean);
-    return {title:'Cost of capital',body:rpTable(['',{t:'',num:true}],rows,{cls:'cr-kv'}),source:'South Research inputs'+(w.beta_source?`; beta: ${rpPlain(w.beta_source,C).replace(/\s*\((?:config|deck)\)/g,'')}`:''),size:'side'};},
+    return {title:'Cost of capital',body:rpTable(['',{t:'',num:true}],rows,{cls:'cr-kv'}),source:'South Research inputs'+(w.beta_source?`; beta: ${rpPlain(w.beta_source,C).replace(/\s*\((?:config|deck)\)/g,'')}`:'')+(w.kd_source?`; cost of debt: ${rpPlain(w.kd_source,C)}`:''),size:'side'};},
   'table:dcf':C=>{
     const t=C.T.dcf;if(!isRecord(t)||!records(t.rows).length)return null;
     const all=records(t.rows),lim=14,rows=all.length>lim?all.slice(0,lim-3):all,rest=all.slice(rows.length),sum=(a,k)=>a.reduce((n,r)=>n+(Number(r[k])||0),0),f=v=>fmt0(v);
-    const body=rows.map(r=>[esc(rpYear(r.period)),f(r.cf),fmt(r.df,3),f(r.pv)]);
+    const left=r=>validNumber(r.nwc_to_come)&&Number(r.df)>0,body=rows.map(r=>[esc(rpYear(r.period)+(left(r)?', the rest of it':'')),f(left(r)?Number(r.pv)/Number(r.df):r.cf),fmt(r.df,3),f(r.pv)]);
     if(rest.length)body.push([esc(`${rpYear(rest[0].period)} to ${rpYear(rest[rest.length-1].period)}, sum`),f(sum(rest,'cf')),'',f(sum(rest,'pv'))]);
     const b=(l,v,c)=>validNumber(v)?{cells:[esc(l),f(v)],cls:c||''}:null,minus=(l,v)=>validNumber(v)&&Number(v)?{cells:[esc(l),fmt0(-Number(v))]}:null;
     const nd=Number(t.net_debt),br=[b('Forecast years, value today',t.pv_sum),Number(t.pv_tv)?b('Years after the forecast',t.pv_tv):null,b('Value of the business',t.ev,'cr-sum'),nd<0?{cells:['Plus net cash',f(-nd)]}:minus('Less net debt',nd),minus('Less the share of minorities',t.minority),
       Number(t.investments)?b('Plus investments',t.investments):null,Number(t.bridge)?b(Number(t.bridge)>0?'Plus other items':'Less other items',t.bridge):null,b('Value of the shares',t.equity_value,'cr-sum'),validNumber(t.value)?{cells:['Per share',esc(rpRp(t.value))],cls:'cr-sum'}:null].filter(Boolean);
-    return {title:'Future cash flows and their value today',note:`In ${C.moneyWord}. The first year counts only the months that are left. ${Number(t.pv_tv)?`Years after the forecast make up ${fmt(Number(t.tv_share)*100,0)}% of the value.`:'Nothing is counted after the last year.'}`,
+    return {title:'Future cash flows and their value today',note:`In ${C.moneyWord}. The first year counts only the months that are left${validNumber(asRecord(rows[0]).nwc_to_come)?', and of the working capital only what changes after the balance sheet':''}. ${Number(t.pv_tv)?`Years after the forecast make up ${fmt(Number(t.tv_share)*100,0)}% of the value.`:'Nothing is counted after the last year.'}`,
       body:`<div class="cr-two">${rpTable(['Year',{t:'Cash flow',num:true},{t:'Discount',num:true},{t:'Value today',num:true}],body)}${rpTable(['From business to share',{t:C.moneyWord,num:true}],br,{cls:'cr-kv'})}</div>`,source:'Six South estimates',size:'full'};},
   'table:valuation':C=>{
     const v=records(C.T.valuation).filter(x=>x.available!==false&&validNumber(x.value));if(!v.length)return null;const rv=rpReverse(C);
@@ -1115,10 +1116,10 @@ function rpCounts(ch){
 const rpSecond={passed:'A second reviewer, working alone, read the finished report and had no objection.','objected, answered by the desk':'A second reviewer objected to the finished report, and the desk answered the objection before it was published.','not run for this version':'A second review was not run for this version.'};
 const rpLean={neutral:'no lean in either direction',too_bearish:'a lean towards caution',too_bullish:'a lean towards optimism'};
 function rpGate(id,C){
-  const t=String(id||''),k=t.split('.'),l=x=>rpLow(C.keys[x]||String(x||'').replace(/_/g,' '));
+  const t=String(id||''),k=t.split('.'),l=x=>rpLow(C.keys[x]||rpWord[x]||String(x||'').replace(/_/g,' '));
   if(k[0]==='weights')return'Weights of the methods were changed';if(k[0]==='extreme_call')return'Far from the market price';if(k[0]==='calibration')return'Fit with the last reported year';
   if(k[0]==='drift')return `Drift: ${l(k[1])}`;if(k[0]==='konglo')return'Group premium';if(k[0]==='scenario')return k[1]==='symmetry'?`Bear and bull are uneven: ${l(k[3]||k[2])}`:({idle:'A step that changes nothing',unread:'A step that changes nothing',count:'Many steps in one case',bounds:'A large step in a case',price_driver:'A case without the main price',probabilities:'Odds of the cases',order:'Order of the cases'})[k[2]||k[1]]||'Bear and bull are not mirrored';
-  if(k[0]==='horizon')return'Reserves and forecast years';if(k[0]==='royalty')return'Royalty rate';if(k[0]==='restatement')return `Restated: ${l(String(k[1]).replace(/^bs_/,''))}`;return words(t.replace(/\./g,' '));
+  if(k[0]==='horizon')return'Reserves and forecast years';if(k[0]==='royalty')return'Royalty rate';if(t==='nwc.balance_sheet'||t==='bridge.nwc')return'Working capital in the first year';if(t==='bridge.date')return'Net debt and cash flow start on different days';if(k[0]==='scale')return'Size measured against a restart';if(k[0]==='cost_of_debt')return'What the debt costs';if(k[0]==='restatement')return `Restated: ${l(String(k[1]).replace(/^bs_/,''))}`;return words(t.replace(/\./g,' '));
 }
 const rpUp=h=>h.replace(/^[a-z]/,x=>x.toUpperCase());
 function rpReview(C){                             // [{key, title, intro, html}] ready for either view
