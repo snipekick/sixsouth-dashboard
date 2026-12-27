@@ -17,7 +17,7 @@
     "direction": "long",
     "horizon": "long",
     "archetype": "derated_compounder_rerating",
-    "status": "judged",
+    "status": "withdrawn",
     "verdict": "PASS_REDUCED",
     "size_multiplier": 0.5,
     "supersedes": null,
@@ -201,15 +201,17 @@
       "at": "2026-11-27T13:05:52+07:00",
       "actor": "Gunawan",
       "role": "PM_INDO"
+    },
+    {
+      "stage": "withdrawn",
+      "at": "2026-12-28T02:32:53+07:00",
+      "actor": "House review",
+      "role": null
     }
   ],
   "kill_reason": null,
   "kill_outcome": null,
-  "entry_status": {
-    "state": "staged",
-    "asof": "2026-12-24T08:45:22.696181+07:00",
-    "limit": 1630.0
-  },
+  "entry_status": null,
   "sections": [
     {
       "heading": "Bottom-up estimates",
@@ -304,7 +306,7 @@
     {
       "heading": "PM decision",
       "detail": null,
-      "markdown": "**GUNAWAN (PM_INDO), 2026-11-27T13:05:52+07:00 \u2014 sized at 5.00% NAV (Judge 0.5x ceiling, no further PM deviation).**\n- **Anchor & multiplier:** `the sizing engine` `script_pct` **10.00% NAV** (binding: `constitution_cap`; `kelly_full` 52.38%, `kelly_quarter` 13.10%, 15.0% correlation haircut \u2192 11.14%, `liquidity_cap` 49.26%). Judge `PASS_REDUCED` 0.5x binds at **5.00% NAV** (~Rp760.5m on NAV Rp15,210.4m), matching `max_single_trade_pct_nav` 5.0%.\n- **Joint AUTOS sizing:** Sized jointly with `GJTL.JK` (2.98% NAV, where Voss's 0.7x cut was accepted). Combined new `AUTOS` exposure is **7.98% NAV** (10.48% pro forma with distant `AUTO.JK` trigger at Rp1,930 vs ~Rp2,980 tape; sector cap 30.0%). Combined `domestic_cycle` primary reaches **19.00% NAV** with live ERAA/JPFA (9.02%), pending CPIN (2.00%), GJTL (2.98%), and SMSM (5.00%) \u2014 well below the 40.0% soft cap, with post-trade book heat ~1.80% vs 12.0% budget. No further cut on SMSM: Voss ruled `CLEAR_WITH_NOTES`, SMSM's net cash (Rp907bn), ~29.5% ROE, and 62% export revenue offset GJTL's IDR-funding risk, and INDO is at 19.24% gross (80.8% cash vs 60\u201395% band).\n- **Macro & flows:** `balance_of_payments_pressure` / `CAUTIOUS`; INDO rate-sensitive consumer discretionary `AVOID`. SMSM's 62% USD/export revenue acts as a partial weak-IDR hedge alongside `MEDC.JK` and `PTBA.JK` (15.21% NAV combined if filled), while its 38% domestic leg stays exposed to IDR funding/import competition. **Flows stale** (`n=0`, no fresh foreign-flow data \u2014 none estimated).\n- **Liquidity, entry plan & staging:** ADV Rp5.35bn/day \u2192 0.71 days to exit at 20% participation (note: 10% ADV per-open cap = Rp535.2m/session, so `the fill engine` splits a 5.00% ticket across \u22652 opens). Entry plan: `{level: 1630, max_chase_pct: 3, mode: limit, valid_until: \"2026-12-28\"}`. Max fill Rp1,678.9; last close Rp1,685.0 sits +0.36% above max fill (within `stage_within_pct: 10.0%`), so `the entry stager` stages a resting limit at next pre-open until pullback <= Rp1,678.9 or `valid_until: 2026-12-28`. No order typed manually; `the sizing engine ticket` governs share count. Rules applied: none."
+      "markdown": "**Withdrawn on 28 December 2026, before any purchase (house review).** At Rp1,630 the case promises about 9.2% over three years, 3.0% a year. The fund's method asks 11.3% a year of a share in the South Book: four points more than a 10-year government bond after tax. On the day of the ruling it asked 10.25%, and the case never made the comparison. Ruling, levels and forecast stay as they are and go on being measured. At a lower price the case can come back.\n\n**GUNAWAN (PM_INDO), 2026-11-27T13:05:52+07:00 \u2014 sized at 5.00% NAV (Judge 0.5x ceiling, no further PM deviation).**\n- **Anchor & multiplier:** `the sizing engine` `script_pct` **10.00% NAV** (binding: `constitution_cap`; `kelly_full` 52.38%, `kelly_quarter` 13.10%, 15.0% correlation haircut \u2192 11.14%, `liquidity_cap` 49.26%). Judge `PASS_REDUCED` 0.5x binds at **5.00% NAV** (~Rp760.5m on NAV Rp15,210.4m), matching `max_single_trade_pct_nav` 5.0%.\n- **Joint AUTOS sizing:** Sized jointly with `GJTL.JK` (2.98% NAV, where Voss's 0.7x cut was accepted). Combined new `AUTOS` exposure is **7.98% NAV** (10.48% pro forma with distant `AUTO.JK` trigger at Rp1,930 vs ~Rp2,980 tape; sector cap 30.0%). Combined `domestic_cycle` primary reaches **19.00% NAV** with live ERAA/JPFA (9.02%), pending CPIN (2.00%), GJTL (2.98%), and SMSM (5.00%) \u2014 well below the 40.0% soft cap, with post-trade book heat ~1.80% vs 12.0% budget. No further cut on SMSM: Voss ruled `CLEAR_WITH_NOTES`, SMSM's net cash (Rp907bn), ~29.5% ROE, and 62% export revenue offset GJTL's IDR-funding risk, and INDO is at 19.24% gross (80.8% cash vs 60\u201395% band).\n- **Macro & flows:** `balance_of_payments_pressure` / `CAUTIOUS`; INDO rate-sensitive consumer discretionary `AVOID`. SMSM's 62% USD/export revenue acts as a partial weak-IDR hedge alongside `MEDC.JK` and `PTBA.JK` (15.21% NAV combined if filled), while its 38% domestic leg stays exposed to IDR funding/import competition. **Flows stale** (`n=0`, no fresh foreign-flow data \u2014 none estimated).\n- **Liquidity, entry plan & staging:** ADV Rp5.35bn/day \u2192 0.71 days to exit at 20% participation (note: 10% ADV per-open cap = Rp535.2m/session, so `the fill engine` splits a 5.00% ticket across \u22652 opens). Entry plan: `{level: 1630, max_chase_pct: 3, mode: limit, valid_until: \"2026-12-28\"}`. Max fill Rp1,678.9; last close Rp1,685.0 sits +0.36% above max fill (within `stage_within_pct: 10.0%`), so `the entry stager` stages a resting limit at next pre-open until pullback <= Rp1,678.9 or `valid_until: 2026-12-28`. No order typed manually; `the sizing engine ticket` governs share count. Rules applied: none."
     }
   ]
 }

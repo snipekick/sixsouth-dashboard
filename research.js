@@ -69,7 +69,7 @@ const FIT={WITH:'Fits the macro view',AGAINST:'Goes against the macro view',NEUT
 const LEAN={FAVOR:'Favour',AVOID:'Avoid',NEUTRAL:'No lean'};
 const MARKER={fed_path:'US interest rates',dxy:'US dollar index',brent:'Brent oil',china_impulse:'China’s demand',idx_foreign_flow_feed:'Foreign money in Jakarta shares'};
 const KEYWORD={p_up:'odds of success',p_down:'odds of failure',up_pct:'gain at target',down_pct:'loss at stop',expected_pct:'expected return',net_div_yield_pct_pa:'net dividend yield',net_div:'net dividend yield',
-  fee_tax_drag_pct:'costs',pm_pct:'size',script_pct:'model size',recommended_pct:'model size',kill_criteria:'exit rules',estimates_committed_at:'forecast time stamp',stage_log:'stage log',reason_tag:'reason',
+  fee_tax_drag_pct:'costs',pm_pct:'size',script_pct:'model size',recommended_pct:'model size',needed_pct_a_year:'the yearly return needed',kill_criteria:'exit rules',estimates_committed_at:'forecast time stamp',stage_log:'stage log',reason_tag:'reason',
   ev_math:'expected value',max_chase_pct:'chase limit',base_up_pct:'usual gain',base_down_pct:'usual loss',earnings_quality_flags:'earnings quality check',sizing_ev_base_rates:'sizing method',tp_final:'final target'};
 const LINE={revenue:'Revenue',ebit:'Operating profit',net_income:'Net income',eps:'Earnings per share',dps:'Dividend per share',bvps:'Book value per share',nii:'Net interest income',ppnr:'Profit before provisions'};
 const MONEY={IDR:'rupiah',USD:'US dollars',CNY:'yuan',HKD:'Hong Kong dollars',JPY:'yen',TWD:'Taiwan dollars',EUR:'euros',DKK:'Danish kroner'};
@@ -93,6 +93,7 @@ function memo(s,fund){                    // fund: the text is about the book, s
     .replace(/\b20\d\d-\d\d-\d\d\b/g,x=>day(x))
     .replace(/(?:\b[Tt]he\s+)?\bT-(?:INDO|GLOBAL)-([A-Z0-9]+)-0*(\d+)\b/g,'the $1 case no. $2')
     .replace(/[;,]?\s*size_multiplier:?\s*null\b/g,'')
+    .replace(/\bcard (?:INDO|GLOBAL)-([A-Z0-9]{2,6})\b/g,'card for $1').replace(/\b(?:INDO|GLOBAL)-([A-Z0-9]{2,6})\b/g,'$1')
     .replace(/\bPASS_REDUCED\b[\s,;:(—–-]*(?:at\s+|×\s*|x\s*)?(?:size_multiplier\s*[:=]?\s*)?(0\.\d+)(?:\s*[x×])?/g,(x,m)=>SIZED[Number(m)]||`approved at ${fmt(m*100,0)}% of the size`)
     .replace(/\bPASS_REDUCED\b/g,'approved at reduced size')
     .replace(/\bVERDICT\b/g,'Verdict').replace(/\b(Verdict:?)\s*(\*\*)?\s*KILL\b/g,'$1$2 rejected').replace(/\bKILL_RECOMMENDED\b/g,'rejection recommended').replace(/\b(\d+)(\s+)KILLs?\b/g,'$1$2rejected')
@@ -154,8 +155,8 @@ const pmOf=b=>shell(()=>persona('PM_'+b))||'the portfolio manager';
 const Cap=s=>{const t=String(s||'');return t?t[0].toUpperCase()+t.slice(1):'';};
 const yes=t=>String(t&&t.verdict||'').startsWith('PASS');
 const held=t=>!!t&&t.status==='live'&&yes(t)&&(shell(()=>H.INDO||H.GLOBAL)?heldSet().has(t.ticker):true);
-const stateOf=t=>!yes(t)?'':held(t)?'held':({staged:'ordered',waiting:'waiting',blocked:'blocked'}[t.entry_state])||'none';
-const stateWord=s=>s==='held'?'Held':s==='ordered'?ENTRY.staged:s==='waiting'?ENTRY.waiting:s==='blocked'?ENTRY.blocked:s==='none'?ENTRY['not staged']:'';
+const stateOf=t=>!yes(t)?'':held(t)?'held':t.status==='withdrawn'?'withdrawn':({staged:'ordered',waiting:'waiting',blocked:'blocked'}[t.entry_state])||'none';
+const stateWord=s=>s==='held'?'Held':s==='ordered'?ENTRY.staged:s==='waiting'?ENTRY.waiting:s==='blocked'?ENTRY.blocked:s==='none'?ENTRY['not staged']:s==='withdrawn'?'Withdrawn before a purchase':'';
 const RULING=/^(judged|killed|verdict_stamped|judge_restamp)$/;
 const lastRuling=t=>{const s=asArray(t&&t.stages).map(asArray),j=personaOf('JUDGE');for(let i=s.length-1;i>=0;i--)if(RULING.test(s[i][0])||(j&&s[i][0]==='revision'&&s[i][1]===j))return s[i];return null;};
 const ruledAt=t=>{const r=lastRuling(t);return String((r&&r[2])||(t&&(t.judged||t.drafted))||'');};
@@ -199,13 +200,16 @@ const headingOf=s=>{const h=String(s.heading||'').replace(/_/g,' '),f=NAMES.find
 const POINT=/^(?:#{1,6}\s+)?(?:[-*•]\s+)?(?:\*\*)?\s*(?:Bear\s+)?(?:(?:Point|Pt\.?|#)\s*)?(\d{1,2})\s*(?:\*\*)?\s*(?:[.):]|[—–-]\s|(?=\s*\(?\[?\(?(?:FATAL|MATERIAL|MINOR)))\s*(.*)$/i;
 const CLOSER=/^(?:#{1,6}\s|(?:\*\*)?(?:Verdict|VERDICT|Stop[- ]objecting|Price at which|Revision outcome|Process note|Net assessment|ANOMALY|Session close|BEAR RE-ATTACK|Re-attack|No coherent|ev_math|stage_log)\b)/;
 function pointsOf(text){
-  const out=[];let cur=null;
+  const out=[];let cur=null,gap=false;
   for(const raw of String(text||'').replace(/\r/g,'').replace(/`/g,'').split('\n')){
-    const line=raw.trim();if(!line)continue;
+    const line=raw.trim();if(!line){gap=true;continue;}
     const m=/^\s{2,}/.test(raw)&&cur?null:POINT.exec(line);
-    if(m&&(!cur||Number(m[1])>cur.n)&&Number(m[1])<=(cur?cur.n+4:3)){cur={n:Number(m[1]),body:(/^(?:#{1,6}\s+)?(?:[-*•]\s+)?\*\*/.test(line)&&!/^\*\*/.test(m[2])?'**':'')+m[2]};out.push(cur);continue;}
+    if(m&&(!cur||Number(m[1])>cur.n)&&Number(m[1])<=(cur?cur.n+4:3)){gap=false;cur={n:Number(m[1]),at:[],body:(/^(?:#{1,6}\s+)?(?:[-*•]\s+)?\*\*/.test(line)&&!/^\*\*/.test(m[2])?'**':'')+m[2]};out.push(cur);continue;}
     if(CLOSER.test(line)){cur=null;continue;}
-    if(cur)cur.body+=' '+line;
+    if(cur){                              // where a bullet or, after the bullets, a new paragraph starts
+      const li=/^[-*•]\s+\S/.test(line);if(li||gap&&cur.at.length)cur.at.push([line.replace(/\s+/g,' ').slice(0,36),li]);
+      cur.body+=' '+line;}
+    gap=false;
   }
   return out.map(p=>{
     const sev=(/\b(FATAL|MATERIAL|MINOR)\b/.exec(p.body)||[])[1]||'';
@@ -213,7 +217,7 @@ function pointsOf(text){
     const t=/^\*\*\s*([^*]{3,140}?)\s*\*\*[:.]?\s*(.*)$/.exec(b)||/^\*([^*]{3,90}?)\*[:.]?\s*(.*)$/.exec(b);
     if(t){title=t[1];b=t[2];}else{b=b.replace(/^\*\*\s*/,'');const u=/^([^.:]{3,70})[.:]\s+(.{12,})$/.exec(b);if(u){title=u[1];b=u[2];}}
     title=title.replace(/[\s:.,;—–-]+$/,'').replace(/^[\s:.,;—–-]+/,'');
-    return{n:p.n,sev:sev.toLowerCase(),title,body:b.replace(/^[\s:.—–-]+/,'')};
+    return{n:p.n,at:p.at,sev:sev.toLowerCase(),title,body:b.replace(/^[\s:.—–-]+/,'')};
   });
 }
 const HOUSE=/^(?:\d+\.\s*)?(?:anti-?gaming|stop[- ]objecting|verdict|grad(?:e|ing)|fact-?check(?: clean)?|facts?$|process|pipeline|session)/i;
@@ -372,7 +376,7 @@ function funnel(ix){
   const ideas=records(ix.ideas),th=records(ix.theses),ap=th.filter(yes),is=(a,k,v)=>a.filter(x=>x[k]===v).length,st=s=>ap.filter(t=>stateOf(t)===s).length;
   const rows=[[ideas.length,plural(ideas.length,'idea card').replace(/^\S+ /,''),'#research/ideas',[['go',IDEA.PROMOTED,is(ideas,'verdict','PROMOTED'),'PROMOTED'],['on','Next in line',is(ideas,'verdict','ADVANCE'),'ADVANCE'],['wt',IDEA.WATCH,is(ideas,'verdict','WATCH'),'WATCH'],['no',IDEA.DISCARD,is(ideas,'verdict','DISCARD'),'DISCARD']].map(p=>[p[0],p[1],p[2],'#research/ideas?state='+p[3]])],
     [th.length,th.length===1?'case written':'cases written','#research/theses',[['go','Approved',ap.length,'PASS'],['on','Sent back',is(th,'verdict','REVISE'),'REVISE'],['no','Rejected',is(th,'verdict','KILL'),'KILL'],['wt','Not ruled on yet',th.filter(t=>!t.verdict).length,'NONE']].map(p=>[p[0],p[1],p[2],'#research/theses?ruling='+p[3]])],
-    [ap.length,'approved','#research/theses?ruling=PASS',[['go','Held',st('held'),'HELD'],['on','Order placed',st('ordered'),'ORDERED'],['wt','No order yet',st('waiting')+st('none')+st('blocked'),'WAITING']].map(p=>[p[0],p[1],p[2],'#research/theses?ruling='+p[3]])]];
+    [ap.length,'approved','#research/theses?ruling=PASS',[['go','Held',st('held'),'HELD'],['on','Order placed',st('ordered'),'ORDERED'],['wt','No order yet',st('waiting')+st('none')+st('blocked'),'WAITING'],['no','Withdrawn',st('withdrawn'),'WITHDRAWN']].map(p=>[p[0],p[1],p[2],'#research/theses?ruling='+p[3]])]];
   const top=Math.max(1,...rows.map(r=>r[0]));
   return W=>{
     const wide=W>=700,unit=(wide?W-164:W)/top,w=n=>Math.max(3,n*unit-2).toFixed(1);
@@ -545,7 +549,7 @@ const CSS_READ=`
 .rd-duel th{padding:0 0 8px;white-space:normal}.rd-duel th.b{padding-left:20px}.rd-duel th .rs-face{align-items:center;gap:10px;font-size:14px;color:var(--ink)}
 :is(.rd-duel,.rd-pt) h4{font-size:14.5px;line-height:1.4;margin:0 0 3px}:is(.rd-duel,.rd-pt) h4 span{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px;white-space:nowrap}
 :is(.rd-duel,.rd-pt) .h{display:block;font:italic 16px/1.35 var(--voice);color:var(--agent);margin:0 0 3px}:is(.rd-duel,.rd-pt) .h.no{color:var(--ink)}
-.rd-duel tbody tr:hover td{background:transparent}:is(.rd-duel,.rd-pt) .rs-say{font-size:15px;line-height:1.55}
+.rd-duel tbody tr:hover td{background:transparent}:is(.rd-duel,.rd-pt) .rs-say{font-size:15px;line-height:1.55}:is(.rd-duel,.rd-pt) .rs-say p{margin:0}:is(.rd-duel,.rd-pt) .rs-say ul{margin:5px 0;padding-left:17px}:is(.rd-duel,.rd-pt) .rs-say li{margin:0 0 5px}
 .rd-pts{columns:2;column-gap:40px}.rd-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 40px;align-items:start}.rd-two .rd-pts{columns:1}.rd-pt{break-inside:avoid;padding:0 0 14px}.rd-side{border-bottom:1px solid var(--hair);padding:0 0 8px;margin:0 0 12px;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
 .rd-close{border-left:2px solid var(--hair);padding:2px 0 2px 16px;margin:16px 0 18px}
 .rd-tally{display:flex;gap:3px;margin:0 0 16px;max-width:520px}.rd-tally i{flex:1;height:8px;border:1px solid var(--agent-mark);box-sizing:border-box}
@@ -573,7 +577,7 @@ const CSS_READ=`
 #view-research .a4 .rs-crew li,#view-research .a4 .rs-crew b{font-size:8.8pt}
 #view-research .a4 .rs-say{font:9.4pt/1.5 var(--font);color:var(--ink)}#view-research .a4 .rs-say.vo{font:10pt/1.5 var(--voice)}
 #view-research .a4 .rd-duel td{padding:2.2mm 0}#view-research .a4 .rd-duel td.a{padding-right:3.4mm}#view-research .a4 .rd-duel td.b{padding-left:3.4mm}
-#view-research .a4 .rd-duel h4{font-size:9.2pt;margin:0 0 .6mm}#view-research .a4 .rd-duel h4 span{font-size:8.7pt}#view-research .a4 .rd-duel .rs-say{font-size:8.9pt;line-height:1.45}#view-research .a4 .rd-duel .h{font-size:10pt;margin:0 0 .6mm}
+#view-research .a4 .rd-duel h4{font-size:9.2pt;margin:0 0 .6mm}#view-research .a4 .rd-duel h4 span{font-size:8.7pt}#view-research .a4 .rd-duel .rs-say{font-size:8.9pt;line-height:1.45}#view-research .a4 .rd-duel :is(ul,li,p){font-size:inherit;line-height:inherit}#view-research .a4 .rd-duel ul{margin:1mm 0;padding-left:3.4mm}#view-research .a4 .rd-duel li{margin:0 0 .9mm;padding:0}#view-research .a4 .rd-duel p{margin:0}#view-research .a4 .rd-duel tr.a4-more td{padding-top:0;border-top:0}#view-research .a4 .rd-duel tr.a4-on td{padding-bottom:0;border-bottom:0}#view-research .a4 .rd-duel tr.a4-on :is(ul,li,p):last-child{margin-bottom:0}#view-research .a4 .rd-duel tr.a4-more :is(ul,li,p).a4-cont:first-child{margin-top:0}#view-research .a4 .rd-duel .h{font-size:10pt;margin:0 0 .6mm}
 #view-research .a4 .rd-duel th.b{padding-left:3.4mm}#view-research .a4 .rd-duel th{font-size:8.8pt;padding-bottom:1.2mm}
 #view-research .a4 .rd-close{margin:3mm 0 1mm;padding:.4mm 0 .4mm 3.4mm;border-left:.5mm solid var(--hair)}
 #view-research .a4 .rd-val{gap:3mm}#view-research .a4 .rd-val .b{font-size:8.7pt}#view-research .a4 .rd-val .n{font-size:11pt}#view-research .a4 .rd-val .n span{font-size:9pt}
@@ -646,8 +650,8 @@ const RD_CODE=[[/`?\{level:\s*([\d.]+),\s*max_chase_pct:\s*([\d.]+),\s*mode:\s*l
   [/-\s*\{gate:\s*"[^"\n]*",\s*why:\s*"([^"\n]*)"\}/g,'- $1']];
 function rdRaw(text){
   const whole=String(text||'').replace(/```[a-z]*\n[\s\S]*?```/g,'*A block of program output is left out here.*'),bare=whole.replace(RD_NOTE,'');
-  let s=(bare.trim()?bare:whole).replace(/PASS_REDUCED(`?)\s*\(\s*`?(?:size_multiplier`?\s*[:=]?\s*`?)?(0\.\d+)(?:\s*[x×])?`?\s*\)/g,'PASS_REDUCED $2$1').replace(/PASS_REDUCED\s*\(\s*(size_multiplier\s*[:=]?\s*0\.\d+)\s*[,;]?\s*/g,'PASS_REDUCED $1 (')
-    .replace(/\b(\d+) `?PASS`?(?=[,.;)])/g,'$1 approved in full').replace(/`?\(?`?problems:\s*\[\]`?\)?`?/g,'(no problems found)').replace(/\breturn(ed|s) `?\[\]`?/g,'return$1 nothing').replace(/\bwarnings:? `?\[\]`?/g,'no warnings')
+  let s=(bare.trim()?bare:whole).replace(/`?PASS_REDUCED`?\s*\(\s*`?(0\.\d+)x?\s*[–-]\s*(0\.\d+)x?`?\s*\)/g,(x,a,b)=>SIZED[+a]&&SIZED[+b]?`${SIZED[+a].replace(' size','')} to ${SIZED[+b].slice(12)}`:x).replace(/PASS_REDUCED(`?)\s*\(\s*`?(?:size_multiplier`?\s*[:=]?\s*`?)?(0\.\d+)(?:\s*[x×])?`?\s*\)/g,'PASS_REDUCED $2$1').replace(/PASS_REDUCED\s*\(\s*(size_multiplier\s*[:=]?\s*0\.\d+)\s*[,;]?\s*/g,'PASS_REDUCED $1 (')
+    .replace(/\b(\d+) `?PASS`?(?=[,.;)])/g,'$1 approved in full').replace(/\(`?problems:\s*\[\]`?(?=\s*[;,][^()\n]*\))/g,'(no problems found').replace(/\b([\d,]+)w > ([\d,]+)w warning\b/g,'a length of $1 words, above the $2 at which the check warns').replace(/`?\(?`?problems:\s*\[\]`?\)?`?/g,'(no problems found)').replace(/\breturn(ed|s) `?\[\]`?/g,'return$1 nothing').replace(/\bwarnings:? `?\[\]`?/g,'no warnings')
     .replace(/`?(?: is|:| =)? ?`?\{\}`?(\s*(?:→|->|⇒)\s*)?/g,(x,a)=>' is empty'+(a?', so ':'')).replace(/(\bthe [a-z]+ (?:engine|checker|stager)|\w+\.py`?)(?: (?:size|ticket|check|show|brief))? --[a-z-]+[ =]/g,'$1 on ').replace(/ --[a-z-]+(?=`?:)/g,'').replace(/\b(?:ev_math|sizing|levels|meta|entry_plan|exit_plan)\.(?=[a-z]+_?[a-z_]*\b)/g,'').replace(/\bREVISE(`?) re-ruling\b/g,'second ruling$1 that sent it back').replace(/\b[Rr]ule ?6a `?REVISE`?(?!_)/g,'a return to the analyst under rule 6a').replace(/\bno `?REVISE`?(?!_)\b/g,'no return to the analyst').replace(/\ba (second|third|fourth|fifth) `?REVISE`?(?!_)\b/gi,'a $1 return to the analyst').replace(/\b(via|or|and|requires?|forces?|never|as|needs?) `?REVISE`?(?![_\w/])/g,(x,a)=>a==='via'?'by a return to the analyst':`${a} a return to the analyst`).replace(/\b`?REVISE`? then `?KILL`?\b/g,'a return to the analyst, then a rejection').replace(/\ba (?:\*\*)?REVISE(?:\*\*)?\b/g,'a reason to send the case back')
     .replace(/\b([a-z_]+)\.(GLOBAL|INDO)\b/g,'$1 for $2').replace(/\{\s*"n"\s*:\s*(\d+)\s*\}/g,'a sample of $1').replace(/`?\bBOND_FR_MATH\b`?/g,'the bond method').replace(/\bSIZING §/g,'the sizing method §');
   s=s.replace(/, book (?=(?:INDO|GLOBAL)\b)/g,', ').replace(/\(\s*[A-Z][a-z]+; stamps front-?matter[^()]*\)/g,'').replace(/;\s*`?status: ?(?:judged|attacked)`?(?=\s*[;.,)])/gi,'').replace(/\s*\(frontier tier\)/gi,'');
@@ -703,6 +707,7 @@ function rdState(t){
   if(s==='waiting'){if(!validNumber(t.entry))return'The fund waits for its price.';const more=validNumber(t.es.max_fill)&&Number(t.es.max_fill)>Number(t.entry);return `The fund waits for its price. It buys at ${px(t.entry,t)}${more?` and pays ${px(t.es.max_fill,t)} at most`:''}.${away(more?t.es.max_fill:t.entry)}`;}
   if(s==='blocked')return `A fund limit holds the purchase back${t.es.why?`: ${flat(t.es.why,true)}`:''}.`;
   if(s==='none')return rdNoOrder(t,t.es.why);
+  if(s==='withdrawn'){const w=asArray(t.stages).map(asArray).filter(x=>x[0]==='withdrawn').pop();return `The fund withdrew the case${w&&w[2]?` on ${rdDate(w[2])}`:''} and bought nothing. The reason stands under the size.`;}
   if(t.verdict==='REVISE'){const next=records(RS.index&&RS.index.theses).filter(x=>x.ticker===t.ticker&&x.id!==t.id&&x.verdict&&ruledAt(x)>ruledAt(t)).sort((a,b)=>ruledAt(a)<ruledAt(b)?-1:1)[0];
     return next?`${theJudge()} sent the case back to ${analystOf(t.book)}. A new case on the share followed: ${lower(rdVerdict(next))} on ${rdDate(ruledAt(next))}.`:`${theJudge()} sent the case back to ${analystOf(t.book)}, who has to rebuild it before it can be ruled on.`;}
   if(t.verdict==='KILL')return why(t)||'No reason is on file.';
@@ -723,7 +728,7 @@ function rdHead(t,d){
 
 /* ---- who did what: one portrait a person, in the order they came in ---- */
 const RD_DID={draft:'wrote the case','draft-rescue':'wrote the case',phase2:'set it against the price',attacked:'attacked it',re_attacked:'attacked again',revision:'answered',revised:'answered',revise:'answered',judged:'ruled',killed:'stopped it',
-  verdict_stamped:'confirmed the ruling',judge_restamp:'confirmed the ruling',risk_checked:'checked the risk',risk:'checked the risk',risk_restamp:'checked the risk again',vetoed:'blocked the purchase',sized:'set the size',pm_restamp:'confirmed the size'};
+  verdict_stamped:'confirmed the ruling',judge_restamp:'confirmed the ruling',risk_checked:'checked the risk',risk:'checked the risk',risk_restamp:'checked the risk again',vetoed:'blocked the purchase',withdrawn:'withdrew the case',sized:'set the size',pm_restamp:'confirmed the size'};
 function rdPeople(t,d){
   const m=new Map(),log=records(d.stage_log),rules=s=>/^judged$/.test(s.stage)||(s.role==='JUDGE'&&/^revis/.test(s.stage)),last=log.map(rules).lastIndexOf(true);
   log.forEach((s,i)=>{const who=String(s.actor||personaOf(s.role)||'').trim();if(!who)return;
@@ -963,21 +968,29 @@ function rdLastWords(text){
 const RD_YES='(?:partly |partially |part[- ]|half[- ])?(?:conceded?(?: in part)?|concession|held|holds|accept(?:ed)?|rebut(?:ted)?|refuted?|disputed?|reject(?:ed)?|defended|agreed?|partly|partially|partial|lands)';
 function rdReply(p){                     // the answer without the word that already stands above it, and without the attack's own title
   if(!p.reply)return'';const same=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),edge=/^[\s.,:;)\]—–-]+|[\s,:;(\[—–-]+$/g,T=flat(p.reply.title),m=new RegExp(`(?:^|[\\s,;:(—–-])(${RD_YES})\\b`,'i').exec(T),a=same(flat(p.title));
+  const FIG=/^\s+[~≈≤≥<>=]*\s*(?:Rp|US\$|HK\$|\$)?\d/;       // "concede 1,640; test 1,400": the verb belongs to the figure
   let h='',b=String(p.reply.body||'').trim(),post='';
-  if(m){const at=m.index+m[0].length;h=a?'':T.slice(0,m.index).replace(edge,'');post=T.slice(at).replace(edge,'').replace(/^\(?[a-z]\)\s*/i,'');}
+  if(m){const at=m.index+m[0].length;h=a?'':T.slice(0,m.index).replace(edge,'');post=FIG.test(T.slice(at))?m[1].toLowerCase()+T.slice(at):T.slice(at).replace(edge,'').replace(/^\(?[a-z]\)\s*/i,'');}
   else{h=T;const w=x=>new Set(same(x).split(' ').filter(y=>y.length>3).map(y=>y.slice(0,4))),A=w(p.title);if(a&&(same(h)===a||[...w(h)].some(y=>A.has(y))))h='';}
-  if(!m)b=b.replace(new RegExp(`^(?:\\*\\*)?\\s*${RD_YES}\\b[.:]?\\s*(?:\\*\\*)?\\s*`,'i'),'');
+  if(!m)b=b.replace(new RegExp(`^(?:\\*\\*)?\\s*${RD_YES}\\b(?!\\s+[\`~≈≤≥<>=]*(?:Rp|US\\$|HK\\$|\\$)?\\d)[.:]?\\s*(?:\\*\\*)?\\s*`,'i'),'');
   b=b.replace(/^[\s.,:;)\]—–-]+/,'').replace(/^(?:\((?:fatal|material|minor)\)|\[Pts? ?[\d, &]+\])[\s.,:;—–-]*/i,'').replace(/^\*\*\s*\*\*/,'').replace(/^\*\*(?=[^*]*$)/,'').replace(/^\*\*\s+/,'');
   post=post.replace(/^\(([^()]*)\)?$/,'$1').replace(/^(?:\[?Pts? ?[\d, &]+\]?|fatal|material|minor|\(?partial(?:ly)?\)?)$/i,'');
   if(post)b=/[.!?]$/.test(post)||!b?`${Cap(post)} ${b}`:`${Cap(post)}. ${Cap(b)}`;
   b=b.replace(/\s*[[(](?:Bear |Drew )?(?:Pts?\.?|points?) (\d{1,2})[\])](?=\.?\s*$)/i,(x,n)=>Number(n)===p.n?'':x);
   return (h?`**${Cap(h.replace(/\.$/,''))}.** `:'')+Cap(b);
 }
+/* a point with bullets in it stays a list: the text before the first bullet, then the bullets and paragraphs as they were written */
+function rdBullets(s,at){
+  const cut=[],say=x=>inlineMd(rdMemo(x.trim()));let from=0;(at||[]).forEach(([a,li])=>{const i=s.indexOf(a,from);if(i>=0){cut.push([i,li]);from=i+a.length;}});
+  if(cut.filter(x=>x[1]).length<2)return{lead:say(s),rest:''};
+  let rest='',open=false;cut.forEach(([i,li],k)=>{const x=say(s.slice(i,k+1<cut.length?cut[k+1][0]:s.length).replace(li?/^[-*•]\s+/:/^/,''));if(!x)return;if(li!==open){rest+=li?'<ul>':'</ul>';open=li;}rest+=li?`<li>${x}</li>`:`<p>${x}</p>`;});
+  return{lead:say(s.slice(0,cut[0][0])),rest:rest+(open?'</ul>':'')};
+}
 /* the points of one side in their own order */
 function rdPoints1(points,o){
   return points.map((p,i)=>{
-    const head=o.answers?'':Cap(rdFlat(p.title))||`Point ${p.n||i+1}`,sev=!o.answers&&p.sev?RD_SEV[p.sev]||p.sev:'',how=o.answers?RD_HOW[p.how]||'Answered':'',text=inlineMd(rdMemo(o.answers?rdReply({title:'',reply:p}):p.body));
-    if(o.paper)return `<p>${how?`<i>${esc(how)}.</i> `:`<b>${esc(head)}${sev?`, ${esc(sev)}`:''}.</b> `}${text}</p>`;
+    const head=o.answers?'':Cap(rdFlat(p.title))||`Point ${p.n||i+1}`,sev=!o.answers&&p.sev?RD_SEV[p.sev]||p.sev:'',how=o.answers?RD_HOW[p.how]||'Answered':'',{lead,rest}=rdBullets(o.answers?rdReply({title:'',reply:p}):p.body,p.at),text=rest?(lead?`<p>${lead}</p>`:'')+rest:lead;
+    if(o.paper)return `<p>${how?`<i>${esc(how)}.</i> `:`<b>${esc(head)}${sev?`, ${esc(sev)}`:''}.</b> `}${lead}</p>${rest}`;
     return `<div class="rd-pt">${how?`<span class="h${p.how==='no'?' no':''}">${esc(how)}</span>`:`<h4>${esc(head)}${sev?` <span>${esc(sev)}</span>`:''}</h4>`}<div class="rs-say">${text}</div></div>`;}).join('');
 }
 function rdDuel(round,t,o){
@@ -985,11 +998,11 @@ function rdDuel(round,t,o){
   if(!round.answer)return o.paper?rdPoints1(round.points,o):`<div class="rd-pts">${rdPoints1(round.points,o)}</div>`;
   if(round.loose){const side=(n,v,L,q)=>o.paper?`<h4>${esc(n)} ${v}</h4>${rdPoints1(L,q)}`:`<div><div class="rs-face rd-side">${face(n,28)}<span><b>${esc(n)}</b> ${v}</span></div><div class="rd-pts">${rdPoints1(L,q)}</div></div>`,a=side(theBear(),'attacks',round.points,o),b=side(analystOf(t.book),'answers',round.replies,{...o,answers:true});
     return o.paper?a+b:`<div class="rd-two">${a}${b}</div>`;}
-  const bear=theBear(),who=analystOf(t.book),cell=s=>`<div class="rs-say">${inlineMd(rdMemo(s))}</div>`;
+  const bear=theBear(),who=analystOf(t.book),cell=(s,at)=>{const {lead,rest}=rdBullets(s,at);return `<div class="rs-say">${rest?(lead?`<p>${lead}</p>`:'')+rest:lead}</div>`;};
   return `<table class="rd-duel bare"><thead><tr><th class="a"><div class="rs-face">${o.paper?'':face(bear,28)}<span><b>${esc(bear)}</b> attacks</span></div></th><th class="b"><div class="rs-face">${o.paper?'':face(who,28)}<span><b>${esc(who)}</b> answers</span></div></th></tr></thead><tbody>${round.points.map((p,at)=>{
     const head=Cap(rdFlat(p.title));
     const first=p.twin!=null?round.points[p.twin]:null,named=first&&Cap(rdFlat(first.title)).replace(/\.$/,''),how=RD_HOW[p.how]||(p.reply?'Answered':'No separate answer'),body=first?`The answer ${named?`to “${named}”`:'above'} covers this point too.`:rdReply(p);
-    return `<tr><td class="a">${head||p.sev?`<h4>${esc(head||`Point ${p.n||at+1}`)}${p.sev?` <span>${esc(RD_SEV[p.sev]||p.sev)}</span>`:''}</h4>`:''}${cell(p.body)}</td><td class="b"><span class="h${p.how==='no'?' no':''}">${esc(how)}</span>${body?cell(body):''}</td></tr>`;}).join('')}</tbody></table>`;
+    return `<tr><td class="a">${head||p.sev?`<h4>${esc(head||`Point ${p.n||at+1}`)}${p.sev?` <span>${esc(RD_SEV[p.sev]||p.sev)}</span>`:''}</h4>`:''}${cell(p.body,p.at)}</td><td class="b"><span class="h${p.how==='no'?' no':''}">${esc(how)}</span>${body?cell(body,first?null:p.reply&&p.reply.at):''}</td></tr>`;}).join('')}</tbody></table>`;
 }
 function rdFight(t,d,paper){
   const all=[],names=[],n={attack:0,answer:0},bear=theBear(),who=analystOf(t.book),ORD=['','second ','third ','fourth ','fifth ','sixth ','seventh ','eighth '],texts=rdTexts(d);let judged=false;
@@ -1407,8 +1420,8 @@ function lsRun(host,o){
 }
 
 /* ------------------------------------------------------------------ cases */
-const lsRuled={PASS:yes,HELD:t=>stateOf(t)==='held',ORDERED:t=>stateOf(t)==='ordered',WAITING:t=>/^(waiting|none|blocked)$/.test(stateOf(t)),REVISE:t=>t.verdict==='REVISE',KILL:t=>t.verdict==='KILL',NONE:t=>!t.verdict};
-const lsRuledWord={PASS:'Approved',HELD:'Approved and held',ORDERED:'Approved, order placed',WAITING:'Approved, no order yet',REVISE:'Sent back',KILL:'Rejected',NONE:'Not ruled on yet'};
+const lsRuled={PASS:yes,HELD:t=>stateOf(t)==='held',ORDERED:t=>stateOf(t)==='ordered',WAITING:t=>/^(waiting|none|blocked)$/.test(stateOf(t)),WITHDRAWN:t=>stateOf(t)==='withdrawn',REVISE:t=>t.verdict==='REVISE',KILL:t=>t.verdict==='KILL',NONE:t=>!t.verdict};
+const lsRuledWord={PASS:'Approved',HELD:'Approved and held',ORDERED:'Approved, order placed',WAITING:'Approved, no order yet',WITHDRAWN:'Approved, later withdrawn',REVISE:'Sent back',KILL:'Rejected',NONE:'Not ruled on yet'};
 const lsBack=t=>records(RS.index&&RS.index.theses).some(x=>x.ticker===t.ticker&&x.id!==t.id&&x.verdict&&ruledAt(x)>ruledAt(t))?'A newer case on the share has been ruled on since.':`${analystOf(t.book)} has to rebuild the case before it can be ruled on.`;
 const lsWhy=t=>t.verdict==='REVISE'&&!why(t)?lsBack(t):why(t).replace(/(\w)'(?=s\b)/g,'$1’').replace(/^The case broke the research rules, so its case\b/,'The case broke the research rules, so it');
 // approved cases that promise less a year than cash earns, and rejected ones that promised more: the bar in plain sight
@@ -1416,7 +1429,7 @@ const lsCount=n=>['no','one','two','three','four','five','six','seven','eight','
 function lsBar(th){
   const Y=new Map(records(ledger().forecasts).map(f=>[f.thesis_id,Number(f.horizon_years)])),B=asRecord(asRecord(ledger().house_view).books),rf=b=>Number(asRecord(B[b]).rf_annual_pct);
   const ann=t=>{const y=Y.get(t.id),e=Number(t.expected_pct);return y>0&&validNumber(t.expected_pct)&&e>-100?(Math.pow(1+e/100,1/y)-1)*100:null;};
-  const low=th.filter(t=>yes(t)&&rf(t.book)>0&&ann(t)!=null&&ann(t)<rf(t.book)).sort((a,b)=>ann(a)-ann(b));if(!low.length)return'';
+  const low=th.filter(t=>yes(t)&&t.status!=='withdrawn'&&rf(t.book)>0&&ann(t)!=null&&ann(t)<rf(t.book)).sort((a,b)=>ann(a)-ann(b));if(!low.length)return'';
   const more=th.filter(t=>/expected return was only/i.test(t.kill_reason||'')&&ann(t)>ann(low[0])).length,k=[...new Set(low.map(t=>t.book))],one=low.length===1;
   return `${Cap(lsCount(low.length))} approved ${one?'case promises':'cases promise'} less a year than ${k.length===1?`the ${fmt(rf(k[0]),1)}% that cash earns in the ${BOOK[k[0]]}`:'cash earns in its book'}: ${list(low.map(nm))}.${more>1?` ${Cap(lsCount(more))} cases that promised more than the lowest of them were rejected because the return was too small, so the bar has not been the same each time.`:''}`;
 }
@@ -1466,7 +1479,7 @@ async function pageCases(my,q){
     keep:(r,s)=>(!s.book||r.t.book===s.book)&&(!s.ruling||lsRuled[s.ruling](r.t))&&(!s.kind||r.t.archetype===s.kind)&&lsHas(`${r.name} ${r.t.ticker} ${r.kind} ${sectorOf(r.t.sector)}`,s.q),
     count:a=>{const no=a.filter(r=>r.k&&validNumber(r.k.rel_pct)),w=no.filter(r=>r.k.rel_pct<0).length,all=a.length===rows.length,ap=a.filter(r=>yes(r.t)).length;
       const head=all?`${plural(a.length,'case')}: ${list(lsTally(th))}.`:`${plural(a.length,'case')} of ${fmt0(rows.length)}.`;
-      const tail=!all&&no.length>1&&!ap?` Since the ruling, ${w?fmt0(w):'none'} of ${fmt0(no.length)} ${w===1?'has done worse than its':'have done worse than their'} benchmark.`:!all&&a.length&&ap===a.length&&ap>1?` ${Cap(list([[a.filter(r=>held(r.t)).length,'held'],[a.filter(r=>stateOf(r.t)==='ordered').length,'with an order placed'],[a.filter(r=>lsRuled.WAITING(r.t)).length,'without an order yet']].filter(x=>x[0]).map(([m,x])=>`${fmt0(m)} ${x}`)))}.`:!all&&a.length>1&&ap?` ${Cap(list(lsTally(a.map(r=>r.t))))}.`:'';
+      const tail=!all&&no.length>1&&!ap?` Since the ruling, ${w?fmt0(w):'none'} of ${fmt0(no.length)} ${w===1?'has done worse than its':'have done worse than their'} benchmark.`:!all&&a.length&&ap===a.length&&ap>1?` ${Cap(list([[a.filter(r=>held(r.t)).length,'held'],[a.filter(r=>stateOf(r.t)==='ordered').length,'with an order placed'],[a.filter(r=>lsRuled.WAITING(r.t)).length,'without an order yet'],[a.filter(r=>lsRuled.WITHDRAWN(r.t)).length,'withdrawn']].filter(x=>x[0]).map(([m,x])=>`${fmt0(m)} ${x}`)))}.`:!all&&a.length>1&&ap?` ${Cap(list(lsTally(a.map(r=>r.t))))}.`:'';
       return esc(head+tail);},
     body:(a,s)=>lsTable(a,cols,s.sort||'date-down',r=>caseHref(r.t.id)),
     csv:{name:`six-south-cases-${String(ix.asof||'').slice(0,10)}.csv`,head:['Company','Code','Book','Ruling','State or reason','Ruled on','Kind of idea','Currency','Buy at','Target','Stop','Price now','Odds %','Expected return %','Share since the ruling %','Benchmark since the ruling %'],
@@ -1525,7 +1538,8 @@ const LSAGAIN=6;
 function lsAgain(ix,days){               // rejected shares that are cheaper today, the ones the fund may take up again
   const th=records(ix.theses),last=new Map();
   records(asRecord(ix.kill_scorecard).rows).forEach(k=>{const o=last.get(k.ticker);if(!o||String(k.killed)>String(o.killed))last.set(k.ticker,k);});
-  return [...last.values()].filter(k=>validNumber(k.move_pct)&&k.move_pct<0&&!k.px_stale&&(days==null||(daysSince(k.killed)??0)>=days)&&!th.some(t=>t.ticker===k.ticker&&t.book===k.book&&t.verdict!=='KILL'&&/^(draft|attacked|judged|live)$/.test(t.status)&&String(ruledAt(t)).slice(0,10)>=String(k.killed)))
+  const later=k=>th.some(t=>t.ticker===k.ticker&&t.book===k.book&&t.verdict==='KILL'&&ruledAt(t).slice(0,10)>String(k.killed).slice(0,10));   // turned down again, and the scorecard does not have it yet
+  return [...last.values()].filter(k=>!later(k)&&validNumber(k.move_pct)&&k.move_pct<0&&!k.px_stale&&(days==null||(daysSince(k.killed)??0)>=days)&&!th.some(t=>t.ticker===k.ticker&&t.book===k.book&&t.verdict!=='KILL'&&/^(draft|attacked|judged|live)$/.test(t.status)&&String(ruledAt(t)).slice(0,10)>=String(k.killed)))
     .map(k=>({k,t:th.find(t=>t.id===k.thesis_id)||k})).sort((a,b)=>a.k.move_pct-b.k.move_pct);
 }
 async function pageIdeas(my,q){
@@ -1571,7 +1585,7 @@ function lsMac(t){                       // raw markdown in, plainer markdown ou
     .replace(/\b(0[1-9]|1[0-2])-([0-2]\d|3[01])\/(0[1-9]|1[0-2])-([0-2]\d|3[01])\b/g,(x,a,b,c,d)=>`${lsMonth(a,b)} and ${lsMonth(c,d)}`).replace(/\b(\d{1,2})-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(20\d\d)\b/g,'$1 $2 $3').replace(/\bUNCHECKABLE post-(?=\d)/g,'could not be checked after ').replace(/\bUNCHECKABLE\b/g,'could not be checked').replace(/\bIN BAND\b/g,'inside the band').replace(/\bAGREES\b/g,'agrees').replace(/\bNEUTRALs\b/g,'neutral leans').replace(/\bidx_foreign_flow_feed\b/g,'the Jakarta foreign-flow feed').replace(/\bdxy\b/g,'DXY').replace(/\busd_idr\b/g,'USD/IDR').replace(/\borderly `?HKD=X`?(?!\s*`?\d)/g,'an orderly Hong Kong dollar')
     .replace(/(20\d\d)-(\d\d)-(\d\d)\/(\d\d)\b/g,(x,y,m,a,b)=>`${+a} to ${+b} ${MONTHS[+m-1]} ${y}`).replace(/\b(0[1-9]|1[0-2])-(\d\d)\/(\d\d)\b/g,(x,m,a,b)=>`${+a} to ${lsMonth(m,b)}`)
     .replace(/`/g,'').replace(/\bINDO\b(?!\s+rate)/g,'Indonesia').replace(/\s*\(\d+-\d+,\s*federalreserve\.gov[^)]*\)/g,'').replace(/;\s*quote is [^;]*$/,'')
-    .replace(/\s+(?:reachable\s+)?in\s+(?:the\s+)?brief, prices cache,? (?:(?:driver )?decks,? )?(?:and|or) (?:repo|driver decks|decks)\b/g,'').replace(/,?\s*the house [a-z]+ deck\b/g,'').replace(/\bthe market-parameter file\b/g,'the fund’s rate table')
+    .replace(/\s+(?:reachable\s+)?in\s+(?:the\s+)?brief, prices cache,? (?:(?:driver )?decks,? )?(?:and|or) (?:repo|driver decks|decks)\b/g,'').replace(/\(the house [a-z]+ deck,\s*/g,'(').replace(/\s*\(the house [a-z]+ deck\)|,\s*the house [a-z]+ deck\b/g,'').replace(/\b([Tt]he) house ([a-z]+) deck\b/g,'$1 fund’s own $2 assumptions').replace(/\bthe market-parameter file\b/g,'the fund’s rate table')
     .replace(/\((?:\^?[A-Z]{2,5}(?:[=-][A-Z](?:\.[A-Z]+)?)?)(?:,\s*|\))/g,x=>x.endsWith(')')&&!/[=^-]/.test(x)?x:x.endsWith(')')?'':/[=^-]/.test(x)?'(':x).replace(/\s*\^TNX\b/g,'').replace(/\bIDR=X\b/g,'the rupiah').replace(/\bHKD=X\b/g,'the Hong Kong dollar').replace(/\^JKSE\b/g,'the Jakarta index').replace(/\b(?:DX-Y\.NYB|BZ=F|CL=F|NG=F|TIO=F|GC=F|SI=F|HG=F|ALI=F|Z[A-Z]=F)\s*/g,'')
     .replace(/\(\s*(?:foreign-flow feed )?\{\},?\s*n=0\s*\)/g,'').replace(/\s*\(the foreign-flow feed \{\},\s*n=0\)/g,'')
     .replace(/(^|[\s(~,;])(0[1-9]|1[0-2])-([0-2]\d|3[01])\b(?!\s*(?:%|bp|pp|x\b|-|\.\d))/g,(x,a,m,d)=>a+lsMonth(m,d)).replace(/\b(\d{1,2})-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,'$1 $2').replace(/~?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d?)[-–](\d\d?)\b/g,'about $2 to $3 $1')

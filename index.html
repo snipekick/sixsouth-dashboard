@@ -23,13 +23,13 @@
 <link rel="preload" href="sixsouth-sans-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="sixsouth-sans-600.woff" as="font" type="font/woff" crossorigin>
 <!-- behind the security header the browser would fetch the scripts one after another; asked for here they come together -->
-<link rel="preload" href="office-floor.js?v=20261224-chart" as="script">
-<link rel="preload" href="a4.js?v=20261224-chart" as="script">
-<link rel="preload" href="research.js?v=20261224-chart" as="script">
-<link rel="preload" href="coverage.js?v=20261224-chart" as="script">
-<link rel="preload" href="learning.js?v=20261224-chart" as="script">
-<link rel="preload" href="market.js?v=20261224-chart" as="script">
-<link rel="preload" href="insight.js?v=20261224-chart" as="script">
+<link rel="preload" href="office-floor.js?v=20261228-words" as="script">
+<link rel="preload" href="a4.js?v=20261228-words" as="script">
+<link rel="preload" href="research.js?v=20261228-words" as="script">
+<link rel="preload" href="coverage.js?v=20261228-words" as="script">
+<link rel="preload" href="learning.js?v=20261228-words" as="script">
+<link rel="preload" href="market.js?v=20261228-words" as="script">
+<link rel="preload" href="insight.js?v=20261228-words" as="script">
 <script>try{var t0=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t0==='day'?'day':'night');}catch(_){}
 if(/^#(south|north|coverage|research|market|learning|desk|about|structure)(\/|$)/.test(location.hash))document.documentElement.classList.add('deep');</script>
 <style>
@@ -602,13 +602,13 @@ footer p{max-width:92ch;margin-top:6px}footer p:first-child{margin-top:0;color:v
   </footer>
 </main>
 
-<script src="office-floor.js?v=20261224-chart" async></script>
-<script src="a4.js?v=20261224-chart" defer></script>
-<script src="research.js?v=20261224-chart" defer></script>
-<script src="coverage.js?v=20261224-chart" defer></script>
-<script src="learning.js?v=20261224-chart" async></script>
-<script src="market.js?v=20261224-chart" async></script>
-<script src="insight.js?v=20261224-chart" async></script>
+<script src="office-floor.js?v=20261228-words" async></script>
+<script src="a4.js?v=20261228-words" defer></script>
+<script src="research.js?v=20261228-words" defer></script>
+<script src="coverage.js?v=20261228-words" defer></script>
+<script src="learning.js?v=20261228-words" async></script>
+<script src="market.js?v=20261228-words" async></script>
+<script src="insight.js?v=20261228-words" async></script>
 <script>
 "use strict";
 // ---- token: header only; strip from URL after bootstrap (findings state-data-20) ----
@@ -623,10 +623,12 @@ async function fetchJSON(url,options={}){
   try{const r=await fetch(url,{...options,signal:controller.signal});return r.ok?await r.json():null;}
   catch(_){return null;}finally{clearTimeout(timer);}
 }
+const HOME=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // the fund's own machine answers at /api, the public site has files
 const GOOD=new Map(),MISSED=new Set();    // a refresh that fails keeps what the page already has; a feed that never came is named where it is missed
 const askFor=async n=>{
-  const staticData=await fetchJSON('data/'+n+'.json?b='+Math.floor(Date.now()/6e5));
-  const got=staticData!==null?staticData:await fetchJSON('/api/'+n,{headers:T?{'X-Dash-Token':T}:{}});
+  const file=()=>fetchJSON('data/'+n+'.json?b='+Math.floor(Date.now()/6e5)),live=()=>fetchJSON('/api/'+n,{headers:T?{'X-Dash-Token':T}:{}});
+  const [first,second]=HOME?[live,file]:[file,live];
+  let got=await first();if(got===null)got=await second();
   if(got!==null){if(!/_doc_/.test(n))GOOD.set(n,got);MISSED.delete(n);return got;}
   if(GOOD.has(n))return GOOD.get(n);
   MISSED.add(n);return null;
@@ -1158,9 +1160,20 @@ function renderCases(){
 
 // ---- where the money is: invested, on order, approved but too expensive today, and the rest in cash ----
 function moneyParts(b){
-  const inv=Number(S.books[b].gross_exposure_pct)||0,th=records(RI&&RI.theses).filter(t=>t.book===b&&isYes(t)&&t.status==='judged'&&validNumber(t.pm_pct)&&t.pm_pct>0);
-  const sum=k=>th.filter(t=>(t.entry_state==='staged')===k).reduce((s,t)=>s+Number(t.pm_pct),0);
-  return{inv,order:sum(true),approved:sum(false),nOrder:th.filter(t=>t.entry_state==='staged').length,nApproved:th.filter(t=>t.entry_state!=='staged').length};
+  const inv=Number(S.books[b].gross_exposure_pct)||0,ok=records(RI&&RI.theses).filter(t=>t.book===b&&isYes(t)&&t.status==='judged'),th=ok.filter(t=>validNumber(t.pm_pct)&&t.pm_pct>0);
+  const of=s=>th.filter(t=>t.entry_state===s),sum=a=>a.reduce((s,t)=>s+Number(t.pm_pct),0),order=of('staged'),wait=of('waiting');
+  return{inv,order:sum(order),approved:sum(wait),nOrder:order.length,nApproved:wait.length,rest:ok.filter(t=>!validNumber(t.pm_pct)||t.pm_pct>0&&!order.includes(t)&&!wait.includes(t))};
+}
+const REST=[                               // approved, no order, and the price is not the reason
+  [t=>!validNumber(t.pm_pct),n=>`${n===1?'has':'have'} no size yet`],
+  [t=>/minimum tranche|below one board lot/.test(t.entry_why||''),(n,own)=>own?`${n===1?'is':'are'} already held, and what is left to buy is smaller than the smallest order the fund places`:`${n===1?'is':'are'} smaller than the smallest order the fund places`],
+  [t=>/at or above target/.test(t.entry_why||''),n=>`already ${n===1?'has its':'have their'} full size`],
+  [t=>t.entry_state==='blocked',n=>`${n===1?'is':'are'} held back by a fund limit`],
+  [()=>true,n=>`${n===1?'has':'have'} no order yet`]];
+function restStory(rows){
+  const held=heldSet(),by=new Map();
+  rows.forEach(t=>{const i=REST.findIndex(([is])=>is(t)),own=held.has(t.ticker),k=`${i}|${own}`;by.set(k,[...(by.get(k)||[]),t]);});
+  return [...by].map(([k,ts])=>{const [i,own]=k.split('|');return`${list([...new Set(ts.map(nameOf))])} ${REST[i][1](ts.length,own==='true')}. `;}).join('');
 }
 const targetBand=()=>{const d=asArray(asRecord(asRecord(L&&L.limits).deployment).target_band_pct).map(Number);return d.length===2&&d.every(Number.isFinite)?d:null;};
 function renderMoney(){
@@ -1176,7 +1189,7 @@ function moneyStory(){                     // says why the cash is there, from t
   if(s.nOrder)t+=`${plural(s.nOrder,'buy order')} for the South Book ${s.nOrder===1?'is':'are'} in the market. `;
   if(s.nApproved+g.nApproved)t+=`${plural(s.nApproved+g.nApproved,'more approved idea')} ${s.nApproved+g.nApproved===1?'waits':'wait'} because the price is above what the case allows. `;
   if(band&&all(s)<band[0])t+=`Even if every one were bought, the South Book would be ${fmt0(all(s))}% invested. `;
-  return t;
+  return t+restStory(s.rest.concat(g.rest));
 }
 
 // ---- positions: weight, result, and where the price stands between stop and target ----
@@ -1275,7 +1288,7 @@ function renderLearnSnap(){
   const el=$('learnSnap'),lead=$('trLead');if(!el)return;
   const k=asRecord(RI&&RI.kill_scorecard),o=asRecord(FL&&FL.overall),ap=asRecord(o.approved),no=asRecord(o.killed),num=x=>validNumber(x)?Number(x):0;
   if(!FL&&!k.n){el.innerHTML=`<div class="empty">${esc(orMissed('forecast_ledger','The forecast record','The forecast record appears here once the first forecasts settle.'))}</div>`;if(lead)lead.textContent='';return;}
-  const won=g=>Math.round(num(g.hit_rate)*num(g.n_resolved)),right=num(k.avoided_rel),wrong=num(k.missed_rel),scored=num(k.scored_rel),say=[];
+  const won=g=>Math.round(num(g.hit_rate)*num(g.n_resolved)),right=num(k.avoided_rel),wrong=num(k.missed_rel),scored=num(k.scored_rel),un=asRecord(FL&&FL.judge).kills_unscored,noScore=validNumber(un)?Number(un):scored-num(no.n),say=[];
   if(FL&&num(o.n_resolved)<20)say.push('It is too early to say.');
   if(num(ap.n))say.push(!num(ap.n_resolved)?`None of the ${plural(ap.n,'approved idea')} has settled yet.`:`Of the ${plural(ap.n,'approved idea')}, ${fmt0(ap.n_resolved)} ${num(ap.n_resolved)===1?'has':'have'} settled and ${fmt0(won(ap))} reached the target.`);
   if(num(no.n_resolved))say.push(`Of the rejected ones ${fmt0(no.n_resolved)} ${num(no.n_resolved)===1?'has':'have'} settled, and ${won(no)?`${fmt0(won(no))} of those reached the analyst’s target: ${won(no)===1?'a winner':'winners'} the Judge turned down`:'none of those reached the analyst’s target'}.`);
@@ -1284,7 +1297,7 @@ function renderLearnSnap(){
   const cell=(a,v,s,c)=>`<div class="cell"><div class="k">${esc(a)}</div><div class="v ${c||''}">${esc(v)}</div><div class="s">${esc(s)}</div></div>`,rel=x=>validNumber(x)?signed(x,1,' pts'):'—';
   el.innerHTML=`<div class="strip" style="margin-top:0">${[
     cell('Approved ideas settled',num(ap.n)?`${fmt0(ap.n_resolved)} of ${fmt0(ap.n)}`:'—',!FL?'not loaded yet':num(ap.n_resolved)?`${fmt0(won(ap))} reached the target`:'no result yet'),
-    cell('Rejected ideas settled',num(no.n)?`${fmt0(no.n_resolved)} of ${fmt0(no.n)}`:'—',!FL?'not loaded yet':(num(no.n_resolved)?`${fmt0(won(no))} reached the target`:'no result yet')+(scored>num(no.n)?`; ${fmt0(scored-num(no.n))} more had no target to score`:'')),
+    cell('Rejected ideas settled',num(no.n)?`${fmt0(no.n_resolved)} of ${fmt0(no.n)}`:'—',!FL?'not loaded yet':(num(no.n_resolved)?`${fmt0(won(no))} reached the target`:'no result yet')+(noScore>0?`; ${fmt0(noScore)} more had no target to score`:'')),
     cell('Saying no was right',scored?`${fmt0(right)} of ${fmt0(scored)}`:'—','the share did worse than its benchmark'),
     cell('Rejected shares since',rel(k.avg_rel_pct),'average against the benchmark'),
     cell('Approved shares since',rel(ap.mean_rel_since_pct),'average against the benchmark')].join('')}</div>`;
@@ -1361,9 +1374,9 @@ function riskTable(b){
     <p class="pnote">${m.ratios_note?esc(m.ratios_note)+' ':''}From ${esc(fmt0(m.n_obs))} daily values${validNumber(m.days_elapsed)?` over ${esc(fmt0(m.days_elapsed))} days`:''}${validNumber(m.days_invested)&&m.days_invested>0?`, ${esc(fmt0(m.days_invested))} of them with money invested`:''}.${rebuilt?` ${esc(fmt0(rebuilt))} of the values were rebuilt from the ledger after missed sessions.`:''} ${m.ratios_note?'':'Ratios this young move a lot from week to week.'}</p>`;
 }
 function waitingRows(b){
-  const ccy=bookCcy(b),rows=records(RI&&RI.theses).filter(t=>t.book===b&&isYes(t)&&t.status==='judged'&&t.entry_state).sort((x,y)=>(Math.abs(x.price/x.entry-1)||9)-(Math.abs(y.price/y.entry-1)||9));
+  const ccy=bookCcy(b),rows=records(RI&&RI.theses).filter(t=>t.book===b&&isYes(t)&&t.status==='judged').map(t=>({t,away:validNumber(t.price)&&validNumber(t.entry)&&t.entry>0?Math.abs(t.price/t.entry-1):Infinity})).sort((x,y)=>x.away===y.away?0:x.away-y.away).map(x=>x.t);
   return rows.map(t=>{const gap=validNumber(t.price)&&validNumber(t.entry)&&t.entry>0?(t.entry*(1+(Number(t.max_chase_pct)>0?Number(t.max_chase_pct):0)/100)/t.price-1)*100:null;   // to the most an order may pay
-    return `<tr><td><span class="nm"><a href="#research/thesis/${encodeURIComponent(t.id)}">${esc(nameOf(t))}</a></span><span class="sub1">${esc(code(t.ticker))}, ${esc(verdictWord(t.verdict,t.size_multiplier).toLowerCase())}</span></td><td class="num">${esc(pxFmt(t.price,ccy))}</td><td class="num">${esc(pxFmt(t.entry,ccy))}</td><td class="num hide-s">${gap==null?'—':gap>=0?'In range':esc(pct1(gap))}</td><td>${t.entry_state==='staged'?'Order placed<span class="hide-s"> for the next open</span>':esc(ENTRY[t.entry_state]||words(t.entry_state))}${records(H[b]).some(h=>h.ticker===t.ticker)?'<span class="sub1">already held</span>':''}</td></tr>`;}).join('');
+    return `<tr><td><span class="nm"><a href="#research/thesis/${encodeURIComponent(t.id)}">${esc(nameOf(t))}</a></span><span class="sub1">${esc(code(t.ticker))}, ${esc(verdictWord(t.verdict,t.size_multiplier).toLowerCase())}</span></td><td class="num">${esc(pxFmt(t.price,ccy))}</td><td class="num">${esc(pxFmt(t.entry,ccy))}</td><td class="num hide-s">${gap==null?'—':gap>=0?'In range':esc(pct1(gap))}</td><td>${t.entry_state==='staged'?'Order placed<span class="hide-s"> for the next open</span>':esc(t.entry_state?ENTRY[t.entry_state]||words(t.entry_state):validNumber(t.pm_pct)?'No order yet':'No size yet')}${records(H[b]).some(h=>h.ticker===t.ticker)?'<span class="sub1">already held</span>':''}</td></tr>`;}).join('');
 }
 async function renderBookView(b,generation=++bookViewGeneration){
   const el=$('view-book');
@@ -1488,7 +1501,7 @@ const ROLE_KEYS='ANALYST_GLOBAL|ANALYST_INDO|MACRO_FX|MACRO_GLOBAL|RISK_OFFICER|
 const ROLE_AS={ANALYST_GLOBAL:'the North analyst',ANALYST_INDO:'the South analyst',MACRO_FX:'the currency desk',MACRO_GLOBAL:'the macro desk',RISK_OFFICER:'the risk officer',PM_GLOBAL:'the North manager',PM_INDO:'the South manager',COVERAGE_ANALYST:'a coverage analyst',SECTOR_LEAD:'a sector lead'};
 const roleWord=k=>(k==='SECTOR_LEAD'||k==='COVERAGE_ANALYST'?'':persona(k))||ROLE_AS[k]||k.replace(/_/g,' ').toLowerCase();
 const stamp=(x,d,t,z)=>{if(!z||/^\+07:?00$/.test(z))return`${day(d)}, ${t}`;const j=new Date(Date.parse(x)+7*36e5);return Number.isNaN(+j)?x:`${day(j.toISOString().slice(0,10))}, ${j.toISOString().slice(11,16)}`;};
-const machineWords=s=>String(s||'').replace(/\s*\(stale=false\)|[;,]\s*stale=false\b|\bstale=false[;,]?\s*/gi,'').replace(/\bstale=true\b/gi,'old price').replace(/\basof\b/g,'as of').replace(/\bVETOed\b/g,'blocked').replace(/\(px (?=[\d$R])/g,'(price ').replace(/\b(20\d\d-\d\d-\d\d)T(\d\d:\d\d)(?::\d\d(?:\.\d+)?)?(Z|[+-]\d\d:?\d\d)?/g,stamp).replace(/(^|[^\w\/-])(20\d\d-\d\d-\d\d)(?![\w\/-])/g,(x,a,d)=>a+day(d))
+const machineWords=s=>String(s||'').replace(/\bDOES NOT (HOLD\b)?/g,(x,a)=>'does not '+(a?'hold':'')).replace(/\s*\(stale=false\)|[;,]\s*stale=false\b|\bstale=false[;,]?\s*/gi,'').replace(/\bstale=true\b/gi,'old price').replace(/\basof\b/g,'as of').replace(/\bVETOed\b/g,'blocked').replace(/\(px (?=[\d$R])/g,'(price ').replace(/\b(20\d\d-\d\d-\d\d)T(\d\d:\d\d)(?::\d\d(?:\.\d+)?)?(Z|[+-]\d\d:?\d\d)?/g,stamp).replace(/(^|[^\w\/-])(20\d\d-\d\d-\d\d)(?![\w\/-])/g,(x,a,d)=>a+day(d))
   .replace(new RegExp(`\\b([A-Z][a-z]+),\\s*(?:${ROLE_KEYS})\\b`,'g'),'$1').replace(new RegExp(`\\b(${ROLE_KEYS})\\b(?:\\s*\\(([A-Z][a-z]+)\\)|\\s*/\\s*([A-Z][a-z]+)\\b)?`,'g'),(x,k,a,b)=>a||b||roleWord(k))
   .replace(/(?:\b[Tt]he\s+)?\bT-(?:INDO|GLOBAL)-([A-Z0-9]+)-0*(\d+)\b/g,'the $1 case no. $2').replace(/\bINDO (?=rate|names|equit|banks|consumer|shares|property|domestic|macro|cash)/g,'Indonesian ')
   .replace(/\bdistance[- ]to[- ]kill\b/gi,'distance to the stop').replace(/\bkill levels\b/gi,'stops').replace(/\bkill level\b|\bkill(?= (?:Rp|IDR |USD |\$)?\d)/gi,'stop').replace(/\bof kill\b/g,'of the stop').replace(/\bPASS_REDUCED\b/g,'approved at reduced size').replace(/\bended KILL\b/g,'were rejected').replace(/\b(?:Judge|JUDGE) KILL\b/g,'rejected by the Judge')
@@ -1510,8 +1523,9 @@ function decisionView(x){
   if(/^auto-staged entry/.test(t)){const q=/buy ([\d,]+) \S+ limit ([\d.]+).*?= ([\d.]+)% NAV/.exec(body);
     return{...v,title:`Buy order placed: ${nm}`,name:nm,group:'order',text:q?`Up to ${q[1]} shares at ${money(q[2],ccy)} or close to it, ${fmt(q[3],1)}% of the book.`:''};}
   if(m.kind==='risk_veto'){const why=/turnover/i.test(body)?weekCapWhy(v.at):'';return{...v,title:`Order blocked: ${nm}`,name:nm,group:'veto',text:why?`The risk check removed it because ${why}.`:'The risk check removed it.',note:why?'':body};}
+  if(/^cancel (?:\S+ )?order\b/.test(t)){const why=/\bReason: ([\s\S]*)$/.exec(body),side=/^Cancelled pending (buy|sell)\b/.exec(body);return{...v,title:`${side?side[1]==='buy'?'Buy order':'Sell order':'Order'} withdrawn: ${nm}`,name:nm,text:why?why[1].trim().replace(/^[a-z]/,c=>c.toUpperCase()):''};}
   if(m.kind==='sizing'){const p=/(?:sized|pm_pct|PM) ([\d.]+)%/.exec(t);return{...v,title:/hold/i.test(t)?`Size on hold: ${nm}`:`Size set${p?` at ${fmt(p[1],1)}% of the book`:''}: ${nm}`,note:body};}
-  if(m.kind==='review')return{...v,title:'Weekly portfolio review',note:body};
+  if(m.kind==='review')return{...v,title:m.thesis&&th?`Exit condition checked: ${nm}`:'Weekly portfolio review',note:body};
   if(m.kind==='kill_confirmation'&&th)return{...v,title:`Case rejected: ${nm}`,note:body};
   if(m.kind==='chain_open'&&th)return{...v,title:`Case ${/REVISE/.test(t)?'sent back':/KILL/.test(t)?'rejected':'worked on'}: ${nm}`,note:body};
   if(/^CONTAMINATION/.test(t)&&th)return{...v,title:`A source that quoted brokers’ targets was struck from the case on ${nm}`,note:body};

@@ -641,6 +641,9 @@ function rpClean(s,C){
     .replace(/\bT-(?:INDO|GLOBAL)-([A-Z0-9]+)-\d+\b/g,'the fund\u2019s case on $1')
     .replace(/\b([A-Z][A-Z0-9]{1,5})\.(?:JK|HK)\b/g,'$1')
     .replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b(\s+(?:method\s+)?card\b)?/g,m=>rpCaps(m.replace(/\s+(?:method\s+)?card$/,'')))
+    .replace(/(?:the valuation engine\s+)?(?<![\w\/])_[a-z]+(?:_[a-z]+)*\b(?:\s*\(the valuation engine\))?/g,'the valuation engine')
+    .replace(/(?<![\w\/])[A-Z][a-z]+(?:_[a-z0-9]{2,})+\b/g,m=>rpCap(rpKeyWord(m.toLowerCase(),C)))         // "Capex_pct rebuilt at \u2026": a key that begins a sentence
+    .replace(/\s(?=[\w-]*\d)(?=[\w-]*[a-z])(?=[\w-]*[A-Z])(?:1[\w-]{32}|(?=[\w-]*_)[\w-]{25,})(?![\w\/-])/g,'')          // the id or name of a stored file says nothing to a reader; "more-than-80-million-MT-per-annum" does
     .replace(/\b[a-z][a-z0-9]*(?:\.[a-z0-9_]+)*_[a-z0-9_.]*[a-z0-9]\b/g,m=>rpKeyWord(m,C))
     .replace(rpDotted,m=>rpKeyWord(m,C))
     .replace(/(^|[^\w\/-])(?:DATE )?(20\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))\b(?![\w\/-])/g,(m,a,x)=>a+day(x))
@@ -648,7 +651,7 @@ function rpClean(s,C){
     .replace(/\bnull\b/g,'empty').replace(/\bundefined\b/g,'not defined').replace(/\bNaN\b/g,'no number').replace(/\bjudged KILL\b/g,'rejected by the Judge').replace(/\bKILL\b/g,'rejection').replace(/\bINDO\b/g,'Indonesian').replace(/\bGLOBAL\b/g,'global').replace(/\bBLOCK\b/g,'block').replace(/\bWARN(?:ING)?\b/g,'warning').replace(/\^JKSE\b/g,'the Jakarta index')
     .replace(/\b[Tt]he owner['\u2019]s V[45](?:\.\d+)? (?:directive|policy|rule)\b/g,'the house rule').replace(/\b[Oo]wner V[45](?:\.\d+)? (?:directive|policy|rule)\b/g,'House rule').replace(/\bV[45]\.\d,?\s*/g,'')
     .replace(/\bdeck\.([a-z]+)\.(\w+?)(?:\.(?:(FY\d{4}[AE]?)|spot))?\b(?!\.)/g,(m,a,b,y)=>{const v=rpDriver(`d.${a}.${b}`);return v?`${rpLow(v.label)}${y?' '+rpYear(y):''}`:m.replace(/[._]/g,' ');})
-    .replace(/(^|[\s(=~\/])-(?=\d)/g,'$1'+MINUS).replace(/\bpp\b/g,'points').replace(/(\d)pp\b/g,'$1 points')
+    .replace(/(^|[\s(=~\/*])-(?=\d)/g,'$1'+MINUS).replace(/\bpp\b/g,'points').replace(/(\d)pp\b/g,'$1 points')
     .replace(/\s*(?:\u2192|->)\s*/g,' to ').replace(/([^\s\-]) - (?=\S)/g,'$1 \u2013 ').replace(/\s+\u00b7\s+/g,', ')
     .replace(/(^|[\s(\[\u2014*])"(?=\S)/g,'$1\u201c').replace(/"/g,'\u201d').replace(/(^|[\s(\[\u2014\u201c*])'(?=\S)/g,'$1\u2018').replace(/'/g,'\u2019');
 }
@@ -789,12 +792,14 @@ function rpWhy(s){
   if(/engine|unsuspend|published target field/i.test(t))return'The published target did not match the target in the approved report. The rating returns once the desk has corrected and republished it.';
   return /[.!?]$/.test(t)?t:t+'.';
 }
+const rpMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function rpNotices(C){
   const out=[],S0=C.suspended;
   if(S0){const p=rpRates[S0.prior_rating],mis=/engine|target field/i.test(String(S0.reason||''));
     out.push(`<p class="cr-flag"><b>The rating is withdrawn.</b> ${esc(rpWhy(S0))}${p?` The last rating was ${esc(p)}${!mis&&validNumber(S0.prior_tp)?` with a target of ${esc(rpRp(Number(S0.prior_tp)/C.k))}`:''}.`:''}</p>`);}
   else if(!C.rating)out.push('<p class="cr-flag"><b>This share is not rated.</b> '+(rpIdle(C)?'It had no trade in the three months before the report. ':'')+'The desk values the company below but gives no rating and no target.</p>');
   if(C.band)out.push(`<p class="cr-flag"><b>At the price of ${esc(day(C.priceDate))} the rating would be ${esc(rpRate(C.band))}.</b> A review is due. The rating and the target are those of ${esc(day(C.date))}.</p>`);
+  records(C.d.corrections).forEach(x=>{const d=ymd(x.date);if(d&&x.note)out.push(`<p class="cr-flag info"><b>Corrected on ${d[2]} ${rpMonths[d[1]-1]} ${d[0]}:</b> ${esc(rpPlain(x.note,C))}</p>`);});
   if(C.k!==1){const whole=C.k%1===0;
     out.push(`<p class="cr-flag info"><b>${whole?'The share was split after this report.</b> One old share is now ':'The number of shares changed after this report.</b> One old share counts as '}${esc(fmt(C.k,whole?0:4))} shares${whole?'':' today'}. The target and the prices ${C.paper?'on this page':'at the top'} are in today\u2019s shares. The text, tables and figures of the report still count in old shares, so divide their amounts per share by ${esc(fmt(C.k,whole?0:4))}.</p>`);}
   return out.length?`<div class="cr-flags">${out.join('')}</div>`:'';
@@ -1342,7 +1347,7 @@ const rpCSS=`
 .cr-sec>h2{font-size:21px;letter-spacing:-.008em;border-top:1px solid var(--hair);padding-top:16px;margin:0 0 12px;clear:both}
 .cr-sec h3{font-size:15px;margin:20px 0 6px}
 .cr-in1{color:var(--ink2);max-width:78ch;margin:0 0 12px}
-.cr-web .cr-p,.cr-web .cr-ul{font-family:var(--voice);font-size:16px;line-height:1.6;color:var(--ink2)}
+.cr-web .cr-p,.cr-web .cr-ul{font-family:var(--voice);font-size:16px;line-height:1.6;color:var(--ink2);overflow-wrap:break-word}
 .cr-web .cr-p{margin:0 0 14px}.cr-web .cr-p strong,.cr-web .cr-ul strong,.cr-web .cr-p b{color:var(--ink)}
 .cr-run{display:flow-root}.cr-web :is(.cr-run,.cr-first)>:is(.cr-p,.cr-ul,h3,.cr-t){max-width:620px}
 .cr-beside{float:right;clear:right;width:calc(100% - 660px);position:sticky;top:118px;margin:2px 0 26px}.cr-beside h3{font-size:13px;margin:0 0 4px;color:var(--ink2)}.cr-beside ol{list-style:none;margin:0;padding:0}
@@ -1397,7 +1402,7 @@ const rpCSS=`
 .a4 .cr-own th{white-space:normal;vertical-align:bottom}
 @media (max-width:760px){.cr-web .cr-fig .cr-years:not(.cr-n1) :is(th,td).num{padding-left:9px}.cr-qc td.cr-l{overflow-wrap:anywhere}.cr-own :is(th,td){padding-left:4px!important;padding-right:4px!important;overflow-wrap:anywhere}:is(.cr-few,.cr-qc) th{white-space:normal;vertical-align:bottom}.cr-web :is(.cr-wide,.cr-far,.cr-old){display:none}.cr-strip .cell:last-child:nth-child(odd){grid-column:1/-1}.cr-inp summary,.cr-ih{grid-template-columns:minmax(0,1fr);gap:3px}.cr-ih .cr-il{display:none}.cr-iv{padding-left:14px;font-size:13px}.cr-head h1{font-size:26px}.cr-line{font-size:18px}.cr-two{grid-template-columns:minmax(0,1fr)}.cr-fig{padding:12px 12px}.cr-toc a{padding-top:8px;padding-bottom:8px}.cr-top .rcrumb{flex-basis:100%}.cr-top .rcrumb a{padding:6px 0}}
 /* the same pieces on a sheet */
-.a4 .cr-p,.a4 .cr-ul{font-family:var(--voice);font-size:10pt;line-height:1.46;color:var(--ink)}
+.a4 .cr-p,.a4 .cr-ul{font-family:var(--voice);font-size:10pt;line-height:1.46;color:var(--ink);overflow-wrap:break-word}
 .a4 .cr-open{font-size:11.4pt;line-height:1.42}
 .a4 .cr-u,.a4 .cr-note{font-size:8.7pt;line-height:1.4;color:var(--muted)}
 .a4 .cr-fn{font-size:8.6pt;vertical-align:.3em}

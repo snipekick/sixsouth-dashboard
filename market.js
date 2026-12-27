@@ -222,6 +222,7 @@ const wrongDays=r=>/wrong days/i.test(String(r.narrative||'').slice(0,600));
 function firstVersion(r){                                // what the first version had said and what is right, in two sentences
   const c=asRecord(asRecord(r.correction).books),lead=(b,k)=>num(asRecord(asRecord(c[b])[k]).active_pp),said=BOOKS.filter(b=>lead(b,'first_version')!=null),now=said.map(b=>lead(b,'corrected'));
   if(!said.length)return wrongDays(r)?'The first version measured the wrong days.':'';
+  const why=narrativeOf(r).why;if(why&&said.every((b,i)=>now[i]===lead(b,'first_version')))return why;      // corrected for its words, not its figures
   const two=now.length===2&&side(now[0])&&side(now[0])===side(now[1]),same=now.every((v,i)=>v!=null&&Math.abs(v-lead(said[i],'first_version'))<.005);
   return`The first version${wrongDays(r)?' measured the wrong days and':''} put ${list(said.map(b=>`the ${bookName(b)} ${gapWords(lead(b,'first_version'))}`))}.${now.includes(null)?'':same?' That did not change.':` In fact ${now.length===1?'it was':'they were'} ${two?`${fmt(Math.abs(now[0]))} and ${gapWords(now[1])}`:list(now.map(gapWords))}.`}`;
 }
@@ -289,8 +290,8 @@ function gapNote(weeks){
 }
 function fixedWords(all){
   const f=all.filter(r=>isRecord(r.correction)),on=[...new Set(f.map(r=>r.correction.corrected_on).filter(realDay))];if(!f.length)return'Newest first.';
-  const solo=f.length===1;
-  return`${f.length===all.length?(all.length===1?'The report was':`All ${all.length} reports were`):`${f.length} of the ${plural(all.length,'report')} ${f.length===1?'was':'were'}`} corrected${on.length===1?` on ${longDay(on[0])}`:''}${f.every(wrongDays)?`, because the first version${solo?'':'s'} had measured the wrong days: the value that the fund writes down in the morning holds the closes of the day before`:''}. ${solo?'It':'Each one'} shows both sets of figures.`;
+  const solo=f.length===1,days=f.filter(wrongDays).length,why=`the first version${days===1?'':'s'} had measured the wrong days: the value that the fund writes down in the morning holds the closes of the day before`;
+  return`${f.length===all.length?(all.length===1?'The report was':`All ${all.length} reports were`):`${f.length} of the ${plural(all.length,'report')} ${f.length===1?'was':'were'}`} corrected${on.length===1?` on ${longDay(on[0])}`:''}${days===f.length?`, because ${why}`:days?`, ${days===1?'one':fmt0(days)} of them because ${why}`:''}. ${days===f.length?`${solo?'It':'Each one'} shows both sets of figures`:`${solo?'It':'Each one'} says at the top what was wrong`}.`;
 }
 const fixedOn=r=>{const d=r.correction.corrected_on,a=realDay(d),b=realDay(r.period_end);return!a?'Yes':b&&a[0]===b[0]?dayShort(d):day(d);};       // the year only when it is another one
 function archive(host,all,kind){
@@ -365,11 +366,13 @@ function weekChart(host,b,weeks,lo,hi){
 
 /* ---------------------------------------------------------------- one report */
 // share codes are drawn at once and get their company names as soon as the index is there
-const CODE=/\b\d{4}\.HK\b|\b[A-Z]{1,5}(?:\.[AB])?\b/g;
-const coded=(html,us)=>html.replace(CODE,c=>c.length>1||us?`<span data-c="${c.replace('.HK','')}"${us?' data-us="1"':''}>${c}</span>`:c);
+const CODE=/\b\d{4}\.HK\b|\b[A-Z]{1,5}(?:\.(?:[AB]|JK))?\b/g;
+const coded=(html,us)=>html.replace(CODE,(x,i,all)=>{const c=x.replace(/\.(?:HK|JK)$/,''),
+  among=c.length===1&&/[A-Z]{2,5}(?:\.[AB])?, $/.test(all.slice(0,i))&&/^(?:,| and\b)/.test(all.slice(i+1)),      // "MSFT, V, BRK.B": a letter between codes is a code
+  u=us||among||/\.[AB]$/.test(c);return c.length>1||u?`<span data-c="${c}"${u?' data-us="1"':''}>${c}</span>`:c;});
 function prose(s){
   const us=/investors we follow|superinvestors/i.test(s);
-  return esc(s).replace(/(\w)&#39;/g,'$1\u2019').replace(/\bSince inception\b/g,'Since the start').split(/(\*[^*\s][^*]*\*(?!\*))/).map((x,i)=>i%2&&!/^\*\*/.test(x)?x:coded(minus(tied(x)),us)).join('')
+  return esc(s).replace(/(\w)&#39;/g,'$1\u2019').replace(/\bSince inception\b/g,'Since the start').replace(/\b20\d\d-\d\d-\d\d\b(?!T)/g,x=>day(x)).split(/(\*[^*\s][^*]*\*(?!\*))/).map((x,i)=>i%2&&!/^\*\*/.test(x)?x:coded(minus(tied(x)),us)).join('')
     .replace(/simply using the base rate/g,'simply quoting past averages').replace(/\bHouse View\b/g,'<a href="#learning/house">house view</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'$1');
 }
 const ccyOf=(c,ri)=>{const x=riRows(ri).find(y=>code(y.ticker).replace(/\.HK$/,'')===c);return!x?'':/\.JK$/.test(x.ticker)?'IDR':/\.HK$/.test(x.ticker)?'HKD':'USD';};
@@ -450,7 +453,7 @@ function partsOf(body){                                  // the text under each 
 const sheet=(title,body,aux)=>`<section class="panel"><div class="ptitle"><h2 style="font-size:inherit">${esc(title)}</h2>${aux?`<span class="aux">${aux}</span>`:''}</div>${body}</section>`;
 function correctionSheet(r,n){
   const c=asRecord(r.correction),bs=asRecord(c.books),K=[['fund_pct','Return',pct],['bench_pct','Benchmark',pct],['active_pp','Lead, points',v=>signed(v,2)],['ahead_since_inception_pp','Lead since the start, points',v=>signed(v,2)]];
-  const rows=BOOKS.map(b=>{const a=asRecord(asRecord(bs[b]).first_version),z=asRecord(asRecord(bs[b]).corrected),k=K.filter(([f])=>num(a[f])!=null||num(z[f])!=null);
+  const rows=BOOKS.map(b=>{const a=asRecord(asRecord(bs[b]).first_version),z=asRecord(asRecord(bs[b]).corrected),k=K.some(([f])=>num(a[f])!==num(z[f]))?K.filter(([f])=>num(a[f])!=null||num(z[f])!=null):[];
     return k.length?`<tr class="mk-grp"><td colspan="3">${bookKey(b)}${esc(bookName(b))}</td></tr>${k.map(([f,l,show])=>`<tr><td>${l}</td><td class="num muted">${esc(show(a[f]))}</td><td class="num"><b>${esc(show(z[f]))}</b></td></tr>`).join('')}`:'';}).join('');
   if(!rows&&!n.why)return'';
   return sheet('What was corrected',`${rows?`<table><thead><tr><th><span class="sr-only">Figure</span></th><th class="num">First version</th><th class="num">Corrected</th></tr></thead><tbody>${rows}</tbody></table>`:''}
@@ -467,7 +470,12 @@ function tradesSheet(items,word){
   return t.length?sheet(`Trades of the ${word}`,`<table><thead><tr><th>Share</th><th class="num">Number</th><th class="num">Price</th></tr></thead><tbody>${t.map(m=>`<tr><td>${codeSpan(m[3],`${m[1].toLowerCase()} on ${esc(tied(m[5]))}`)}<span class="sub1 hide-s">${m[1]} on ${esc(m[5])}</span></td><td class="num">${esc(m[2])}</td><td class="num">${priceOf(m[3],m[4])}</td></tr>`).join('')}</tbody></table>`,UNIT):'';
 }
 const LESSON=/^(\d+) (?:tracked )?superinvestors (added|cut) (\S+?)(?: last filing \((\d+) hold it\)|, which is in Six South coverage)\. (.+)$/;
-function lessonsSheet(title,items){                       // what the investors we follow did, one line for each share
+const OWN=/^(?:Open \w+ forecasts have lost|Analyst Brier on \w+|Killed ideas are|Committed probabilities are low)\b/;
+function lessonsSheet(title,all){                         // what the investors we follow did, one line for each share; the fund's own forecasts apart, in the words of the Learning page
+  const say=(window.SixSouthLearning||{}).candidate,own=say?all.filter(x=>OWN.test(x)).map(x=>say({text:x})):[],items=all.filter(x=>!OWN.test(x));
+  return(items.length?investorSheet(title,items):'')+(own.length?sheet('What the fund’s own forecasts show',`<div class="pbody rbody mk-text">${own.map(x=>`<p><b>${esc(x.h)}.</b> ${esc(x.p)}</p>`).join('')}</div>`):'');
+}
+function investorSheet(title,items){
   const hit=items.map(x=>LESSON.exec(x)),rows=hit.filter(Boolean),other=items.filter((_,i)=>!hit[i]);if(!rows.length)return sheet(title,`<div class="pbody rbody mk-text">${bullets(items)}</div>`);
   const say=did=>{const a=rows.filter(m=>m[2]===did),t=[...new Set(a.map(m=>m[5]))].map(x=>prose(x.replace(/\s+—\s+/g,': '))).join(' ');const mixed=a.length<rows.length;return!a.length?'':did==='cut'?`<p>${list(a.map(m=>`<span data-c="${esc(m[3])}" data-us="1">${esc(m[3])}</span>`))}: the fund has studied ${a.length===1?'it':'them'} too. ${t}</p>`:`<p>${!mixed?t:/^Not a signal by itself/.test(t)?`The buying is n${t.slice(1)}`:`On those that were added: ${t}`}</p>`;};
   const kinds=['added','cut'].filter(k=>rows.some(m=>m[2]===k)),count=rows.some(m=>m[4]);

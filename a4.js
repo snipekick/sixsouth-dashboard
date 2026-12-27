@@ -77,6 +77,8 @@ const CSS=`
 .a4 tbody tr:hover td{background:transparent}
 .a4 .mdt td,.a4 .mdt th{border:none;border-bottom:.15mm solid var(--hair2)}
 .a4 .scroll{overflow:visible}
+.a4 .a4-tight.a4-tight :is(th,td,td.num){font-size:7.6pt;padding-left:0;padding-right:1.4mm}
+.a4 .a4-break.a4-break :is(th,td,td.num){overflow-wrap:anywhere}
 /* headline figures */
 .a4-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(27mm,1fr));border-top:.2mm solid var(--dim);border-bottom:.2mm solid var(--dim);margin:0 0 4.5mm}
 .a4-full>.a4-strip{margin-left:var(--out)}
@@ -295,11 +297,22 @@ function cutRows(rows,limit,min){
   while(k>0&&rows[k-1].matches('.a4-keepnext'))k--;
   return k>=min?before(rows[k]):null;
 }
+/* The attack and its answer stand side by side in one row. When such a row is long, both columns go on in a row of
+   their own on the next sheet; a short one moves there as a whole. */
+function cutRow(tr,limit){
+  const q=tr.getBoundingClientRect(),room=limit-q.top;if(room<25*UNIT||(q.height<110*UNIT&&room<60*UNIT))return null;
+  const cut=[...tr.cells].map(td=>[td,cutChildren(td,limit),[...td.children].every(x=>x.getBoundingClientRect().bottom<=limit+.5)]);
+  if(cut.some(([,pos,all])=>!all&&!pos))return null;
+  const next=tr.cloneNode(false);
+  cut.forEach(([td,pos,all])=>{const to=td.cloneNode(false);next.append(to);if(!all)moveRest(td,pos,to);});
+  next.classList.add('a4-more');tr.classList.add('a4-on');tr.after(next);return before(next);
+}
 function cutInside(el,limit){
   if(whole(el))return null;
   if(el.matches('table')||(el.matches('.a4-fig,.a4-body,.cv-tbl,.scroll')&&el.querySelectorAll('table').length===1&&!el.querySelector('svg'))){
     const t=el.matches('table')?el:el.querySelector('table'),rows=[...t.querySelectorAll('tbody>tr')];
     const last=rows[rows.length-1];if(last&&last.getBoundingClientRect().bottom<=limit+.5){const c=cutChildren(el.matches('table')?el:t.parentNode,limit);return c;}
+    const over=t.matches('.rd-duel')&&rows.find(x=>x.getBoundingClientRect().bottom>limit+.5),part=over?cutRow(over,limit):null;if(part)return part;
     const h=t.getBoundingClientRect().height,tall=h/rows.length>14*UNIT;      // rows of text may stand alone, rows of figures go in pairs
     return rows.length<5&&h<60*UNIT?null:cutRows(rows,limit,tall||rows.length<5?1:2);
   }
@@ -385,6 +398,9 @@ function nextSheet(pg){
   const s=host.firstChild;Object.keys(d).forEach(k=>{if(k!=='page')s.dataset[k]=d[k];});return s;
 }
 function prep(root,narrow){
+  if(!narrow)root.querySelectorAll('.a4 .scroll').forEach(s=>{        // paper has no sideways scroll: smaller type first, broken words last
+    for(const c of ['a4-tight','a4-break'])if(s.scrollWidth>s.clientWidth+1)s.classList.add(c);
+  });
   root.querySelectorAll('.a4-full>.a4-h2').forEach(h=>{
     if(!h.querySelector(':scope>.a4-ht')){const s=document.createElement('span');s.className='a4-ht';s.append(...h.childNodes);h.append(s);}
     h.classList.toggle('hang',!narrow);
