@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-28T02:38:56+07:00",
+  "asof": "2026-12-28T08:47:37+07:00",
   "counts": {
     "theses": 93,
     "ideas": 95,
@@ -23,16 +23,16 @@
     }
   },
   "kill_scorecard": {
-    "n": 67,
-    "scored": 67,
+    "n": 70,
+    "scored": 70,
     "avoided": 42,
-    "missed": 25,
-    "avg_move_pct": -2.1,
-    "scored_rel": 67,
+    "missed": 28,
+    "avg_move_pct": -2.0,
+    "scored_rel": 70,
     "avoided_rel": 31,
-    "missed_rel": 36,
-    "avg_bench_pct": -4.3,
-    "avg_rel_pct": 2.3,
+    "missed_rel": 39,
+    "avg_bench_pct": -4.1,
+    "avg_rel_pct": 2.2,
     "rows": [
       {
         "thesis_id": "T-GLOBAL-NVO-001",
@@ -587,12 +587,12 @@
         "killed": "2026-10-19",
         "px_at_kill": 417.79998779296875,
         "reason": "other",
-        "px_now": 358.79998779296875,
-        "px_asof": "2026-12-24",
+        "px_now": 358.3999938964844,
+        "px_asof": "2026-12-28",
         "px_stale": false,
-        "move_pct": -14.1,
+        "move_pct": -14.2,
         "bench_pct": -2.2,
-        "rel_pct": -11.9
+        "rel_pct": -12.0
       },
       {
         "thesis_id": "T-GLOBAL-MRK-001",
@@ -971,6 +971,48 @@
         "move_pct": 0.6,
         "bench_pct": 0.0,
         "rel_pct": 0.6
+      },
+      {
+        "thesis_id": "T-GLOBAL-QCOM-002",
+        "ticker": "QCOM",
+        "book": "GLOBAL",
+        "killed": "2026-12-28",
+        "px_at_kill": 164.86000061035156,
+        "reason": "fragile_estimates",
+        "px_now": 164.86000061035156,
+        "px_asof": "2026-12-24",
+        "px_stale": false,
+        "move_pct": 0.0,
+        "bench_pct": 0.0,
+        "rel_pct": 0.0
+      },
+      {
+        "thesis_id": "T-INDO-ELSA-003",
+        "ticker": "ELSA.JK",
+        "book": "INDO",
+        "killed": "2026-12-28",
+        "px_at_kill": 600.0,
+        "reason": "fragile_estimates",
+        "px_now": 600.0,
+        "px_asof": "2026-12-23",
+        "px_stale": false,
+        "move_pct": 0.0,
+        "bench_pct": -0.1,
+        "rel_pct": 0.1
+      },
+      {
+        "thesis_id": "T-INDO-ITMG-001",
+        "ticker": "ITMG.JK",
+        "book": "INDO",
+        "killed": "2026-12-28",
+        "px_at_kill": 24925.0,
+        "reason": "valuation",
+        "px_now": 24925.0,
+        "px_asof": "2026-12-23",
+        "px_stale": false,
+        "move_pct": 0.0,
+        "bench_pct": -0.1,
+        "rel_pct": 0.1
       }
     ]
   },
@@ -1063,7 +1105,7 @@
       "kill_reason": "A key assumption behind the estimates did not hold up when it was checked.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-indo-elsa-003",
-      "kill_move_pct": null
+      "kill_move_pct": 0.0
     },
     {
       "id": "T-INDO-ITMG-001",
@@ -1082,7 +1124,7 @@
       "max_chase_pct": 3.0,
       "target": 29185.0,
       "kill": 3558.0,
-      "price": null,
+      "price": 24925.0,
       "expected_pct": 9.6,
       "p_up": 0.42,
       "kelly_full_pct": 9.6,
@@ -1115,7 +1157,7 @@
       "kill_reason": "At the planned entry price the expected return was only 9.6% over 3 years, too little for the risk.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-indo-itmg-001",
-      "kill_move_pct": null
+      "kill_move_pct": 0.0
     },
     {
       "id": "T-INDO-LPPF-001",
@@ -1134,14 +1176,14 @@
       "max_chase_pct": 2.0,
       "target": 2881.0,
       "kill": 1123.0,
-      "price": null,
+      "price": 1640.0,
       "expected_pct": 47.0,
       "p_up": 0.4,
       "kelly_full_pct": 151.9,
       "pm_pct": null,
       "has_model": true,
-      "entry_state": null,
-      "entry_why": null,
+      "entry_state": "not staged",
+      "entry_why": "the portfolio manager has not sized it yet",
       "stages": [
         [
           "draft",
@@ -1260,7 +1302,7 @@
       "kill_reason": "A key assumption behind the estimates did not hold up when it was checked.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-global-qcom-002",
-      "kill_move_pct": null
+      "kill_move_pct": 0.0
     },
     {
       "id": "T-INDO-BMRI-001",
@@ -2746,8 +2788,8 @@
       "kelly_full_pct": 82.3,
       "pm_pct": 2.5,
       "has_model": true,
-      "entry_state": "staged",
-      "entry_why": null,
+      "entry_state": "not staged",
+      "entry_why": "a buy ticket is already working",
       "stages": [
         [
           "draft",
@@ -6616,7 +6658,7 @@
       "max_chase_pct": 3.0,
       "target": 370.0,
       "kill": 180.0,
-      "price": 358.79998779296875,
+      "price": 358.3999938964844,
       "expected_pct": -19.0,
       "p_up": 0.4,
       "kelly_full_pct": -298.6,
@@ -6674,7 +6716,7 @@
       "kill_reason": "At the planned entry price the expected return was negative: -19.0% over 3 years.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-global-0700hk-001",
-      "kill_move_pct": -14.1
+      "kill_move_pct": -14.2
     },
     {
       "id": "T-INDO-ASII-001",
@@ -7991,8 +8033,8 @@
         "kind": "auto",
         "doc": "research_doc_dossier_0700-hk"
       },
-      "price": 358.79998779296875,
-      "price_asof": "2026-12-24",
+      "price": 358.3999938964844,
+      "price_asof": "2026-12-28",
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-0700HK-001",
@@ -8001,12 +8043,12 @@
         "killed": "2026-10-19",
         "px_at_kill": 417.79998779296875,
         "reason": "other",
-        "px_now": 358.79998779296875,
-        "px_asof": "2026-12-24",
+        "px_now": 358.3999938964844,
+        "px_asof": "2026-12-28",
         "px_stale": false,
-        "move_pct": -14.1,
+        "move_pct": -14.2,
         "bench_pct": -2.2,
-        "rel_pct": -11.9
+        "rel_pct": -12.0
       }
     },
     {
@@ -10728,10 +10770,23 @@
         "kind": "auto",
         "doc": "research_doc_dossier_itmg-jk"
       },
-      "price": null,
-      "price_asof": null,
+      "price": 24925.0,
+      "price_asof": "2026-12-23",
       "latest_verdict": "KILL",
-      "kill": null
+      "kill": {
+        "thesis_id": "T-INDO-ITMG-001",
+        "ticker": "ITMG.JK",
+        "book": "INDO",
+        "killed": "2026-12-28",
+        "px_at_kill": 24925.0,
+        "reason": "valuation",
+        "px_now": 24925.0,
+        "px_asof": "2026-12-23",
+        "px_stale": false,
+        "move_pct": 0.0,
+        "bench_pct": -0.1,
+        "rel_pct": 0.1
+      }
     },
     {
       "ticker": "JPFA.JK",
@@ -10960,8 +11015,8 @@
         "kind": "auto",
         "doc": "research_doc_dossier_lppf-jk"
       },
-      "price": null,
-      "price_asof": null,
+      "price": 1640.0,
+      "price_asof": "2026-12-23",
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
