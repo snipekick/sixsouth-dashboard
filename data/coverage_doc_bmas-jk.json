@@ -404,7 +404,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-28T02:35:17+07:00"
+    "rendered_at": "2026-12-28T12:16:10+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -1226,7 +1226,21 @@
       "enforcement": [],
       "events": [],
       "registry_asof": "2026-10-27",
-      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months"
+      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months",
+      "sources": [
+        {
+          "title": "IDX high-shareholding-concentration (HSC) list, 82 issuers as of 22 Oct 2026 (detikFinance)",
+          "publisher": "finance.detik.com",
+          "url": "https://finance.detik.com/bursa-dan-valas/d-8723936/saham-hsc-tambah-lagi-ini-daftar-lengkapnya/amp",
+          "date": "2026-10-26"
+        },
+        {
+          "title": "IDX free-float status of 956 issuers as of 31 Mar 2026: BREN in transition, DSSA compliant (Bareksa)",
+          "publisher": "www.bareksa.com",
+          "url": "https://www.bareksa.com/berita/saham/2026-05-07/bei-rilis-status-free-float-956-emiten-bren-masih-transisi-dssa-sudah-memenuhi/amp",
+          "date": "2026-05-07"
+        }
+      ]
     }
   },
   "appendix": {
@@ -2388,7 +2402,7 @@
       },
       "value": null,
       "lt": 0.22,
-      "basis": "The engine default of 26.0% is the average of three years distorted by a loss year. We use the 22% Indonesian corporate rate, which is what a profitable bank of this size pays [S0 shows the FY2025 charge at 32.9% of pre-tax profit on non-deductible costs; the statutory rate is the right forward assumption].",
+      "basis": "The engine default of 26.0% is the average of three years distorted by a loss year. We use the 22% Indonesian corporate rate, which is what a profitable bank of this size pays [S0 shows the FY2025 charge at 32.9% of pre-tax profit on non-deductible costs, the statutory rate is the right forward assumption].",
       "sources": [
         "S0"
       ],
@@ -2647,6 +2661,7 @@
         "answer": "The loan-growth key-input basis now uses the [S9] like-for-like numbers - total assets +34.87% to Rp29.57trn, loans +47.69% to Rp21.55trn, deposits -24.07% to Rp10.01trn - and the FY2025 year-end base mislabelled as September 2025 and the [S0] citation are gone [S9]."
       }
     ],
+    "attacked_at": "2026-11-10",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",

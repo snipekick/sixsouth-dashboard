@@ -165,7 +165,7 @@ function normalizeMarketTape(raw){
  return {status,generatedAt,notice:String((raw&&raw.notice)||"").slice(0,180),items,available:items.filter(x=>x.available)};
 }
 const MARKET_MAX_AGE_MS=4*86400000;
-function marketItemStale(item,when){const observed=Date.parse(item&&item.asof||"");return !!(item&&item.stale)||(Number.isFinite(observed)&&when.getTime()-observed>MARKET_MAX_AGE_MS);}
+function marketItemStale(item,when,made){const seen=Date.parse(made||item&&item.asof||"");return !!(item&&item.stale)||(Number.isFinite(seen)&&when.getTime()-seen>MARKET_MAX_AGE_MS);}      // the feed counts the trading days; only a feed nobody has renewed is judged here
 function marketObservedLabel(value){if(/^\d{4}-\d{2}-\d{2}$/.test(String(value||"")))try{return new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"2-digit",month:"short",year:"numeric"}).format(new Date(value));}catch(_){}const date=new Date(value);return wibDate(date);}
 function dayOk(days,dow,date){const value=String(days||"").toLowerCase().replace(/[^a-z]+/g," ").trim();if(value==="mon fri"||value==="monday friday")return dow>=1&&dow<=5;if(value==="tue sat"||value==="tuesday saturday")return dow>=2&&dow<=6;if(value==="mon wed fri"||value==="monday wednesday friday")return dow===1||dow===3||dow===5;if(value==="sat"||value==="saturday")return dow===6;if(value==="first sat"||value==="first saturday")return dow===6&&date<=7;if(value==="daily"||value==="every day")return true;return false;}
 function wibParts(now){const d=new Date(now.getTime()+7*3600000);return {y:d.getUTCFullYear(),m:d.getUTCMonth(),date:d.getUTCDate(),dow:d.getUTCDay(),hm:d.getUTCHours()+d.getUTCMinutes()/60};}
@@ -413,7 +413,7 @@ class Floor{
   this.updateMarketMeta();
  }
  updateMarketMeta(){
-  const a11y=document.getElementById("officeMarketA11y");if(!a11y)return;const now=this.officeNow||this.currentTime(),values=(this.marketTape||normalizeMarketTape(null)).available.map(x=>(x.label||x.symbol)+" "+x.value+(x.change?" ("+x.change+")":"")+(x.asof?", "+marketObservedLabel(x.asof):"")+(marketItemStale(x,now)?", out of date":"")).join("; "),text=values?"Last market closes on the macro desk’s wall: "+values+".":"No market closes are published.";if(a11y.textContent!==text)a11y.textContent=text;
+  const a11y=document.getElementById("officeMarketA11y");if(!a11y)return;const now=this.officeNow||this.currentTime(),values=(this.marketTape||normalizeMarketTape(null)).available.map(x=>(x.label||x.symbol)+" "+x.value+(x.change?" ("+x.change+")":"")+(x.asof?", "+marketObservedLabel(x.asof):"")+(marketItemStale(x,now,this.marketTape.generatedAt)?", out of date":"")).join("; "),text=values?"Last market closes on the macro desk’s wall: "+values+".":"No market closes are published.";if(a11y.textContent!==text)a11y.textContent=text;
  }
  updateMeetingStatus(){
   const el=document.getElementById("officeMeetingStatus");if(!el)return;let text="Free",title="No session is running.";
@@ -561,7 +561,7 @@ class Floor{
  }
  marketBoard(c,x,y,w,h){                     // the last closes the page publishes, one column each
   this.board(c,x,y,w,h);const items=(this.marketTape&&this.marketTape.available||[]).slice(0,5);if(!items.length){this.text(c,"No market closes published",x+w/2,y+h/2,12.5,BOARD.muted,{align:"center"});return;}
-  const step=w/items.length;items.forEach((item,i)=>{const left=x+i*step+10,down=/^-/.test(item.change||"");if(i)this.fill(c,BOARD.line,x+i*step,y+6,2,h-12);this.text(c,TAPE_NAMES[item.symbol]||item.label||item.symbol,left,y+12,12,BOARD.muted,{max:step-16});this.text(c,item.value,left,y+28,14,BOARD.ink,{weight:600,max:58});if(item.change)this.text(c,item.change.replace("-",MINUS),x+(i+1)*step-8,y+28,12.5,marketItemStale(item,this.officeNow||this.currentTime())?BOARD.muted:down?BOARD.down:BOARD.up,{align:"right",max:46});});
+  const step=w/items.length;items.forEach((item,i)=>{const left=x+i*step+10,down=/^-/.test(item.change||"");if(i)this.fill(c,BOARD.line,x+i*step,y+6,2,h-12);this.text(c,TAPE_NAMES[item.symbol]||item.label||item.symbol,left,y+12,12,BOARD.muted,{max:step-16});this.text(c,item.value,left,y+28,14,BOARD.ink,{weight:600,max:58});if(item.change)this.text(c,item.change.replace("-",MINUS),x+(i+1)*step-8,y+28,12.5,marketItemStale(item,this.officeNow||this.currentTime(),this.marketTape.generatedAt)?BOARD.muted:down?BOARD.down:BOARD.up,{align:"right",max:46});});
  }
  coverageBoard(c,x,y,w,h){                   // how much of the Jakarta market has a published report
   const done=Number(this.facts.reports),all=Number(this.facts.universe);if(!(done>=0&&all>0))return;this.board(c,x,y,w,h);

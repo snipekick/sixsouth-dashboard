@@ -345,7 +345,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-28T05:27:03+07:00"
+    "rendered_at": "2026-12-28T12:16:32+07:00"
   },
   "meta": {
     "rating": "HOLD",
@@ -3132,7 +3132,7 @@
       },
       "value": null,
       "lt": 72.0,
-      "basis": "Nickel matte sales, kt Ni contained. FY2026E 68.5 kt is the company's own 2026 sales target of 68,561 t [S2 p.179][F46], against a production target of 67,645 t [F57]; nine-month production was 48.114 kt (F25) and Q3 alone 18.341 kt (F24), so the plan implies a fourth quarter of about 19.5 kt \u2014 6.5% above the Q3 rate as the reinstated RKAB lets the mines run [S4]. FY2027E-2030E 72.0 kt is the demonstrated annual capacity, not a growth assumption: FY2025 production was 72.027 kt against a 71,234 t target (F4) and FY2025 sales 73.093 kt (F2), so the smelter returns to its own 2025 rate after the suspension year. No volume growth is assumed from the IGP because Pomalaa and Morowali are ore/HPAL projects that lift ore sales (other_revenue), not matte output [S2][S7][S8].",
+      "basis": "Nickel matte sales, kt Ni contained. FY2026E 68.5 kt is the company's own 2026 sales target of 68,561 t [S2 p.179][S2], against a production target of 67,645 t [S2]; nine-month production was 48.114 kt [S4] and Q3 alone 18.341 kt [S4], so the plan implies a fourth quarter of about 19.5 kt \u2014 6.5% above the Q3 rate as the reinstated RKAB lets the mines run [S4]. FY2027E-2030E 72.0 kt is the demonstrated annual capacity, not a growth assumption: FY2025 production was 72.027 kt against a 71,234 t target [S2] and FY2025 sales 73.093 kt [S2], so the smelter returns to its own 2025 rate after the suspension year. No volume growth is assumed from the IGP because Pomalaa and Morowali are ore/HPAL projects that lift ore sales (other_revenue), not matte output [S2][S7][S8].",
       "sources": [
         "S2",
         "S4"
@@ -3152,7 +3152,7 @@
       },
       "value": null,
       "lt": 0.8,
-      "basis": "Realised nickel matte price over the LME nickel benchmark. FY2025 ASP US$12,157/t [F5] over the deck's FY2025A LME average of US$15,162/t gives 0.802, the last-actual calibration. FY2026E 0.82 is the actual 9M run-rate: Q2 2026 ASP US$14,765/t over the Q2 LME average of US$18,119 and Q3 US$14,053/t over US$16,575 (about 0.815 and 0.848) [S4][F29][S0]. From FY2027E the ratio returns to the last-actual 0.80, not to a forecast-year spike, and holds there.",
+      "basis": "Realised nickel matte price over the LME nickel benchmark. FY2025 ASP US$12,157/t [S2] over the deck's FY2025A LME average of US$15,162/t gives 0.802, the last-actual calibration. FY2026E 0.82 is the actual 9M run-rate: Q2 2026 ASP US$14,765/t over the Q2 LME average of US$18,119 and Q3 US$14,053/t over US$16,575 (about 0.815 and 0.848) [S4][S0]. From FY2027E the ratio returns to the last-actual 0.80, not to a forecast-year spike, and holds there.",
       "sources": [
         "S2",
         "S4",
@@ -3193,7 +3193,7 @@
       },
       "value": null,
       "lt": 1.0,
-      "basis": "Cost-intensity factor of 1.0. INCO is a smelter-integrated matte producer and the LK reports a single cash cost of sales per tonne of matte (US$9,339/t in FY2025, F7); there is no separate strip-ratio or bcm disclosure to model, so all cash cost sits in other_cost_unit with the intensity factor at 1.0 [S2][F7].",
+      "basis": "Cost-intensity factor of 1.0. INCO is a smelter-integrated matte producer and the LK reports a single cash cost of sales per tonne of matte (US$9,339/t in FY2025 [S2]); there is no separate strip-ratio or bcm disclosure to model, so all cash cost sits in other_cost_unit with the intensity factor at 1.0 [S2].",
       "sources": [
         "S2"
       ],
@@ -3212,7 +3212,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "Zero because the whole cash cost is carried in other_cost_unit; with strip_ratio 1.0 the template's unit cost reduces to other_cost_unit [S2][F7].",
+      "basis": "Zero because the whole cash cost is carried in other_cost_unit; with strip_ratio 1.0 the template's unit cost reduces to other_cost_unit [S2].",
       "sources": [
         "S2"
       ],
@@ -3225,7 +3225,7 @@
       "values": null,
       "value": 0.0,
       "lt": null,
-      "basis": "Zero: the reported unit cash cost already includes coal, MFO and diesel (the Q3 2026 note attributes the cost increase to higher energy prices and consumption), so a separate fuel index would double count [S4][F30]. fuel_driver is therefore left blank even though the industry default names d.coal.ici4.",
+      "basis": "Zero: the reported unit cash cost already includes coal, MFO and diesel (the Q3 2026 note attributes the cost increase to higher energy prices and consumption), so a separate fuel index would double count [S4]. fuel_driver is therefore left blank even though the industry default names d.coal.ici4.",
       "sources": [
         "S4"
       ],
@@ -3244,7 +3244,7 @@
       },
       "value": null,
       "lt": 8760,
-      "basis": "Cash cost of sales per tonne of matte, EX-ROYALTY, held at the last actual in real terms. The reported unit cost already contains the royalty: FY2025 cost of production of US$888.301m [F19] is US$9,339/t on 73.093 kt of matte (US$682.6m) [F7][F2] plus US$165.0m of D&A [F9] plus the US$40.7m ore cost residual, and the US$42.351m royalty sits inside that total [S2 p.159] [F18]; the same identity holds in FY2024 (US$9,374/t on 72.625 kt plus US$167.1m of D&A against US$842.2m of cost of revenue) [F6][F1][F8]. We strip the royalty out so the model's royalty line is not double counted: FY2025 ex-royalty US$8,760/t (9,339 less the US$579/t royalty, F18/F2), which is the rate we carry, flat, in real terms. The third quarter of 2026 is the cross-check, not the base: the 9M 2026 actual EBITDA of US$297m on US$896m of revenue [F27][F26], with the ore stream at the 60% filing margin and the matte line at the FY2025 cost, reproduces that EBITDA, so the FY2025 rate still describes the business. The Q3 spike to US$10,404/t, US$9,825/t ex-royalty, on higher fuel-oil and coal prices and consumption [F30] is carried in the bear case as a 10% cost shock rather than in the base.",
+      "basis": "Cash cost of sales per tonne of matte, EX-ROYALTY, held at the last actual in real terms. The reported unit cost already contains the royalty: FY2025 cost of production of US$888.301m [S2] is US$9,339/t on 73.093 kt of matte (US$682.6m) [S2] plus US$165.0m of D&A [S2] plus the US$40.7m ore cost residual, and the US$42.351m royalty sits inside that total [S2 p.159] [S2]; the same identity holds in FY2024 (US$9,374/t on 72.625 kt plus US$167.1m of D&A against US$842.2m of cost of revenue) [S2]. We strip the royalty out so the model's royalty line is not double counted: FY2025 ex-royalty US$8,760/t (9,339 less the US$579/t royalty [S2]), which is the rate we carry, flat, in real terms. The third quarter of 2026 is the cross-check, not the base: the 9M 2026 actual EBITDA of US$297m on US$896m of revenue [S4], with the ore stream at the 60% filing margin and the matte line at the FY2025 cost, reproduces that EBITDA, so the FY2025 rate still describes the business. The Q3 spike to US$10,404/t, US$9,825/t ex-royalty, on higher fuel-oil and coal prices and consumption [S4] is carried in the bear case as a 10% cost shock rather than in the base.",
       "sources": [
         "S0",
         "S2",
@@ -3265,7 +3265,7 @@
       },
       "value": null,
       "lt": 0.043,
-      "basis": "Flat 4.3% of revenue, charged on BOTH streams. The P&L royalty was US$42.351m in FY2025 [F18], which is 4.28% of total revenue of US$990.195m and 4.77% of cost of production of US$888.301m [S2 p.159, p.162]. The LK does not split the charge by product, so we apply the effective rate to both: 4.3% on matte revenue through this line [F14], and the same 4.3% on the ore stream by holding other_margin 4.3 points below the filing's ore gross margin (see other_margin). Total royalty then equals 4.3% of total revenue, and 0.043 x 990.195 = US$42.6m reproduces the reported US$42.35m within rounding [F18][F14]. The IUPK is a continuation of the CoW and the LK shows the effective payment but not a banded HPM schedule, so the effective rate is the sourced input rather than a schedule read [S2]. The cash line \"payments of royalties and retributions\" of US$87.737m [S2 p.166][F54] is a cash measure that also carries retribution (land rent, inside \"taxes and insurance\" in cost of production) and prior-period settlements: it was likewise 2.7x the P&L royalty in FY2024 (US$52.34m cash against US$19.449m P&L), so the recurring royalty charge is the P&L rate modelled here and the balance of the cash line is not a royalty.",
+      "basis": "Flat 4.3% of revenue, charged on BOTH streams. The P&L royalty was US$42.351m in FY2025 [S2], which is 4.28% of total revenue of US$990.195m and 4.77% of cost of production of US$888.301m [S2 p.159, p.162]. The LK does not split the charge by product, so we apply the effective rate to both: 4.3% on matte revenue through this line [S2], and the same 4.3% on the ore stream by holding other_margin 4.3 points below the filing's ore gross margin (see other_margin). Total royalty then equals 4.3% of total revenue, and 0.043 x 990.195 = US$42.6m reproduces the reported US$42.35m within rounding [S2]. The IUPK is a continuation of the CoW and the LK shows the effective payment but not a banded HPM schedule, so the effective rate is the sourced input rather than a schedule read [S2]. The cash line \"payments of royalties and retributions\" of US$87.737m [S2 p.166][S2] is a cash measure that also carries retribution (land rent, inside \"taxes and insurance\" in cost of production) and prior-period settlements: it was likewise 2.7x the P&L royalty in FY2024 (US$52.34m cash against US$19.449m P&L), so the recurring royalty charge is the P&L rate modelled here and the balance of the cash line is not a royalty.",
       "sources": [
         "S2"
       ],
@@ -3284,7 +3284,7 @@
       },
       "value": null,
       "lt": 650,
-      "basis": "Nickel ore sales from Bahodopi and Pomalaa, which are not matte volume. FY2025 ore sales were 2.316 Mt [F20]; 9M 2026 ore sales were 2.376 Mt from Bahodopi and 1.899 Mt from Pomalaa (4.275 Mt total) [F31][F32], and Q3 2026 alone was 1.729 Mt [F33][F34]. At roughly US$45/t the 9M 2026 ore stream is about US$208m of revenue; we carry US$270m for FY2026E (a Q4 in line with Q3) and ramp to US$650m by FY2030E. The ramp is sourced from the project sizes: Pomalaa HPAL is designed for 120 kt Ni a year and Morowali for 60-73 kt Ni a year [S7][S8], which at about 1.1-1.2% ore grade needs roughly 15 Mt of ore a year at full ramp, versus 4.3 Mt in 9M 2026 [S4]; Morowali phase 2 mining runs through 2027 and Pomalaa reached mechanical completion on Lines 1 and 2 in Q3 2026 [S2][S4][S7][S8].",
+      "basis": "Nickel ore sales from Bahodopi and Pomalaa, which are not matte volume. FY2025 ore sales were 2.316 Mt [S2]; 9M 2026 ore sales were 2.376 Mt from Bahodopi and 1.899 Mt from Pomalaa (4.275 Mt total) [S4], and Q3 2026 alone was 1.729 Mt [S4]. At roughly US$45/t the 9M 2026 ore stream is about US$208m of revenue; we carry US$270m for FY2026E (a Q4 in line with Q3) and ramp to US$650m by FY2030E. The ramp is sourced from the project sizes: Pomalaa HPAL is designed for 120 kt Ni a year and Morowali for 60-73 kt Ni a year [S7][S8], which at about 1.1-1.2% ore grade needs roughly 15 Mt of ore a year at full ramp, versus 4.3 Mt in 9M 2026 [S4]; Morowali phase 2 mining runs through 2027 and Pomalaa reached mechanical completion on Lines 1 and 2 in Q3 2026 [S2][S4][S7][S8].",
       "sources": [
         "S2",
         "S4",
@@ -3300,7 +3300,7 @@
       "values": null,
       "value": 0.557,
       "lt": null,
-      "basis": "55.7% gross margin on ore sales, the filing's own residual less the ore royalty. Ore revenue was US$101.611m and matte revenue US$888.584m in FY2025, disclosed as separate revenue lines [S2 p.135, p.453][F45][F14]. Cost of PRODUCTION was US$888.301m [F19] (the pack's US$879.343m is cost of REVENUE, i.e. after the US$8.958m finished-goods inventory movement on the same page [S2 p.159]); of that, the matte cash cost at the reported US$9,339/t on 73.093 kt is US$682.6m and D&A is US$165.026m [F7][F2][F9], leaving US$40.7m of ore cost on US$101.6m of ore revenue \u2014 a 60% gross margin. The royalty of US$42.351m sits INSIDE that US$888.301m [S2 p.159], so the ore residual bears its own fiscal charge; we hold the margin 4.3 points below the 60% filing figure (55.7%) so that the ore stream pays the same effective royalty as matte revenue as it ramps eightfold (see royalty_rate) [F18][S2].",
+      "basis": "55.7% gross margin on ore sales, the filing's own residual less the ore royalty. Ore revenue was US$101.611m and matte revenue US$888.584m in FY2025, disclosed as separate revenue lines [S2 p.135, p.453][S2]. Cost of PRODUCTION was US$888.301m [S2] (the pack's US$879.343m is cost of REVENUE, i.e. after the US$8.958m finished-goods inventory movement on the same page [S2 p.159]); of that, the matte cash cost at the reported US$9,339/t on 73.093 kt is US$682.6m and D&A is US$165.026m [S2], leaving US$40.7m of ore cost on US$101.6m of ore revenue \u2014 a 60% gross margin. The royalty of US$42.351m sits INSIDE that US$888.301m [S2 p.159], so the ore residual bears its own fiscal charge; we hold the margin 4.3 points below the 60% filing figure (55.7%) so that the ore stream pays the same effective royalty as matte revenue as it ramps eightfold (see royalty_rate) [S2].",
       "sources": [
         "S2",
         "F19"
@@ -3320,7 +3320,7 @@
       },
       "value": null,
       "lt": 2300,
-      "basis": "FY2025 D&A of US$165.026m [F9] over 73.093 kt of matte sales [F2] is US$2.258/t; FY2024 US$167.105m [F8] over 72.625 kt [F1] is US$2.301/t. We carry US$2.30/t, the FY2024 ratio, because the asset base (PPE US$2.31bn at end-2025) is still growing with the IGP [S0][S2].",
+      "basis": "FY2025 D&A of US$165.026m [S2] over 73.093 kt of matte sales [S2] is US$2.258/t; FY2024 US$167.105m [S2] over 72.625 kt [S2] is US$2.301/t. We carry US$2.30/t, the FY2024 ratio, because the asset base (PPE US$2.31bn at end-2025) is still growing with the IGP [S0][S2].",
       "sources": [
         "S2",
         "S0"
@@ -3340,7 +3340,7 @@
       },
       "value": null,
       "lt": 2300,
-      "basis": "FY2025 sustaining capex was US$169m [S2 p.175][F21] over 73.093 kt [F2], or US$2,312/t. We carry US$2,300/t, the last-actual rate, and put project spend and the ore business's own sustaining capital in capex_other so this line is not inflated by growth [S2][F21]. The FY2026 sustaining target in the same table is US$179m [F47], which on 68.5 kt is US$2,613/t \u2014 the difference from the rate we carry is about US$21m of environmental and one-off maintenance spend, and we hold the last-actual rate rather than the plan in real terms.",
+      "basis": "FY2025 sustaining capex was US$169m [S2 p.175] over 73.093 kt [S2], or US$2,312/t. We carry US$2,300/t, the last-actual rate, and put project spend and the ore business's own sustaining capital in capex_other so this line is not inflated by growth [S2]. The FY2026 sustaining target in the same table is US$179m [S2], which on 68.5 kt is US$2,613/t \u2014 the difference from the rate we carry is about US$21m of environmental and one-off maintenance spend, and we hold the last-actual rate rather than the plan in real terms.",
       "sources": [
         "S2"
       ],
@@ -3359,7 +3359,7 @@
       },
       "value": null,
       "lt": 45,
-      "basis": "IGP growth capex plus the ore business's own sustaining capital. The company's 2026 plan is US$389m of growth capex and US$179m of sustaining capex [S2 p.179][F47][F48], after US$349m of growth and US$169m of sustaining realised in FY2025 [S2 p.175][F11]; the US$245m and US$150m in the earlier drafts of this file are the FY2024 realised growth and sustaining figures in the same table, not 2026 targets, and are corrected here. Morowali phase 2 runs through 2027 and Pomalaa reached mechanical completion on Lines 1 and 2 in Q3 2026 [S4], so we step growth capex down from FY2027E. From FY2029E the line carries the ore business's own sustaining capital \u2014 fleet, haul roads, barges and stockpiles for a stream that grows from 4.3 Mt in 9M 2026 to the 40 Mt of installed ore capacity the company reports for 2026 [S2 p.179][F56] \u2014 at roughly a fifth of the group's sustaining intensity on revenue (US$169m on US$990m in FY2025), because the ore business has no smelter [S2][F11]. The US$91m 2026 capital injection [F49] is a contribution to the joint ventures and is reflected in the value of those stakes, not as capex.",
+      "basis": "IGP growth capex plus the ore business's own sustaining capital. The company's 2026 plan is US$389m of growth capex and US$179m of sustaining capex [S2 p.179][S2], after US$349m of growth and US$169m of sustaining realised in FY2025 [S2 p.175][S2]; the US$245m and US$150m in the earlier drafts of this file are the FY2024 realised growth and sustaining figures in the same table, not 2026 targets, and are corrected here. Morowali phase 2 runs through 2027 and Pomalaa reached mechanical completion on Lines 1 and 2 in Q3 2026 [S4], so we step growth capex down from FY2027E. From FY2029E the line carries the ore business's own sustaining capital \u2014 fleet, haul roads, barges and stockpiles for a stream that grows from 4.3 Mt in 9M 2026 to the 40 Mt of installed ore capacity the company reports for 2026 [S2 p.179][S2] \u2014 at roughly a fifth of the group's sustaining intensity on revenue (US$169m on US$990m in FY2025), because the ore business has no smelter [S2]. The US$91m 2026 capital injection [S2] is a contribution to the joint ventures and is reflected in the value of those stakes, not as capex.",
       "sources": [
         "S2",
         "S4"
@@ -3379,7 +3379,7 @@
       },
       "value": null,
       "lt": 0.0085,
-      "basis": "FY2025 operating working capital was US$8.37m on US$990.2m of revenue, 0.85% [S0][F14]. We carry the last-actual ratio rather than the three-year 5.9% average, which would book a working-capital release the last year does not show [S0].",
+      "basis": "FY2025 operating working capital was US$8.37m on US$990.2m of revenue, 0.85% [S0][S2]. We carry the last-actual ratio rather than the three-year 5.9% average, which would book a working-capital release the last year does not show [S0].",
       "sources": [
         "S0",
         "S2"
@@ -3502,7 +3502,7 @@
       },
       "value": null,
       "lt": 0.6,
-      "basis": "The company's stated policy is a 60% payout: FY2024 distributed US$34.656m, a 60% payout ratio, DPS Rp53.40 [F17][S2, p.22]. We carry 60% through the forecast rather than the pack's backward-looking dividends-paid ratio.",
+      "basis": "The company's stated policy is a 60% payout: FY2024 distributed US$34.656m, a 60% payout ratio, DPS Rp53.40 [S2][S2, p.22]. We carry 60% through the forecast rather than the pack's backward-looking dividends-paid ratio.",
       "sources": [
         "S2"
       ],
@@ -3521,7 +3521,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "No share issuance or buyback assumed; shares outstanding were 10,539.8m at end-2025 [F16] [S0].",
+      "basis": "No share issuance or buyback assumed; shares outstanding were 10,539.8m at end-2025 [S2] [S0].",
       "sources": [
         "S0",
         "S2"
@@ -3682,6 +3682,7 @@
         "answer": "P/BV text corrected: the model ROE peaks at 10.0% against a 12.8% cost of equity, so the peer premium to book counts against the shares and P/BV carries 0.0 weight [model]. Liquidity: the house table sets the discount at 0.0 because traded value clears its threshold, and the illiquidity is now stated as a holding-period risk [model]."
       }
     ],
+    "attacked_at": "2026-11-08",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -3840,28 +3841,28 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "FY+1 priced at FY2025A benchmark and volume gives EBITDA 291.7 vs the actual 201.9 (+44%): reconcile costs, royalty or realisation with the filing, or justify the change",
-          "justification": "The gate re-prices FY+1 at FY2025A volume and benchmark, which reproduces the matte line but cannot reproduce the ore line: it carries FY2026E ore revenue of US$270m against the US$101.611m of ore actually sold in FY2025 [F45][F20][F14], and that single line accounts for the whole gap (US$270m x 0.557 against US$101.6m x 0.557 is about US$94m on a US$90m gap). On the matte line alone the gate prices FY2025 volume at the FY2025 benchmark, the FY2025 ex-royalty cost of US$8,760/t and a 4.3% royalty, and lands BELOW the reported US$201.9m, so the matte calibration is conservative rather than loose. FY2025 was the first year in which the company sold ore at all, so a FY2025-volume gate cannot see a stream that is now three times larger [S2 p.135][S4]."
+          "justification": "The gate re-prices FY+1 at FY2025A volume and benchmark, which reproduces the matte line but cannot reproduce the ore line: it carries FY2026E ore revenue of US$270m against the US$101.611m of ore actually sold in FY2025 [S2], and that single line accounts for the whole gap (US$270m x 0.557 against US$101.6m x 0.557 is about US$94m on a US$90m gap). On the matte line alone the gate prices FY2025 volume at the FY2025 benchmark, the FY2025 ex-royalty cost of US$8,760/t and a 4.3% royalty, and lands BELOW the reported US$201.9m, so the matte calibration is conservative rather than loose. FY2025 was the first year in which the company sold ore at all, so a FY2025-volume gate cannot see a stream that is now three times larger [S2 p.135][S4]."
         },
         {
           "id": "scenario.symmetry.a.capex_other",
           "severity": "BLOCK",
           "justified": true,
           "message": "a.capex_other: bear 0.6 vs bull 1.15 is lopsided \u2014 mirror the shock or justify the asymmetry",
-          "justification": "The capex shock is asymmetric because the observed behaviour is: in 2025 the company spent US$349m of a US$620m growth budget, a 56% realisation, so a 40% deferral in a weak year is what the record shows [S2 p.175][F22]. There is no evidence of spending above plan \u2014 the same table shows the 2025 plan itself unmet by 44% \u2014 so the bull funds the plan at 1.15x rather than accelerating it, and the asymmetry is sourced rather than assumed."
+          "justification": "The capex shock is asymmetric because the observed behaviour is: in 2025 the company spent US$349m of a US$620m growth budget, a 56% realisation, so a 40% deferral in a weak year is what the record shows [S2 p.175]. There is no evidence of spending above plan \u2014 the same table shows the 2025 plan itself unmet by 44% \u2014 so the bull funds the plan at 1.15x rather than accelerating it, and the asymmetry is sourced rather than assumed."
         },
         {
           "id": "scenario.symmetry.a.other_cost_unit",
           "severity": "BLOCK",
           "justified": true,
           "message": "a.other_cost_unit: bear 1.1 vs bull 0.95 is lopsided \u2014 mirror the shock or justify the asymmetry",
-          "justification": "The cost line is sticky downward and the observed tail is upward: FY2024 US$9,374/t and FY2025 US$9,339/t held through two years of input inflation [F6][F7], while the one adverse operating disclosure of 2026 was an 11% rise to US$10,404/t on fuel oil and coal prices and consumption [F30]. The bear therefore carries the observed spike (x1.10) and the bull only a 5% decline, which is what the two-year record supports as the best case [F6][F7][S2]."
+          "justification": "The cost line is sticky downward and the observed tail is upward: FY2024 US$9,374/t and FY2025 US$9,339/t held through two years of input inflation [S2], while the one adverse operating disclosure of 2026 was an 11% rise to US$10,404/t on fuel oil and coal prices and consumption [S4]. The bear therefore carries the observed spike (x1.10) and the bull only a 5% decline, which is what the two-year record supports as the best case [S2]."
         },
         {
           "id": "horizon.reserves",
           "severity": "BLOCK",
           "justified": true,
           "message": "the DCF stops after 20 years while reserves last ~57 years at FY+1 volume: extend the horizon or justify the cut",
-          "justification": "The licence, not the reserve, sets the horizon: the IUPK as granted runs to 28 December 2035 and may be extended in further ten-year periods [S2 p.68, p.476][F53]. The base carries ONE further extension, to FY2045E, because the company's own asset-retirement provision assumes mine closure between 2045 and 2060 [S2 p.456][F44] and its reserve statement supports about 57 years of feed [F12]; the contractual-only case ending at the FY2035E licence date is the explicit downside in \u00a74. Cash flows beyond a licence we have no grant for are not in the base."
+          "justification": "The licence, not the reserve, sets the horizon: the IUPK as granted runs to 28 December 2035 and may be extended in further ten-year periods [S2 p.68, p.476][S2]. The base carries ONE further extension, to FY2045E, because the company's own asset-retirement provision assumes mine closure between 2045 and 2060 [S2 p.456][S2] and its reserve statement supports about 57 years of feed [S2]; the contractual-only case ending at the FY2035E licence date is the explicit downside in \u00a74. Cash flows beyond a licence we have no grant for are not in the base."
         },
         {
           "id": "weights.changed",

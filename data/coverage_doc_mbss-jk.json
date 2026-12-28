@@ -465,7 +465,7 @@
         "kind": null
       }
     },
-    "rendered_at": "2026-12-28T02:35:37+07:00"
+    "rendered_at": "2026-12-28T12:16:40+07:00"
   },
   "meta": {
     "rating": "ADD",
@@ -768,7 +768,7 @@
         "prob": 0.25,
         "tp": 1995.0,
         "v0": 1762.0,
-        "narrative": "Under symmetric -3pp revenue-growth and -3pp gross-margin shocks (replacing v1's compounding -10pp shocks), the GEL contract ramps slower than planned because it is volume-linked rather than take-or-pay [S3], fleet delivery slips, and FY2032E post-expiry retention is lower. Charter-in costs remain elevated longer while owned barges arrive late, compressing base-cost margins 3pp below base. Key balance-sheet risks are capital deployment of the IDR 2.63trn cash pile, the IDR 78.0bn other non-current asset outflow [S15, F86], and credit losses on the residual IDR 86.5bn third-party other receivable [S15, F82] and trade receivables [S15, F87].",
+        "narrative": "Under symmetric -3pp revenue-growth and -3pp gross-margin shocks (replacing v1's compounding -10pp shocks), the GEL contract ramps slower than planned because it is volume-linked rather than take-or-pay [S3], fleet delivery slips, and FY2032E post-expiry retention is lower. Charter-in costs remain elevated longer while owned barges arrive late, compressing base-cost margins 3pp below base. Key balance-sheet risks are capital deployment of the IDR 2.63trn cash pile, the IDR 78.0bn other non-current asset outflow [S15], and credit losses on the residual IDR 86.5bn third-party other receivable [S15] and trade receivables [S15].",
         "shocks": [
           {
             "target": "a.revenue_growth",
@@ -788,7 +788,7 @@
         "prob": 0.25,
         "tp": 2863.0,
         "v0": 2529.0,
-        "narrative": "Under symmetric +3pp revenue-growth and +3pp gross-margin shocks (replacing v1's compounding +10pp shocks), faster fleet delivery and higher utilisation lift annual revenue growth 3pp above base within realistic coal-barging capacity limits, capturing incremental spot/third-party volumes beyond the 6 Mt/yr GEL anchor. Owned barges replace charter-in capacity faster, lifting base-cost margins 3pp above base without pushing realised margins unreasonably past historical peaks (FY2024A 33.1%). With IDR 975bn RP loans repaid into cash [S15, F74] and bank debt cleared to zero [S15, F75], expansion is self-funded without debt or dilution.",
+        "narrative": "Under symmetric +3pp revenue-growth and +3pp gross-margin shocks (replacing v1's compounding +10pp shocks), faster fleet delivery and higher utilisation lift annual revenue growth 3pp above base within realistic coal-barging capacity limits, capturing incremental spot/third-party volumes beyond the 6 Mt/yr GEL anchor. Owned barges replace charter-in capacity faster, lifting base-cost margins 3pp above base without pushing realised margins unreasonably past historical peaks (FY2024A 33.1%). With IDR 975bn RP loans repaid into cash [S15] and bank debt cleared to zero [S15], expansion is self-funded without debt or dilution.",
         "shocks": [
           {
             "target": "a.revenue_growth",
@@ -1107,7 +1107,21 @@
       "enforcement": [],
       "events": [],
       "registry_asof": "2026-12-25",
-      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months"
+      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months",
+      "sources": [
+        {
+          "title": "IDX free-float status of 956 issuers as of 31 Mar 2026: BREN in transition, DSSA compliant (Bareksa)",
+          "publisher": "www.bareksa.com",
+          "url": "https://www.bareksa.com/berita/saham/2026-05-07/bei-rilis-status-free-float-956-emiten-bren-masih-transisi-dssa-sudah-memenuhi/amp",
+          "date": "2026-05-07"
+        },
+        {
+          "title": "BEI Rilis Daftar Terbaru HSC, Kini Ada 386 Saham",
+          "publisher": "www.cnbcindonesia.com",
+          "url": "https://www.cnbcindonesia.com/market/20261204102548-17-791102/bei-rilis-daftar-terbaru-hsc-kini-ada-386-saham",
+          "date": "2026-12-04"
+        }
+      ]
     }
   },
   "appendix": {
@@ -2306,7 +2320,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "FY2026E -1.15%: 9M-2026 revenue was IDR 619.5bn [S15, F63] and Q3-2026 alone was IDR 212.6bn [S0], so a fourth quarter at the Q3 run-rate gives IDR 832.0bn against FY2025A's IDR 841.7bn [S6, F16]. FY2027E +72.1%: the five-year GEL Group contract signed on 26 October 2026 covers 500,000 t/month (6 Mt/yr, 30 Mt in total) with potential average revenue of Rp1.2trn/yr, i.e. about Rp200k/t [S3, F5-F8]; capacity expansion is gradual and measured [S3, S9], so we serve half the contract (3 Mt, IDR600bn) in FY2027E as new barges enter service. FY2028E +41.9%: the full 6 Mt (IDR1,200bn) is served on top of the existing IDR832.0bn business (IDR2,032.0bn) [S3, F6, F8]. FY2029E-FY2031E 0%: the contract is a fixed 6 Mt/yr with no escalation and the existing book is held flat. FY2032E -29.5%: the GEL contract has a fixed five-year term and no renewal or extension is disclosed [S3], so we re-contract half its volume (3 Mt, IDR600bn) after 2031 and retain the existing IDR832.0bn business. FY2033E-FY2035E 0%: retained business held flat; 2.5% long-run growth applies only in the terminal period.",
+      "basis": "FY2026E -1.15%: 9M-2026 revenue was IDR 619.5bn [S15] and Q3-2026 alone was IDR 212.6bn [S0], so a fourth quarter at the Q3 run-rate gives IDR 832.0bn against FY2025A's IDR 841.7bn [S6]. FY2027E +72.1%: the five-year GEL Group contract signed on 26 October 2026 covers 500,000 t/month (6 Mt/yr, 30 Mt in total) with potential average revenue of Rp1.2trn/yr, i.e. about Rp200k/t [S3]; capacity expansion is gradual and measured [S3, S9], so we serve half the contract (3 Mt, IDR600bn) in FY2027E as new barges enter service. FY2028E +41.9%: the full 6 Mt (IDR1,200bn) is served on top of the existing IDR832.0bn business (IDR2,032.0bn) [S3]. FY2029E-FY2031E 0%: the contract is a fixed 6 Mt/yr with no escalation and the existing book is held flat. FY2032E -29.5%: the GEL contract has a fixed five-year term and no renewal or extension is disclosed [S3], so we re-contract half its volume (3 Mt, IDR600bn) after 2031 and retain the existing IDR832.0bn business. FY2033E-FY2035E 0%: retained business held flat; 2.5% long-run growth applies only in the terminal period.",
       "sources": [
         "S15",
         "S3",
@@ -2333,7 +2347,7 @@
       },
       "value": null,
       "lt": 0.32,
-      "basis": "FY2026E 29.0% reproduces the 9M-2026 reported gross margin of 22.3% (IDR 138.3bn on IDR 619.5bn [S15, F63, F65]) once the FY2026E Brent deck (US$96/bbl) hits the 25% fuel cost share [S15, F78]; vessel charter-in was IDR 147.4bn in 9M-2026 [S15, F79]. From FY2027E we set the base-cost input margin to 31.0-32.0%, matching the FY2025A actual of 32.0% [S6, F16-F17] as owned barges replace charter-in capacity. Because the house oil deck long-run Brent (US$75/bbl) escalates with USD inflation while link2_pass is 0.0 (no fuel-surcharge clause disclosed [S6 p.218-219]), the realised model gross margin peaks at 29.9% in FY2030E and eases to 27.9% by FY2035E.",
+      "basis": "FY2026E 29.0% reproduces the 9M-2026 reported gross margin of 22.3% (IDR 138.3bn on IDR 619.5bn [S15]) once the FY2026E Brent deck (US$96/bbl) hits the 25% fuel cost share [S15]; vessel charter-in was IDR 147.4bn in 9M-2026 [S15]. From FY2027E we set the base-cost input margin to 31.0-32.0%, matching the FY2025A actual of 32.0% [S6] as owned barges replace charter-in capacity. Because the house oil deck long-run Brent (US$75/bbl) escalates with USD inflation while link2_pass is 0.0 (no fuel-surcharge clause disclosed [S6 p.218-219]), the realised model gross margin peaks at 29.9% in FY2030E and eases to 27.9% by FY2035E.",
       "sources": [
         "S15",
         "S6",
@@ -2374,7 +2388,7 @@
       "values": null,
       "value": 0.25,
       "lt": null,
-      "basis": "Bunker fuel was IDR 149.6bn of FY2025 direct costs of IDR 572.7bn, 26.1% [S6, F11]; in H1-2026 fuel was IDR 75.3bn of IDR 315.5bn, 23.8% [S5, F29]. We use 25%, the midpoint, as the share of cost of revenue exposed to Brent. Fuel is the only material oil-linked line.",
+      "basis": "Bunker fuel was IDR 149.6bn of FY2025 direct costs of IDR 572.7bn, 26.1% [S6]; in H1-2026 fuel was IDR 75.3bn of IDR 315.5bn, 23.8% [S5]. We use 25%, the midpoint, as the share of cost of revenue exposed to Brent. Fuel is the only material oil-linked line.",
       "sources": [
         "S6",
         "S5"
@@ -2412,7 +2426,7 @@
       },
       "value": null,
       "lt": 0.095,
-      "basis": "FY2026E 10.0% holds the 9M-2026 actual (IDR 62.2bn on revenue IDR 619.5bn [S15, F63, F66]), down from H1-2026's 11.8% after Q3-2026 administrative expenses normalised post-transition. From FY2027E we hold 9.5%, matching the FY2025A actual of 9.6% (IDR 80.9bn [S6, F18]).",
+      "basis": "FY2026E 10.0% holds the 9M-2026 actual (IDR 62.2bn on revenue IDR 619.5bn [S15]), down from H1-2026's 11.8% after Q3-2026 administrative expenses normalised post-transition. From FY2027E we hold 9.5%, matching the FY2025A actual of 9.6% (IDR 80.9bn [S6]).",
       "sources": [
         "S15",
         "S6"
@@ -2432,7 +2446,7 @@
       },
       "value": null,
       "lt": 0.11,
-      "basis": "Restated from the LK: FY2025A D&A was IDR 81.2bn (9.6% of revenue [S6, F9]) and 9M-2026 total D&A was IDR 59.3bn (IDR 56.6bn fixed-asset depreciation plus IDR 2.7bn ROU depreciation, 9.6% of IDR 619.5bn revenue [S15, F76, F77]), far above the Yahoo pack's IDR 4.1bn. FY2026E holds 9.6%; FY2027E 12.0% adds a full year of the expansion fleet; settled at 11.0% from FY2028E.",
+      "basis": "Restated from the LK: FY2025A D&A was IDR 81.2bn (9.6% of revenue [S6]) and 9M-2026 total D&A was IDR 59.3bn (IDR 56.6bn fixed-asset depreciation plus IDR 2.7bn ROU depreciation, 9.6% of IDR 619.5bn revenue [S15]), far above the Yahoo pack's IDR 4.1bn. FY2026E holds 9.6%; FY2027E 12.0% adds a full year of the expansion fleet; settled at 11.0% from FY2028E.",
       "sources": [
         "S15",
         "S6"
@@ -2457,7 +2471,7 @@
       },
       "value": null,
       "lt": 0.1425,
-      "basis": "FY2026E 29%: 9M-2026 CASH acquisitions of property, vessels and equipment were IDR 181.1bn [S15, F80], annualising to IDR 241.5bn or 29.0% of FY2026E revenue (IDR 832.1bn). This excludes the IDR 196.9bn non-cash reclassification of prior-period vessel advances disclosed in S15 Note 36 (so prior advances are not double-counted as FY2026E FCFF outflow) and excludes one-off vessel/HFS disposal proceeds of IDR 193.0bn [S15 p.9]. FY2027E 55% and FY2028E 30% carry the fleet build for the GEL Group contract [S3, S9]; FY2029E-FY2030E fall to 14%/12%; from FY2031E 14.25% funds replacement (11% D&A) plus terminal growth times asset intensity (2.5% x 1.3x).",
+      "basis": "FY2026E 29%: 9M-2026 CASH acquisitions of property, vessels and equipment were IDR 181.1bn [S15], annualising to IDR 241.5bn or 29.0% of FY2026E revenue (IDR 832.1bn). This excludes the IDR 196.9bn non-cash reclassification of prior-period vessel advances disclosed in S15 Note 36 (so prior advances are not double-counted as FY2026E FCFF outflow) and excludes one-off vessel/HFS disposal proceeds of IDR 193.0bn [S15 p.9]. FY2027E 55% and FY2028E 30% carry the fleet build for the GEL Group contract [S3, S9]; FY2029E-FY2030E fall to 14%/12%; from FY2031E 14.25% funds replacement (11% D&A) plus terminal growth times asset intensity (2.5% x 1.3x).",
       "sources": [
         "S15",
         "S3",
@@ -2512,7 +2526,7 @@
       "values": null,
       "value": 0.08,
       "lt": null,
-      "basis": "The BCA investment-credit facilities carry 7.75-8.00% per annum and are secured on 29 vessels [S5, F50; S5 p.56]. FY2025 finance costs of IDR 24.7bn on opening debt of IDR 352.5bn imply 7.0% [S6, F20]. Set 8.0% on opening debt.",
+      "basis": "The BCA investment-credit facilities carry 7.75-8.00% per annum and are secured on 29 vessels [S5 p.56]. FY2025 finance costs of IDR 24.7bn on opening debt of IDR 352.5bn imply 7.0% [S6]. Set 8.0% on opening debt.",
       "sources": [
         "S5",
         "S6"
@@ -2526,7 +2540,7 @@
       "values": null,
       "value": 0.031,
       "lt": null,
-      "basis": "Calibrated to the observed 9M-2026 bank cash interest rate (resolving v1-Q2): cash interest received in 9M-2026 was IDR 51.5bn, exactly equal to Note 25 bank interest income [S15, F69, F70], annualising to IDR 68.7bn or 3.1% on average cash of IDR 2.21trn (opening IDR 1.79trn, closing IDR 2.63trn [S15, F73]). S15 Note 34 (p.78) discloses variable deposit and cash interest rates of 0.75%-5.75% across the cash pile; 3.1% sits near the midpoint.",
+      "basis": "Calibrated to the observed 9M-2026 bank cash interest rate (resolving v1-Q2): cash interest received in 9M-2026 was IDR 51.5bn, exactly equal to Note 25 bank interest income [S15], annualising to IDR 68.7bn or 3.1% on average cash of IDR 2.21trn (opening IDR 1.79trn, closing IDR 2.63trn [S15]). S15 Note 34 (p.78) discloses variable deposit and cash interest rates of 0.75%-5.75% across the cash pile; 3.1% sits near the midpoint.",
       "sources": [
         "S15",
         "S6"
@@ -2546,7 +2560,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "Zero net new borrowing in the base case: at 30 September 2026 MBSS held IDR 2,627.9bn of cash and cash equivalents [S15, F73] and had repaid bank loans in full (IDR 596.8bn repaid in 9M-2026 [S15, F75]; only IDR 5.2bn of lease liabilities remained). The IDR 975.0bn related-party loans were also settled in full into cash [S15, F74]. We assume the GEL fleet build is funded from cash rather than debt or an equity raise; a rights issue is left to the bear case.",
+      "basis": "Zero net new borrowing in the base case: at 30 September 2026 MBSS held IDR 2,627.9bn of cash and cash equivalents [S15] and had repaid bank loans in full (IDR 596.8bn repaid in 9M-2026 [S15]; only IDR 5.2bn of lease liabilities remained). The IDR 975.0bn related-party loans were also settled in full into cash [S15]. We assume the GEL fleet build is funded from cash rather than debt or an equity raise; a rights issue is left to the bear case.",
       "sources": [
         "S15"
       ],
@@ -2570,7 +2584,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "FY2026E carries IDR 47.3bn, the actual 9M-2026 related-party interest accrued at 8.50% before the full settlement of the IDR 975bn principal [S15, F68, F74]. Crucially (resolving v1-Q1 and v1-Q4): the 8.50% coupon in FY2025, H1-2026 and 9M-2026 was accrued rather than received in cash (cash interest received equalled bank interest income in every period), and S15 Note 9 now documents the fourth IDR 110bn facility (MGSS to Galley/Anaga, 23 Dec 2025, due 22 Dec 2030, 8.50% [S15, F84]), reconciling all four facilities to IDR 975bn. From FY2027E onward this line is zero because the entire IDR 975bn principal has been settled in full [S15, F74].",
+      "basis": "FY2026E carries IDR 47.3bn, the actual 9M-2026 related-party interest accrued at 8.50% before the full settlement of the IDR 975bn principal [S15]. Crucially (resolving v1-Q1 and v1-Q4): the 8.50% coupon in FY2025, H1-2026 and 9M-2026 was accrued rather than received in cash (cash interest received equalled bank interest income in every period), and S15 Note 9 now documents the fourth IDR 110bn facility (MGSS to Galley/Anaga, 23 Dec 2025, due 22 Dec 2030, 8.50% [S15]), reconciling all four facilities to IDR 975bn. From FY2027E onward this line is zero because the entire IDR 975bn principal has been settled in full [S15].",
       "sources": [
         "S15",
         "S6"
@@ -2636,7 +2650,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "Zero in every year. The buyback of up to 42.17m shares (2.41% of the 1,750.0m outstanding at 30 September 2026) announced on 21 October 2026 runs only to 31 December 2026 and is discretionary, explicitly subject to maintaining required free float [S16, S4, F85]; it was not executed at the 30 September 2026 balance-sheet date and the engine's per-share divisor is the pre-buyback balance-sheet count. We therefore keep pre-buyback cash and count aligned; Section 6 quantifies the pro-forma free-float, price-ceiling and EPS impact of full execution.",
+      "basis": "Zero in every year. The buyback of up to 42.17m shares (2.41% of the 1,750.0m outstanding at 30 September 2026) announced on 21 October 2026 runs only to 31 December 2026 and is discretionary, explicitly subject to maintaining required free float [S16, S4]; it was not executed at the 30 September 2026 balance-sheet date and the engine's per-share divisor is the pre-buyback balance-sheet count. We therefore keep pre-buyback cash and count aligned; Section 6 quantifies the pro-forma free-float, price-ceiling and EPS impact of full execution.",
       "sources": [
         "S15",
         "S16",
@@ -2762,6 +2776,7 @@
         "answer": "Corrected section 6 to separate total direct-cost Sewa kapal from related-party vessel charter-in: FY2025 Note 29 related-party charter-in was IDR 33.3bn (21.8% of total IDR 152.3bn [S6, F12]), and 9M-2026 Note 30 related-party charter-in was IDR 0 (nil) out of total IDR 147.4bn [S15, F79] following the change of control (vs IDR 7.1bn in 9M-2025 comparative)."
       }
     ],
+    "attacked_at": "2026-12-25",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2913,28 +2928,28 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "FY+1 ebitda margin moves -10.7pp from FY2025A: source the change",
-          "justification": "FY2026E EBITDA margin of 21.3% against FY2025A 32.0% is not a haircut: it holds the 9M-2026 actual. 9M-2026 gross profit was IDR 138.3bn and G&A IDR 62.2bn on revenue of IDR 619.5bn, with depreciation in direct costs of IDR 55.2bn, i.e. an EBITDA margin of 21.2% [S15, F63, F65, F66, F76]. Two sourced forces explain the gap: bunker fuel at the Brent deck's FY2026E level hitting 25% of COGS (IDR 121.7bn in 9M-2026 [S15, F78]), and vessel charter-in rising to IDR 147.4bn in 9M-2026 [S15, F79]. The FY2025A margin was also earned before the 2025 fleet disposal [S2, F4]."
+          "justification": "FY2026E EBITDA margin of 21.3% against FY2025A 32.0% is not a haircut: it holds the 9M-2026 actual. 9M-2026 gross profit was IDR 138.3bn and G&A IDR 62.2bn on revenue of IDR 619.5bn, with depreciation in direct costs of IDR 55.2bn, i.e. an EBITDA margin of 21.2% [S15]. Two sourced forces explain the gap: bunker fuel at the Brent deck's FY2026E level hitting 25% of COGS (IDR 121.7bn in 9M-2026 [S15]), and vessel charter-in rising to IDR 147.4bn in 9M-2026 [S15]. The FY2025A margin was also earned before the 2025 fleet disposal [S2]."
         },
         {
           "id": "drift.gross_margin",
           "severity": "BLOCK",
           "justified": true,
           "message": "a.gross_margin moves +3.0pp from FY2026E to FY2035E: source the change or hold it",
-          "justification": "The +3.0pp input move from FY2026E 29.0% to FY2035E 32.0% is sourced: FY2026E reproduces the 9M-2026 actual gross margin of 22.3% at the FY2026E Brent deck (US$96/bbl) [S15, F63, F65, F78]; from FY2027E owned barges replace charter-in [S15, F79], restoring the base-cost input to the FY2025A actual of 32.0% [S6, F16-F17]. However, because the house oil deck long-run Brent (US$75/bbl) escalates with USD inflation while link2_pass is 0.0 (no fuel-surcharge clause disclosed [S6]), the realised model gross margin peaks at 29.9% in FY2030E and eases to 27.9% in FY2035E."
+          "justification": "The +3.0pp input move from FY2026E 29.0% to FY2035E 32.0% is sourced: FY2026E reproduces the 9M-2026 actual gross margin of 22.3% at the FY2026E Brent deck (US$96/bbl) [S15]; from FY2027E owned barges replace charter-in [S15], restoring the base-cost input to the FY2025A actual of 32.0% [S6]. However, because the house oil deck long-run Brent (US$75/bbl) escalates with USD inflation while link2_pass is 0.0 (no fuel-surcharge clause disclosed [S6]), the realised model gross margin peaks at 29.9% in FY2030E and eases to 27.9% in FY2035E."
         },
         {
           "id": "drift.capex_pct",
           "severity": "BLOCK",
           "justified": true,
           "message": "a.capex_pct moves -14.8pp from FY2026E to FY2035E: source the change or hold it",
-          "justification": "Capex is 29% of revenue in FY2026E and 14.25% from FY2031E because 2026-28 is a one-off fleet build for the GEL contract: MBSS recorded IDR 181.1bn of cash PP&E acquisitions in 9M-2026 [S15, F80] (annualising to 29.0% of FY2026E revenue, excluding the IDR 196.9bn non-cash advance reclassification in Note 36) and plans further expansion in 2027 [S3, S9]. Once delivered, terminal capex funds replacement (11% D&A) plus growth x asset intensity (2.5% x ~1.3x), 14.25%."
+          "justification": "Capex is 29% of revenue in FY2026E and 14.25% from FY2031E because 2026-28 is a one-off fleet build for the GEL contract: MBSS recorded IDR 181.1bn of cash PP&E acquisitions in 9M-2026 [S15] (annualising to 29.0% of FY2026E revenue, excluding the IDR 196.9bn non-cash advance reclassification in Note 36) and plans further expansion in 2027 [S3, S9]. Once delivered, terminal capex funds replacement (11% D&A) plus growth x asset intensity (2.5% x ~1.3x), 14.25%."
         },
         {
           "id": "weights.changed",
           "severity": "WARN",
           "justified": true,
           "message": "method weights differ from the industry default {'dcf_fcff': 0.5, 'ev_ebitda': 0.3, 'pbv': 0.2}",
-          "justification": "DCF carries 100% against the industry default of one-half DCF, three-tenths EV/EBITDA and one-fifth P/B [S0]. The EV/EBITDA default applies a current-year multiple to FY2025A peak EBITDA rather than the lower 9M-2026 run-rate [S15, F63, F65, F66, F76]. The P/B default applies a fleet-peer multiple to equity that is now 63% cash (IDR 2,627.9bn on IDR 4,166.3bn equity [S15, F73]), double-counting cash already valued at face in the DCF net-cash bridge. Section 4 discloses the peer range and both unweighted cross-checks."
+          "justification": "DCF carries 100% against the industry default of one-half DCF, three-tenths EV/EBITDA and one-fifth P/B [S0]. The EV/EBITDA default applies a current-year multiple to FY2025A peak EBITDA rather than the lower 9M-2026 run-rate [S15]. The P/B default applies a fleet-peer multiple to equity that is now 63% cash (IDR 2,627.9bn on IDR 4,166.3bn equity [S15]), double-counting cash already valued at face in the DCF net-cash bridge. Section 4 discloses the peer range and both unweighted cross-checks."
         },
         {
           "id": "konglo.overlay",

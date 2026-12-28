@@ -191,7 +191,7 @@
           },
           {
             "type": "para",
-            "text": "The DCF is an independent cross-check, not a second copy of the RNAV. It discounts the rent roll's free cash flow to the firm at the house WACC with a terminal growth rate and gives Rp483, 27.6% above the RNAV; the gap is the property-band discount. The RNAV applies the house discount to asset value because IDX developers trade below NAV, while the DCF has no such discount and 49.1% of its value is terminal. That terminal share rests on a perpetuity, and the perpetuity in turn assumes the HGB title on the tower (expiring 2 December 2041, F18) is renewed: the LK discloses the expiry and the certificate but no extension premium, no renewal cost and no statement of management's intent, so the model carries renewal at no explicit cost [S14]. The exposure is bounded, not eliminated: the perpetuity sits in the DCF, which carries 30% of the blend, while the primary RNAV values the land and the capitalised income without a horizon, and the sensitivity grid prices the RNAV discount, which is where the value actually sits. We keep RNAV primary because the market clears property assets at a discount to appraisal value, and we keep the DCF at a weight because a buyer of the rent roll would underwrite its cash flow, not its book."
+            "text": "The DCF is an independent cross-check, not a second copy of the RNAV. It discounts the rent roll's free cash flow to the firm at the house WACC with a terminal growth rate and gives Rp483, 27.6% above the RNAV; the gap is the property-band discount. The RNAV applies the house discount to asset value because IDX developers trade below NAV, while the DCF has no such discount and 49.1% of its value is terminal. That terminal share rests on a perpetuity, and the perpetuity in turn assumes the HGB title on the tower (expiring 2 December 2041 [S14]) is renewed: the LK discloses the expiry and the certificate but no extension premium, no renewal cost and no statement of management's intent, so the model carries renewal at no explicit cost [S14]. The exposure is bounded, not eliminated: the perpetuity sits in the DCF, which carries 30% of the blend, while the primary RNAV values the land and the capitalised income without a horizon, and the sensitivity grid prices the RNAV discount, which is where the value actually sits. We keep RNAV primary because the market clears property assets at a discount to appraisal value, and we keep the DCF at a weight because a buyer of the rent roll would underwrite its cash flow, not its book."
           },
           {
             "type": "para",
@@ -435,7 +435,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-28T02:35:45+07:00"
+    "rendered_at": "2026-12-28T12:16:50+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -736,7 +736,7 @@
         "prob": 0.3,
         "tp": 310.0,
         "v0": 277.0,
-        "narrative": "Office demand softens with the economy: occupancy slips from the 90% management reports (F16), the service-charge and utility recovery weakens, rents escalate below CPI, and the paused Rasuna Said restart needs capex the balance sheet cannot fund without new debt. The convertible matures in December 2026; if the issuer approves conversion at par the share count rises by about 63% (F26, F27), and if it is repaid from cash the liquidity buffer is gone. With no dividend and no development sales the only support is the rent roll, so the cap rate on Noble House widens and the discount to RNAV widens with it. This is a business case only: the index and MSCI regime is priced separately in the konglo lens.",
+        "narrative": "Office demand softens with the economy: occupancy slips from the 90% management reports [S2], the service-charge and utility recovery weakens, rents escalate below CPI, and the paused Rasuna Said restart needs capex the balance sheet cannot fund without new debt. The convertible matures in December 2026; if the issuer approves conversion at par the share count rises by about 63% [S14], and if it is repaid from cash the liquidity buffer is gone. With no dividend and no development sales the only support is the rent roll, so the cap rate on Noble House widens and the discount to RNAV widens with it. This is a business case only: the index and MSCI regime is priced separately in the konglo lens.",
         "shocks": [
           {
             "op": "add",
@@ -768,7 +768,7 @@
         "prob": 0.25,
         "tp": 659.0,
         "v0": 589.0,
-        "narrative": "Jakarta CBD office demand recovers and the company executes: occupancy moves from the 90% management reports (F16) toward the mid-90s, rents escalate faster than CPI, and the Rasuna Said project restarts with a signed tenant so the Rp342.8bn of sunk cost becomes a second income asset and the 495,700 sqm of developing floor area (F17) starts to earn. The cap rate tightens toward the 6.0% a single Grade-A tower with a long lease profile would fetch, and the discount to RNAV narrows toward the bottom of the name's own band. The convertible is repaid rather than converted, so the share count stays at 1,435m. This is a business case only: the index and MSCI regime is priced separately in the konglo lens, and a free-float step due inside the window raises the lens's compression rather than lowering it.",
+        "narrative": "Jakarta CBD office demand recovers and the company executes: occupancy moves from the 90% management reports [S2] toward the mid-90s, rents escalate faster than CPI, and the Rasuna Said project restarts with a signed tenant so the Rp342.8bn of sunk cost becomes a second income asset and the 495,700 sqm of developing floor area [S11] starts to earn. The cap rate tightens toward the 6.0% a single Grade-A tower with a long lease profile would fetch, and the discount to RNAV narrows toward the bottom of the name's own band. The convertible is repaid rather than converted, so the share count stays at 1,435m. This is a business case only: the index and MSCI regime is priced separately in the konglo lens, and a free-float step due inside the window raises the lens's compression rather than lowering it.",
         "shocks": [
           {
             "op": "add",
@@ -1390,7 +1390,21 @@
       "enforcement": [],
       "events": [],
       "registry_asof": "2026-11-14",
-      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months"
+      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months",
+      "sources": [
+        {
+          "title": "IDX free-float status of 956 issuers as of 31 Mar 2026: BREN in transition, DSSA compliant (Bareksa)",
+          "publisher": "www.bareksa.com",
+          "url": "https://www.bareksa.com/berita/saham/2026-05-07/bei-rilis-status-free-float-956-emiten-bren-masih-transisi-dssa-sudah-memenuhi/amp",
+          "date": "2026-05-07"
+        },
+        {
+          "title": "BEI Ubah Aturan HSC, 300 Saham Baru Bakal Masuk Daftar Konsentrasi Kepemilikan Tinggi",
+          "publisher": "money.kompas.com",
+          "url": "https://money.kompas.com/read/2026/11/11/054000826/bei-ubah-aturan-hsc-300-saham-baru-bakal-masuk-daftar-konsentrasi-kepemilikan",
+          "date": "2026-11-10"
+        }
+      ]
     }
   },
   "appendix": {
@@ -2653,7 +2667,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "Zero in every year: there are no marketing sales to grow. Note 27 of the FY2025 LK (F1) lists rent, service charge, utilities, overtime, telephone, parking, fit-out and other revenue and no development-sales line in either year, so the presales line carries only the fit-out seed (F22) and is held flat. The stalled projects are carried in landbank_value at cost instead.",
+      "basis": "Zero in every year: there are no marketing sales to grow. Note 27 of the FY2025 LK [S14] lists rent, service charge, utilities, overtime, telephone, parking, fit-out and other revenue and no development-sales line in either year, so the presales line carries only the fit-out seed [S14] and is held flat. The stalled projects are carried in landbank_value at cost instead.",
       "sources": [
         "S14"
       ],
@@ -2691,7 +2705,7 @@
       },
       "value": null,
       "lt": 0.04,
-      "basis": "FY2026E 3.0%: nine months of 2026 revenue of Rp103.45bn (S0 quarterly) against Rp99.66bn for the same nine months of 2025 is 3.8%, and the first half grew 3.1% to Rp69.18bn (S4), so the year is tracking to about 3% with the fourth quarter at the 2025 level. Then 5%, 5%, 4.5%, 4.5% a year: contracted office escalations of roughly 4-5% on 90% occupancy (F16), inside the house deck's 3.28% CPI, with no new tower assumed until the Rasuna Said project is actually restarted. Terminal growth 4%.",
+      "basis": "FY2026E 3.0%: nine months of 2026 revenue of Rp103.45bn (S0 quarterly) against Rp99.66bn for the same nine months of 2025 is 3.8%, and the first half grew 3.1% to Rp69.18bn (S4), so the year is tracking to about 3% with the fourth quarter at the 2025 level. Then 5%, 5%, 4.5%, 4.5% a year: contracted office escalations of roughly 4-5% on 90% occupancy [S2], inside the house deck's 3.28% CPI, with no new tower assumed until the Rasuna Said project is actually restarted. Terminal growth 4%.",
       "sources": [
         "S0",
         "S4",
@@ -2731,7 +2745,7 @@
       },
       "value": null,
       "lt": 0.524,
-      "basis": "FY2025 actual 52.4% (gross profit Rp71.329bn on revenue Rp136.119bn, F1) after Rp34.34bn of building depreciation in cost of revenue. FY2026E 51.7% is the nine-month 2026 ratio (Rp52.37bn of gross profit on Rp103.45bn of revenue, 50.6%) plus the Q4 seasonal uplift the prior year actually delivered: 9M-2025 was 51.3% (Rp51.13bn of gross profit on Rp99.66bn of revenue, S0 quarterly) against a 55.4% fourth quarter, so carrying the raw nine-month 50.6% into the full year would understate the base case by about a point. Then 52.0% and 52.4% as rent escalates against largely fixed property costs, back to the last actual and no further. No margin expansion beyond the last actual: utilities and service charge are pass-through and management has not announced any cost programme.",
+      "basis": "FY2025 actual 52.4% (gross profit Rp71.329bn on revenue Rp136.119bn [S14]) after Rp34.34bn of building depreciation in cost of revenue. FY2026E 51.7% is the nine-month 2026 ratio (Rp52.37bn of gross profit on Rp103.45bn of revenue, 50.6%) plus the Q4 seasonal uplift the prior year actually delivered: 9M-2025 was 51.3% (Rp51.13bn of gross profit on Rp99.66bn of revenue, S0 quarterly) against a 55.4% fourth quarter, so carrying the raw nine-month 50.6% into the full year would understate the base case by about a point. Then 52.0% and 52.4% as rent escalates against largely fixed property costs, back to the last actual and no further. No margin expansion beyond the last actual: utilities and service charge are pass-through and management has not announced any cost programme.",
       "sources": [
         "S0",
         "S14"
@@ -2745,7 +2759,7 @@
       "values": null,
       "value": 0.075,
       "lt": null,
-      "basis": "7.5% on accounting gross profit, which is post Rp34.34bn of building depreciation (F5). It is the top of the like-for-like office peer range on the engine's identical base (MKPI 7.5%, RDTX 8.5%, ARGO 9.0%) and the most generous point in that set for the subject. The superseded 6.0% was a conversion to a pre-depreciation yield, a basis the peers do not use, so it is dropped; no source in the filings quotes a cap rate, so the rate is a house judgement anchored on the LK's own income and depreciation, and it is the single most important number in the RNAV (sensitivity 6.0-8.5%).",
+      "basis": "7.5% on accounting gross profit, which is post Rp34.34bn of building depreciation [S14]. It is the top of the like-for-like office peer range on the engine's identical base (MKPI 7.5%, RDTX 8.5%, ARGO 9.0%) and the most generous point in that set for the subject. The superseded 6.0% was a conversion to a pre-depreciation yield, a basis the peers do not use, so it is dropped; no source in the filings quotes a cap rate, so the rate is a house judgement anchored on the LK's own income and depreciation, and it is the single most important number in the RNAV (sensitivity 6.0-8.5%).",
       "sources": [
         "S14",
         "S0"
@@ -2778,7 +2792,7 @@
       },
       "value": null,
       "lt": 0.232,
-      "basis": "23.2%, the FY2025 actual (Rp31.536bn of operating expenses on Rp136.119bn of revenue, F1) and the three-year average. Held flat: there is no disclosed cost programme and SG&A is mostly staff and building management, which grows with rent.",
+      "basis": "23.2%, the FY2025 actual (Rp31.536bn of operating expenses on Rp136.119bn of revenue [S14]) and the three-year average. Held flat: there is no disclosed cost programme and SG&A is mostly staff and building management, which grows with rent.",
       "sources": [
         "S0",
         "S14"
@@ -2798,7 +2812,7 @@
       },
       "value": null,
       "lt": 0.2,
-      "basis": "Restated from the LK, not from the data pack: FY2025 investment-property depreciation of Rp34.340bn (F5) is 25.2% of revenue, against the pack's Rp1.09bn. The charge is fixed in rupiah (straight-line on the Noble House tower to the 2041 HGB expiry), so it falls as a percentage as revenue grows: 24.5% in FY2026E down to 20.2% in FY2030E.",
+      "basis": "Restated from the LK, not from the data pack: FY2025 investment-property depreciation of Rp34.340bn [S14] is 25.2% of revenue, against the pack's Rp1.09bn. The charge is fixed in rupiah (straight-line on the Noble House tower to the 2041 HGB expiry), so it falls as a percentage as revenue grows: 24.5% in FY2026E down to 20.2% in FY2030E.",
       "sources": [
         "S14"
       ],
@@ -2837,7 +2851,7 @@
       },
       "value": null,
       "lt": -0.126,
-      "basis": "-12.6%, the three-year average: tenants pay rent in advance (unearned revenue Rp26.444bn, F13) while the group carries almost no inventory, so working capital is a source of cash and scales with rent. No change assumed.",
+      "basis": "-12.6%, the three-year average: tenants pay rent in advance (unearned revenue Rp26.444bn [S14]) while the group carries almost no inventory, so working capital is a source of cash and scales with rent. No change assumed.",
       "sources": [
         "S0",
         "S14"
@@ -2982,7 +2996,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "Zero in the base share count, because the base case assumes repayment: note 21 says conversion needs the approval of the issuer and/or the previous shareholders, management has already repaid Rp25bn of the Rp70bn facility (F26), and the controlling group would not approve a conversion at par that dilutes it by more than half. The terms are NOT undisclosed: note 21 sets the conversion ratio at nominal value, par Rp50 (F27), on the Rp45bn outstanding (F26), so conversion would issue about 900m new shares and take the count from F15's 1,435m to roughly 2,335m, a 63% increase. That dilution is quantified in valuation.bridge as a probability-weighted cost, and it is the bear-case balance-sheet event; it is not hidden in the share count.",
+      "basis": "Zero in the base share count, because the base case assumes repayment: note 21 says conversion needs the approval of the issuer and/or the previous shareholders, management has already repaid Rp25bn of the Rp70bn facility [S14], and the controlling group would not approve a conversion at par that dilutes it by more than half. The terms are NOT undisclosed: note 21 sets the conversion ratio at nominal value, par Rp50 [S14], on the Rp45bn outstanding [S14], so conversion would issue about 900m new shares and take the count from F15's 1,435m to roughly 2,335m, a 63% increase. That dilution is quantified in valuation.bridge as a probability-weighted cost, and it is the bear-case balance-sheet event; it is not hidden in the share count.",
       "sources": [
         "S14"
       ],
@@ -2995,7 +3009,7 @@
       "values": null,
       "value": 0.04,
       "lt": null,
-      "basis": "4.0%: house terminal growth for IDR, below the 5% rent escalation assumed in the explicit period and in line with long-run nominal GDP. It is a going-concern convention: the tower sits on an HGB title expiring 2 December 2041 (F18) and the LK states the expiry but discloses no extension premium, renewal cost or management intent, so the perpetuity implicitly assumes renewal at no explicit cost. The exposure is bounded by the DCF weight of 30% - the primary RNAV values the land and the capitalised income without a horizon - and section four states the convention rather than implying a title renewal the LK does not evidence. Sources: S14.",
+      "basis": "4.0%: house terminal growth for IDR, below the 5% rent escalation assumed in the explicit period and in line with long-run nominal GDP. It is a going-concern convention: the tower sits on an HGB title expiring 2 December 2041 [S14] and the LK states the expiry but discloses no extension premium, renewal cost or management intent, so the perpetuity implicitly assumes renewal at no explicit cost. The exposure is bounded by the DCF weight of 30% - the primary RNAV values the land and the capitalised income without a horizon - and section four states the convention rather than implying a title renewal the LK does not evidence. Sources: S14.",
       "sources": [
         "S14"
       ],
@@ -3132,6 +3146,7 @@
         "answer": "Section 1 now states office rent as F24 (Rp82.9bn) of the Rp136.1bn total instead of equating it with total revenue."
       }
     ],
+    "attacked_at": "2026-11-15",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -3235,14 +3250,14 @@
           "severity": "WARN",
           "justified": true,
           "message": "method weights differ from the industry default {'rnav': 0.6, 'pe': 0.2, 'pbv': 0.2}",
-          "justification": "RNAV 70% plus a rent-roll DCF 30%, with the own-history P/E and P/BV at zero weight. The industry default weights the multiples at 40%, but on this name they are prices of the same stock in the same konglo regime, so weighting them into the fundamental would embed the premium that the konglo lens then prices explicitly (F20, S18, S17). The DCF is a non-market cross-check on the same rent roll."
+          "justification": "RNAV 70% plus a rent-roll DCF 30%, with the own-history P/E and P/BV at zero weight. The industry default weights the multiples at 40%, but on this name they are prices of the same stock in the same konglo regime, so weighting them into the fundamental would embed the premium that the konglo lens then prices explicitly [S7, S18, S17]. The DCF is a non-market cross-check on the same rent roll."
         },
         {
           "id": "konglo.overlay",
           "severity": "WARN",
           "justified": true,
           "message": "konglo lens: price is 5.34x fundamental value (premium); the base case closes 35% of the log gap in 12 months (hsc); target 1,440 vs fundamental 12-month value 418 \u2014 explain it in \u00a74 and \u00a76",
-          "justification": "The premium is the concentrated-ownership regime, not an earnings anomaly: 99.85% of the register is held by a group (F20), HSC names were removed from the IHSG calculation from 13 November 2026 (S16) and MSCI froze increases while it consults on Standalone status (S17). The lens closes only part of the gap in twelve months because the index demand cannot return while the exclusion holds; the fundamental value is built on the RNAV and the rent-roll DCF alone, with no market multiple inside it."
+          "justification": "The premium is the concentrated-ownership regime, not an earnings anomaly: 99.85% of the register is held by a group [S7], HSC names were removed from the IHSG calculation from 13 November 2026 (S16) and MSCI froze increases while it consults on Standalone status (S17). The lens closes only part of the gap in twelve months because the index demand cannot return while the exclusion holds; the fundamental value is built on the RNAV and the rent-roll DCF alone, with no market multiple inside it."
         }
       ],
       "calibration": {

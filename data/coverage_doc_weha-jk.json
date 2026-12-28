@@ -384,7 +384,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-28T02:35:52+07:00"
+    "rendered_at": "2026-12-28T12:17:02+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -2273,7 +2273,7 @@
       },
       "value": null,
       "lt": 0.162,
-      "basis": "Restated from the LK, not from the data pack: total depreciation and amortisation charged to the P&L is IDR 51.566bn in FY2025 - IDR 48.136bn of fixed-asset depreciation (Note 12) plus IDR 3.431bn of right-of-use depreciation (Note 40), which Note 30's segment disclosure shows as one 51.566bn total - and IDR 44.843bn in FY2024, i.e. 16.2% of revenue (F7, F8). The pack's 16.2bn is a fraction of the real charge because IDX LKs use the direct cash-flow method. The forecast rate is therefore consistent with history rather than 0.8pp below it.",
+      "basis": "Restated from the LK, not from the data pack: total depreciation and amortisation charged to the P&L is IDR 51.566bn in FY2025 - IDR 48.136bn of fixed-asset depreciation (Note 12) plus IDR 3.431bn of right-of-use depreciation (Note 40), which Note 30's segment disclosure shows as one 51.566bn total - and IDR 44.843bn in FY2024, i.e. 16.2% of revenue [S2]. The pack's 16.2bn is a fraction of the real charge because IDX LKs use the direct cash-flow method. The forecast rate is therefore consistent with history rather than 0.8pp below it.",
       "sources": [
         "S2"
       ],
@@ -2596,6 +2596,7 @@
         "answer": "Reinvestment rate and ROIIC now stated: capex held at 19.4% of revenue throughout, net reinvestment about 42% of NOPAT and implied incremental return about 10%, against roughly 7.5% earned today. The fade to 17.5% is gone because it implied a 22% incremental return the company has never delivered; the terminal value therefore rests on the returns the accounts show [S2]."
       }
     ],
+    "attacked_at": "2026-11-15",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2729,14 +2730,14 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "expected return +76%: name the two or three sourced drivers that produce it and what today's price implies (reverse DCF)",
-          "justification": "Three sourced drivers produce the return: total D&A restated from the LK at IDR 51.566bn, not the pack's IDR 16.2bn, lifts FY2025 EBITDA to 27.0% of revenue and puts the shares on 2.4x forward EBITDA [S2, F7]; nine-month 2026 revenue grew 11.3% with intercity +15.4% against a company plan of +10% [S6, F34]; and capex held at 19.4% of revenue is consistent with a ~10% incremental return, so the cash after capex is real rather than a capex-fade assumption [S2]. The price implies a growth path cut by about five points a year \u2014 FY2027E growth of 8.5% falling to 3.6% and the fade years under 1% while terminal growth stays at 4% \u2014 or a discount rate four to five points above our WACC at normal growth; the report argues for the discount rate [S0]."
+          "justification": "Three sourced drivers produce the return: total D&A restated from the LK at IDR 51.566bn, not the pack's IDR 16.2bn, lifts FY2025 EBITDA to 27.0% of revenue and puts the shares on 2.4x forward EBITDA [S2]; nine-month 2026 revenue grew 11.3% with intercity +15.4% against a company plan of +10% [S6]; and capex held at 19.4% of revenue is consistent with a ~10% incremental return, so the cash after capex is real rather than a capex-fade assumption [S2]. The price implies a growth path cut by about five points a year \u2014 FY2027E growth of 8.5% falling to 3.6% and the fade years under 1% while terminal growth stays at 4% \u2014 or a discount rate four to five points above our WACC at normal growth; the report argues for the discount rate [S0]."
         },
         {
           "id": "weights.changed",
           "severity": "WARN",
           "justified": true,
           "message": "method weights differ from the industry default {'dcf_fcff': 0.6, 'ev_ebitda': 0.25, 'pe': 0.15}",
-          "justification": "The EV/EBITDA weight is zero because the only peer multiples the engine can compute are built on data-pack EBITDA, the same denominator that understates WEHA's D&A by a factor of three; applying them to restated EBITDA double-counts that error and produced a value four times the DCF [S2, F7]. P/BV takes the freed weight as an asset cross-check on real book value, with six land-transport peers (BIRD, BLTA, SMDR, CASS, ASSA, JAYA) rather than the whole logistics registry [S0]."
+          "justification": "The EV/EBITDA weight is zero because the only peer multiples the engine can compute are built on data-pack EBITDA, the same denominator that understates WEHA's D&A by a factor of three; applying them to restated EBITDA double-counts that error and produced a value four times the DCF [S2]. P/BV takes the freed weight as an asset cross-check on real book value, with six land-transport peers (BIRD, BLTA, SMDR, CASS, ASSA, JAYA) rather than the whole logistics registry [S0]."
         }
       ],
       "calibration": {

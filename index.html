@@ -23,13 +23,13 @@
 <link rel="preload" href="sixsouth-sans-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="sixsouth-sans-600.woff" as="font" type="font/woff" crossorigin>
 <!-- behind the security header the browser would fetch the scripts one after another; asked for here they come together -->
-<link rel="preload" href="office-floor.js?v=20261228-words" as="script">
-<link rel="preload" href="a4.js?v=20261228-words" as="script">
-<link rel="preload" href="research.js?v=20261228-words" as="script">
-<link rel="preload" href="coverage.js?v=20261228-words" as="script">
-<link rel="preload" href="learning.js?v=20261228-words" as="script">
-<link rel="preload" href="market.js?v=20261228-words" as="script">
-<link rel="preload" href="insight.js?v=20261228-words" as="script">
+<link rel="preload" href="office-floor.js?v=20261228-site" as="script">
+<link rel="preload" href="a4.js?v=20261228-site" as="script">
+<link rel="preload" href="research.js?v=20261228-site" as="script">
+<link rel="preload" href="coverage.js?v=20261228-site" as="script">
+<link rel="preload" href="learning.js?v=20261228-site" as="script">
+<link rel="preload" href="market.js?v=20261228-site" as="script">
+<link rel="preload" href="insight.js?v=20261228-site" as="script">
 <script>try{var t0=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t0==='day'?'day':'night');}catch(_){}
 if(/^#(south|north|coverage|research|market|learning|desk|about|structure)(\/|$)/.test(location.hash))document.documentElement.classList.add('deep');</script>
 <style>
@@ -602,13 +602,13 @@ footer p{max-width:92ch;margin-top:6px}footer p:first-child{margin-top:0;color:v
   </footer>
 </main>
 
-<script src="office-floor.js?v=20261228-words" async></script>
-<script src="a4.js?v=20261228-words" defer></script>
-<script src="research.js?v=20261228-words" defer></script>
-<script src="coverage.js?v=20261228-words" defer></script>
-<script src="learning.js?v=20261228-words" async></script>
-<script src="market.js?v=20261228-words" async></script>
-<script src="insight.js?v=20261228-words" async></script>
+<script src="office-floor.js?v=20261228-site" async></script>
+<script src="a4.js?v=20261228-site" defer></script>
+<script src="research.js?v=20261228-site" defer></script>
+<script src="coverage.js?v=20261228-site" defer></script>
+<script src="learning.js?v=20261228-site" async></script>
+<script src="market.js?v=20261228-site" async></script>
+<script src="insight.js?v=20261228-site" async></script>
 <script>
 "use strict";
 // ---- token: header only; strip from URL after bootstrap (findings state-data-20) ----
@@ -719,10 +719,10 @@ const SIZE_WORD={0.25:'at quarter size',0.5:'at half size',0.75:'at three-quarte
 const verdictWord=(v,m)=>v==='PASS'?'Approved':v==='PASS_REDUCED'?`Approved ${SIZE_WORD[m]||'at reduced size'}`:v==='REVISE'?'Sent back':v==='KILL'?'Rejected':'Under review';
 const verdictTag=(v,m)=>`<span class="verdict ${v==='KILL'?'reject':v==='REVISE'?'revise':v&&v.startsWith('PASS')?(v==='PASS'?'pass':'reduced'):'none'}">${esc(verdictWord(v,m))}</span>`;
 const REASON={valuation:'The price left too little reward for the risk.',fragile_estimates:'The estimates rested on too few facts.',
-  base_rate:'Ideas like this have a poor record.',liquidity:'The share trades too thinly for the fund.',process:'The work broke a house rule.',other:'The case did not hold up.'};
+  base_rate:'Ideas like this have a poor record.',liquidity:'The fund’s rules did not allow it to buy this share at the time: it traded too little, or it was not on the fund’s list.',process:'The work broke a house rule.',other:'The case did not hold up.'};
 const sentBack=t=>records(RI&&RI.theses).some(x=>x.ticker===t.ticker&&x.id!==t.id&&x.verdict&&thesisDate(x)>thesisDate(t))?'A newer case on the share has been ruled on since.':`${persona('ANALYST_'+t.book)||'The analyst'} has to rebuild the case before it can be ruled on.`;
 const whyNo=t=>!t?'':t.verdict==='REVISE'?sentBack(t):t.verdict==='KILL'?String(REASON[t.kill_reason]||t.kill_reason||'').replace(/(^|[\s(])-(?=\d)/g,'$1'+MINUS):'';   // a code on old records, a sentence on new ones
-const ENTRY={staged:'Order placed for the next open',waiting:'Waiting for the price',blocked:'Held back by a fund limit','not staged':'No order yet'};
+const ENTRY={staged:'Order placed for the next open',waiting:'Waiting for the price',blocked:'Held back by a fund limit','taken back':'Order taken back','not staged':'No order yet'};
 const RATE_CLS={BUY:'buy',ADD:'add',HOLD:'hold',REDUCE:'reduce',SELL:'sell'};
 const rateTag=r=>`<span class="rate ${RATE_CLS[r]||'nr'}">${esc(r&&RATE_CLS[r]?r[0]+r.slice(1).toLowerCase():'Not rated')}</span>`;
 const words=s=>{const t=String(s||'').replace(/_/g,' ').toLowerCase().trim();return t?t[0].toUpperCase()+t.slice(1):'';};
@@ -764,6 +764,9 @@ function niceStep(raw){                     // 1, 2 or 5 times a power of ten, s
   if(!(raw>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return(m<=1?1:m<=2?2:m<=5?5:10)*p;
 }
 const eve=d=>{const ms=dayMs(d);return ms==null?d:new Date(ms-864e5).toISOString().slice(0,10);};
+// the last day up to d on which the book's exchange traded, by the closures the fund works with
+const tradeDay=(d,b,st=ST)=>{const off=asArray(asRecord(asRecord(st).closures)[b==='GLOBAL'?'US':'IDX']);let t=dayMs(d);if(t==null)return d;
+  const iso=()=>new Date(t).toISOString().slice(0,10);while(new Date(t).getUTCDay()%6===0||off.includes(iso()))t-=864e5;return iso();};
 function closeDays(dates){                 // a value written in the morning holds the closes of the day before; only the start has none
   const first=String((records(N&&N.INDO)[0]||records(N&&N.GLOBAL)[0]||{}).date||'');return dates.map(d=>String(d)===first?d:eve(d));
 }
@@ -995,7 +998,7 @@ function renderTape(){
   const days=[...new Set(rows.map(x=>String(x.asof||'').slice(0,10)))].sort();
   el.innerHTML=rows.map(x=>{const v=Number(x.value);
     return `<span class="ti${x.stale?' stale':''}"><span class="tl">${esc(x.label||x.symbol)}</span><span class="tv num">${esc(Math.abs(v)>=1000?fmt0(v):fmt(v,2))}</span><span class="num ${cls(x.change_pct)}">${esc(pct(x.change_pct))}</span></span>`;}).join('')
-    +(rows.length?`<span class="asofnote">Closes of ${esc(days.length>1?(days[0].slice(0,7)===days[days.length-1].slice(0,7)?String(Number(days[0].slice(8,10))):dayShort(days[0]))+' to '+dayShort(days[days.length-1]):dayShort(days[0]))}</span>`:'<span class="muted">Market prices are not available right now.</span>');
+    +(rows.length?`<span class="asofnote">Prices of ${esc(days.length>1?(days[0].slice(0,7)===days[days.length-1].slice(0,7)?String(Number(days[0].slice(8,10))):dayShort(days[0]))+' to '+dayShort(days[days.length-1]):dayShort(days[0]))}</span>`:'<span class="muted">Market prices are not available right now.</span>');
 }
 function renderBanners(){
   const hb=S.heartbeat||{},liveAge=ageHours(hb.ended);
@@ -1169,6 +1172,7 @@ const REST=[                               // approved, no order, and the price 
   [t=>/minimum tranche|below one board lot/.test(t.entry_why||''),(n,own)=>own?`${n===1?'is':'are'} already held, and what is left to buy is smaller than the smallest order the fund places`:`${n===1?'is':'are'} smaller than the smallest order the fund places`],
   [t=>/at or above target/.test(t.entry_why||''),n=>`already ${n===1?'has its':'have their'} full size`],
   [t=>t.entry_state==='blocked',n=>`${n===1?'is':'are'} held back by a fund limit`],
+  [t=>t.entry_state==='taken back',n=>`${n===1?'has its order':'have their orders'} taken back until the portfolio manager decides anew`],
   [()=>true,n=>`${n===1?'has':'have'} no order yet`]];
 function restStory(rows){
   const held=heldSet(),by=new Map();
@@ -1208,7 +1212,9 @@ function positionRows(b){
       <td class="num ${cls(h.pnl_pct)}">${esc(pct(h.pnl_pct))}</td><td style="min-width:170px">${t?track(stopOf(t),Number(h.price),Number(t.target),cost,ccy):'<span class="muted">—</span>'}</td></tr>`;}).join('');
 }
 const POS_HEAD='<thead><tr><th>Company</th><th class="num">Weight</th><th class="num hide-s">Value</th><th class="num hide-s">Paid</th><th class="num">Price</th><th class="num">Result</th><th>Stop to target</th></tr></thead>';
-const closesNote=ts=>{const a=[...new Set(ts.map(t=>(records(RI&&RI.stocks).find(s=>s.ticker===t)||{}).price_asof).filter(Boolean).map(x=>String(x).slice(0,10)))].sort();return !a.length?'':a.length===1?`Prices are the closes of ${dayShort(a[0])}. `:`Prices are the closes of ${dayShort(a[0])} to ${dayShort(a[a.length-1])}. `;};
+const closesNote=ts=>{                      // a price taken while its exchange was open is not a close
+  const s=records(RI&&RI.stocks).filter(x=>x.price_asof&&ts.includes(x.ticker)),days=on=>{const a=[...new Set(s.filter(x=>!!x.price_intraday===on).map(x=>String(x.price_asof).slice(0,10)))].sort();return !a.length?'':a.length===1?dayShort(a[0]):`${dayShort(a[0])} to ${dayShort(a[a.length-1])}`;},shut=days(false),live=days(true);
+  return !shut&&!live?'':!live?`Prices are the closes of ${shut}. `:!shut?`Prices were taken during trading on ${live}. `:`Prices are the closes of ${shut}; some were taken during trading on ${live}. `;};
 const posNote=ts=>`<p class="pnote">${esc(closesNote(ts))}The dot is the price between the stop on the left and the target on the right. The small tick is the price paid. Select a company to read why the fund bought it.</p>`;
 function renderPositions(){
   const el=$('positions');if(!el||!S)return;
@@ -1235,8 +1241,9 @@ function activityItems(){
     add(d+'T18:00',l.lead,`${esc(l.lead)}’s ${esc(String(l.name||'').toLowerCase())} desk published ${v.slice(0,2).map(r=>`${nm(r.code)} (${esc(words(r.rating))})`).join(' and ')}${v.length>2?` and ${v.length-2} more`:''}.`,v.length===1?`#coverage/report/${encodeURIComponent(v[0].ticker)}`:'#coverage');});
   group(DE.filter(x=>asRecord(x.meta).kind==='risk_veto'),x=>String(x.meta.date).slice(0,10)).forEach((v,d)=>{const r=persona('RISK_OFFICER'),names=[...new Set(v.map(x=>(/VETO (\S+)/.exec(x.meta.title)||[])[1]).filter(Boolean).map(code))];
     add(String(v[0].meta.date),r,`${esc(r)} blocked ${v.length===1?'an order':'orders'} for ${nm(list(names))}${/turnover/i.test(v[0].body||'')?d<'2026-12-26'?': waiting orders were counted twice against the weekly limit, which is corrected now':', because the book had reached its limit of trades for the week':''}.`,'#desk/journal');});
-  group(DE.filter(x=>/^auto-staged entry/.test(asRecord(x.meta).title||'')),x=>String(x.meta.date).slice(0,10)+'|'+x.meta.book).forEach((v,k)=>{const pm=persona('PM_'+k.split('|')[1]),names=[...new Set(v.map(x=>(/entry (\S+)/.exec(x.meta.title)||[])[1]).filter(Boolean).map(code))];
-    add(String(v[0].meta.date),pm,`${esc(pm)} has buy orders in for ${nm(list(names))}.`,'#desk/journal');});
+  const orders=DE.filter(x=>/^auto-staged entry/.test(asRecord(x.meta).title||'')),back=new Set(DE.filter(x=>/^cancel\b/.test(asRecord(x.meta).title||'')&&/^Cancelled pending buy\b/.test(x.body||'')).map(x=>orders.find(y=>y.meta.thesis===x.meta.thesis&&String(y.at)<String(x.at))));      // newest first: the order that was taken back
+  group(orders.filter(x=>!back.has(x)),x=>String(x.meta.date).slice(0,10)+'|'+x.meta.book).forEach((v,k)=>{const pm=persona('PM_'+k.split('|')[1]),names=[...new Set(v.map(x=>(/entry (\S+)/.exec(x.meta.title)||[])[1]).filter(Boolean).map(code))];
+    add(String(v[0].meta.date),pm,`${esc(pm)} placed ${names.length===1?'a buy order':'buy orders'} for ${nm(list(names))}.`,'#desk/journal');});
   const mc=asRecord(RI&&RI.macro);if(mc.asof)add(String(mc.asof).slice(0,10)+'T10:30',persona('MACRO_GLOBAL'),`${esc(persona('MACRO_GLOBAL'))} and ${esc(persona('MACRO_FX'))} updated the macro view: ${nm(words(mc.risk_appetite).toLowerCase())}.`,'#research/macro');
   const wr=records(MR&&MR.weekly)[0];if(wr)add(String(wr.period_end).slice(0,10)+'T23:00',persona('OPS'),`${esc(persona('OPS'))} filed the weekly report for ${nm(dayShort(wr.period_start)+' to '+dayShort(wr.period_end))}.`,`#market/report/${encodeURIComponent(wr.id)}`);
   return it.sort((a,b)=>a.at.replace(' ','T')<b.at.replace(' ','T')?1:-1);
@@ -1316,8 +1323,8 @@ function periodRows(b){
   return [['One week',7],['One month',30],['Three months',91],['Six months',182],['One year',365]].map(([l,d])=>[l,at(d)]).filter(x=>x[1])
     .concat([['Since '+day(first.date),first]]).map(([l,a])=>({l,from:a.date,to:z.date,f:ratio(a,z,'nav_idx'),m:ratio(a,z,'bench_idx')}));
 }
-const eveOf=d=>{const ms=dayMs(d);return ms==null?'—':dayShort(new Date(ms-864e5).toISOString().slice(0,10));};   // the closes a morning's value holds
-const periodNote=rows=>{const w=rows.find(r=>r.l==='One week');return w?`<p class="pnote">Up to the closes of ${esc(eveOf(w.to))}. One week starts at the closes of ${esc(eveOf(w.from))}, while the weekly report runs from Friday to Friday, so the two can differ.</p>`:'';};
+const eveOf=(d,b)=>dayShort(tradeDay(eve(d),b));   // the closes a morning's value holds
+const periodNote=(rows,b)=>{const w=rows.find(r=>r.l==='One week');return w?`<p class="pnote">Up to the closes of ${esc(eveOf(w.to,b))}. One week starts at the closes of ${esc(eveOf(w.from,b))}, while the weekly report runs from Friday to Friday, so the two can differ.</p>`:'';};
 function monthRows(b){
   const ser=marksOf(b),by=new Map();ser.forEach(r=>{const ms=dayMs(r.date);if(ms!=null)by.set(new Date(ms-864e5).toISOString().slice(0,7),r);});let prev=ser[0];   // a value dated the 1st holds the closes of the day before
   return [...by].map(([ym,r])=>{const o={l:`${MONTHS[+ym.slice(5)-1]} ${ym.slice(0,4)}`,f:ratio(prev,r,'nav_idx'),m:ratio(prev,r,'bench_idx')};prev=r;return o;}).reverse();
@@ -1340,7 +1347,7 @@ function leadDay(b){                       // a single day can make most of a le
   const r=marksOf(b).filter(x=>validNumber(x.bench_idx)),lead=x=>x.nav_idx-x.bench_idx;if(r.length<20)return'';
   const all=lead(r[r.length-1]);let at=0,top=0;for(let i=1;i<r.length;i++){const d=lead(r[i])-lead(r[i-1]);if(d>top){top=d;at=i;}}
   if(!(all>0)||top<all/2)return'';const mv=k=>(r[at][k]/r[at-1][k]-1)*100,m=mv('bench_idx'),f=mv('nav_idx'),v=x=>`${x<0?'fell':'rose'} ${fmt(Math.abs(x),Math.abs(x)<1?2:1)}%`;
-  return `<p class="pnote">${top>all?'More than the whole lead':'More than half of the lead'} comes from one day: on ${esc(day(eve(r[at].date)))} ${b==='INDO'?'the Jakarta index':'the benchmark'} ${v(m)}, while the book ${v(f)}.</p>`;
+  return `<p class="pnote">${top>all?'More than the whole lead':'More than half of the lead'} comes from one day: on ${esc(day(tradeDay(eve(r[at].date),b)))} ${b==='INDO'?'the Jakarta index':'the benchmark'} ${v(m)}, while the book ${v(f)}.</p>`;
 }
 let BOOK_CHART='ret';
 function bookChart(b){
@@ -1373,10 +1380,11 @@ function riskTable(b){
   return `<div class="sr-only"><h4>${esc(bookName(b))}</h4></div><table><tbody>${rows.join('')}</tbody></table>
     <p class="pnote">${m.ratios_note?esc(m.ratios_note)+' ':''}From ${esc(fmt0(m.n_obs))} daily values${validNumber(m.days_elapsed)?` over ${esc(fmt0(m.days_elapsed))} days`:''}${validNumber(m.days_invested)&&m.days_invested>0?`, ${esc(fmt0(m.days_invested))} of them with money invested`:''}.${rebuilt?` ${esc(fmt0(rebuilt))} of the values were rebuilt from the ledger after missed sessions.`:''} ${m.ratios_note?'':'Ratios this young move a lot from week to week.'}</p>`;
 }
+const overTarget=t=>validNumber(t.price)&&validNumber(t.target)&&t.target>0&&Number(t.price)>Number(t.target);
 function waitingRows(b){
   const ccy=bookCcy(b),rows=records(RI&&RI.theses).filter(t=>t.book===b&&isYes(t)&&t.status==='judged').map(t=>({t,away:validNumber(t.price)&&validNumber(t.entry)&&t.entry>0?Math.abs(t.price/t.entry-1):Infinity})).sort((x,y)=>x.away===y.away?0:x.away-y.away).map(x=>x.t);
   return rows.map(t=>{const gap=validNumber(t.price)&&validNumber(t.entry)&&t.entry>0?(t.entry*(1+(Number(t.max_chase_pct)>0?Number(t.max_chase_pct):0)/100)/t.price-1)*100:null;   // to the most an order may pay
-    return `<tr><td><span class="nm"><a href="#research/thesis/${encodeURIComponent(t.id)}">${esc(nameOf(t))}</a></span><span class="sub1">${esc(code(t.ticker))}, ${esc(verdictWord(t.verdict,t.size_multiplier).toLowerCase())}</span></td><td class="num">${esc(pxFmt(t.price,ccy))}</td><td class="num">${esc(pxFmt(t.entry,ccy))}</td><td class="num hide-s">${gap==null?'—':gap>=0?'In range':esc(pct1(gap))}</td><td>${t.entry_state==='staged'?'Order placed<span class="hide-s"> for the next open</span>':esc(t.entry_state?ENTRY[t.entry_state]||words(t.entry_state):validNumber(t.pm_pct)?'No order yet':'No size yet')}${records(H[b]).some(h=>h.ticker===t.ticker)?'<span class="sub1">already held</span>':''}</td></tr>`;}).join('');
+    return `<tr><td><span class="nm"><a href="#research/thesis/${encodeURIComponent(t.id)}">${esc(nameOf(t))}</a></span><span class="sub1">${esc(code(t.ticker))}, ${esc(verdictWord(t.verdict,t.size_multiplier).toLowerCase())}</span></td><td class="num">${esc(pxFmt(t.price,ccy))}</td><td class="num">${esc(pxFmt(t.entry,ccy))}</td><td class="num hide-s">${gap==null?'—':gap>=0?'In range':esc(pct1(gap))}</td><td>${t.entry_state==='staged'?'Order placed<span class="hide-s"> for the next open</span>':esc(t.entry_state?ENTRY[t.entry_state]||words(t.entry_state):validNumber(t.pm_pct)?'No order yet':'No size yet')}${records(H[b]).some(h=>h.ticker===t.ticker)?'<span class="sub1">already held</span>':''}${overTarget(t)?'<span class="sub1">price above the target</span>':''}</td></tr>`;}).join('');
 }
 async function renderBookView(b,generation=++bookViewGeneration){
   const el=$('view-book');
@@ -1394,7 +1402,7 @@ async function renderBookView(b,generation=++bookViewGeneration){
       ${pm?`<div style="display:flex;gap:10px;align-items:center">${face(pm,48)}<span><b>${esc(pm)}</b><span class="sub1">Portfolio manager</span></span></div>`:''}</div>
     <div class="strip book-kpis">
       ${cell('Value',moneyC(s.nav,ccy),ccy!=='USD'&&validNumber(s.nav_usd)?esc('about '+moneyC(s.nav_usd,'USD')):esc('started at '+moneyC(asRecord(asRecord(asRecord(L&&L.limits).books)[b]).initial_capital,ccy)))}
-      ${cell('Since '+dayShort(S.inception),pct(s.since_inception_pct),'official closes',cls(s.since_inception_pct))}
+      ${cell('Since '+dayShort(S.inception),pct(s.since_inception_pct),s.mark==='official'?'official closes':'at the latest prices',cls(s.since_inception_pct))}
       ${cell('Benchmark',pct(s.bench_since_inception_pct),'same days')}
       ${cell('Lead',signed(a,2),'percentage points',cls(a))}
       ${cell('Invested',fmt(inv,1)+'%',esc(`${plural(s.n_names||0,'name')}, ${moneyC(s.cash,ccy)} in cash`))}
@@ -1406,11 +1414,11 @@ async function renderBookView(b,generation=++bookViewGeneration){
         ${holds?'':made}
         <div class="panel"><div class="ptitle">Positions${holds?`<span class="aux">${esc(plural(records(H[b]).length,'position'))}</span>`:''}</div><div class="scroll">${holds?`<table class="pos">${POS_HEAD}<tbody>${holds}</tbody></table>`:`<div class="empty">${posLost(b)?esc(lostText(b)):'No positions yet. The whole book is in cash, earning interest, until a case passes review and its price is right.'}</div>`}</div>
           ${holds?posNote(records(H[b]).map(h=>h.ticker)):''}</div>
-        <div class="panel"><div class="ptitle">Approved, not bought yet</div><div class="scroll">${wait?`<table><thead><tr><th>Company</th><th class="num">Price</th><th class="num">Buy at</th><th class="num hide-s">Needs to move</th><th>Status</th></tr></thead><tbody>${wait}</tbody></table><p class="pnote">${esc(closesNote(records(RI&&RI.theses).filter(t=>t.book===b&&isYes(t)&&t.status==='judged').map(t=>t.ticker)))}The distance runs to the most an order may pay, a few percent above the buying price.</p>`:`<div class="empty">${RI?'Nothing is waiting. The next approved case appears here.':esc(orMissed('research_index','The approved cases','Loading…'))}</div>`}</div></div>
+        <div class="panel"><div class="ptitle">Approved, not bought yet</div><div class="scroll">${wait?`<table><thead><tr><th>Company</th><th class="num">Price</th><th class="num">Buy at</th><th class="num hide-s">Needs to move</th><th>Status</th></tr></thead><tbody>${wait}</tbody></table><p class="pnote">${esc(closesNote(records(RI&&RI.theses).filter(t=>t.book===b&&isYes(t)&&t.status==='judged').map(t=>t.ticker)))}The distance runs to the most an order may pay, a few percent above the buying price.${records(RI&&RI.theses).some(t=>t.book===b&&isYes(t)&&t.status==='judged'&&overTarget(t))?' Where the price is above the target of a case, the case is out of date until an analyst writes it again.':''}</p>`:`<div class="empty">${RI?'Nothing is waiting. The next approved case appears here.':esc(orMissed('research_index','The approved cases','Loading…'))}</div>`}</div></div>
         <div class="panel"><div class="ptitle">Trades</div><div id="bkTrades"></div></div>
       </div>
       <div class="col">
-        <div class="panel"><div class="ptitle">Returns</div><div class="scroll">${returnsTable(periodRows(b),'Period')}</div>${periodNote(periodRows(b))}</div>
+        <div class="panel"><div class="ptitle">Returns</div><div class="scroll">${returnsTable(periodRows(b),'Period')}</div>${periodNote(periodRows(b),b)}</div>
         <div class="panel"><div class="ptitle">Month by month</div><div class="scroll">${returnsTable(monthRows(b),'Month')}</div></div>
         ${holds?made:''}
         ${says?`<div class="panel"><div class="ptitle">What the house thinks of these positions</div><div class="scroll"><table><thead><tr><th>Company</th><th>South Research</th><th class="num hide-s">Its target</th><th class="num">House view</th></tr></thead><tbody>${says}</tbody></table></div><p class="pnote">South Research works without seeing the fund’s positions, so the two can disagree. The <a href="#learning/house">house view</a> is worked out by rule from the fund’s own case: the analyst’s odds, blended with past averages, at today’s price.</p></div>`:''}
@@ -1539,10 +1547,12 @@ function decisionList(rows){
     return{...v,title:v.group==='order'?`Buy orders placed: ${names}`:`Orders blocked: ${names}`,text:same?v.text.replace('removed it','removed them'):'',lines:same?null:v.items.map(x=>[x.name,x.text])};});
 }
 const noteBlock=(s,label)=>s?`<details class="rsec" style="border:none"><summary>${esc(label||'Read the desk’s own note')}</summary><div class="body">${md(deskText(s))}</div></details>`:'';
+// the entry stays as it was written
+const oldBench=v=>v.at.slice(0,10)<'2026-12-25'&&/(?:^|[^/\w])(?:benchmark|bench|bmk)\b[^.;\n]{0,90}?\d+\.\d+/i.test(v.note)?'<p class="sub1">Some benchmark figures in entries from before 25 Dec were corrected later; the chart on the book’s page has the right ones.</p>':'';
 function decisionItem(v){
   const head=`<span class="meta"><span class="t">${v.book?bookKey(v.book):''}${esc(v.title)}</span></span><span class="sub1">${v.who?esc(v.who)+', ':''}${esc(dayShort(v.at))}${clock(v.at)?', '+esc(clock(v.at)):''}</span>`;
   const body=v.lines?`<ul class="rlist">${v.lines.map(l=>`<li><b>${esc(l[0])}</b>: ${esc(l[1].charAt(0).toLowerCase()+l[1].slice(1))}</li>`).join('')}</ul>`:v.text?`<p>${esc(v.text)}</p>`:'';
-  return `<div class="item dec">${v.who?face(v.who,32):'<span></span>'}<div>${v.note&&!body?`<details><summary>${head}</summary><div class="body">${md(deskText(v.note))}</div></details>`:`${head}${body?`<div class="body">${body}</div>`:''}${noteBlock(v.note)}`}</div></div>`;}
+  return `<div class="item dec">${v.who?face(v.who,32):'<span></span>'}<div>${v.note&&!body?`<details><summary>${head}</summary><div class="body">${oldBench(v)}${md(deskText(v.note))}</div></details>`:`${head}${body?`<div class="body">${body}</div>`:''}${noteBlock(v.note)}`}</div></div>`;}
 function dailyItem(x){
   const p=String(x.body||'').split(' | '),h=/(\d{4}-\d\d-\d\d) (\d\d:\d\d)/.exec(p[0]||'');
   if(!h||p.length<4)return `<div class="item"><div class="body">${md(deskText(x.body))}</div></div>`;

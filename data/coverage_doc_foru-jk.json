@@ -439,7 +439,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-28T02:35:28+07:00"
+    "rendered_at": "2026-12-28T12:16:27+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -2510,7 +2510,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "None in the operating model. The rights issue is a completed event, not a forecast: the 169,610,033,380 new shares (F17) are already issued, so every market and per-share value here uses the post-rights count of 170,075.26m (F1) through the balance-sheet restatement. The audited FY2025A per-share history in the data pack still runs on the pre-rights count of 465.224m (F13), which the engine keeps for the historical lines; the report therefore gives FY2025A book value per share as audited equity over the audited pre-rights count rather than quoting the pack's stale per-share line.\n",
+      "basis": "None in the operating model. The rights issue is a completed event, not a forecast: the 169,610,033,380 new shares [S3] are already issued, so every market and per-share value here uses the post-rights count of 170,075.26m [S3] through the balance-sheet restatement. The audited FY2025A per-share history in the data pack still runs on the pre-rights count of 465.224m [S5], which the engine keeps for the historical lines; the report therefore gives FY2025A book value per share as audited equity over the audited pre-rights count rather than quoting the pack's stale per-share line.\n",
       "sources": [
         "S3"
       ],
@@ -2660,6 +2660,7 @@
         "answer": "Corrected. The residual is the rest of Borneo Prima on the controller's side, not a second equal stake [S3], and the report now states the split in words rather than as two identical percentages. The model's 51% BP minority note was wrong in the same way and is rewritten: under equity accounting no minority interest arises in FORU's consolidation, the other shareholder sits in BP, and minority_pct stays zero for that reason rather than the one previously given."
       }
     ],
+    "attacked_at": "2026-11-15",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2793,28 +2794,28 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "FY+1 ebitda margin moves -65.4pp from FY2025A: source the change",
-          "justification": "FY+1 deliberately does not reproduce the FY2025A margin, because the last actual is no longer the FY2025A year: the Q1 2026 filing shows revenue of Rp5.41bn against Rp18.53bn and an operating loss of Rp3.91bn [S7], and the pack's June quarter is a further operating loss [S0]. FY2026E is therefore priced at the actual H1 run-rate, a -62% EBITDA margin, which is a 65pp gap to FY2025A by construction. Reverting FY2026E to the FY2025A margin would contradict the only two quarters of 2026 that have been reported (F21, F24, F25).\n"
+          "justification": "FY+1 deliberately does not reproduce the FY2025A margin, because the last actual is no longer the FY2025A year: the Q1 2026 filing shows revenue of Rp5.41bn against Rp18.53bn and an operating loss of Rp3.91bn [S7], and the pack's June quarter is a further operating loss [S0]. FY2026E is therefore priced at the actual H1 run-rate, a -62% EBITDA margin, which is a 65pp gap to FY2025A by construction. Reverting FY2026E to the FY2025A margin would contradict the only two quarters of 2026 that have been reported [S7].\n"
         },
         {
           "id": "drift.gross_margin",
           "severity": "BLOCK",
           "justified": true,
           "message": "a.gross_margin moves -20.8pp from FY2026E to FY2035E: source the change or hold it",
-          "justification": "FY2026E carries the Q1 2026 mix, where direct cost fell faster than fee revenue and the gross margin was 72.3% [S7] (F21, F23); FY2027E returns to the audited FY2025A ratio of 52.1% [S5] because the bought-media direct-cost line scales with revenue once the client base stabilises. The drift is a normalisation of a trough-mix year, not a forecast of margin expansion.\n"
+          "justification": "FY2026E carries the Q1 2026 mix, where direct cost fell faster than fee revenue and the gross margin was 72.3% [S7]; FY2027E returns to the audited FY2025A ratio of 52.1% [S5] because the bought-media direct-cost line scales with revenue once the client base stabilises. The drift is a normalisation of a trough-mix year, not a forecast of margin expansion.\n"
         },
         {
           "id": "drift.opex_pct",
           "severity": "BLOCK",
           "justified": true,
           "message": "a.opex_pct moves -90.2pp from FY2026E to FY2035E: source the change or hold it",
-          "justification": "FY2026E carries the actual Q1 2026 opex ratio of 145% of revenue [S7] (F21, F24), inflated by a Rp1.76bn employee-benefit charge that was Rp0.10bn a year earlier [S7] (F29, F30) and by a halved revenue base. From FY2027E the ratio returns to the FY2025A level of 51.7% [S5], which assumes the company resets payroll to the smaller revenue base as it did in 2024, when the ratio fell from 70.2% to 51.7% in one year [S5]. The reset is a judgment, and the 2024 precedent supports its direction but not its size: in absolute terms FY2027E cuts the line by roughly three-fifths (about Rp29.4bn to Rp10.8bn) where 2024 cut it by about a sixth, and no published cost programme exists. The report labels it as a judgment. The alternative, permanent losses at a 145% ratio, would exhaust the legacy cash within two years and is not the most likely path for a 25-employee agency [S0]. Value impact is nil: the legacy operating business is Rp2.2bn of enterprise value, about Rp0.01 a share.\n"
+          "justification": "FY2026E carries the actual Q1 2026 opex ratio of 145% of revenue [S7], inflated by a Rp1.76bn employee-benefit charge that was Rp0.10bn a year earlier [S7] and by a halved revenue base. From FY2027E the ratio returns to the FY2025A level of 51.7% [S5], which assumes the company resets payroll to the smaller revenue base as it did in 2024, when the ratio fell from 70.2% to 51.7% in one year [S5]. The reset is a judgment, and the 2024 precedent supports its direction but not its size: in absolute terms FY2027E cuts the line by roughly three-fifths (about Rp29.4bn to Rp10.8bn) where 2024 cut it by about a sixth, and no published cost programme exists. The report labels it as a judgment. The alternative, permanent losses at a 145% ratio, would exhaust the legacy cash within two years and is not the most likely path for a 25-employee agency [S0]. Value impact is nil: the legacy operating business is Rp2.2bn of enterprise value, about Rp0.01 a share.\n"
         },
         {
           "id": "weights.changed",
           "severity": "WARN",
           "justified": true,
           "message": "method weights differ from the industry default {'dcf_fcff': 0.5, 'pe': 0.3, 'ev_ebitda': 0.2}",
-          "justification": "A single method is carried because the multiple methods carry no information on this company: FY2025A EBIT was Rp0.14bn on revenue of Rp45.0bn [S5] and the FY2026E P/E and EV/EBITDA are artefacts of a near-zero denominator and a pre-rights market cap [S5][S3], while the value sits in a 49% associate stake carried in the bridge [S3] (F2, F10). DCF on the legacy plus a disclosed bridge is the only coherent method set; a 30% weight on a meaningless multiple would move the target randomly, not inform it.\n"
+          "justification": "A single method is carried because the multiple methods carry no information on this company: FY2025A EBIT was Rp0.14bn on revenue of Rp45.0bn [S5] and the FY2026E P/E and EV/EBITDA are artefacts of a near-zero denominator and a pre-rights market cap [S5][S3], while the value sits in a 49% associate stake carried in the bridge [S3]. DCF on the legacy plus a disclosed bridge is the only coherent method set; a 30% weight on a meaningless multiple would move the target randomly, not inform it.\n"
         }
       ],
       "calibration": {

@@ -478,7 +478,7 @@
         "kind": "industry"
       }
     },
-    "rendered_at": "2026-12-28T02:35:20+07:00"
+    "rendered_at": "2026-12-28T12:16:14+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -1534,7 +1534,27 @@
       "enforcement": [],
       "events": [],
       "registry_asof": "2026-10-27",
-      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months"
+      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months",
+      "sources": [
+        {
+          "title": "IDX puts the 15% free-float rule into force, with deadlines (IDX Channel)",
+          "publisher": "www.idxchannel.com",
+          "url": "https://www.idxchannel.com/market-news/bei-resmi-berlakukan-aturan-free-float-jadi-15-persen-ini-tenggat-waktunya",
+          "date": "2026-04-01"
+        },
+        {
+          "title": "Conglomerate stocks by group, YTD 2026 (Kontan)",
+          "publisher": "investasi.kontan.co.id",
+          "url": "https://investasi.kontan.co.id/news/saham-konglomerasi-2026-grup-lippo-melesat-prajogo-justru-anjlok",
+          "date": "2026-01-23"
+        },
+        {
+          "title": "Conglomerate stocks by group (KBK News)",
+          "publisher": "www.kbknews.id",
+          "url": "https://www.kbknews.id/peta-kinerja-saham-konglomerasi-2026-ada-yang-moncer-dan-juga-terkoreksi/",
+          "date": "2026-01-23"
+        }
+      ]
     }
   },
   "appendix": {
@@ -4383,7 +4403,7 @@
       },
       "value": null,
       "lt": 77.0,
-      "basis": "FY2025A physical coal sales were 74.6 Mt (S3/F1; production 74.8 Mt, F2), down 2% year on year. Management guides FY2026E sales of 76-78 Mt (S3/F8); we take the midpoint 77.0 and HOLD it flat across the forecast and the long run. Most likely, not most cautious: no company volume taper, quota cut or grade-decline schedule is disclosed in any reachable source, and the company states its 2.4-2.5 bn t reserve base supports up to thirty years of output at about eighty million tonnes a year (S9), so the flat plan is the disclosed plan rather than a haircut; the reserves gate's horizon extension (see params_basis) carries the same tonnes to the end of the reserve life. All volumes are 100% physical sales of the coal subsidiaries; the model's minority_pct carries the fact that BUMI does not own all of the cash flow.",
+      "basis": "FY2025A physical coal sales were 74.6 Mt (production 74.8 Mt [S3]), down 2% year on year. Management guides FY2026E sales of 76-78 Mt [S3]; we take the midpoint 77.0 and HOLD it flat across the forecast and the long run. Most likely, not most cautious: no company volume taper, quota cut or grade-decline schedule is disclosed in any reachable source, and the company states its 2.4-2.5 bn t reserve base supports up to thirty years of output at about eighty million tonnes a year (S9), so the flat plan is the disclosed plan rather than a haircut; the reserves gate's horizon extension (see params_basis) carries the same tonnes to the end of the reserve life. All volumes are 100% physical sales of the coal subsidiaries; the model's minority_pct carries the fact that BUMI does not own all of the cash flow.",
       "sources": [
         "S3",
         "S9"
@@ -4403,7 +4423,7 @@
       },
       "value": null,
       "lt": 0.5946,
-      "basis": "CALIBRATED ON THE LAST ACTUAL, per the round-1 desk rule and the sibling convention (AADI calibrates the same way, on revenue over sales volume). FY2025A realised price is the group's own revenue per tonne of physical sales: group revenue US$4,808.8m (S3/F6) over coal sales 74.6 Mt (S3/F1) = US$64.46/t, against the coal deck's FY2025A Newcastle average of US$108.4/t (the deck's own reviewed series, cited in the report through the deck.coal.newc.FY2025A placeholder), so the realised ratio to the benchmark that prices this name is 64.46/108.4 = 0.5946 \u2014 held across the forecast, NOT fitted to the FY2026E Newcastle spike (the deck's FY2026E 137.0 is a war-premium print the desk expects to mean-revert; a ratio fitted to it would carry a trough realised price into the long run). We calibrate on the group revenue per tonne rather than the release's FOB quote (US$59.7/t, S3/F3) because the FOB line prices only the export book: the group's disclosed average per tonne is US$4.76 higher (about US$355m of domestic/non-FOB revenue lines between them), and an FOB-only ratio left the model unable to reproduce the group's own revenue at the last year's benchmark and volume (the engine's calibration gate read -36% on EBITDA). Using the group average puts history and forecast on one basis: at the FY2025A benchmark and volume the revenue build reproduces the disclosed US$4,808.8m. BUMI realises a large discount to Newcastle because its product is lower-CV thermal coal (KPC 4,200 GAR is the low end of the product ladder, S10/F17) sold partly into the HBA/DMO-anchored domestic market. The RATIO is held flat; the ABSOLUTE realised price still falls with the deck's mean-reverting marker path (FY2026E ~81.5 before the DMO cap, down to lt ~62.4 US$/t). Our flat-ratio FY2026E ASP sits above management's own FY2026E guide of US$60-62/t (S3/F9) precisely because the deck's FY2026E benchmark carries a war premium management's guide does not adopt; the difference is disclosed in sections three and four, the bear scenario carries the guide-consistent path, and the price-grid sensitivity is flat below the deck's marker and convex above it (not flat across the whole +/-20% range, per QC N2). Because the reviewed ICI drivers are needs_source (deck coal.ici3/ici4), the realisation lever is calibrated to the REVIEWED Newcastle deck; HBA is used only for the royalty band and the DMO cap.",
+      "basis": "CALIBRATED ON THE LAST ACTUAL, per the round-1 desk rule and the sibling convention (AADI calibrates the same way, on revenue over sales volume). FY2025A realised price is the group's own revenue per tonne of physical sales: group revenue US$4,808.8m [S3] over coal sales 74.6 Mt [S3] = US$64.46/t, against the coal deck's FY2025A Newcastle average of US$108.4/t (the deck's own reviewed series, cited in the report through the deck.coal.newc.FY2025A placeholder), so the realised ratio to the benchmark that prices this name is 64.46/108.4 = 0.5946 \u2014 held across the forecast, NOT fitted to the FY2026E Newcastle spike (the deck's FY2026E 137.0 is a war-premium print the desk expects to mean-revert; a ratio fitted to it would carry a trough realised price into the long run). We calibrate on the group revenue per tonne rather than the release's FOB quote (US$59.7/t, S3) because the FOB line prices only the export book: the group's disclosed average per tonne is US$4.76 higher (about US$355m of domestic/non-FOB revenue lines between them), and an FOB-only ratio left the model unable to reproduce the group's own revenue at the last year's benchmark and volume (the engine's calibration gate read -36% on EBITDA). Using the group average puts history and forecast on one basis: at the FY2025A benchmark and volume the revenue build reproduces the disclosed US$4,808.8m. BUMI realises a large discount to Newcastle because its product is lower-CV thermal coal (KPC 4,200 GAR is the low end of the product ladder, S10) sold partly into the HBA/DMO-anchored domestic market. The RATIO is held flat; the ABSOLUTE realised price still falls with the deck's mean-reverting marker path (FY2026E ~81.5 before the DMO cap, down to lt ~62.4 US$/t). Our flat-ratio FY2026E ASP sits above management's own FY2026E guide of US$60-62/t [S3] precisely because the deck's FY2026E benchmark carries a war premium management's guide does not adopt; the difference is disclosed in sections three and four, the bear scenario carries the guide-consistent path, and the price-grid sensitivity is flat below the deck's marker and convex above it (not flat across the whole +/-20% range, per QC N2). Because the reviewed ICI drivers are needs_source (deck coal.ici3/ici4), the realisation lever is calibrated to the REVIEWED Newcastle deck; HBA is used only for the royalty band and the DMO cap.",
       "sources": [
         "S3",
         "S10"
@@ -4423,7 +4443,7 @@
       },
       "value": null,
       "lt": 0.3,
-      "basis": "Set at 0.30 from the company's own customer disclosure, replacing the engine 0.0 that reasoned off the guided ASP: the company's business-info page shows Indonesia as the single largest sales destination at 30.4% of FY2024 coal sales (S10/F15, \"Data as of December 2024\"), so domestic tonnes are material and the US$70/t DMO power cap can bind. BUMI further states it supplies a quarter of the national DMO (S9), confirming domestic-power placement. We apply the cap to the whole Indonesia-destination share as a proxy for domestic tonnes (the power-only split is not disclosed), which slightly over-applies the cap since not every domestic tonne is a power tonne; within the model's own ASP path the FY2026E realised price sits above the cap, so the cap binds and pulls the realised price down, the conservative direction for this name. The cap stops biting once the deck's benchmark mean-reverts and realised prices fall below the cap.",
+      "basis": "Set at 0.30 from the company's own customer disclosure, replacing the engine 0.0 that reasoned off the guided ASP: the company's business-info page shows Indonesia as the single largest sales destination at 30.4% of FY2024 coal sales (S10, \"Data as of December 2024\"), so domestic tonnes are material and the US$70/t DMO power cap can bind. BUMI further states it supplies a quarter of the national DMO (S9), confirming domestic-power placement. We apply the cap to the whole Indonesia-destination share as a proxy for domestic tonnes (the power-only split is not disclosed), which slightly over-applies the cap since not every domestic tonne is a power tonne; within the model's own ASP path the FY2026E realised price sits above the cap, so the cap binds and pulls the realised price down, the conservative direction for this name. The cap stops biting once the deck's benchmark mean-reverts and realised prices fall below the cap.",
       "sources": [
         "S10",
         "S9"
@@ -4443,7 +4463,7 @@
       },
       "value": null,
       "lt": 8.0,
-      "basis": "FY2025A actual strip ratio was 8.0x (S3/F4; overburden 596.2 Mbcm, F5), improved from 8.7x the year before. BUMI works deep, mature pits, so we HOLD the last actual 8.0x flat across the forecast and the long run: no company forward strip or mine-plan schedule is disclosed in any reachable source, and the method card forbids modelling strip-ratio drift without a sourced mine plan, so holding the disclosed actual is the most-likely read in both directions. The overburden volume is the physical companion: 596.2 Mbcm removed on 74.6 Mt sold is the 8.0x the company reports (S3/F5).",
+      "basis": "FY2025A actual strip ratio was 8.0x (overburden 596.2 Mbcm [S3]), improved from 8.7x the year before. BUMI works deep, mature pits, so we HOLD the last actual 8.0x flat across the forecast and the long run: no company forward strip or mine-plan schedule is disclosed in any reachable source, and the method card forbids modelling strip-ratio drift without a sourced mine plan, so holding the disclosed actual is the most-likely read in both directions. The overburden volume is the physical companion: 596.2 Mbcm removed on 74.6 Mt sold is the 8.0x the company reports [S3].",
       "sources": [
         "S3"
       ],
@@ -4462,7 +4482,7 @@
       },
       "value": null,
       "lt": 2.6,
-      "basis": "Solved to land total cash cost inside management's FY2026E guide of US$43-44/t (S3/F7): with strip 8.0x, 8.0 x 2.6 = 20.8 plus other cash costs 22.5 = 43.3 US$/t before the fuel-price adjustment (fuel_share 0.3 on brent). The 2.6 US$/bcm sits below the sibling AADI/DSSA reads (3.0-3.2) because BUMI's deeper pits spread fixed mining overhead over more bcm per tonne; the check is the per-tonne cash cost, which is the company's own guided number, never a D&A-derived figure. Cash cost = COGS minus royalty minus D&A is respected: the model's unit_cost excludes both.",
+      "basis": "Solved to land total cash cost inside management's FY2026E guide of US$43-44/t [S3]: with strip 8.0x, 8.0 x 2.6 = 20.8 plus other cash costs 22.5 = 43.3 US$/t before the fuel-price adjustment (fuel_share 0.3 on brent). The 2.6 US$/bcm sits below the sibling AADI/DSSA reads (3.0-3.2) because BUMI's deeper pits spread fixed mining overhead over more bcm per tonne; the check is the per-tonne cash cost, which is the company's own guided number, never a D&A-derived figure. Cash cost = COGS minus royalty minus D&A is respected: the model's unit_cost excludes both.",
       "sources": [
         "S3"
       ],
@@ -4492,7 +4512,7 @@
       },
       "value": null,
       "lt": 22.5,
-      "basis": "Solved jointly with cost_per_bcm to the guided US$43-44/t cash cost (S3/F7): 8.0 x 2.6 + 22.5 = 43.3 US$/t before fuel adjustment. Covers hauling, barging, crushing, port and marketing on BUMI's long KPC/Arutmin logistics chains.",
+      "basis": "Solved jointly with cost_per_bcm to the guided US$43-44/t cash cost [S3]: 8.0 x 2.6 + 22.5 = 43.3 US$/t before fuel adjustment. Covers hauling, barging, crushing, port and marketing on BUMI's long KPC/Arutmin logistics chains.",
       "sources": [
         "S3"
       ],
@@ -4558,7 +4578,7 @@
       },
       "value": null,
       "lt": 2.24,
-      "basis": "DERIVED FROM THE DISCLOSED LINES (C7); the audited LK notes remain unobtainable (the company's IR download endpoint is captcha-gated, so no verbatim D&A quote could be registered). The charge is solved from the group income statement the model now runs: D&A = COGS US$4,262.2m (S3/F18) less cash cost (guided US$43.3/t x 74.6 Mt, S3/F7 and S3/F1) less the 18% IUPK band royalty on the selling price (0.18 x US$4,808.8m, S11) = about US$167m, i.e. 2.24 US$/t on 74.6 Mt. That is ~8% of the group's US$2.1bn fixed-asset base, a plausible mining charge, and it is 90x the pack's US$1.8m (S0) \u2014 the known-understated Yahoo read of a direct-method LK the method card warns about. Using 2.24 rather than the prior draft's unsourced 2.5 removes an invented cushion and ties D&A to the disclosed statements. The cash-cost identity above never calibrates off this figure (cash cost = COGS minus royalty minus D&A), but the calibration gate's actual EBITDA is struck before a correct D&A charge because a `da` fact cannot be quoted from any reachable source \u2014 the reason its residual gap is disclosed rather than closed.",
+      "basis": "DERIVED FROM THE DISCLOSED LINES (C7); the audited LK notes remain unobtainable (the company's IR download endpoint is captcha-gated, so no verbatim D&A quote could be registered). The charge is solved from the group income statement the model now runs: D&A = COGS US$4,262.2m [S3] less cash cost (guided US$43.3/t x 74.6 Mt, S3 and S3) less the 18% IUPK band royalty on the selling price (0.18 x US$4,808.8m, S11) = about US$167m, i.e. 2.24 US$/t on 74.6 Mt. That is ~8% of the group's US$2.1bn fixed-asset base, a plausible mining charge, and it is 90x the pack's US$1.8m (S0) \u2014 the known-understated Yahoo read of a direct-method LK the method card warns about. Using 2.24 rather than the prior draft's unsourced 2.5 removes an invented cushion and ties D&A to the disclosed statements. The cash-cost identity above never calibrates off this figure (cash cost = COGS minus royalty minus D&A), but the calibration gate's actual EBITDA is struck before a correct D&A charge because a `da` fact cannot be quoted from any reachable source \u2014 the reason its residual gap is disclosed rather than closed.",
       "sources": [
         "S3",
         "S11",
@@ -4615,7 +4635,7 @@
       },
       "value": null,
       "lt": 0.0168,
-      "basis": "REBUILT ON FY2025A ONLY (QC F3), not the engine default average of FY2023A-FY2025A, which mixed the narrow pack years with the group-basis year the model now runs. The pack's FY2025A operating working capital of US$80.8m (current assets less cash less current liabilities plus current debt, S0) over the group physical-sales revenue of US$4,808.8m (S3/F6) is 1.68%; the model's nwc line is revenue times this ratio, so it reproduces the pack's balance-sheet working capital on the revenue scope the model actually runs rather than tripling a narrow-basis balance. The earlier FY2024A and FY2023A pack years are not restated (the release prints no group cost lines for FY2024A), so using them in a three-year average would import the scope artefact into the forecast; one group-basis year is the cleanest available anchor and the basis is stated.",
+      "basis": "REBUILT ON FY2025A ONLY (QC F3), not the engine default average of FY2023A-FY2025A, which mixed the narrow pack years with the group-basis year the model now runs. The pack's FY2025A operating working capital of US$80.8m (current assets less cash less current liabilities plus current debt, S0) over the group physical-sales revenue of US$4,808.8m [S3] is 1.68%; the model's nwc line is revenue times this ratio, so it reproduces the pack's balance-sheet working capital on the revenue scope the model actually runs rather than tripling a narrow-basis balance. The earlier FY2024A and FY2023A pack years are not restated (the release prints no group cost lines for FY2024A), so using them in a three-year average would import the scope artefact into the forecast; one group-basis year is the cleanest available anchor and the basis is stated.",
       "sources": [
         "S0",
         "S3"
@@ -4635,7 +4655,7 @@
       },
       "value": null,
       "lt": 0.435,
-      "basis": "Set at 0.435, the LK-implied effective rate on the group physical-sales basis the model now runs: the company's FY2025 release discloses PBT US$286.1m (F22) and net profit US$161.8m (F23), i.e. a 43.4% effective charge (Indonesian corporate tax plus the withholding/branch charges on the operating subsidiaries). The prior draft's 0.40 haircut is removed per round 1 (C5): a 3.5pp understatement on thin trough margins flatters every positive year with no source. The engine default averages the pack's narrow-basis years and is not used.",
+      "basis": "Set at 0.435, the LK-implied effective rate on the group physical-sales basis the model now runs: the company's FY2025 release discloses PBT US$286.1m [S3] and net profit US$161.8m [S3], i.e. a 43.4% effective charge (Indonesian corporate tax plus the withholding/branch charges on the operating subsidiaries). The prior draft's 0.40 haircut is removed per round 1 (C5): a 3.5pp understatement on thin trough margins flatters every positive year with no source. The engine default averages the pack's narrow-basis years and is not used.",
       "sources": [
         "S3"
       ],
@@ -4680,7 +4700,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "Not the engine default this round. The pack's June-2026 balance sheet puts total debt at US$732.99m against US$434.88m at the FY2025 year end, so about US$298m of debt was drawn between the last actual and the interim balance sheet the valuation bridge uses; the interim disclosure corroborates it with a net financing inflow of US$226.14m in the half from loan receipts and bond issuance (S15/F30) while operating cash ran negative (S15/F29). We book that draw in FY2026E so the model's debt path agrees with the balance sheet the DCF carries, and hold net borrowing at zero thereafter: no further facility, equity line or asset-sale programme is evidenced for the outer years, and the model's own free cash flow is positive through the whole forecast (see section five for what would fund the out-years if it were not). The interim balance sheet precedes both Australian acquisitions, whose cash-out sits in the bridge instead.",
+      "basis": "Not the engine default this round. The pack's June-2026 balance sheet puts total debt at US$732.99m against US$434.88m at the FY2025 year end, so about US$298m of debt was drawn between the last actual and the interim balance sheet the valuation bridge uses; the interim disclosure corroborates it with a net financing inflow of US$226.14m in the half from loan receipts and bond issuance [S15] while operating cash ran negative [S15]. We book that draw in FY2026E so the model's debt path agrees with the balance sheet the DCF carries, and hold net borrowing at zero thereafter: no further facility, equity line or asset-sale programme is evidenced for the outer years, and the model's own free cash flow is positive through the whole forecast (see section five for what would fund the out-years if it were not). The interim balance sheet precedes both Australian acquisitions, whose cash-out sits in the bridge instead.",
       "sources": [
         "S15",
         "S0"
@@ -4717,7 +4737,7 @@
       },
       "value": null,
       "lt": 0.5,
-      "basis": "Set at 0.50. The engine default (0.43) averages the pack's narrow-basis years, but the company's FY2025 press release on the physical basis discloses net profit US$161.8m with US$81.0m attributable to the parent (S3/F10), i.e. minorities take ~50% \u2014 consistent with the group's structure (large outside holdings in KPC alongside BUMI's control, and a 30% outside interest in Arutmin). Rounding to one half is the honest read of the disclosed split.",
+      "basis": "Set at 0.50. The engine default (0.43) averages the pack's narrow-basis years, but the company's FY2025 press release on the physical basis discloses net profit US$161.8m with US$81.0m attributable to the parent [S3], i.e. minorities take ~50% \u2014 consistent with the group's structure (large outside holdings in KPC alongside BUMI's control, and a 30% outside interest in Arutmin). Rounding to one half is the honest read of the disclosed split.",
       "sources": [
         "S3"
       ],
@@ -4787,7 +4807,7 @@
       },
       "value": null,
       "lt": 0.048,
-      "basis": "Set at 0.048, the rate the LK shows being paid on the group basis the model runs. The FY2025 release discloses operating expenses US$232.6m (F20) against group revenue US$4,808.8m (F6), i.e. 4.8%; the prior draft's 6% pad for an unquantified holding-company layer is removed per round 1 (C6) \u2014 an unsourced conservatism that depressed value. Clamps inside the template's [0, 0.5].",
+      "basis": "Set at 0.048, the rate the LK shows being paid on the group basis the model runs. The FY2025 release discloses operating expenses US$232.6m [S3] against group revenue US$4,808.8m [S3], i.e. 4.8%; the prior draft's 6% pad for an unquantified holding-company layer is removed per round 1 (C6) \u2014 an unsourced conservatism that depressed value. Clamps inside the template's [0, 0.5].",
       "sources": [
         "S3"
       ],
@@ -4915,6 +4935,7 @@
         "answer": "Accepted in the part the record allows and stated plainly where it does not. (1) The two load-bearing inputs: no audited LK is reachable \u2014 the company's IR download endpoint is captcha-gated and refuses scripts by design, so no verbatim D&A or sustaining-capex quote can be registered; da_unit stays derived from the disclosed lines (cost of revenue less the guided cash cost less the band royalty) and capex_unit stays a stated estimate, and \u00a73 now names the direction of the capex estimate's bias (up: the out-year FCF, and so the value, is overstated at the low end). (2) The ONE D&A basis: \u00a73 now states that the FY2025A EBITDA line the engine reads is the filed group EBIT plus the pack's stale D&A \u2014 EBIT-plus-pack-D&A, not group EBITDA \u2014 and that the calibration gap is that basis and nothing else; the cure (a quoted da fact) needs the LK. (3) The restatement basis, reconciled with the comparison set and disclosed: the peers carry their packs un-restated because their packs are already the group line, while BUMI's pack is the same consolidated line the company prints for its interims (H1-2026 revenue, S15/S24) and the FY2025 release additionally gives the group physical-sales basis the model runs; \u00a73 now carries that bridge and the audited group-basis revenue fact is the first open item. Round two restates the June balance-sheet cash and share count from the filing, records the FY2024 group comparatives the release prints (revenue, gross profit, net profit, parent net profit) without feeding a part-restated year to the engine, and quantifies the corrected group-EBITDA cross-check; the audited LK cost lines and D&A remain unobtainable, which we state rather than bridge. No input moved toward the price."
       }
     ],
+    "attacked_at": "2026-10-27",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -5039,56 +5060,56 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "FY+1 priced at FY2025A benchmark and volume gives EBITDA 481.8 vs the actual 315.8 (+53%): reconcile costs, royalty or realisation with the filing, or justify the change",
-          "justification": "Like-for-like the model reproduces the last actual; the flagged gap is a D&A-restatement artefact, not a cost, royalty or realisation drift, and it is disclosed rather than closed. At the FY2025A benchmark (US$108.4/t) and volume (74.6 Mt) the model now builds revenue of about US$4,808.8m \u2014 exactly the group's disclosed revenue (S3/F6) \u2014 on cash cost US$43.3/t inside the guided US$43-44 band (S3/F7), the 18% IUPK band royalty on the selling price (S11) and opex at the disclosed 4.8% (S3/F20), giving EBITDA of about US$483m. The gate's 'actual' is EBIT US$314.0m (S3/F21) plus the pack's D&A of only US$1.8m (S0), i.e. US$315.8m, because no `da` fact can be quoted: the audited LK notes are captcha-gated (the company's IR download endpoint requires reCAPTCHA, so the tool refuses it by design) and the release discloses no D&A line. The group's own D&A, solved from COGS US$4,262.2m (S3/F18) less cash cost (S3/F7, S3/F1) less royalty, is about US$166.4m, so group EBITDA is about US$480.4m and on that charge the like-for-like gap is under 1%. The fact schema requires a verbatim quote containing the value, so the derived figure cannot be registered as a `da` fact (QC B1's first route is barred); we instead quantify the effect on the load-bearing cross-check, as B1's fallback requires. On group EBITDA of US$480.4m the 6.44x peer median gives (6.44 x 480.4 - net debt 553.3 - minority 1,285.9 + investments 935.1) = US$2,188.7m / 371.335bn shares x 18,125 = about Rp106 a share, not the table's Rp54.5, lifting the composite and the twelve-month fundamental and target with it. The investments line is the other side of the same bridge and is named rather than left unlabelled (QC B1): it is the pack's Long Term Equity Investment field, the aggregate of investments in joint ventures and associates at cost (S0), corroborated by the interim release's disclosure that associates and joint ventures contributed to profit (S15). Those holdings are equity-accounted and sit outside both the consolidated operating DCF and consolidated EBITDA, so carrying them at book is not a double count of the consolidated subsidiaries (KPC, Arutmin, Bumi Resources Minerals) that sit inside the operating DCF. Without the credit the group-EBITDA cross-check reads about Rp61 a share and the DCF falls to its limited-liability floor; with it the corrected cross-check is about Rp106. The two readings bracket the target: on the corrected group-EBITDA basis the with-credit twelve-month target is about Rp130 (HOLD) and the without-credit target about Rp118 (REDUCE), while the table basis we carry is REDUCE at about Rp124 under the 60/25/15 base/bear/bull weights; at the deck's 25% bull weight the table target would be about Rp132 (HOLD), the sensitivity the QC C3/L1 challenge asks to see. Restating the pack's D&A from the audited notes remains the cure and is open item one in section seven."
+          "justification": "Like-for-like the model reproduces the last actual; the flagged gap is a D&A-restatement artefact, not a cost, royalty or realisation drift, and it is disclosed rather than closed. At the FY2025A benchmark (US$108.4/t) and volume (74.6 Mt) the model now builds revenue of about US$4,808.8m \u2014 exactly the group's disclosed revenue [S3] \u2014 on cash cost US$43.3/t inside the guided US$43-44 band [S3], the 18% IUPK band royalty on the selling price (S11) and opex at the disclosed 4.8% [S3], giving EBITDA of about US$483m. The gate's 'actual' is EBIT US$314.0m [S3] plus the pack's D&A of only US$1.8m (S0), i.e. US$315.8m, because no `da` fact can be quoted: the audited LK notes are captcha-gated (the company's IR download endpoint requires reCAPTCHA, so the tool refuses it by design) and the release discloses no D&A line. The group's own D&A, solved from COGS US$4,262.2m [S3] less cash cost [S3] less royalty, is about US$166.4m, so group EBITDA is about US$480.4m and on that charge the like-for-like gap is under 1%. The fact schema requires a verbatim quote containing the value, so the derived figure cannot be registered as a `da` fact (QC B1's first route is barred); we instead quantify the effect on the load-bearing cross-check, as B1's fallback requires. On group EBITDA of US$480.4m the 6.44x peer median gives (6.44 x 480.4 - net debt 553.3 - minority 1,285.9 + investments 935.1) = US$2,188.7m / 371.335bn shares x 18,125 = about Rp106 a share, not the table's Rp54.5, lifting the composite and the twelve-month fundamental and target with it. The investments line is the other side of the same bridge and is named rather than left unlabelled (QC B1): it is the pack's Long Term Equity Investment field, the aggregate of investments in joint ventures and associates at cost (S0), corroborated by the interim release's disclosure that associates and joint ventures contributed to profit (S15). Those holdings are equity-accounted and sit outside both the consolidated operating DCF and consolidated EBITDA, so carrying them at book is not a double count of the consolidated subsidiaries (KPC, Arutmin, Bumi Resources Minerals) that sit inside the operating DCF. Without the credit the group-EBITDA cross-check reads about Rp61 a share and the DCF falls to its limited-liability floor; with it the corrected cross-check is about Rp106. The two readings bracket the target: on the corrected group-EBITDA basis the with-credit twelve-month target is about Rp130 (HOLD) and the without-credit target about Rp118 (REDUCE), while the table basis we carry is REDUCE at about Rp124 under the 60/25/15 base/bear/bull weights; at the deck's 25% bull weight the table target would be about Rp132 (HOLD), the sensitivity the QC C3/L1 challenge asks to see. Restating the pack's D&A from the audited notes remains the cure and is open item one in section seven."
         },
         {
           "id": "restatement.revenue.FY2025A",
           "severity": "BLOCK",
           "justified": true,
           "message": "revenue FY2025A restated at 3.38x the data pack: say why the pack is wrong",
-          "justification": "The pack's FY2025A revenue (US$1,424.8m) is the narrow post-elimination consolidated line; the company's own FY2025 release reports BOTH bases, giving the group physical-sales basis at US$4,808.8m (S3, \"Pendapatan 2025 tercatat sebesar US$ 4.808,8 juta\"). The pack's scope is about a third of that group revenue, so it cannot price a 74.6 Mt book (S3/F1) at the disclosed US$59.7/t FOB (S3/F3); history is restated to the group basis to keep history and forecast on one basis, and the basis break versus the un-restated FY2022A-FY2024A pack years is flagged in section 3."
+          "justification": "The pack's FY2025A revenue (US$1,424.8m) is the narrow post-elimination consolidated line; the company's own FY2025 release reports BOTH bases, giving the group physical-sales basis at US$4,808.8m (S3, \"Pendapatan 2025 tercatat sebesar US$ 4.808,8 juta\"). The pack's scope is about a third of that group revenue, so it cannot price a 74.6 Mt book [S3] at the disclosed US$59.7/t FOB [S3]; history is restated to the group basis to keep history and forecast on one basis, and the basis break versus the un-restated FY2022A-FY2024A pack years is flagged in section 3."
         },
         {
           "id": "restatement.cogs.FY2025A",
           "severity": "BLOCK",
           "justified": true,
           "message": "cogs FY2025A restated at 3.63x the data pack: say why the pack is wrong",
-          "justification": "COGS is restated with revenue because the two must move together: the group release puts FY2025 beban pokok pendapatan at US$4,262.2m (S3/F18), against group revenue US$4,808.8m (S3/F6) \u2014 the same group scope the model now runs \u2014 whereas the pack's US$1,175.7m belongs to its narrow US$1,424.8m revenue line. Restating COGS/tonne (US$57.1, incl. royalty and D&A) reconciles to the disclosed revenue less the modelled cash cost plus royalty (S3/F18, S3/F3, S3/F7)."
+          "justification": "COGS is restated with revenue because the two must move together: the group release puts FY2025 beban pokok pendapatan at US$4,262.2m [S3], against group revenue US$4,808.8m [S3] \u2014 the same group scope the model now runs \u2014 whereas the pack's US$1,175.7m belongs to its narrow US$1,424.8m revenue line. Restating COGS/tonne (US$57.1, incl. royalty and D&A) reconciles to the disclosed revenue less the modelled cash cost plus royalty [S3]."
         },
         {
           "id": "restatement.gross_profit.FY2025A",
           "severity": "BLOCK",
           "justified": true,
           "message": "gross_profit FY2025A restated at 2.19x the data pack: say why the pack is wrong",
-          "justification": "Gross profit is restated off the group release, which puts FY2025 laba bruto at US$546.6m (S3/F19) on the US$4,808.8m group revenue less the US$4,262.2m group COGS \u2014 a figure the pack's narrow US$249.1m cannot represent. It restores the internal identity revenue \u2212 COGS = gross profit that the mixed-basis pack line broke (S3/F6, S3/F18, S3/F19)."
+          "justification": "Gross profit is restated off the group release, which puts FY2025 laba bruto at US$546.6m [S3] on the US$4,808.8m group revenue less the US$4,262.2m group COGS \u2014 a figure the pack's narrow US$249.1m cannot represent. It restores the internal identity revenue \u2212 COGS = gross profit that the mixed-basis pack line broke [S3]."
         },
         {
           "id": "restatement.opex.FY2025A",
           "severity": "BLOCK",
           "justified": true,
           "message": "opex FY2025A restated at 1.99x the data pack: say why the pack is wrong",
-          "justification": "Operating expenses are restated to the group release's US$232.6m (S3/F20) on the US$4,808.8m group revenue, i.e. the 4.8% the LK shows being paid; the data pack's own FY2025A opex is US$116.7m (S0), which is its narrow-basis line and the figure the engine's 1.99x restatement flag reads. This is the same 4.8% now carried in a.opex_pct (C6) and it sits inside the group income statement consistently (S3/F6, S3/F20)."
+          "justification": "Operating expenses are restated to the group release's US$232.6m [S3] on the US$4,808.8m group revenue, i.e. the 4.8% the LK shows being paid; the data pack's own FY2025A opex is US$116.7m (S0), which is its narrow-basis line and the figure the engine's 1.99x restatement flag reads. This is the same 4.8% now carried in a.opex_pct (C6) and it sits inside the group income statement consistently [S3]."
         },
         {
           "id": "restatement.ebit.FY2025A",
           "severity": "BLOCK",
           "justified": true,
           "message": "ebit FY2025A restated at 2.37x the data pack: say why the pack is wrong",
-          "justification": "Operating profit is restated to the group release's laba usaha of US$314.0m (S3/F21), which is the group-basis gross profit US$546.6m (S3/F19) less the US$232.6m group operating expenses (S3/F20); the pack's US$132.4m is the narrow-basis line. Restating it keeps the income statement internally coherent on the scope the model runs, and it is the FY2025A actual the calibration gate now reads (S3/F21)."
+          "justification": "Operating profit is restated to the group release's laba usaha of US$314.0m [S3], which is the group-basis gross profit US$546.6m [S3] less the US$232.6m group operating expenses [S3]; the pack's US$132.4m is the narrow-basis line. Restating it keeps the income statement internally coherent on the scope the model runs, and it is the FY2025A actual the calibration gate now reads [S3]."
         },
         {
           "id": "restatement.pbt.FY2025A",
           "severity": "BLOCK",
           "justified": true,
           "message": "pbt FY2025A restated at 1.58x the data pack: say why the pack is wrong",
-          "justification": "Pre-tax profit is restated to the group release's US$286.1m (S3/F22), the group-basis laba usaha (US$314.0m, S3/F21) adjusted for the group's net financing lines, so that the 43.4% effective tax rate the release implies (PBT US$286.1m F22 versus net US$161.8m F23) can be read and carried in a.tax_rate (C5); the pack's US$181.1m is its narrow-basis line (S3/F22)."
+          "justification": "Pre-tax profit is restated to the group release's US$286.1m [S3], the group-basis laba usaha (US$314.0m, S3) adjusted for the group's net financing lines, so that the 43.4% effective tax rate the release implies (PBT US$286.1m F22 versus net US$161.8m F23) can be read and carried in a.tax_rate (C5); the pack's US$181.1m is its narrow-basis line [S3]."
         },
         {
           "id": "konglo.overlay",
           "severity": "WARN",
           "justified": true,
           "message": "konglo lens: price is 2.56x fundamental value (premium); the base case closes 30% of the log gap in 12 months (no regime flags); target 124 vs fundamental 12-month value 61 \u2014 explain it in \u00a74 and \u00a76",
-          "justification": "The lens is the V5.2 konglo card applied by the valuation engine/the conglomerate lens, not a hand-set premium: for a Bakrie-group member (S21) the target is the probability-weighted business-scenario 12-month value (the card's own definition of the fundamental, VAL_KONGLO_REGIME \u00a72) times the probability-weighted share of today's price/fundamental premium kept over the deck's three regime scenarios (S0). BUMI carries no regime flag \u2014 the register is 45.78% Mach Energy (Hongkong), 42.09% 'Others' at 30 Sep 2026 (S23/F33/F34), i.e. the registry's compliant 43.11% free float \u2014 so the flag adjustments are nil and the closing share is the deck's unflagged base 0.30 (S17/S18/S20), explained in \u00a74 and \u00a76. The fundamental the lens multiplies is the probability-weighted business scenarios; the revision cuts the bull weight from 0.25 to 0.15 (base 0.60, bear 0.25) because the bull requires BOTH the war premium to persist and the realised price to firm above the FY2025A-calibrated ratio, a compound the company's own FY2026 guide (US$60-62/t, S3/F9) does not adopt; the deck itself says the spot premium is not expected to persist (S27). The 0.15 weight keeps the tail mirrored (the shocks are unchanged) while stopping a single convex leg from dominating the fundamental, which is the C3/L1 and QC bias concern. The investments credit in the bridge is the pack's Long Term Equity Investment line \u2014 equity-accounted joint ventures and associates at cost (S0), outside the operating DCF/EBITDA \u2014 not an unlabelled or double-counted item (QC B1)."
+          "justification": "The lens is the V5.2 konglo card applied by the valuation engine/the conglomerate lens, not a hand-set premium: for a Bakrie-group member (S21) the target is the probability-weighted business-scenario 12-month value (the card's own definition of the fundamental, VAL_KONGLO_REGIME \u00a72) times the probability-weighted share of today's price/fundamental premium kept over the deck's three regime scenarios (S0). BUMI carries no regime flag \u2014 the register is 45.78% Mach Energy (Hongkong), 42.09% 'Others' at 30 Sep 2026 [S23], i.e. the registry's compliant 43.11% free float \u2014 so the flag adjustments are nil and the closing share is the deck's unflagged base 0.30 (S17/S18/S20), explained in \u00a74 and \u00a76. The fundamental the lens multiplies is the probability-weighted business scenarios; the revision cuts the bull weight from 0.25 to 0.15 (base 0.60, bear 0.25) because the bull requires BOTH the war premium to persist and the realised price to firm above the FY2025A-calibrated ratio, a compound the company's own FY2026 guide (US$60-62/t, S3) does not adopt; the deck itself says the spot premium is not expected to persist (S27). The 0.15 weight keeps the tail mirrored (the shocks are unchanged) while stopping a single convex leg from dominating the fundamental, which is the C3/L1 and QC bias concern. The investments credit in the bridge is the pack's Long Term Equity Investment line \u2014 equity-accounted joint ventures and associates at cost (S0), outside the operating DCF/EBITDA \u2014 not an unlabelled or double-counted item (QC B1)."
         }
       ],
       "calibration": {

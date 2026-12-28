@@ -89,6 +89,8 @@ const CSS_PAGES=`
 .cv-s6{background:color-mix(in srgb,var(--dim) 55%,var(--bg))}
 .cv-s8{background:repeating-linear-gradient(90deg,var(--dim) 0 2px,transparent 2px 5px)}
 .cv-s7{background:repeating-linear-gradient(135deg,var(--dim) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1px var(--dim)}
+.cv-s9{background:repeating-linear-gradient(135deg,var(--south-mark) 0 4px,color-mix(in srgb,var(--south-mark) 52%,var(--bg)) 4px 7px)}
+.cv-s10{background:color-mix(in srgb,var(--south-mark) 26%,var(--bg))}
 .cv-groups{display:grid;gap:2px}
 .cv-groups>div{padding-right:18px;min-width:0}
 .cv-brace{display:block;height:7px;margin:4px 0 9px;border:1px solid var(--dim);border-top:0}
@@ -224,7 +226,7 @@ async function begin(my,on,title,lead){           // every page needs the index;
 }
 
 /* ---- overview ---- */
-const STAND={published:[0,1],update_in_review:[0,2],update_on_hold:[0,3],in_work:[1,4],not_started:[1,5],hold_statements:[2,6],hold_data:[2,8],hold_review:[2,7]},GROUPS=['With a report','Not reached yet','On hold'];
+const STAND={published:[0,1],review_due:[0,9],update_in_review:[0,2],update_on_hold:[0,3],suspended:[0,10],in_work:[1,4],not_started:[1,5],hold_statements:[2,6],hold_data:[2,8],hold_review:[2,7]},GROUPS=['With a report','Not reached yet','On hold'];
 const statusLabel=(s,bare)=>{const x=records(CV.index&&CV.index.status_counts).find(y=>y.status===s),t=String(x&&x.label||words(s));return bare?upFirst(t.replace(/^Published,\s*/,'').replace(/^On hold(:| )\s*/,'')):t;};
 function standFigure(){
   const parts=records(CV.index.status_counts).filter(s=>Number(s.names)>0),total=sum(parts,s=>s.names);if(!total)return wait('The count of companies appears here with the next update.');
@@ -368,7 +370,7 @@ async function pageScreener(my,q){
       <label>Sector<select name="desk">${opt('','All sectors',f.desk)}${allDesks().map(d=>[d.desk,d.name||words(d.desk)]).sort(byName).map(([v,l])=>opt(v,l,f.desk)).join('')}</select></label>
       <label>Industry<select name="industry" style="max-width:250px">${indOptions()}</select></label>
       <label>Rating<select name="rating">${opt('','Any rating',f.rating)}${opt('BUY_ADD','Buy or add',f.rating)}${opt('REDUCE_SELL','Reduce or sell',f.rating)}${RATES.map(k=>opt(k,rateText(k),f.rating)).join('')}${opt('NOT_RATED','Not rated',f.rating)}</select></label>
-      <label>Status<select name="status" style="max-width:230px">${opt('','Any status',f.status)}<optgroup label="Report">${opt('has_report','Has a report',f.status)}${opt('no_report','No report yet',f.status)}${st.map(s=>opt(s.status,s.label||words(s.status),f.status)).join('')}</optgroup><optgroup label="Rating against the price">${opt('fits','Rating fits the price',f.status)}${opt('review_due','Rating no longer fits, review due',f.status)}${opt('suspended','Rating withdrawn',f.status)}</optgroup></select></label>
+      <label>Status<select name="status" style="max-width:230px">${opt('','Any status',f.status)}<optgroup label="Report">${opt('has_report','Has a report',f.status)}${opt('no_report','No report yet',f.status)}${st.map(s=>opt(s.status,s.label||words(s.status),f.status)).join('')}</optgroup><optgroup label="Rating against the price">${opt('fits','Rating fits the price',f.status)}${[['review_due','Rating no longer fits, review due'],['suspended','Rating withdrawn']].filter(([k])=>!st.some(s=>s.status===k)).map(([k,l])=>opt(k,l,f.status)).join('')}</optgroup></select></label>
       <label>Can the fund buy it?<select name="reach">${opt('','Either',f.reach)}${opt('yes','Within the fund’s reach',f.reach)}${opt('no','Outside the fund’s reach',f.reach)}</select></label>
       <label class="cv-ph">Sort by<select name="sort">${[['-mcap_idr','Market value'],['-tr_pct','Highest expected return'],['tr_pct','Lowest expected return'],['-last_update','Newest report'],['-adtv_idr','Most traded'],['name','Name']].map(([v,l])=>opt(v,l,f.sort||'-mcap_idr')).join('')}</select></label>
     </form>
@@ -480,11 +482,11 @@ const inputAt=(v,y)=>{const o=asRecord(v.values);return validNumber(o[`FY${y}E`]
 function deckHtml(k,dk,open){
   dk=asRecord(dk);const vars=Object.entries(asRecord(dk.variables)).filter(x=>isRecord(x[1])),sca=Object.entries(asRecord(dk.scalars)).filter(x=>isRecord(x[1])),tabs1=Object.values(asRecord(dk.tables)).filter(isRecord);
   if(!vars.length&&!sca.length&&!tabs1.length)return'';
-  const y0=inputYear(),yrs=[...new Set(vars.flatMap(([,v])=>Object.keys(asRecord(v.values))))].map(y=>/^FY(\d{4})([AE])$/.exec(y)).filter(Boolean).sort((a,b)=>a[1]-b[1]).filter(m=>+m[1]>=y0-3&&+m[1]<=y0+2),who1=deckOwner(dk.owner),src=Object.values(asRecord(dk.sources)).filter(isRecord);
+  const y0=inputYear(),yrs=[...new Set(vars.flatMap(([,v])=>Object.keys(asRecord(v.values))).map(k1=>+(/^FY(\d{4})[AE]$/.exec(k1)||[])[1]).filter(y=>y>=y0-3&&y<=y0+2))].sort((a,b)=>a-b),real=(v,y)=>validNumber(asRecord(v.values)[`FY${y}A`]),who1=deckOwner(dk.owner),src=Object.values(asRecord(dk.sources)).filter(isRecord);
   const used=allInds().filter(i=>asArray(i.decks).includes(k)).length,n=vars.length+sca.length+tabs1.length;
   const gap=v=>{const t=inputAt(v,y0),s=asRecord(v.spot).value;if(!validNumber(t)||!validNumber(s)||!t)return null;const pc=isPct(v.unit);return pc?{v:(s-t)*inPct(v),t:' points'}:{v:(s/t-1)*100,t:'%'};};
-  const varTable=vars.length?`<div class="scroll"><table class="cv-vars"><thead><tr><th>Input</th>${yrs.map(m=>`<th class="num ${+m[1]===y0?'':'hide-s'}${+m[1]<y0-1?' cv-h3':''}">${m[1]}${m[2]==='E'?'<span class="cv-e"> est.</span>':''}</th>`).join('')}<th class="num hide-s">Long run</th><th class="num">Latest level</th><th class="num hide-s">Against ${y0} input</th></tr></thead><tbody>${vars.map(([key,v])=>{const pc=isPct(v.unit),kk=pc?inPct(v):1,s=asRecord(v.spot),g=gap(v),dp=places1(v);
-    return `<tr><td><span class="nm">${esc(inputLabel(v.label||words(key)))}</span><span class="sub1">${esc(UNIT[v.unit]||v.unit||'')}</span>${dstat(v.status)}</td>${yrs.map(m=>{const x=asRecord(v.values)[m[0]];return `<td class="num ${+m[1]===y0?'':'hide-s'}${+m[1]<y0-1?' cv-h3':''} ${m[2]==='E'&&validNumber(x)?'cv-e':''}">${validNumber(x)?esc(amount(x,pc,kk,dp)):'<span class="muted">—</span>'}</td>`;}).join('')}
+  const varTable=vars.length?`<div class="scroll"><table class="cv-vars"><thead><tr><th>Input</th>${yrs.map(y=>`<th class="num ${y===y0?'':'hide-s'}${y<y0-1?' cv-h3':''}">${y}${vars.some(([,v])=>real(v,y))?'':'<span class="cv-e"> est.</span>'}</th>`).join('')}<th class="num hide-s">Long run</th><th class="num">Latest level</th><th class="num hide-s">Against ${y0} input</th></tr></thead><tbody>${vars.map(([key,v])=>{const pc=isPct(v.unit),kk=pc?inPct(v):1,s=asRecord(v.spot),g=gap(v),dp=places1(v);
+    return `<tr><td><span class="nm">${esc(inputLabel(v.label||words(key)))}</span><span class="sub1">${esc(UNIT[v.unit]||v.unit||'')}</span>${dstat(v.status)}</td>${yrs.map(y=>{const x=asRecord(v.values)[`FY${y}${real(v,y)?'A':'E'}`];return `<td class="num ${y===y0?'':'hide-s'}${y<y0-1?' cv-h3':''} ${!real(v,y)&&validNumber(x)?'cv-e':''}">${validNumber(x)?esc(amount(x,pc,kk,dp)):'<span class="muted">—</span>'}</td>`;}).join('')}
       <td class="num hide-s ${validNumber(v.lt)?'cv-e':''}">${validNumber(v.lt)?esc(amount(v.lt,pc,kk,dp)):'<span class="muted">—</span>'}</td><td class="num">${validNumber(s.value)?`${esc(amount(s.value,pc,kk,dp))}<span class="sub1">${esc(dayShort(s.asof))}</span>`:'<span class="muted">—</span>'}</td><td class="num hide-s">${g?esc(signed(g.v,1,g.t)):'<span class="muted">—</span>'}</td></tr>`;}).join('')}</tbody></table></div>`:'';
   const whole=sca.every(([,v])=>!isPct(v.unit)||!validNumber(v.value)||Number.isInteger(Math.round(v.value*1e6)/1e4));   // one list, one number of decimals
   const scaTable=sca.length?`<div class="cv-one1"${vars.length?'':' style="border-top:0;padding-top:0"'}>${sca.map(([key,v])=>{const pc=isPct(v.unit);
@@ -637,8 +639,15 @@ const rpDotted=new RegExp(`\\b(?:[adm]|${rpRoots})\\.[a-z][a-z0-9._]*[a-z0-9]\\b
 const rpMethods={pe:'price to earnings',pbv:'price to book',ddm:'dividend discount',rnav:'net asset value',sotp:'sum of the parts',ev_ebitda:'EV to EBITDA',ev_sales:'EV to sales',dcf_fcff:'cash flow value',dcf_life:'cash flow value to the end of life',div_yield:'dividend yield',justified_pbv:'justified price to book',residual_income:'residual income'};
 const rpDict=t=>t.replace(/\{\s*((?:['"\u2018][^'"\u2018\u2019]+['"\u2019]\s*:\s*-?[\d.]+\s*,?\s*)+)\}/g,(m,x)=>[...x.matchAll(/['"\u2018]([^'"\u2018\u2019]+)['"\u2019]\s*:\s*(-?[\d.]+)/g)].map(q=>`${rpMethods[q[1]]||q[1]} ${Number(q[2])>0&&Number(q[2])<=1?fmt(Number(q[2])*100,Number(q[2])*100%1?1:0)+'%':q[2]}`).join(', '));
 const rpStar=t=>t.replace(/\b(a|val|drift|restatement|d|m)\.\*(?!\*)/g,(_,k)=>({a:'desk',val:'valuation',d:'outside',m:'macro'})[k]||k);      // "a.* inputs" means every input of the desk
+// what the desk's checks print, in words: "model_fresh=true, engine_qc_blocking=[], facts=PASS, owed=[]"
+const rpStatus=t=>t.replace(/\bmodel_fresh is (true|false)\b/g,(_,x)=>`the model is ${x==='true'?'up to':'out of'} date`)
+  .replace(/\bmodel_fresh\b\s*[:=]?\s*(true|false)?\b/g,(_,x)=>`model ${x==='false'?'out of':'up to'} date`)
+  .replace(/\bengine_qc_blocking\s*(?:[:=]\s*(?:\[\]|0|none)|empty)/g,'no alarm that blocks publication').replace(/\bengine_qc\b/g,'engine QC').replace(/\bblocking\s*[:=]?\s*(?:\[\]|(?<=[:=]\s*)0\b)/g,'no blocking alarm')
+  .replace(/\bowed\s*(?:[:=]\s*(?:\[\]|0\b)|\[\])/g,'nothing left to answer').replace(/\b(facts|lint|check|gate|judge|QC)\s*[:=]\s*(PASS|FAIL)\b/g,'$1 $2')
+  .replace(/\s*\((?:\[\]|\{\})\)/g,'').replace(/\b(is|are) (?:\[\]|\{\})/g,'$1 empty').replace(/\b(empty \w+) \[\]/g,'$1').replace(/(\w)`?\s*[:=]\s*`?(?:\[\]|\{\})/g,'$1: none').replace(/(\w) (?:\[\]|\{\})/g,'$1: none')
+  .replace(/\bexplain --line (\w+)/g,'the engine\u2019s own breakdown of $1').replace(/(\w) --(?:stage|section|ticker|run|rating)\b/g,'$1').replace(/\bv(\d{1,2})-([A-Z]\d{1,3})\b/g,'version-$1 $2');
 function rpClean(s,C){
-  return rpDict(rpStar(String(s==null?'':s)).replace(/\r/g,''))
+  return rpDict(rpStatus(rpStar(String(s==null?'':s)).replace(/\r/g,'')))
     .replace(/\bT-(?:INDO|GLOBAL)-([A-Z0-9]+)-\d+\b/g,'the fund\u2019s case on $1')
     .replace(/\b([A-Z][A-Z0-9]{1,5})\.(?:JK|HK)\b/g,'$1')
     .replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b(\s+(?:method\s+)?card\b)?/g,m=>rpCaps(m.replace(/\s+(?:method\s+)?card$/,'')))
@@ -684,7 +693,7 @@ function rpInline(t,C){
   s=esc(rpClean(s,C)).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(\u201c\u2018\u2014])\*([^*\s][^*]*)\*(?=[\s).,;:\u201d\u2019!?\u2014]|$)/g,'$1<em>$2</em>').replace(/`([^`]*)`/g,'$1');
   return s.replace(/\u0001(\d+)\u0002/g,(_,i)=>kept[+i]);
 }
-const rpPlain=(t,C)=>rpClean(rpStar(String(t==null?'':t)).replace(/\s*\[[^\[\]]*\]/g,'').replace(/[*`]/g,'').replace(/\s*\n\s*/g,' '),C).trim();
+const rpPlain=(t,C)=>rpClean(rpStar(String(t==null?'':t)).replace(/\s*\[{1,2}[^\[\]]+\]{1,2}/g,'').replace(/[*`]/g,'').replace(/\s*\n\s*/g,' '),C).trim();
 const rpCut=(t,n)=>{if(t.length<=n)return t;const c=t.slice(0,n),i=c.lastIndexOf(' ');return c.slice(0,i>n*.6?i:n).replace(/[\s,;:.]+$/,'')+'\u2026';};
 
 /* ------------------------------------------------------------------ numbers */
@@ -736,7 +745,7 @@ function rpContext(d,cases,o){
   const C={d,m,T,fm,row:r,k,cases,paper:!!o.paper,ns,sections:records(rep.sections),sources:asRecord(rep.sources),review:asRecord(d.review),key:asRecord(d.key_data),keys:rpKeys(d),assume:{}};
   records(d.assumptions).forEach(a=>{C.assume[a.key]=a;});
   C.id=x=>`cv-${ns}${String(x).replace(/[^\w-]/g,'')}`;
-  C.name=(company(String(d.name||'').replace(/^PT\.\s*/i,'PT ').replace(/[,\s]+Tbk\.?$/i,''))||(rowOf(d.ticker)?nameOf(rowOf(d.ticker)):'')||code(d.ticker)).replace(/[,\s]+$/,'');
+  C.name=((r.name?firm(r):'')||company(String(d.name||'').replace(/^PT\.\s*/i,'PT ').replace(/[,\s]+Tbk\.?$/i,''))||code(d.ticker)).replace(/[,\s]+$/,'');      // as the lists have it: a company can be renamed after its report
   C.code=code(d.ticker);C.ccy=m.reporting_ccy==='USD'?'USD':'IDR';C.moneyWord=C.ccy==='USD'?'US$ million':'Rp billion';
   C.date=m.published_at||fm.asof||'';C.sector=d.industry_name||'';
   const now=rpN(r.price),then=rpN(m.price);
@@ -750,7 +759,7 @@ function rpContext(d,cases,o){
   C.history=records(d.history).slice().sort((a,b)=>Number(a.version)-Number(b.version));
   // the headline is the title without the name in front of it
   const t=String(fm.title||'').trim(),h=/^(.{2,64}?)\s*(?:\u2014|\u2013|:|\s-\s)\s*(\S.*)$/.exec(t),w=x=>String(x).toLowerCase().replace(/^pt\.?\s+/,'').split(/[^a-z0-9]+/).filter(y=>y.length>2);
-  const same=h&&(w(h[1]).some(x=>w(C.name).includes(x))||new RegExp('\\b'+C.code+'\\b').test(h[1]));
+  const same=h&&(w(h[1]).some(x=>w(`${C.name} ${d.name||''}`).includes(x))||new RegExp('\\b'+C.code+'\\b').test(h[1]));
   C.headline=rpCap(rpPlain(same?h[2]:t,C));
   // bear and bull in today's shares; a share with a group premium has its own three cases
   const kg=asRecord(asRecord(T.konglo).scenarios),sc=isRecord(kg.bear)&&isRecord(kg.bull)?kg:asRecord(T.scenarios);
@@ -798,7 +807,7 @@ function rpNotices(C){
   const out=[],S0=C.suspended;
   if(S0){const p=rpRates[S0.prior_rating],mis=/engine|target field/i.test(String(S0.reason||''));
     out.push(`<p class="cr-flag"><b>The rating is withdrawn.</b> ${esc(rpWhy(S0))}${p?` The last rating was ${esc(p)}${!mis&&validNumber(S0.prior_tp)?` with a target of ${esc(rpRp(Number(S0.prior_tp)/C.k))}`:''}.`:''}</p>`);}
-  else if(!C.rating)out.push('<p class="cr-flag"><b>This share is not rated.</b> '+(rpIdle(C)?'It had no trade in the three months before the report. ':'')+'The desk values the company below but gives no rating and no target.</p>');
+  else if(!C.rating)out.push('<p class="cr-flag"><b>This share is not rated.</b> '+(rpIdle(C)?'It had no trade in the three months before the report. ':'')+'The desk values the company below but gives no rating and no target. Where the text names a target for the share, it means the desk\u2019s estimate of value.</p>');
   if(C.band)out.push(`<p class="cr-flag"><b>At the price of ${esc(day(C.priceDate))} the rating would be ${esc(rpRate(C.band))}.</b> A review is due. The rating and the target are those of ${esc(day(C.date))}.</p>`);
   records(C.d.corrections).forEach(x=>{const d=ymd(x.date);if(d&&x.note)out.push(`<p class="cr-flag info"><b>Corrected on ${d[2]} ${rpMonths[d[1]-1]} ${d[0]}:</b> ${esc(rpPlain(x.note,C))}</p>`);});
   if(C.k!==1){const whole=C.k%1===0;
@@ -914,7 +923,7 @@ function rpReverse(C){                            // what the price takes for gr
   const odd=v<0&&!/growth|change|discount|margin|roe/i.test(key+r.label);
   return `What the price at the report takes for granted: ${l} of ${shown}${own?'':` in ${esc(rpYear(r.period).replace('E',''))}`}${off}.${odd?' That is not realistic, so this input alone cannot explain the price.':''}`;
 }
-const rpAlone=C=>C.m.konglo?'These cases value the business alone. The target also counts the premium or discount at which the market trades shares of large groups, so it can lie outside them. The bear and bull case on the first page include it.':'';
+const rpAlone=C=>!C.m.konglo?'':C.tp==null?'These cases value the business alone, without the premium or discount at which the market trades shares of large groups.':'These cases value the business alone. The target also counts the premium or discount at which the market trades shares of large groups, so it can lie outside them. The bear and bull case on the first page include it.';
 function rpWeighted(C){
   const s=asRecord(C.T.scenarios),ks=['bear','base','bull'],tgt=C.m.konglo?rpN(C.m.tp_fundamental):rpN(C.m.tp);if(tgt==null||!ks.every(k=>isRecord(s[k])&&validNumber(s[k].tp)&&validNumber(s[k].prob)))return'';
   const cut=Number(C.m.liquidity_discount)||0,w=ks.reduce((n,k)=>n+Number(s[k].tp)*Number(s[k].prob),0),v=w*(1-cut);if(Math.abs(v-tgt)>Math.max(1,Math.abs(tgt)*.01))return'';
@@ -963,17 +972,18 @@ function rpPeers(C){
 function rpGroup(C){
   const k=C.T.konglo;if(!isRecord(k))return null;
   const x=v=>validNumber(v)?fmt(v,2)+' times':'\u2014',ks=['bear','base','bull'],sc=asRecord(k.scenarios),out=[];
-  if(validNumber(k.premium_ratio)&&validNumber(k.premium_kept)&&validNumber(k.tp))out.push(`<p class="cr-p">Shares of large family groups often trade far from what the business alone is worth. The market paid <b>${x(k.premium_ratio)}</b> the desk\u2019s value of this business at the report. The desk expects <b>${x(k.premium_kept)}</b> to be left in twelve months, so the target is <b>${esc(rpRp(k.tp))}</b> where the business alone would give ${esc(rpRp(k.tp_fundamental))}.</p>`);
+  if(validNumber(k.premium_ratio)&&validNumber(k.premium_kept)&&validNumber(k.tp))out.push(`<p class="cr-p">Shares of large family groups often trade far from what the business alone is worth. The market paid <b>${x(k.premium_ratio)}</b> the desk\u2019s value of this business at the report. The desk expects <b>${x(k.premium_kept)}</b> to be left in twelve months, so the ${C.tp==null?'value':'target'} is <b>${esc(rpRp(k.tp))}</b> where the business alone would give ${esc(rpRp(k.tp_fundamental))}.</p>`);
   const rows=ks.filter(z=>isRecord(sc[z])).map(z=>{const s=sc[z],c=Number(s.compress);return [`${rpCap(z)} case${validNumber(s.prob)?`<br><span class="cr-u">${fmt(Number(s.prob)*100,0)}% likely</span>`:''}`,!validNumber(s.compress)?'\u2014':c<0?`${fmt(-c*100,0)}% wider`:`${fmt(c*100,0)}% closed`,validNumber(s.premium_kept)?fmt(s.premium_kept,2)+'x':'\u2014',esc(rpRp(s.tp))];});
   if(rows.length)out.push(rpTable(['Group case',{t:'Gap to business value',num:true},{t:'Price to value',num:true},{t:'Worth',num:true}],rows,{cls:'cr-few'}));
-  const li=[];
-  records(k.groups).forEach(g=>li.push(`<b>${esc(rpPlain(g.name,C))}</b>${g.role?`: ${esc(rpLow(rpPlain(g.role,C)))}`:''}${g.controller&&!String(g.name).includes(g.controller)?`, controlled by ${esc(rpPlain(g.controller,C))}`:''}.${g.note?` ${esc(rpCap(rpPlain(g.note,C)))}.`:''}`));
+  const li=[],own1=t=>rpPlain(String(t||'').replace(/\s*\(S\d{1,3}(?:, ?S\d{1,3})*\)/g,''),C),src=records(k.sources);      // the marks are those of the register, not of this report
+  records(k.groups).forEach(g=>li.push(`<b>${esc(rpPlain(g.name,C))}</b>${g.role?`: ${esc(rpLow(rpPlain(g.role,C)))}`:''}${g.controller&&!String(g.name).includes(g.controller)?`, controlled by ${esc(rpPlain(g.controller,C))}`:''}.${g.note?` ${esc(rpCap(own1(g.note)))}.`:''}`));
   const h=asRecord(k.hsc);if(h.listed===true)li.push(`The exchange lists the share among those held by very few owners${h.asof?`, as of ${esc(rpDay(h.asof))}`:''}.`);
   const f=asRecord(k.free_float);if(validNumber(f.free_float_pct))li.push(`Free float ${esc(fmt(f.free_float_pct,1))}%${f.compliant===false?`, below the rule${validNumber(f.next_step_pct)?`: it must reach ${esc(fmt(f.next_step_pct,1))}%${f.next_step_by?` by ${esc(rpDay(f.next_step_by))}`:''}`:''}`:f.compliant===true?', within the rule':''}.`);
   records(k.adjustments).forEach(a=>{if(a.why)li.push(`${esc(rpCap(rpPlain(a.why,C)))}${validNumber(a.value)?`. The desk lets a further ${esc(fmt(Number(a.value)*100,0))}% of the gap close for it`:''}.`);});
-  records(k.enforcement).forEach(e=>li.push(`${esc(rpDay(e.date))}, ${esc(e.body||'the regulator')}: ${esc(rpPlain(e.note,C))}.`));
-  records(k.events).concat(records(k.index_deletions)).forEach(e=>li.push(`${esc(rpDay(e.date))}: ${e.index?`${esc(e.index)}, `:''}${esc(rpPlain(e.note,C))}.`));
+  records(k.enforcement).forEach(e=>li.push(`${esc(rpDay(e.date))}, ${esc(e.body||'the regulator')}: ${esc(own1(e.note))}.`));
+  records(k.events).concat(records(k.index_deletions)).forEach(e=>li.push(`${esc(rpDay(e.date))}: ${e.index?`${esc(e.index)}, `:''}${esc(own1(e.note))}.`));
   if(li.length)out.push(`<ul class="cr-list">${li.map(t=>`<li>${t}</li>`).join('')}</ul>`);
+  if(src.length)out.push(`<p class="cr-u">The notices and articles behind this:</p><ul class="cr-list cr-u">${src.map(s=>{const t=esc(rpTitle(s,C));return `<li>${rpWeb(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${t}</a>`:t}${s.publisher?`, ${esc(rpPub(s.publisher,C))}`:''}${s.date?`, ${esc(rpDay(s.date))}`:''}</li>`;}).join('')}</ul>`);
   return out.length?{title:'The group behind the share',body:out.join(''),source:`South Research register of groups${k.registry_asof?`, ${day(k.registry_asof)}`:''}`,size:'full'}:null;
 }
 function rpPrice(C){
@@ -1127,7 +1137,8 @@ function rpReview(C){                             // [{key, title, intro, html}]
   const led=ch.filter(c=>/^L\d/.test(String(c.id||''))),red=ch.filter(c=>!led.includes(c)),by=c=>led.includes(c)?p.lead||'The sector lead':p.red||'Reviewer',no=c=>/^[A-Z]\d{1,3}$/.test(String(c.id||''))?c.id:'';      // C points come from the red team, L points from the sector lead who sent the report back
   const line=c=>[no(c),c.section?`on ${rpLow(rpPlain(c.section,C)).replace(/^(\d)/,'section $1')}`:'',rpSev[c.severity]||'',rpAns[c.response]||''].filter(Boolean).join(', ');
   if(ch.length){
-    const intro=[red.length?`<b>${esc(p.red||'The reviewer')}</b> attacked the draft and raised ${esc(rpCounts(red))}`:'',led.length?`<b>${esc(p.lead||'The sector lead')}</b> sent the report back before signing it, with ${esc(rpCounts(led))}`:'',ch.some(no)?'Other notes name the points by their number.':''].filter(Boolean).join(' ');
+    const at=ymd(r.attacked_at),late=at&&dayMs(C.date)-dayMs(r.attacked_at)>14*864e5;
+    const intro=[red.length?`<b>${esc(p.red||'The reviewer')}</b> attacked the draft${at?` on ${esc(day(r.attacked_at))}`:''} and raised ${esc(rpCounts(red))}${late?' The report was finished later; its newest changes have not been attacked yet.':''}`:'',led.length?`<b>${esc(p.lead||'The sector lead')}</b> sent the report back before signing it, with ${esc(rpCounts(led))}`:'',ch.some(no)?'Other notes name the points by their number.':''].filter(Boolean).join(' ');
     out.push({key:'attack',title:'The attack and the answers',face:p.red,intro,html:ch.map(c=>{const top=rpTopic(c.category),q=`<p class="cr-p"><b>${esc(by(c))}:</b> ${rpUp(rpInline(c.challenge,C))}</p>`,a=c.answer?`<p class="cr-p"><b>Analyst:</b> ${rpUp(rpInline(c.answer,C))}</p>`:'';
       return F?`<h4>${esc(top)} <span class="cr-u">${esc(line(c))}</span></h4>${q}${a}`:`<details class="rsec cr-ch"><summary><span class="cr-cht">${esc(top)}</span> <span class="cr-u">${esc(line(c))}</span><span class="cr-chx">${esc(rpCut(rpCap(rpPlain(c.challenge,C)),170))}</span></summary><div class="cr-duel"><div>${q}</div><div>${a}</div></div></details>`;}).join('')});
   }

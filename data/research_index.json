@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "asof": "2026-12-28T11:03:20+07:00",
+  "asof": "2026-12-28T12:20:04+07:00",
   "counts": {
     "theses": 93,
     "ideas": 99,
@@ -1746,7 +1746,7 @@
           "2026-12-18T13:18"
         ]
       ],
-      "kill_reason": "The stock trades too little for the fund's rules.",
+      "kill_reason": "The fund's rules did not allow it to buy this share at the time: it traded too little, or it was not on the fund's list.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-indo-rals-001",
       "kill_move_pct": -0.5
@@ -2788,8 +2788,8 @@
       "kelly_full_pct": 82.3,
       "pm_pct": 2.5,
       "has_model": true,
-      "entry_state": "not staged",
-      "entry_why": "a buy ticket is already working",
+      "entry_state": "taken back",
+      "entry_why": null,
       "stages": [
         [
           "draft",
@@ -3864,7 +3864,7 @@
           "2026-11-09T13:49"
         ]
       ],
-      "kill_reason": "The stock trades too little for the fund's rules.",
+      "kill_reason": "The fund's rules did not allow it to buy this share at the time: it traded too little, or it was not on the fund's list.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-indo-iata-001",
       "kill_move_pct": 15.1
@@ -6230,7 +6230,7 @@
           "2026-08-19T13:33"
         ]
       ],
-      "kill_reason": "The stock trades too little for the fund's rules.",
+      "kill_reason": "The fund's rules did not allow it to buy this share at the time: it traded too little, or it was not on the fund's list.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-indo-dsng-002",
       "kill_move_pct": -11.4
@@ -7116,16 +7116,6 @@
     },
     {
       "book": "INDO",
-      "ticker": "EXCL.JK",
-      "name": "XLSmart Telecom Sejahtera",
-      "verdict": "ADVANCE",
-      "regime": "NEUTRAL",
-      "sleeve": "COVERAGE",
-      "asof": "2026-12-25",
-      "doc": "research_doc_idea_indo-excl"
-    },
-    {
-      "book": "INDO",
       "ticker": "NOBU.JK",
       "name": "NOBU.JK",
       "verdict": "WATCH",
@@ -7866,6 +7856,16 @@
     },
     {
       "book": "INDO",
+      "ticker": "EXCL.JK",
+      "name": "XLSmart Telecom Sejahtera",
+      "verdict": "PROMOTED",
+      "regime": "NEUTRAL",
+      "sleeve": "COVERAGE",
+      "asof": "2026-11-08",
+      "doc": "research_doc_idea_indo-excl"
+    },
+    {
+      "book": "INDO",
       "ticker": "ICBP.JK",
       "name": "Indofood CBP",
       "verdict": "PROMOTED",
@@ -8075,6 +8075,7 @@
       },
       "price": 352.79998779296875,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-0700HK-001",
@@ -8114,6 +8115,7 @@
       },
       "price": 345.6700134277344,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-AAPL-001",
@@ -8159,6 +8161,7 @@
       },
       "price": 292.6199951171875,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-ABBV-001",
@@ -8204,6 +8207,7 @@
       },
       "price": 481.1000061035156,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-AMD-001",
@@ -8257,6 +8261,7 @@
       },
       "price": 47.45000076293945,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-BAC-001",
@@ -8293,6 +8298,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8316,6 +8322,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8342,6 +8349,7 @@
       },
       "price": 1051.81005859375,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-COST-001",
@@ -8378,6 +8386,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8401,6 +8410,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8427,6 +8437,7 @@
       },
       "price": 311.5,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-JPM-001",
@@ -8463,6 +8474,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8486,6 +8498,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8509,6 +8522,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8532,6 +8546,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8564,6 +8579,7 @@
       },
       "price": 138.86000061035156,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-MRK-001",
@@ -8603,6 +8619,7 @@
       },
       "price": 168.66000366210938,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-MS-001",
@@ -8656,6 +8673,7 @@
       },
       "price": 466.6300048828125,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-MSFT-001",
@@ -8695,6 +8713,7 @@
       },
       "price": 19.040000915527344,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-MUFG-001",
@@ -8734,6 +8753,7 @@
       },
       "price": 582.239990234375,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-NOC-001",
@@ -8781,6 +8801,7 @@
       },
       "price": 39.61000061035156,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "PASS_REDUCED",
       "kill": {
         "thesis_id": "T-GLOBAL-NVO-001",
@@ -8817,6 +8838,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8840,6 +8862,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -8880,6 +8903,7 @@
       },
       "price": 164.86000061035156,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-QCOM-001",
@@ -8925,6 +8949,7 @@
       },
       "price": 205.02999877929688,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-SAP-001",
@@ -8961,6 +8986,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9009,6 +9035,7 @@
       },
       "price": 22.139999389648438,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-SMFG-001",
@@ -9054,6 +9081,7 @@
       },
       "price": 26.559999465942383,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-SONY-001",
@@ -9107,6 +9135,7 @@
       },
       "price": 348.1099853515625,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "PASS_REDUCED",
       "kill": {
         "thesis_id": "T-GLOBAL-TSM-001",
@@ -9154,6 +9183,7 @@
       },
       "price": 293.69000244140625,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-TXN-001",
@@ -9193,6 +9223,7 @@
       },
       "price": 350.3500061035156,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-UNH-001",
@@ -9229,6 +9260,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9255,6 +9287,7 @@
       },
       "price": 160.16000366210938,
       "price_asof": "2026-12-24",
+      "price_intraday": false,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-GLOBAL-XOM-001",
@@ -9308,6 +9341,7 @@
       },
       "price": 9150.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-AADI-001",
@@ -9353,6 +9387,7 @@
       },
       "price": 9400.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -9385,6 +9420,7 @@
       },
       "price": 372.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-ACES-001",
@@ -9421,6 +9457,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9453,6 +9490,7 @@
       },
       "price": 1205.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -9493,6 +9531,7 @@
       },
       "price": 1075.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-AMRT-002",
@@ -9538,6 +9577,7 @@
       },
       "price": 2540.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -9561,6 +9601,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9601,6 +9642,7 @@
       },
       "price": 5650.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-ASII-001",
@@ -9646,6 +9688,7 @@
       },
       "price": 2800.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -9678,6 +9721,7 @@
       },
       "price": 326.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-AVIA-001",
@@ -9723,6 +9767,7 @@
       },
       "price": 3300.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-BBNI-001",
@@ -9768,6 +9813,7 @@
       },
       "price": 2990.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -9791,6 +9837,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9814,6 +9861,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9837,6 +9885,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9869,6 +9918,7 @@
       },
       "price": 3970.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "REVISE",
       "kill": null
     },
@@ -9892,6 +9942,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9915,6 +9966,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9938,6 +9990,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9961,6 +10014,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -9984,6 +10038,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -10007,6 +10062,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -10039,6 +10095,7 @@
       },
       "price": 2140.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -10062,6 +10119,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -10094,6 +10152,7 @@
       },
       "price": 444.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "REVISE",
       "kill": null
     },
@@ -10120,6 +10179,7 @@
       },
       "price": 230.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-DEWA-001",
@@ -10173,6 +10233,7 @@
       },
       "price": 154.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-DMAS-001",
@@ -10226,6 +10287,7 @@
       },
       "price": 1205.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-DSNG-001",
@@ -10287,6 +10349,7 @@
       },
       "price": 590.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-ELSA-001",
@@ -10323,6 +10386,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -10355,6 +10419,7 @@
       },
       "price": 468.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -10387,6 +10452,7 @@
       },
       "price": 464.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-ESSA-001",
@@ -10420,8 +10486,8 @@
       ],
       "ideas": [
         {
-          "verdict": "ADVANCE",
-          "asof": "2026-12-25",
+          "verdict": "PROMOTED",
+          "asof": "2026-11-08",
           "doc": "research_doc_idea_indo-excl"
         }
       ],
@@ -10432,6 +10498,7 @@
       },
       "price": 1795.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-EXCL-001",
@@ -10477,6 +10544,7 @@
       },
       "price": 16950.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-GGRM-001",
@@ -10522,6 +10590,7 @@
       },
       "price": 1085.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -10545,6 +10614,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -10568,6 +10638,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -10591,6 +10662,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -10623,6 +10695,7 @@
       },
       "price": 675.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-HMSP-001",
@@ -10668,6 +10741,7 @@
       },
       "price": 84.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-IATA-001",
@@ -10713,6 +10787,7 @@
       },
       "price": 6975.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -10745,6 +10820,7 @@
       },
       "price": 7250.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-INDF-001",
@@ -10781,6 +10857,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -10804,6 +10881,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -10836,6 +10914,7 @@
       },
       "price": 1355.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-ISAT-001",
@@ -10881,6 +10960,7 @@
       },
       "price": 24925.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-ITMG-001",
@@ -10926,6 +11006,7 @@
       },
       "price": 1265.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -10974,6 +11055,7 @@
       },
       "price": 2790.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-JSMR-001",
@@ -11010,6 +11092,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11058,6 +11141,7 @@
       },
       "price": 775.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-KLBF-001",
@@ -11094,6 +11178,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11126,6 +11211,7 @@
       },
       "price": 1660.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -11166,6 +11252,7 @@
       },
       "price": 1395.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": {
         "thesis_id": "T-INDO-LSIP-001",
@@ -11211,6 +11298,7 @@
       },
       "price": 565.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-MAPA-001",
@@ -11247,6 +11335,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11279,6 +11368,7 @@
       },
       "price": 1110.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -11305,6 +11395,7 @@
       },
       "price": 230.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-MIDI-001",
@@ -11341,6 +11432,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11364,6 +11456,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11387,6 +11480,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11419,6 +11513,7 @@
       },
       "price": 780.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-PGEO-001",
@@ -11464,6 +11559,7 @@
       },
       "price": 720.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-PNBN-001",
@@ -11500,6 +11596,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11540,6 +11637,7 @@
       },
       "price": 2890.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -11563,6 +11661,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11595,6 +11694,7 @@
       },
       "price": 368.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-RALS-001",
@@ -11631,6 +11731,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11663,6 +11764,7 @@
       },
       "price": 1710.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -11695,6 +11797,7 @@
       },
       "price": 965.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-SSMS-001",
@@ -11748,6 +11851,7 @@
       },
       "price": 1715.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-TAPG-001",
@@ -11793,6 +11897,7 @@
       },
       "price": 2850.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -11825,6 +11930,7 @@
       },
       "price": 4690.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-TKIM-001",
@@ -11886,6 +11992,7 @@
       },
       "price": 374.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "KILL",
       "kill": {
         "thesis_id": "T-INDO-TOWR-001",
@@ -11931,6 +12038,7 @@
       },
       "price": 24975.0,
       "price_asof": "2026-12-28",
+      "price_intraday": true,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
     },
@@ -11954,6 +12062,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -11977,6 +12086,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     },
@@ -12000,6 +12110,7 @@
       },
       "price": null,
       "price_asof": null,
+      "price_intraday": false,
       "latest_verdict": null,
       "kill": null
     }

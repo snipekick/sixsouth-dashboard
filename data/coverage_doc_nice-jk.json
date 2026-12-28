@@ -315,7 +315,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-28T02:35:41+07:00"
+    "rendered_at": "2026-12-28T12:16:44+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -3033,7 +3033,7 @@
       },
       "value": null,
       "lt": 2500.0,
-      "basis": "Ore sales in kt wmt. FY2023A actual was 2.01m wmt (F1/S2) and management guided 2.5m wmt for both 2025 and 2026 (F3/S2), with 1.8m wmt the 2024 target (F2/S2). The base case holds the company's own 2,500 kt plan flat: it is the only volume number the company has published for the forecast years, and FY2025A revenue of Rp1,177.7bn (S0) back-solves to between 2.5m and 3.0m wmt depending on the realised price, so 2,500 kt is the conservative end of that band and neither above nor below the last actual on the plan price. Growth beyond the plan is not assumed anywhere in the base; the bull case carries a five percent uplift on the plan. Life comes from the reserve line (F15, an explicit construction \u2014 see params_basis): the plan rate is held at 2,500 kt for the full twenty-year horizon and the opening reserve of 25,000 kt depletes it, so the engine caps volume at the remaining reserve and the mine runs out inside the model at a ten-year life in the base. Bear and bull shorten and lengthen the reserve (half and double) rather than the plan rate, so the cap bites at a five-year and a twenty-year life.",
+      "basis": "Ore sales in kt wmt. FY2023A actual was 2.01m wmt [S2] and management guided 2.5m wmt for both 2025 and 2026 [S2], with 1.8m wmt the 2024 target [S2]. The base case holds the company's own 2,500 kt plan flat: it is the only volume number the company has published for the forecast years, and FY2025A revenue of Rp1,177.7bn (S0) back-solves to between 2.5m and 3.0m wmt depending on the realised price, so 2,500 kt is the conservative end of that band and neither above nor below the last actual on the plan price. Growth beyond the plan is not assumed anywhere in the base; the bull case carries a five percent uplift on the plan. Life comes from the reserve line (an explicit construction \u2014 see params_basis [S15]): the plan rate is held at 2,500 kt for the full twenty-year horizon and the opening reserve of 25,000 kt depletes it, so the engine caps volume at the remaining reserve and the mine runs out inside the model at a ten-year life in the base. Bear and bull shorten and lengthen the reserve (half and double) rather than the plan rate, so the cap bites at a five-year and a twenty-year life.",
       "sources": [
         "S0",
         "S2",
@@ -3605,6 +3605,7 @@
         "answer": "Section 4 life-bound paragraph rewritten: SELL only on the ten-year base construction and holding out to roughly a fifteen-year life; at a twenty-year life the value reaches roughly the current price, i.e. about zero return and a hold. Kept 'no upside even at twenty years' as the true statement and removed 'SELL across the full life range'."
       }
     ],
+    "attacked_at": "2026-11-13",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -3746,7 +3747,7 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "cannot re-price the last actual year: volume FY2025A",
-          "justification": "FY2025A ore volume is not disclosed in any archived source: akp.co.id renders client-side and refused automated fetches, and the company last guided 2.5m wmt for 2025-2026 (F3/S2), so the gate has no volume series to re-price the last actual year with. The base now uses the guidance rate rather than a back-solve from revenue, so the forecast year no longer depends on that derivation [S2]."
+          "justification": "FY2025A ore volume is not disclosed in any archived source: akp.co.id renders client-side and refused automated fetches, and the company last guided 2.5m wmt for 2025-2026 [S2], so the gate has no volume series to re-price the last actual year with. The base now uses the guidance rate rather than a back-solve from revenue, so the forecast year no longer depends on that derivation [S2]."
         },
         {
           "id": "drift.capex_unit",
@@ -3760,7 +3761,7 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "expected return -45%: name the two or three sourced drivers that produce it and what today's price implies (reverse DCF)",
-          "justification": "The expected return is deeply negative because three sourced drivers combine: the constructed reserve gives a ten-year mine life at the company's own 2,500 kt plan [S15][F3], the price is already above the modelled through-cycle value because the stock has re-rated since the 2024 IPO at Rp438 [S11], and the balance sheet carries Rp256.8bn of gross debt against Rp35.0bn of cash at 30 September 2026 [S0], so the equity is thin relative to the DCF. The reverse DCF says today's price implies a nickel price and a mine life that the reserve construction does not support; section 4 states the implied value, and the target is the DCF value, not a price forecast [S0][S11][S15]."
+          "justification": "The expected return is deeply negative because three sourced drivers combine: the constructed reserve gives a ten-year mine life at the company's own 2,500 kt plan [S15][S2], the price is already above the modelled through-cycle value because the stock has re-rated since the 2024 IPO at Rp438 [S11], and the balance sheet carries Rp256.8bn of gross debt against Rp35.0bn of cash at 30 September 2026 [S0], so the equity is thin relative to the DCF. The reverse DCF says today's price implies a nickel price and a mine life that the reserve construction does not support; section 4 states the implied value, and the target is the DCF value, not a price forecast [S0][S11][S15]."
         },
         {
           "id": "weights.changed",

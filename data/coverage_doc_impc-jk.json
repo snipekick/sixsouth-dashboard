@@ -407,7 +407,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-28T02:35:31+07:00"
+    "rendered_at": "2026-12-28T12:16:32+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -537,7 +537,7 @@
         "values": {
           "FY2023A": 4.5,
           "FY2024A": 0.0,
-          "FY2025A": 5.0,
+          "FY2025A": 0.0,
           "FY2026E": 5.442971,
           "FY2027E": 6.273096,
           "FY2028E": 7.086234
@@ -915,7 +915,7 @@
       "FY2025A": {
         "pe": 68.628769,
         "pbv": 12.522874,
-        "div_yield": 0.006452,
+        "div_yield": 0.0,
         "ev_ebitda": 41.624257
       },
       "FY2026E": {
@@ -1392,7 +1392,7 @@
             "FY2022A": 33.0,
             "FY2023A": 4.5,
             "FY2024A": 0.0,
-            "FY2025A": 5.0,
+            "FY2025A": 0.0,
             "FY2026E": 5.442971,
             "FY2027E": 6.273096,
             "FY2028E": 7.086234,
@@ -1881,7 +1881,7 @@
             "FY2022A": 5.825551,
             "FY2023A": 0.545361,
             "FY2024A": 0.0,
-            "FY2025A": 0.442766,
+            "FY2025A": 0.0,
             "FY2026E": 0.35,
             "FY2027E": 0.35,
             "FY2028E": 0.35,
@@ -2314,7 +2314,7 @@
       },
       "value": null,
       "lt": 0.36,
-      "basis": "Trade operating working capital from the LK is Rp1,683.6bn at 31 Dec 2025 (trade receivables 787.3 including Rp56.7bn related-party + inventories 1,279.0 - trade payables 382.8, F44) = 39.4% of revenue; at 30 Sep 2026 it is Rp1,807.2bn (receivables 786.3 + inventories 1,446.6 - payables 425.7) = 36.4% of LTM revenue. We hold 36% from FY2026E, the current balance-sheet ratio, rather than the 31.9% in the data pack (which nets prepayments and other current items) or the FY2025 39.4% peak.",
+      "basis": "Trade operating working capital from the LK is Rp1,683.6bn at 31 Dec 2025 (trade receivables 787.3 including Rp56.7bn related-party + inventories 1,279.0 - trade payables 382.8 [S7]) = 39.4% of revenue; at 30 Sep 2026 it is Rp1,807.2bn (receivables 786.3 + inventories 1,446.6 - payables 425.7) = 36.4% of LTM revenue. We hold 36% from FY2026E, the current balance-sheet ratio, rather than the 31.9% in the data pack (which nets prepayments and other current items) or the FY2025 39.4% peak.",
       "sources": [
         "S7",
         "S8",
@@ -2383,7 +2383,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "Zero: 9M2026 shows net bank borrowing roughly flat (short-term loans drawn Rp1,583bn against Rp1,426bn repaid, long-term receipts Rp63bn against Rp195bn repaid, S8) and no new long-term facility; the one-off Rp451.7bn treasury-share purchase (F47) is a cash outflow already inside the 30 Sep 2026 net debt used in the valuation bridge, so it is not modelled again as borrowing.",
+      "basis": "Zero: 9M2026 shows net bank borrowing roughly flat (short-term loans drawn Rp1,583bn against Rp1,426bn repaid, long-term receipts Rp63bn against Rp195bn repaid, S8) and no new long-term facility; the one-off Rp451.7bn treasury-share purchase [S8] is a cash outflow already inside the 30 Sep 2026 net debt used in the valuation bridge, so it is not modelled again as borrowing.",
       "sources": [
         "S8"
       ],
@@ -2402,7 +2402,7 @@
       },
       "value": null,
       "lt": 0.0,
-      "basis": "Zero here because the recurring stream is already carried inside opex_pct, net of SG&A: other income - net was Rp66.9bn less Rp21.6bn expenses in FY2025 (S7) and Rp54.6bn in 9M2026 (F50), i.e. 1.3-1.5% of revenue in consecutive periods. Adding it again below EBIT would double count.",
+      "basis": "Zero here because the recurring stream is already carried inside opex_pct, net of SG&A: other income - net was Rp66.9bn less Rp21.6bn expenses in FY2025 (S7) and Rp54.6bn in 9M2026 [S8], i.e. 1.3-1.5% of revenue in consecutive periods. Adding it again below EBIT would double count.",
       "sources": [
         "S7",
         "S8"
@@ -2585,6 +2585,7 @@
         "answer": "The reverse DCF is now described as a sustained path: 32.9% growth in FY2027E, high twenties to FY2030E and mid twenties to FY2035E, or a discount rate below the 7.45% sovereign yield. The multiple-survival test now states that terminal value capitalises FY2035 EBITDA in single digits against 30.8x entry [S0]."
       }
     ],
+    "attacked_at": "2026-11-13",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2809,6 +2810,11 @@
       "url": "https://investasi.kontan.co.id/news/impack-pratama-impc-kerek-target-laba-di-atas-rp-800-miliar-hingga-akhir-2026"
     }
   ],
-  "corrections": [],
+  "corrections": [
+    {
+      "date": "2026-12-28",
+      "note": "Some past dividends per share stood in the wrong year, because we had sorted them by the day of payment. For 2025 the page said Rp5; none was declared for that year. The target does not rest on them and stays as it was."
+    }
+  ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."
 }

@@ -383,7 +383,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-28T02:35:19+07:00"
+    "rendered_at": "2026-12-28T12:16:13+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -499,7 +499,7 @@
         "unit": "ps",
         "values": {
           "FY2023A": 70.15,
-          "FY2024A": 74.0,
+          "FY2024A": 34.5,
           "FY2025A": 85.7,
           "FY2026E": 92.432013,
           "FY2027E": 99.83325,
@@ -1234,7 +1234,7 @@
           "values": {
             "FY2022A": 92.5,
             "FY2023A": 70.15,
-            "FY2024A": 74.0,
+            "FY2024A": 34.5,
             "FY2025A": 85.7,
             "FY2026E": 92.432013,
             "FY2027E": 99.83325,
@@ -1366,7 +1366,7 @@
           "values": {
             "FY2022A": 0.40037,
             "FY2023A": 0.500113,
-            "FY2024A": 0.537142,
+            "FY2024A": 0.250424,
             "FY2025A": 0.550173,
             "FY2026E": 0.55,
             "FY2027E": 0.55,
@@ -1693,7 +1693,7 @@
       },
       "value": null,
       "lt": 0.128,
-      "basis": "FY2026E is anchored to the OBSERVED 9M-2026 profit of Rp1,010bn (S2, F9) plus a fourth quarter at 15% below the nine-month quarterly average, mirroring the Q4-2025 shortfall (Q4-2025 ran about 19% under its own 9M run-rate). That is about Rp1,295bn on opening equity of Rp9,959bn, i.e. 13.0%, and it assumes NO provision release: the through-cycle cost of risk is held flat because neither the pack nor the releases disclose provisions or NPF [S0, S2]. FY2027E-30E hold 12.8-13.2% as income grows 3-4% and no further normalisation is credited.",
+      "basis": "FY2026E is anchored to the OBSERVED 9M-2026 profit of Rp1,010bn [S2] plus a fourth quarter at 15% below the nine-month quarterly average, mirroring the Q4-2025 shortfall (Q4-2025 ran about 19% under its own 9M run-rate). That is about Rp1,295bn on opening equity of Rp9,959bn, i.e. 13.0%, and it assumes NO provision release: the through-cycle cost of risk is held flat because neither the pack nor the releases disclose provisions or NPF [S0, S2]. FY2027E-30E hold 12.8-13.2% as income grows 3-4% and no further normalisation is credited.",
       "sources": [
         "S0",
         "S2"
@@ -1732,7 +1732,7 @@
       },
       "value": null,
       "lt": 0.55,
-      "basis": "The FY2025 dividend declared at the April 2026 AGM was Rp85.70 per share, Rp660bn in total, 55% of the Rp1.2trn profit (S6, F13, F14). We hold 55% because that is the observed policy and the 59% CAR (S2) is far above any regulatory or growth requirement; the bull case, not the base, tests a 65% payout.",
+      "basis": "The FY2025 dividend declared at the April 2026 AGM was Rp85.70 per share, Rp660bn in total, 55% of the Rp1.2trn profit [S6]. We hold 55% because that is the observed policy and the 59% CAR (S2) is far above any regulatory or growth requirement; the bull case, not the base, tests a 65% payout.",
       "sources": [
         "S6",
         "S2"
@@ -1929,6 +1929,7 @@
         "answer": "Section 3 now says equity is carried to IDR10,593.5bn after deducting IDR660.2bn of cash dividends, which is the Rp85.70 per share FY2025 dividend approved in April 2026 and paid during 2026, and states that the Rp92.43 FY2026E declared DPS is deducted in the following year's roll [S0][S6]. The equity roll itself is unchanged."
       }
     ],
+    "attacked_at": "2026-11-10",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2038,7 +2039,7 @@
           "id": "scenario.mirror",
           "severity": "BLOCK",
           "justified": true,
-          "message": "bear and bull shock different drivers (bear only [], bull only ['a.payout'])",
+          "message": "the bear and the bull case move different inputs: only the bull case moves a.payout",
           "justification": "The two core shocks ARE mirrored - ROE plus or minus 2.5pp and revenue growth plus or minus 3pp. The payout shock is one-sided on purpose and is sourced: the bank carries a 59% CAR at 30 Sep 2026 [S2], roughly two and a half times the requirement, so retained capital has no funding use; there is no bear-side payout shock because a board cannot pay out less than the 55% it has just declared [S6]. The asymmetry is therefore in the capital return, not in the operating drivers, and the base case keeps the observed policy."
         },
         {
@@ -2046,7 +2047,7 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "dps FY2025A restated at 1.85x the data pack: say why the pack is wrong",
-          "justification": "The pack records only the final tranche of the FY2025 dividend (Rp46.20 per share) because the interim of Rp39.50 was paid in November 2025 and lands in a different twelve-month window. The company declared a full-year dividend of Rp85.70 per share and Rp660bn in total at the April 2026 annual meeting [S6, F13, F14], so the fact restates the declared DPS, not a forecast."
+          "justification": "The pack records only the final tranche of the FY2025 dividend (Rp46.20 per share) because the interim of Rp39.50 was paid in November 2025 and lands in a different twelve-month window. The company declared a full-year dividend of Rp85.70 per share and Rp660bn in total at the April 2026 annual meeting [S6], so the fact restates the declared DPS, not a forecast."
         },
         {
           "id": "extreme_call",
@@ -2089,6 +2090,11 @@
       "url": "https://www.idxchannel.com/syariah/btpn-syariah-berangkatkan-383-nasabah-umroh-sebagai-apresiasi-atas-pertumbuhan-dan-inspirasi"
     }
   ],
-  "corrections": [],
+  "corrections": [
+    {
+      "date": "2026-12-28",
+      "note": "Some past dividends per share stood in the wrong year, because we had sorted them by the day of payment. For 2024 the page said Rp74; Rp34.5 was declared for that year. The target does not rest on them and stays as it was."
+    }
+  ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."
 }

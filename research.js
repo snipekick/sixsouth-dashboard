@@ -155,8 +155,8 @@ const pmOf=b=>shell(()=>persona('PM_'+b))||'the portfolio manager';
 const Cap=s=>{const t=String(s||'');return t?t[0].toUpperCase()+t.slice(1):'';};
 const yes=t=>String(t&&t.verdict||'').startsWith('PASS');
 const held=t=>!!t&&t.status==='live'&&yes(t)&&(shell(()=>H.INDO||H.GLOBAL)?heldSet().has(t.ticker):true);
-const stateOf=t=>!yes(t)?'':held(t)?'held':t.status==='withdrawn'?'withdrawn':({staged:'ordered',waiting:'waiting',blocked:'blocked'}[t.entry_state])||'none';
-const stateWord=s=>s==='held'?'Held':s==='ordered'?ENTRY.staged:s==='waiting'?ENTRY.waiting:s==='blocked'?ENTRY.blocked:s==='none'?ENTRY['not staged']:s==='withdrawn'?'Withdrawn before a purchase':'';
+const stateOf=t=>!yes(t)?'':held(t)?'held':t.status==='withdrawn'?'withdrawn':({staged:'ordered',waiting:'waiting',blocked:'blocked','taken back':'back'}[t.entry_state])||'none';
+const stateWord=s=>s==='held'?'Held':s==='ordered'?ENTRY.staged:s==='waiting'?ENTRY.waiting:s==='blocked'?ENTRY.blocked:s==='back'?ENTRY['taken back']:s==='none'?ENTRY['not staged']:s==='withdrawn'?'Withdrawn before a purchase':'';
 const RULING=/^(judged|killed|verdict_stamped|judge_restamp)$/;
 const lastRuling=t=>{const s=asArray(t&&t.stages).map(asArray),j=personaOf('JUDGE');for(let i=s.length-1;i>=0;i--)if(RULING.test(s[i][0])||(j&&s[i][0]==='revision'&&s[i][1]===j))return s[i];return null;};
 const ruledAt=t=>{const r=lastRuling(t);return String((r&&r[2])||(t&&(t.judged||t.drafted))||'');};
@@ -376,7 +376,7 @@ function funnel(ix){
   const ideas=records(ix.ideas),th=records(ix.theses),ap=th.filter(yes),is=(a,k,v)=>a.filter(x=>x[k]===v).length,st=s=>ap.filter(t=>stateOf(t)===s).length;
   const rows=[[ideas.length,plural(ideas.length,'idea card').replace(/^\S+ /,''),'#research/ideas',[['go',IDEA.PROMOTED,is(ideas,'verdict','PROMOTED'),'PROMOTED'],['on','Next in line',is(ideas,'verdict','ADVANCE'),'ADVANCE'],['wt',IDEA.WATCH,is(ideas,'verdict','WATCH'),'WATCH'],['no',IDEA.DISCARD,is(ideas,'verdict','DISCARD'),'DISCARD']].map(p=>[p[0],p[1],p[2],'#research/ideas?state='+p[3]])],
     [th.length,th.length===1?'case written':'cases written','#research/theses',[['go','Approved',ap.length,'PASS'],['on','Sent back',is(th,'verdict','REVISE'),'REVISE'],['no','Rejected',is(th,'verdict','KILL'),'KILL'],['wt','Not ruled on yet',th.filter(t=>!t.verdict).length,'NONE']].map(p=>[p[0],p[1],p[2],'#research/theses?ruling='+p[3]])],
-    [ap.length,'approved','#research/theses?ruling=PASS',[['go','Held',st('held'),'HELD'],['on','Order placed',st('ordered'),'ORDERED'],['wt','No order yet',st('waiting')+st('none')+st('blocked'),'WAITING'],['no','Withdrawn',st('withdrawn'),'WITHDRAWN']].map(p=>[p[0],p[1],p[2],'#research/theses?ruling='+p[3]])]];
+    [ap.length,'approved','#research/theses?ruling=PASS',[['go','Held',st('held'),'HELD'],['on','Order placed',st('ordered'),'ORDERED'],['wt','No order yet',st('waiting')+st('none')+st('blocked')+st('back'),'WAITING'],['no','Withdrawn',st('withdrawn'),'WITHDRAWN']].map(p=>[p[0],p[1],p[2],'#research/theses?ruling='+p[3]])]];
   const top=Math.max(1,...rows.map(r=>r[0]));
   return W=>{
     const wide=W>=700,unit=(wide?W-164:W)/top,w=n=>Math.max(3,n*unit-2).toFixed(1);
@@ -458,10 +458,11 @@ const newestFirst=a=>a.slice().sort((x,y)=>ruledAt(x)<ruledAt(y)?1:-1);
 function waitingRows(ix){return records(ix.theses).filter(t=>yes(t)&&!held(t)&&/^(judged|live)$/.test(t.status)).map(t=>({t,g:gapTo(t)})).sort((a,b)=>(b.g==null?-1e3:b.g)-(a.g==null?-1e3:a.g));}
 const inRange=g=>g!=null&&g>=-.05;
 function waitingLine(w){                 // one sentence: who is at its price, how far the others are
-  const near=w.filter(x=>inRange(x.g)),far=w.filter(x=>x.g!=null&&!inRange(x.g)),f=x=>`${fmt(-x.g,1)}%`;
-  if(!near.length&&!far.length)return'No current price is on file for these shares, so the distance is not known.';
+  const back=w.filter(x=>stateOf(x.t)==='back'),rest=w.filter(x=>!back.includes(x)),near=rest.filter(x=>inRange(x.g)),far=rest.filter(x=>x.g!=null&&!inRange(x.g)),f=x=>`${fmt(-x.g,1)}%`;
+  const anew=back.length?`${list(back.map(x=>nm(x.t)))} ${back.length===1?'waits':'wait'} for a new decision of the portfolio manager.`:'';
+  if(!near.length&&!far.length)return anew||'No current price is on file for these shares, so the distance is not known.';
   const a=!near.length?'No share is cheap enough to buy today.':near.length>3?`${far.length?`${fmt0(near.length)} of them`:`All ${fmt0(near.length)}`} are cheap enough to buy today.`:`${list(near.map(x=>nm(x.t)))} ${near.length===1?'is':'are'} cheap enough to buy today.`;
-  return a+(!far.length?'':far.length===1?` ${nm(far[0].t)} has to fall ${f(far[0])} first.`:` ${near.length?'The other':'All'} ${fmt0(far.length)} have to fall first, by ${f(far[0])}${f(far[0])===f(far[far.length-1])?' each':` to ${f(far[far.length-1])}`}.`);
+  return a+(!far.length?'':far.length===1?` ${nm(far[0].t)} has to fall ${f(far[0])} first.`:` ${near.length?'The other':'All'} ${fmt0(far.length)} have to fall first, by ${f(far[0])}${f(far[0])===f(far[far.length-1])?' each':` to ${f(far[far.length-1])}`}.`)+(anew?' '+anew:'');
 }
 function waitingTable(ix){
   const w=waitingRows(ix),th=records(ix.theses);
@@ -486,6 +487,10 @@ function macroShort(ix){
 const monthName=m=>{const x=/^(\d{4})-(\d{2})$/.exec(String(m||''));return x?`${MONTHS_LONG[+x[2]-1]} ${x[1]}`:String(m||'');};
 const MONTHS_LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const written=d=>(/Session[^\n]*?(\d{4}-\d\d-\d\d)/.exec(String(asRecord(records(asRecord(d).sections)[0]).markdown||''))||[])[1]||'';      // the day of a monthly review
+function startNote(d){                   // the reviews of 2026 took the first official closing value for the start of the fund
+  const from=shell(()=>S.inception),first=(records(shell(()=>N.INDO)).find(r=>r.mark==='official')||{}).date;
+  return from&&first&&from!==first&&records(d.sections).some(s=>String(s.markdown||'').includes(`fund start ${first}`))?` The fund started on ${day(from)}; ${dayShort(first)} is its first official closing value.`:'';
+}
 function monthSays(d){                   // what the review says about the returns: its first sentence and the one on the South Book, else the next one
   const p=records(d&&d.sections).filter(x=>/\breturns?\b/i.test(x.heading)).flatMap(x=>String(x.markdown||'').split(/\n\s*\n/)).map(x=>x.trim()).find(x=>x.length>120&&!/^[|#>]/.test(x)&&/\bbenchmarks?\b/i.test(x)&&!/not applicable/i.test(x));
   if(!p)return'';const a=lsSplit(flat(lsMemoText(p))),k=a.slice(1,4).findIndex(x=>x.includes(BOOK.INDO))+1,b=k?a[k]:a[1]||'',t=a[0]+(b&&a[0].length+b.length<430?' '+(k>1?b.replace(/ also(?= (?:remains?|is|was)\b)/,''):b):'');
@@ -617,7 +622,7 @@ function rdCase(row,d){
   const m=asRecord(d.meta),l=asRecord(d.levels),z=asRecord(d.sizing),r=asRecord(row),e=asRecord(d.entry_status),e0=asRecord(d.ev);
   const has=(a,b)=>a===undefined||a===null?b:a;
   return{...r,id:m.id||r.id,ticker:m.ticker||r.ticker,name:m.name||r.name,book:m.book||r.book,sector:has(m.sector,r.sector),archetype:has(m.archetype,r.archetype),horizon:has(m.horizon,r.horizon),status:has(r.status,m.status),
-    verdict:has(m.verdict,r.verdict),size_multiplier:has(m.size_multiplier,r.size_multiplier),drafted:has(m.drafted,r.drafted),judged:has(m.judged,r.judged),entry:l.entry,target:l.target,kill:l.kill,price:has(l.price,r.price),price_asof:l.price_asof,
+    verdict:has(m.verdict,r.verdict),size_multiplier:has(m.size_multiplier,r.size_multiplier),drafted:has(m.drafted,r.drafted),judged:has(m.judged,r.judged),entry:l.entry,target:l.target,kill:l.kill,price:has(l.price,r.price),price_asof:l.price_asof,price_intraday:l.price_intraday,
     max_chase_pct:l.max_chase_pct,pm_pct:has(z.pm_pct,r.pm_pct),script_pct:z.script_pct,kill_criteria:records(d.kill_criteria),kill_reason:d.kill_reason||r.kill_reason,entry_state:has(r.entry_state,e.state),es:e,horizon_years:e0.horizon_years,
     stages:asArray(r.stages).length?r.stages:records(d.stage_log).map(s=>[s.stage,s.actor,s.at])};
 }
@@ -698,14 +703,15 @@ function rdNoOrder(t,w){
   return s?`There is no order yet: ${flat(s,true)}.`:'There is no order yet.';
 }
 function rdState(t){
-  const s=stateOf(t),b=bookName(t.book),on=t.price_asof?` on ${dayShort(t.price_asof)}`:'';
-  const away=ref=>{if(!validNumber(t.price)||!validNumber(ref)||!(t.price>0))return'';const fall=(1-ref/t.price)*100;return ` The share closed at ${px(t.price,t)}${on}${fall<=0?', within that limit':fall>=.05?`, so it has to fall ${fmt(fall,1)}% first`:''}.`;};
+  const s=stateOf(t),b=bookName(t.book),on=t.price_asof?`${t.price_intraday?' during trading':''} on ${dayShort(t.price_asof)}`:'';
+  const away=ref=>{if(!validNumber(t.price)||!validNumber(ref)||!(t.price>0))return'';const fall=(1-ref/t.price)*100;return ` The share ${t.price_intraday?'stood':'closed'} at ${px(t.price,t)}${on}${fall<=0?', within that limit':fall>=.05?`, so it has to fall ${fmt(fall,1)}% first`:''}.`;};
   if(s==='held'){const h=rdHolding(t),nav=shell(()=>S.books[t.book].nav),w=h&&validNumber(h.mv)&&Number(nav)>0?h.mv/nav*100:null,paid=rdPaid(t);
     return `The fund owns the share${w!=null?`. It makes up ${fmt(w,1)}% of the ${b}`:''}${paid!=null?`${w!=null?' and was':'. It was'} bought at ${px(paid,t)}`:''}.`+(h&&validNumber(h.pnl_pct)?` At ${px(h.price,t)}${on} the position is ${rdFell(h.pnl_pct)}.`:'');}
   if(s==='ordered'){const lim=validNumber(t.es.limit)?t.es.limit:t.entry,most=validNumber(lim)&&validNumber(t.max_chase_pct)&&Number(t.max_chase_pct)>0?lim*(1+t.max_chase_pct/100):null;
     if(!validNumber(lim))return'An order to buy is in the market for the next open.';return `An order to buy at ${px(lim,t)}${most==null?' or less':''} is in the market for the next open.${most==null?'':` The fund pays ${px(most,t)} at most.`}${away(most==null?lim:most)}`;}
-  if(s==='waiting'){if(!validNumber(t.entry))return'The fund waits for its price.';const more=validNumber(t.es.max_fill)&&Number(t.es.max_fill)>Number(t.entry);return `The fund waits for its price. It buys at ${px(t.entry,t)}${more?` and pays ${px(t.es.max_fill,t)} at most`:''}.${away(more?t.es.max_fill:t.entry)}`;}
+  if(s==='waiting'){if(!validNumber(t.entry))return'The fund waits for its price.';const more=validNumber(t.es.max_fill)&&Number(t.es.max_fill)>Number(t.entry);return `The fund waits for its price. It buys at ${px(t.entry,t)}${more?` and pays ${px(t.es.max_fill,t)} at most`:''}.${away(more?t.es.max_fill:t.entry)}${validNumber(t.price)&&validNumber(t.target)&&Number(t.price)>Number(t.target)?' The price is above the target of the case, so the case is out of date until an analyst writes it again.':''}`;}
   if(s==='blocked')return `A fund limit holds the purchase back${t.es.why?`: ${flat(t.es.why,true)}`:''}.`;
+  if(s==='back')return `The fund took its order back${t.es.asof?` on ${rdDate(t.es.asof)}`:''}. The portfolio manager has to decide anew before another one goes out.`;
   if(s==='none')return rdNoOrder(t,t.es.why);
   if(s==='withdrawn'){const w=asArray(t.stages).map(asArray).filter(x=>x[0]==='withdrawn').pop();return `The fund withdrew the case${w&&w[2]?` on ${rdDate(w[2])}`:''} and bought nothing. The reason stands under the size.`;}
   if(t.verdict==='REVISE'){const next=records(RS.index&&RS.index.theses).filter(x=>x.ticker===t.ticker&&x.id!==t.id&&x.verdict&&ruledAt(x)>ruledAt(t)).sort((a,b)=>ruledAt(a)<ruledAt(b)?-1:1)[0];
@@ -774,7 +780,7 @@ function rdPlot(o,W){
   const lv=all.filter(l=>l.v<=ph+room&&l.v>=pl-room),lo0=Math.min(pl,...lv.map(l=>l.v)),hi0=Math.max(ph,...lv.map(l=>l.v)),sp=(hi0-lo0)||hi0*.1||1,lo=lo0-sp*.05,hi=hi0+sp*.07;
   const marks=records(o.marks).map(m=>({...m,i:rdWeek(pts,m.date)})).filter(m=>m.i>=0);
   const step=niceStep((hi-lo)/4),ticks=[];for(let v=Math.ceil(lo/step)*step;v<=hi&&ticks.length<10;v+=step)ticks.push(v);
-  const f=o.fmt,padL=Math.max(...ticks.map(v=>f(v).length))*6.6+10,labs=[...lv.map(l=>({t:l.name,v:l.v,c:l.color})),{t:'Now',v:ps[ps.length-1],c:'var(--ink)',now:true}];
+  const f=o.fmt,padL=Math.max(...ticks.map(v=>f(v).length))*6.6+10,labs=[...lv.map(l=>({t:l.name,v:l.v,c:l.color})),{t:o.live?'During trading':'Last close',v:ps[ps.length-1],c:'var(--ink)',now:true}];
   const padR=slim?46:Math.max(...labs.map(l=>l.t.length*6.3+f(l.v).length*7.4))+16,padB=28,iw=W-padL-padR,t0=dayMs(pts[0][0]),t1=dayMs(pts[pts.length-1][0]),X=ms=>padL+(ms-t0)/((t1-t0)||1)*iw;
   // every label takes the first place, counted from the latest mark, where it touches no other label and no other line
   const done=[];marks.sort((a,b)=>b.i-a.i).forEach(m=>{const x=X(dayMs(pts[m.i][0])),w=m.label.length*6.7,at=side=>side?x-w-6:x+6;let best=null;
@@ -797,7 +803,7 @@ function rdDraw(host,o){                 // draws at the real width and answers 
   const show=i=>{const svg=host.querySelector('svg'),g=host.querySelector('.hov'),tip=host.querySelector('.ctip');if(!svg||!g||!tip)return;if(i==null){g.innerHTML='';tip.hidden=true;at=null;return;}
     at=Math.max(0,Math.min(pts.length-1,i));const pl=svg.querySelector('polyline[stroke-width="2.2"]').getAttribute('points').split(' ')[at].split(','),x=+pl[0],W=svg.viewBox.baseVal.width,k=svg.clientWidth/W;
     g.innerHTML=`<line x1="${x}" x2="${x}" y1="22" y2="${svg.viewBox.baseVal.height-26}" stroke="var(--ink2)"/><circle cx="${x}" cy="${pl[1]}" r="4.5" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>`;
-    const m=records(o.marks).filter(z=>rdWeek(pts,z.date)===at).map(z=>z.label);tip.innerHTML=`<b>Week of ${esc(day(pts[at][0]))}</b><div class="r"><span>Close</span><span>${esc(o.fmt(Number(pts[at][1])))}</span></div>${m.length?`<div class="muted">${esc(m.join('. '))}</div>`:''}`;
+    const m=records(o.marks).filter(z=>rdWeek(pts,z.date)===at).map(z=>z.label);tip.innerHTML=`<b>Week of ${esc(day(pts[at][0]))}</b><div class="r"><span>${o.live&&at===pts.length-1?'During trading':'Close'}</span><span>${esc(o.fmt(Number(pts[at][1])))}</span></div>${m.length?`<div class="muted">${esc(m.join('. '))}</div>`:''}`;
     tip.hidden=false;const right=x*k>host.clientWidth*.55;tip.style.left=right?'auto':`${x*k+12}px`;tip.style.right=right?`${host.clientWidth-x*k+12}px`:'auto';tip.style.top='26px';};
   host.onpointermove=e=>{const svg=host.querySelector('svg');if(!svg)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*(svg.viewBox.baseVal.width/(r.width||1)),q=svg.querySelector('polyline[stroke-width="2.2"]').getAttribute('points').split(' ').map(z=>+z.split(',')[0]);let b=0;q.forEach((v,i)=>{if(Math.abs(v-x)<Math.abs(q[b]-x))b=i;});show(b);};
   host.onpointerleave=()=>show(null);
@@ -805,6 +811,7 @@ function rdDraw(host,o){                 // draws at the real width and answers 
   fitted(host,W=>{host.innerHTML=rdPlot(o,W);});
 }
 const rdSeries=t=>{const p=RS.prices;return p&&isRecord(p.series)?asArray(p.series[t]).filter(x=>dayMs(asArray(x)[0])!=null&&validNumber(asArray(x)[1])):[];};
+const rdLive=t=>asArray(RS.prices&&RS.prices.intraday).includes(t);          // the last bar was taken in the middle of trading
 async function rdPrices(){const p=await feed('research_prices');if(isRecord(p))RS.prices=p;return RS.prices;}
 const rdUnits=t=>{const c=ccyOf(t);return v=>c==='IDR'?fmt(v,0):fmt(v,Math.abs(v)>=100?0:2);};
 function rdCasePlot(t){
@@ -812,7 +819,7 @@ function rdCasePlot(t){
   if(validNumber(t.target))lv.push({name:'Target',v:Number(t.target),color:'var(--up)'});
   if(validNumber(t.entry))lv.push({name:yes(t)?'Buying price':'Price proposed',v:Number(t.entry),color:'var(--ink2)'});
   if(stop!=null)lv.push({name:'Stop',v:stop,color:'var(--down)'});
-  return{pts,levels:lv,from:at,fmt:rdUnits(t),marks:at?[{date:at,label:`${rdVerdict(t)}, ${dayShort(memoDay(at))}`,ok:yes(t)}]:[],title:`${nm(t)}, weekly closing price over the past year`};
+  return{pts,live:rdLive(t.ticker),levels:lv,from:at,fmt:rdUnits(t),marks:at?[{date:at,label:`${rdVerdict(t)}, ${dayShort(memoDay(at))}`,ok:yes(t)}]:[],title:`${nm(t)}, weekly closing price over the past year`};
 }
 const memoDay=at=>{const m=/^(\d{1,2}) (\w{3}) (\d{4})/.exec(rdWhen(at,true));if(!m)return String(at||'').slice(0,10);const k=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[2])+1;return `${m[3]}-${String(k).padStart(2,'0')}-${m[1].padStart(2,'0')}`;};
 
@@ -868,7 +875,7 @@ function rdWorth(t,d){
   const ref=[t.target,t.entry,t.price].find(validNumber),mid=Number((P.find(p=>p.n==='Most likely')||P[0]).v),far=!!M.currency&&M.currency!==ccyOf(t)&&ref>0&&(mid/ref>6||mid/ref<1/6);
   const now=!far&&validNumber(t.price)?Number(t.price):null,all=P.map(p=>Number(p.v)).concat(now!=null?[now]:[]),hi=Math.max(...all),lo=Math.min(...all),pad=(hi-lo)*.04||1,X=x=>((x-lo+pad)/(hi-lo+2*pad)*100),unit=MONEY[M.currency]||M.currency,show=x=>far?fmt(x,Math.abs(x)>=1000?0:2):px(x,t);
   return `<div class="rd-val">${P.map(p=>{const x=Number(p.v),g=now?(x/now-1)*100:null;return `<div><b>${esc(p.n)}</b><div class="n">${esc(show(x))}${g!=null?`<span class="${cls(g)}">${esc(signed(g,0,'%'))}</span>`:''}</div><div class="l" aria-hidden="true">${now!=null?`<i class="s ${x>=now?'up':'down'}" style="left:${Math.min(X(x),X(now)).toFixed(2)}%;width:${Math.abs(X(x)-X(now)).toFixed(2)}%"></i><i class="z" style="left:${X(now).toFixed(2)}%"></i>`:''}<i class="d" style="left:${X(x).toFixed(2)}%"></i></div>${p.b?`<div class="b">${esc(Cap(flat(p.b)))}</div>`:''}</div>`;}).join('')}</div>`+
-    (far?`<p class="rd-note">These three values are in ${esc(unit)}, the currency of the forecast. The price and the levels of the case are in ${esc(MONEY[ccyOf(t)]||ccyOf(t))}.</p>`:now!=null?`<p class="rd-note">The dashed line is the last price, ${esc(px(now,t))}${t.price_asof?` at the close of ${esc(day(t.price_asof))}`:''}. The percentages compare with it.</p>`:'');
+    (far?`<p class="rd-note">These three values are in ${esc(unit)}, the currency of the forecast. The price and the levels of the case are in ${esc(MONEY[ccyOf(t)]||ccyOf(t))}.</p>`:now!=null?`<p class="rd-note">The dashed line is the last price, ${esc(px(now,t))}${t.price_asof?` ${t.price_intraday?'during trading on':'at the close of'} ${esc(day(t.price_asof))}`:''}. The percentages compare with it.</p>`:'');
 }
 /* the bet: odds, gain, loss, dividends, costs */
 function rdBet(t,d){
@@ -1217,7 +1224,7 @@ async function pageStock(my,ticker){
   if(!s){const r=hasReport(want)||hasReport(want+'.JK');titled(r?nm(r):'Share');body.innerHTML=`<div class="rd-head"><h1>${esc(r?nm(r):code(want)||'Share not found')}</h1><p>${r?`The fund has not argued a case on this share. South Research covers it: <a href="${esc(reportHref(r.ticker))}">read the report</a>.`:'The fund has not studied a share under this name. The list of names shows every one it has.'}</p></div>`;return;}
   const T=records(ix.theses).filter(x=>x.ticker===s.ticker).sort((a,b)=>ruledAt(b)<ruledAt(a)?-1:1),last=T[0]||null,own=T.find(held)||null,lead=own||last,ld=lead&&!own&&yes(lead)?await loadDoc(lead.doc||'research_doc_thesis_'+String(lead.id).toLowerCase()):null;if(own)await rdBooks();if(!live(my))return;   // the state of an order is in the file of the case
   const rep=hasReport(s.ticker),x={...s,name:s.name},price=validNumber(s.price)?s.price:null;titled(nm(x));
-  const kills=records(ix.kill_scorecard&&ix.kill_scorecard.rows),kOf=id=>kills.find(k=>k.thesis_id===id),say=lead?rdState(ld?rdCase(lead,ld):{...lead,es:rdRowStatus(lead),price_asof:s.price_asof}):s.ideas&&s.ideas.length?'The fund has looked at this share but has not written a case on it.':'The fund keeps the figures of this company but has not written a case on it.',k=lead&&lead.verdict==='KILL'?kOf(lead.id):null;
+  const kills=records(ix.kill_scorecard&&ix.kill_scorecard.rows),kOf=id=>kills.find(k=>k.thesis_id===id),say=lead?rdState(ld?rdCase(lead,ld):{...lead,es:rdRowStatus(lead),price_asof:s.price_asof,price_intraday:s.price_intraday}):s.ideas&&s.ideas.length?'The fund has looked at this share but has not written a case on it.':'The fund keeps the figures of this company but has not written a case on it.',k=lead&&lead.verdict==='KILL'?kOf(lead.id):null;
   const after=c=>{const q=kOf(c.id),h=c===own?rdHolding(c):null;                    // what came of each ruling
     if(q&&validNumber(q.rel_pct))return `<span class="${cls(-q.rel_pct)}">${esc(pts(q.rel_pct))}</span><div class="small muted">against its benchmark</div>`;
     if(h&&validNumber(h.pnl_pct))return `<span class="${cls(h.pnl_pct)}">${esc(signed(h.pnl_pct,1,'%'))}</span><div class="small muted">since it was bought</div>`;
@@ -1228,13 +1235,13 @@ async function pageStock(my,ticker){
   ideas.forEach(i=>{if(i.doc)links.push([docHref(i.doc),'Idea card',`${IDEA[i.verdict]||'Idea'}${i.asof?`; card of ${day(i.asof)}`:''}`]);});
   if(isRecord(s.dossier)&&s.dossier.doc)links.push([docHref(s.dossier.doc),'The company’s figures',s.dossier.asof?`Collected on ${day(s.dossier.asof)}`:'']);
   const scored=T.some(c=>kOf(c.id)&&validNumber(kOf(c.id).rel_pct));
-  body.innerHTML=`<div class="rd-stock"><div><h1>${esc(nm(x))}<span>${esc(code(s.ticker))}, ${esc(bookName(s.book))}${s.sector?`, ${esc(rdLow(sectorOf(s.sector)))}`:''}</span></h1>${lead?`<p class="r${yes(lead)?'':' no'}">${esc(rdVerdict(lead))}, ${esc(rdDate(ruledAt(lead)))}</p>`:''}<p>${esc(say)}${k&&rdSince(k)?' '+esc(rdSince(k)):''}</p></div><div class="rd-price" data-price>${price!=null?`<b>${esc(px(price,s))}</b><span>${s.price_asof?`Close of ${esc(day(s.price_asof))}`:'Last price'}</span>`:''}</div></div>
+  body.innerHTML=`<div class="rd-stock"><div><h1>${esc(nm(x))}<span>${esc(code(s.ticker))}, ${esc(bookName(s.book))}${s.sector?`, ${esc(rdLow(sectorOf(s.sector)))}`:''}</span></h1>${lead?`<p class="r${yes(lead)?'':' no'}">${esc(rdVerdict(lead))}, ${esc(rdDate(ruledAt(lead)))}</p>`:''}<p>${esc(say)}${k&&rdSince(k)?' '+esc(rdSince(k)):''}</p></div><div class="rd-price" data-price>${price!=null?`<b>${esc(px(price,s))}</b><span>${s.price_asof?`${s.price_intraday?'During trading on':'Close of'} ${esc(day(s.price_asof))}`:'Last price'}</span>`:''}</div></div>
   <section class="panel" data-year hidden><div class="ptitle"><h2 class="rs-h">The share over the past year</h2><span class="aux" data-aux></span></div><div class="rd-pad"><div class="rd-plot" data-plot></div></div><p class="pnote" data-plotnote></p></section>
   <div class="rd-row${T.length&&links.length?'':' one'}">${T.length?`<div class="rd-stack">${panel(T.length===1?'The case':'The cases',`<div class="scroll"><table class="rd-cases"><thead><tr><th>Ruled</th><th>Ruling</th><th class="num hide-s">Buying price</th><th class="num">Target</th><th class="num hide-s">Stop</th><th class="num">Since then</th></tr></thead><tbody>${T.map(row).join('')}</tbody></table></div>`,'',scored?'After a rejection the last column shows how far the share has run ahead of its benchmark, or behind it. Behind means that the rejection was right.':'')}</div>`:''}${links.length?`<div class="rd-stack">${panel('What there is to read',`<div class="rd-pad">${rdLinks(links)}</div>`)}</div>`:''}</div>`;
   await rdPrices();if(!live(my))return;const pts0=rdSeries(s.ticker),sec=body.querySelector('[data-year]');if(pts0.length<3||!sec)return;
   const sp=records(asRecord(RS.prices&&RS.prices.splits)[s.ticker]).filter(z=>validNumber(z.ratio)&&Number(z.ratio)>0&&dayMs(z.date)!=null),adj=(v,at)=>validNumber(v)?sp.filter(z=>dayMs(z.date)>dayMs(memoDay(at))).reduce((a,z)=>a/z.ratio,Number(v)):null;
   const at=lead?ruledAt(lead):'',lv=[];if(lead&&yes(lead)){[['Target',lead.target,'var(--up)'],['Buying price',lead.entry,'var(--ink2)'],['Stop',stopFor(lead),'var(--down)']].forEach(([n,v,c])=>{const q=adj(v,at);if(q!=null)lv.push({name:n,v:q,color:c});});}
-  const o={pts:pts0,levels:lv,from:at,fmt:rdUnits(s),marks:T.map(c=>({date:memoDay(ruledAt(c)),label:`${verdictWord(c.verdict,c.size_multiplier)}, ${dayShort(memoDay(ruledAt(c)))}`,ok:yes(c),href:caseHref(c.id)})),title:`${nm(x)}, weekly closing price over the past year`,h:320,
+  const o={pts:pts0,live:rdLive(s.ticker),levels:lv,from:at,fmt:rdUnits(s),marks:T.map(c=>({date:memoDay(ruledAt(c)),label:`${verdictWord(c.verdict,c.size_multiplier)}, ${dayShort(memoDay(ruledAt(c)))}`,ok:yes(c),href:caseHref(c.id)})),title:`${nm(x)}, weekly closing price over the past year`,h:320,
     split:sp.length?list(sp.map(z=>`the split of ${day(z.date)} (${rdN(z.ratio)} new shares for each old one)`)):''};
   const a=Number(pts0[0][1]),b=Number(pts0[pts0.length-1][1]),mv=a>0?(b/a-1)*100:null;sec.hidden=false;sec.querySelector('[data-aux]').textContent=mv!=null?`${Cap(rdFell(mv))} since ${day(pts0[0][0])}`:'';
   if(price==null){const p=body.querySelector('[data-price]');p.innerHTML=`<b>${esc(px(b,s))}</b><span>Close in the week of ${esc(day(pts0[pts0.length-1][0]))}</span>`;}
@@ -1250,7 +1257,7 @@ function rdDocHead(kind,d,key){
   const m=asRecord(d.meta),n=nm(m),name=m.name||m.ticker?n:'',id=String(m.id||key);
   if(kind==='idea')return{title:name,sub:`${code(m.ticker)}, ${bookName(m.book)}`,voice:IDEA[m.verdict]||'',text:[`Idea card${m.asof?` of ${day(m.asof)}`:''}`,FROM[m.sleeve]?`Found by: ${lower(FROM[m.sleeve])}`:'',FIT[m.regime]||''].filter(Boolean).join('. ')+'.'};
   if(kind==='dossier')return{title:name,sub:`${code(m.ticker)}, the figures`,voice:'',text:`Collected${m.asof?` on ${day(m.asof)}`:''} from ${lower(String(m.source||'the company’s accounts').replace(/\s*\(.*\)\s*$/,'')).replace('yahoo finance','Yahoo Finance')}. It holds no prices, targets or estimates, so that a forecast can be made without them. The amounts are in the currency of the accounts; the file does not name the unit.`};
-  if(kind==='ic'){const on=written(d),mo=shell(()=>monthName(m.month))||m.month||'';return{title:`Monthly review, ${mo}`,sub:'',voice:'',text:`${theJudge()} looks back over the month for both books: results, rulings, sizes and what to do next.${on?` Written on ${day(on)}; the returns run from the start of both books to that day.`:''}`};}
+  if(kind==='ic'){const on=written(d),mo=shell(()=>monthName(m.month))||m.month||'';return{title:`Monthly review, ${mo}`,sub:'',voice:'',text:`${theJudge()} looks back over the month for both books: results, rulings, sizes and what to do next.${on?` Written on ${day(on)}; the returns run from the start of both books to that day.`:''}${startNote(d)}`};}
   if(kind==='digest'){const a=/^(.*?)_?(\d{4}-\d\d-\d\d)$/.exec(id)||[],k=lower(words(a[1]||'')).replace(/\bus\b/g,'US').replace(/\bidx\b/g,'Jakarta').replace(/ close$/,' close');return{title:`Notes at the ${k||'close'}${a[2]?`, ${day(a[2])}`:''}`,sub:'',voice:'',text:'What the fund’s books looked like at that moment, written down for the next session.'};}
   if(kind==='lesson'){const q=/(\d+)$/.exec(id);return{title:q?`Lesson ${Number(q[1])}`:'Lesson',sub:'',voice:'',text:'What the fund changed in its own method, and the results that led to it.'};}
   return{title:Cap(flat(d.title||'Document')),sub:'',voice:'',text:''};
@@ -1259,7 +1266,7 @@ async function pageDoc(my,key){
   const k=docName(key).replace(/^research_doc_/,'').toLowerCase(),kind=(/^([a-z]+)_/.exec(k)||[])[1]||'',place=RD_PLACE[kind]||RD_PLACE.digest;
   if(kind==='thesis'){location.replace(caseHref(k.slice(7).toUpperCase()));return;}if(kind==='macro'){location.replace('#research/macro');return;}
   if(!rdPut(my,`${tabs(place[0])}${rdBar(place[1],place[2])}<div id="rsBody">${wait('Loading the document…')}</div>`))return;
-  const [,d]=await Promise.all([start(my),loadDoc(k?'research_doc_'+k:'')]);if(!live(my))return;const body=inside('#rsBody');if(!body)return;
+  const [,d]=await Promise.all([start(my),loadDoc(k?'research_doc_'+k:''),kind==='ic'?rdBooks():null]);if(!live(my))return;const body=inside('#rsBody');if(!body)return;
   if(!d){titled('Document');body.innerHTML=`<div class="rd-head"><h1>Document not found</h1><p>There is no document under this address, or it cannot be read right now.</p></div>`;return;}
   const h=rdDocHead(kind,d,k),fund=/^(ic|digest|lesson)$/.test(kind),m=asRecord(d.meta),sec=records(d.sections).filter(s=>!(kind==='dossier'&&/^overview$/i.test(s.heading))).map((s,i)=>({h:kind==='lesson'?RD_LESSON[s.heading]||Cap(lower(words(s.heading))):/^overview$/i.test(s.heading)&&i===0?'':headDoc(s.heading),t:String(s.markdown||'').replace(/^\s*#\s+.*$/m,'').replace(/^(?:stamp|source_lessons):.*$/gm,'').replace(kind==='ic'?/^\s*Session\b.*$/m:/^$/,'').replace(/ · /g,', ').replace(fund?/\bJUDGE\b/g:/^$/,'the Judge').replace(fund?/\bBEAR\b/g:/^$/,'the Bear').trim(),k:s.heading})).filter(s=>s.t);
   titled(h.title);const rule=kind==='lesson'?sec.find(s=>s.k==='rule'):null,main=sec.filter(s=>s!==rule),toc=main.filter(s=>s.h).length>=4;
@@ -1420,7 +1427,7 @@ function lsRun(host,o){
 }
 
 /* ------------------------------------------------------------------ cases */
-const lsRuled={PASS:yes,HELD:t=>stateOf(t)==='held',ORDERED:t=>stateOf(t)==='ordered',WAITING:t=>/^(waiting|none|blocked)$/.test(stateOf(t)),WITHDRAWN:t=>stateOf(t)==='withdrawn',REVISE:t=>t.verdict==='REVISE',KILL:t=>t.verdict==='KILL',NONE:t=>!t.verdict};
+const lsRuled={PASS:yes,HELD:t=>stateOf(t)==='held',ORDERED:t=>stateOf(t)==='ordered',WAITING:t=>/^(waiting|none|blocked|back)$/.test(stateOf(t)),WITHDRAWN:t=>stateOf(t)==='withdrawn',REVISE:t=>t.verdict==='REVISE',KILL:t=>t.verdict==='KILL',NONE:t=>!t.verdict};
 const lsRuledWord={PASS:'Approved',HELD:'Approved and held',ORDERED:'Approved, order placed',WAITING:'Approved, no order yet',WITHDRAWN:'Approved, later withdrawn',REVISE:'Sent back',KILL:'Rejected',NONE:'Not ruled on yet'};
 const lsBack=t=>records(RS.index&&RS.index.theses).some(x=>x.ticker===t.ticker&&x.id!==t.id&&x.verdict&&ruledAt(x)>ruledAt(t))?'A newer case on the share has been ruled on since.':`${analystOf(t.book)} has to rebuild the case before it can be ruled on.`;
 const lsWhy=t=>t.verdict==='REVISE'&&!why(t)?lsBack(t):why(t).replace(/(\w)'(?=s\b)/g,'$1’').replace(/^The case broke the research rules, so its case\b/,'The case broke the research rules, so it');
@@ -1437,8 +1444,15 @@ const lsShort=t=>{const s=lsWhy(t).replace(/\.\s*$/,'');return /expected return 
 const lsTally=th=>[[th.filter(yes).length,'approved'],[th.filter(lsRuled.REVISE).length,'sent back'],[th.filter(lsRuled.KILL).length,'rejected'],[th.filter(lsRuled.NONE).length,'not ruled on yet']].filter(x=>x[0]).map(([n,w])=>`${fmt0(n)} ${w}`);
 const lsMark=(t,label,link)=>{const m=`<i class="mk${yes(t)?' yes':t.verdict==='REVISE'?' back':''}${held(t)?' held':''}"></i>`;return link?`<a href="${caseHref(t.id)}" title="${esc(label)}" aria-label="${esc(label)}">${m}</a>`:m;};
 const lsMarkKey=th=>`<span class="rs-l-key">${[['mk yes held','Held',th.some(held)],['mk yes','Approved',th.some(t=>yes(t)&&!held(t))],['mk back','Sent back',th.some(lsRuled.REVISE)],['mk','Rejected',th.some(lsRuled.KILL)]].filter(x=>x[2]).map(([c,l])=>`<span><i class="${c}"></i>${l}</span>`).join('')}</span>`;
-function lsPriceDay(ix,book){return records(ix.stocks).filter(s=>s.book===book&&s.price_asof).map(s=>String(s.price_asof).slice(0,10)).sort().pop()||'';}
-const lsCloses=ix=>{const a=lsPriceDay(ix,'INDO'),b=lsPriceDay(ix,'GLOBAL');return a&&b&&a!==b?`Prices are the closes of ${dayShort(a)} in Jakarta and ${dayShort(b)} abroad.`:a||b?`Prices are the closes of ${dayShort(a||b)}.`:'';};
+// the day most prices of a book have, the later one of two; a price of another day is printed with its own
+const lsOn=s=>String(s&&s.price_asof||'').slice(0,10);
+function lsPriceDay(ix,book){const n=new Map();records(ix.stocks).filter(s=>s.book===book&&lsOn(s)).forEach(s=>n.set(lsOn(s),(n.get(lsOn(s))||0)+1));return([...n].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?1:-1))[0]||[''])[0];}
+const lsOwnDay=(ix,s,on)=>on&&on!==lsPriceDay(ix,s.book)?`<span class="sub1">${esc(dayShort(on))}${s.price_intraday&&on===lsOn(s)?', during trading':''}</span>`:'';
+const lsCloses=ix=>{
+  const P=records(ix.stocks).filter(lsOn),[a,b]=[['INDO','in Jakarta'],['GLOBAL','abroad']].map(([k,w])=>({w,d:lsPriceDay(ix,k),live:P.some(s=>s.book===k&&lsOn(s)===lsPriceDay(ix,k)&&s.price_intraday)})).filter(x=>x.d);if(!a)return'';
+  const say=x=>`${x.live?'were taken during trading on':'are the closes of'} ${dayShort(x.d)}`;
+  return `Prices ${!b||a.d===b.d&&a.live===b.live?say(a):a.live||b.live?`${a.w} ${say(a)}, those ${b.w} ${say(b)}`:`${say(a)} ${a.w} and ${dayShort(b.d)} ${b.w}`}.${P.some(s=>lsOn(s)!==lsPriceDay(ix,s.book))?' A price of another day carries its own date.':''}`;
+};
 function lsKinds(th){
   const by=new Map();th.forEach(t=>{const k=t.archetype||'';if(!by.has(k))by.set(k,[]);by.get(k).push(t);});
   const rank=t=>held(t)?0:yes(t)?1:t.verdict==='REVISE'?2:3;
@@ -1462,7 +1476,7 @@ async function pageCases(my,q){
     {k:'stop',l:'Stop',num:1,h:'rs-l1 rs-l2 hide-s',c:r=>esc(px(r.stop,r.t))},
     {k:'odds',l:'Odds',num:1,h:'rs-l1 rs-l2 hide-s',v:r=>validNumber(r.t.p_up)?Number(r.t.p_up):null,c:r=>esc(pc0(r.t.p_up))},
     {k:'expected',l:'Expected return',num:1,h:'c3',v:r=>validNumber(r.t.expected_pct)?Number(r.t.expected_pct):null,c:r=>esc(pct1(r.t.expected_pct))},
-    {k:'price',l:'Price now',num:1,h:'hide-s',c:r=>esc(px(r.t.price,r.t))},
+    {k:'price',l:'Price now',num:1,h:'hide-s',c:r=>{const s=records(ix.stocks).find(x=>x.ticker===r.t.ticker);return esc(px(r.t.price,r.t))+(s&&validNumber(r.t.price)?lsOwnDay(ix,s,lsOn(s)):'');}},
     {k:'since',l:'Share since',num:1,h:'rs-l2 hide-s',v:r=>r.k&&validNumber(r.k.move_pct)?Number(r.k.move_pct):null,c:r=>r.k?esc(pct1(r.k.move_pct)):''},
     {k:'bench',l:'Benchmark since',num:1,h:'rs-l2 hide-s',v:r=>r.k&&validNumber(r.k.bench_pct)?Number(r.k.bench_pct):null,c:r=>r.k?esc(pct1(r.k.bench_pct)):''}];
   const kinds=lsKinds(th),n=k=>th.filter(lsRuled[k]).length,opts=Object.keys(lsRuled).filter(k=>n(k)).map(k=>[k,`${lsRuledWord[k]} (${fmt0(n(k))})`]);
@@ -1562,7 +1576,7 @@ async function pageIdeas(my,q){
   const late=ideas.filter(x=>x.i.verdict==='PROMOTED'&&x.t&&ruledAt(x.t).slice(0,10)<x.at).length;
   const groups=[['ADVANCE','Next in line for a case','An analyst picks from these when the next cases are written.'],['WATCH','On watch','Interesting, but something has to change first: a price, or a set of results.'],['PROMOTED','Became a case',`${ideas.some(x=>x.i.verdict==='PROMOTED'&&!x.t)?'An analyst has taken these up.':'Each of these shares got a full case.'}${late?` ${late} of the cards ${late===1?'was':'were'} renewed after the ruling.`:''}`],['DISCARD','Dropped','Turned down at the card. A dropped idea can come back if something changes.']];
   const max=Math.max(1,...Object.values(ideas.reduce((o,x)=>{o[x.from]=(o[x.from]||0)+1;return o;},{}))),src=Object.entries(ideas.reduce((o,x)=>{const s=o[x.from]=o[x.from]||{n:0,c:0};s.n++;if(x.i.verdict==='PROMOTED')s.c++;return o;},{})).sort((a,b)=>b[1].n-a[1].n);
-  const side=`<div class="dgrid wide-l rs-l-even">${panel('Cheaper than when they were turned down',again.length?`<div class="scroll"><table><thead><tr><th>Company</th><th class="hide-s">Why it was rejected</th><th class="num hide-s">Price then</th><th class="num hide-s">Price now</th><th class="num">Since then</th></tr></thead><tbody>${again.slice(0,LSAGAIN).map(({k,t})=>`<tr><td><span class="nm">${bookKey(k.book)}<a href="${caseHref(k.thesis_id)}">${esc(nm(t))}</a></span><span class="sub1 rs-nw">${esc(`${code(k.ticker)}, rejected ${day(ruledAt(t)||k.killed)}`)}</span></td><td class="hide-s">${esc(t.verdict?lsShort(t):'')}</td><td class="num hide-s">${esc(px(k.px_at_kill,k))}</td><td class="num hide-s">${esc(px(k.px_now,k))}</td><td class="num">${esc(pct1(k.move_pct))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${validNumber(days)&&days>0?`No share rejected at least ${plural(days,'day')} ago is cheaper today than on the day of its ruling.`:'No rejected share is cheaper today than on the day of its ruling.'}</div>`,again.length>LSAGAIN?`The ${fmt0(LSAGAIN)} largest falls of ${fmt0(again.length)}`:'',esc(`A rejected share may come back${validNumber(days)?` after ${plural(days,'day')}`:''} if it has become cheaper and there is something new to say${validNumber(days)&&days>0?', so younger rejections are not listed here':''}. It then needs a new case.`))}
+  const side=`<div class="dgrid wide-l rs-l-even">${panel('Cheaper than when they were turned down',again.length?`<div class="scroll"><table><thead><tr><th>Company</th><th class="hide-s">Why it was rejected</th><th class="num hide-s">Price then</th><th class="num hide-s">Price now</th><th class="num">Since then</th></tr></thead><tbody>${again.slice(0,LSAGAIN).map(({k,t})=>`<tr><td><span class="nm">${bookKey(k.book)}<a href="${caseHref(k.thesis_id)}">${esc(nm(t))}</a></span><span class="sub1 rs-nw">${esc(`${code(k.ticker)}, rejected ${day(ruledAt(t)||k.killed)}`)}</span></td><td class="hide-s">${esc(t.verdict?lsShort(t):'')}</td><td class="num hide-s">${esc(px(k.px_at_kill,k))}</td><td class="num hide-s">${esc(px(k.px_now,k))}</td><td class="num">${esc(pct1(k.move_pct))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${validNumber(days)&&days>0?`No share rejected at least ${plural(days,'day')} ago is cheaper today than on the day of its ruling.`:'No rejected share is cheaper today than on the day of its ruling.'}</div>`,again.length>LSAGAIN?`The ${fmt0(LSAGAIN)} largest falls of ${fmt0(again.length)}`:'',esc(`A rejected share may come back${validNumber(days)&&days>0?` after ${plural(days,'day')}`:''} with a new case that says what has changed. Listed here are those that have become cheaper.`))}
     ${panel('Where the ideas come from',`<div class="rs-l-from">${src.map(([k,s])=>`<div><span>${esc(k)}</span><span class="n">${esc(`${s.c?fmt0(s.c):'None'} of ${fmt0(s.n)} became a case`)}</span><span class="b">${s.c?`<i class="go" style="width:${(s.c/max*100).toFixed(1)}%"></i>`:''}${s.n>s.c?`<i style="width:${((s.n-s.c)/max*100).toFixed(1)}%"></i>`:''}</span></div>`).join('')}</div>`,'','A screen is a computer search over prices and trading. South Research covers Jakarta shares only.')}</div>`;
   lsPut(my,frame('ideas','Ideas',`${lead0} ${fmt0(ideas.length)} ${ideas.length===1?'card is':'cards are'} on file.`,`
     <div class="rfilters">${lsSearch('Search',st.q,'Company or code')}${lsSelect('Book','book',lsBooks,st.book)}${lsSelect('What became of it','state',[['','All ideas'],...groups.filter(g=>nOf(g[0])).map(g=>[g[0],`${g[1]} (${fmt0(nOf(g[0]))})`])],st.state)}</div>
@@ -1671,7 +1685,7 @@ function lsPaper(d,x,kind){
   if(!d)return`<div class="panel"><div class="empty">This document cannot be read right now. Please try later.</div></div>`;
   const secs=records(d.sections).map((s,i)=>({i,h:lsSecTitle(s.heading),md:lsMemoText(s.markdown,kind==='digests')})).filter(s=>s.md.replace(/[#*\s-]/g,'').length>2&&!(kind==='lessons'&&s.i===0));
   const lead=kind==='lessons'?secs.find(s=>s.h===LSSEC.rule):null,rest=lead?[lead,...secs.filter(s=>s!==lead)]:secs,toc=rest.length>3;
-  return `<article class="panel rs-l-paper"><h2>${esc(x.head)}</h2><div class="by">${face(x.by,30)}<span>${esc(kind==='ic'?`Signed by ${x.by} for the investment committee${written(d)?` on ${day(written(d))}. The returns run from the start of both books to that day.`:''}`:`Written by ${x.by}`)}</span></div><div class="${toc?'in':''}"><div>${rest.map(s=>`<section>${rest.length>1?`<h3 data-at="${s.i}">${esc(s.h)}</h3>`:''}<div class="rs-say rbody">${mdx(s.md)}</div></section>`).join('')}${lsRoles(rest.map(s=>s.md).join('\n'))}</div>${toc?`<ul class="rs-l-toc" aria-label="Contents">${rest.map(s=>`<li><button type="button" data-to="${s.i}">${esc(s.h)}</button></li>`).join('')}</ul>`:''}</div></article>`;
+  return `<article class="panel rs-l-paper"><h2>${esc(x.head)}</h2><div class="by">${face(x.by,30)}<span>${esc(kind==='ic'?`Signed by ${x.by} for the investment committee${written(d)?` on ${day(written(d))}. The returns run from the start of both books to that day.`:''}${startNote(d)}`:`Written by ${x.by}`)}</span></div><div class="${toc?'in':''}"><div>${rest.map(s=>`<section>${rest.length>1?`<h3 data-at="${s.i}">${esc(s.h)}</h3>`:''}<div class="rs-say rbody">${mdx(s.md)}</div></section>`).join('')}${lsRoles(rest.map(s=>s.md).join('\n'))}</div>${toc?`<ul class="rs-l-toc" aria-label="Contents">${rest.map(s=>`<li><button type="button" data-to="${s.i}">${esc(s.h)}</button></li>`).join('')}</ul>`:''}</div></article>`;
 }
 function lsRoles(t){                     // the documents call people by their role: one line under the text gives the names
   const w=[[/\bJudge\b/,'JUDGE',n=>`the Judge is ${n}, who rules on each case`],[/\bBear\b/,'BEAR',n=>`the Bear is ${n}, who attacks each case`],[/\bRisk Officer\b/,'RISK_OFFICER',n=>`the Risk Officer is ${n}`]].filter(([re,k])=>re.test(t)&&personaOf(k)).map(([,k,f])=>f(personaOf(k)));
@@ -1708,7 +1722,7 @@ async function pageReports(my,q){
   const docs=items.map(lsDocs[kind]),at=docs.find(x=>x.key===String(q.doc||'').toLowerCase())||docs[0],one=!!q.doc,href=x=>`#research/reports?kind=${kind}&doc=${encodeURIComponent(x.key)}`;
   const page=body=>frame('reports','Reports and memos',lead,`${nav2}<div class="rs-l-rep ${one?'one':'all'}"><nav class="panel lst" aria-label="${esc(LSREP[kind][0])}"><div class="ptitle"><h2 class="rs-h">${esc(LSREP[kind][0])}</h2></div>${docs.map(x=>`<a href="${href(x)}"${x===at?' class="on" aria-current="true"':''}><b>${esc(x.title)}</b>${kind==='lessons'?`<span data-line="${esc(docName(x.doc))}"></span>`:''}</a>`).join('')}</nav><div class="doc"><p class="rs-l-back"><a href="#research/reports?kind=${kind}">All ${esc(LSREP[kind][0].toLowerCase())}</a></p>${body}</div></div>`);
   lsPut(my,page(wait('Loading the document…')));
-  const d=await loadDoc(at.doc);if(!live(my))return;
+  const [d]=await Promise.all([loadDoc(at.doc),kind==='ic'?rdBooks():null]);if(!live(my))return;
   lsPut(my,page(lsPaper(d,at,kind)));const host=inside('#rsBody');if(!host)return;lsJump(host);lsLabels(host);if(typeof rdAlign==='function')rdAlign(host);
   if(kind==='lessons')for(const el of [...host.querySelectorAll('[data-line]')]){const x=await loadDoc(el.dataset.line);if(!live(my))return;const s=records(x&&x.sections).find(y=>/^rule$/i.test(y.heading));if(s)el.textContent=cut(lsMemoText(s.markdown),120);}
 }
@@ -1730,8 +1744,8 @@ async function pageNames(my,q){
     {k:'decision',l:'What the fund decided',s:'Decision',h:'c2',up:true,v:r=>rank[r.state],c:r=>r.t?`<a class="rs-l-v" href="${caseHref(r.t.id)}">${verdictTag(r.t.verdict,r.t.size_multiplier)}</a><span class="sub1 w">${esc(r.own&&r.own!==r.t?'Held on an earlier case':yes(r.t)?stateWord(stateOf(r.t)):r.t.verdict==='KILL'?lsShort(r.t):'')}</span>`:`<span class="rs-l-v">${esc(r.i?IDEA[r.i.verdict]||words(r.i.verdict):WORD.FILE)}</span>`},
     {k:'cases',l:'Cases',h:'hide-s',v:r=>r.cs.length,c:r=>`<span class="rs-l-marks" style="display:flex">${r.cs.slice().reverse().map(t=>lsMark(t,`${r.name}: ${verdictWord(t.verdict,t.size_multiplier).toLowerCase()} ${day(ruledAt(t))}`,true)).join('')||'<span class="muted">None</span>'}</span>`},
     {k:'date',l:'Last looked at',h:'hide-s',v:r=>r.at,c:r=>`<span class="rs-l-day">${esc(day(r.at))}</span>`},
-    {k:'price',l:'Price now',num:1,h:'hide-s',c:r=>r.price==null?'<span class="muted">—</span>':`${esc(px(r.price,r.s))}${r.on&&r.on<lsPriceDay(ix,r.s.book)?`<span class="sub1">${esc(dayShort(r.on))}</span>`:''}`},
-    {k:'research',l:'South Research',h:'c3',v:r=>r.r&&validNumber(r.r.tr_pct)?Number(r.r.tr_pct):null,c:r=>r.r?`<a href="${reportHref(r.s.ticker)}">${rateTag(r.r.rating)}</a>${validNumber(r.r.tp)?`<span class="sub1">${esc(`Target ${px(r.r.tp,r.s)}`)}</span>`:''}${r.r.band_now&&r.r.band_now!==r.r.rating?`<span class="sub1">now ${esc(String(r.r.band_now)[0]+String(r.r.band_now).slice(1).toLowerCase())}, review due</span>`:''}`:r.sus?`<a href="${reportHref(r.s.ticker)}">${r.sus.rating&&r.sus.rating!=='NOT RATED'?'Read the report':'Not rated'}</a><span class="sub1">Trading suspended</span>`:`<span class="muted">${r.s.book==='GLOBAL'?'Not covered':coverage()?'No report yet':'—'}</span>`}];
+    {k:'price',l:'Price now',num:1,h:'hide-s',c:r=>r.price==null?'<span class="muted">—</span>':esc(px(r.price,r.s))+lsOwnDay(ix,r.s,r.on)},
+    {k:'research',l:'South Research',h:'c3',v:r=>r.r&&validNumber(r.r.tr_pct)?Number(r.r.tr_pct):null,c:r=>r.r?`<a href="${reportHref(r.s.ticker)}">${rateTag(r.r.rating)}</a>${validNumber(r.r.tp)?`<span class="sub1">${esc(`Target ${px(r.r.tp,r.s)}`)}</span>`:''}${r.r.band_now&&r.r.band_now!==r.r.rating?`<span class="sub1">now ${esc(String(r.r.band_now)[0]+String(r.r.band_now).slice(1).toLowerCase())}, review due</span>`:''}`:r.sus?`<a href="${reportHref(r.s.ticker)}">${r.sus.rating&&r.sus.rating!=='NOT RATED'?'Read the report':'Not rated'}</a><span class="sub1">Rating withdrawn</span>`:`<span class="muted">${r.s.book==='GLOBAL'?'Not covered':coverage()?'No report yet':'—'}</span>`}];
   const st={book:lsPick(q.book,BOOK),decided:lsPick(q.decided,WORD),q:q.q||'',sort:cols.some(c=>c.v&&c.k===String(q.sort||'').split('-')[0])?q.sort:''},multi=rows.filter(r=>r.cs.length>1).length,withCase=rows.filter(r=>r.cs.length).length,rep=rows.filter(r=>r.r||r.sus).length;
   lsPut(my,frame('coverage','Names studied',`${lead0} ${fmt0(withCase)} of ${plural(rows.length,'share')} got a full case, and ${multi?`${fmt0(multi)} got more than one`:'none got more than one'}.`,`
     <div class="rfilters">${lsSearch('Search',st.q,'Company, code or sector')}${lsSelect('Book','book',lsBooks,st.book)}${lsSelect('Decision','decided',[['','All decisions'],...Object.keys(WORD).filter(n).map(k=>[k,`${WORD[k]} (${fmt0(n(k))})`])],st.decided)}</div>

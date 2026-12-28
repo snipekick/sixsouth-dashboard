@@ -411,7 +411,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-28T02:35:39+07:00"
+    "rendered_at": "2026-12-28T12:16:42+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -740,7 +740,7 @@
         "prob": 0.25,
         "tp": 396.0,
         "v0": 352.0,
-        "narrative": "Take-up follows the company's own 2026 plan - 1.5m net subscriber additions on a 2.6m merged base, with penetration moving from the merged 20.5% toward the 30.7% the standalone business already ran - so revenue growth runs 5pp above base, the gross margin gains 1.5pp and the duplicate-cost synergies land, taking 1.5pp off opex [S5 F21, F22; S6 p.18].",
+        "narrative": "Take-up follows the company's own 2026 plan - 1.5m net subscriber additions on a 2.6m merged base, with penetration moving from the merged 20.5% toward the 30.7% the standalone business already ran - so revenue growth runs 5pp above base, the gross margin gains 1.5pp and the duplicate-cost synergies land, taking 1.5pp off opex [S5 S5, S6 p.18].",
         "shocks": [
           {
             "target": "a.revenue_growth",
@@ -1059,7 +1059,39 @@
       "enforcement": [],
       "events": [],
       "registry_asof": "2026-10-27",
-      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months"
+      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months",
+      "sources": [
+        {
+          "title": "IDX high-shareholding-concentration (HSC) list, 82 issuers as of 22 Oct 2026 (detikFinance)",
+          "publisher": "finance.detik.com",
+          "url": "https://finance.detik.com/bursa-dan-valas/d-8723936/saham-hsc-tambah-lagi-ini-daftar-lengkapnya/amp",
+          "date": "2026-10-26"
+        },
+        {
+          "title": "Conglomerate stocks on the HSC list by group (Katadata)",
+          "publisher": "katadata.co.id",
+          "url": "https://katadata.co.id/finansial/bursa/6ad7129a04791/deret-saham-konglomerat-di-daftar-hsc-afiliasi-salim-sinar-mas-hingga-prajogo",
+          "date": "2026-10-20"
+        },
+        {
+          "title": "Conglomerate stocks by group, YTD 2026 (Kontan)",
+          "publisher": "investasi.kontan.co.id",
+          "url": "https://investasi.kontan.co.id/news/saham-konglomerasi-2026-grup-lippo-melesat-prajogo-justru-anjlok",
+          "date": "2026-01-23"
+        },
+        {
+          "title": "Conglomerate stocks by group (KBK News)",
+          "publisher": "www.kbknews.id",
+          "url": "https://www.kbknews.id/peta-kinerja-saham-konglomerasi-2026-ada-yang-moncer-dan-juga-terkoreksi/",
+          "date": "2026-01-23"
+        },
+        {
+          "title": "IDX free-float status of 956 issuers as of 31 Mar 2026: BREN in transition, DSSA compliant (Bareksa)",
+          "publisher": "www.bareksa.com",
+          "url": "https://www.bareksa.com/berita/saham/2026-05-07/bei-rilis-status-free-float-956-emiten-bren-masih-transisi-dssa-sudah-memenuhi/amp",
+          "date": "2026-05-07"
+        }
+      ]
     }
   },
   "appendix": {
@@ -2601,6 +2633,7 @@
         "answer": "Unit formats corrected. Market capitalisation now uses the raw-IDR formatter and renders as IDR76,199.8bn (Rp76.2trn) instead of the raw number with a trillions suffix, and average daily traded value renders as IDR1.4bn a day rather than Rp1,431trn. Both were formatter errors on raw pack values, not data errors, and the liquidity-discount paragraph that relies on the traded value now reads correctly."
       }
     ],
+    "attacked_at": "2026-11-08",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",

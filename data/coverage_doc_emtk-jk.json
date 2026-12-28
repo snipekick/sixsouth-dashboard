@@ -408,7 +408,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-28T02:35:26+07:00"
+    "rendered_at": "2026-12-28T12:16:25+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -537,8 +537,8 @@
         "unit": "ps",
         "values": {
           "FY2023A": 4.0,
-          "FY2024A": 38.0,
-          "FY2025A": 5.0,
+          "FY2024A": 33.0,
+          "FY2025A": 10.0,
           "FY2026E": 1.787754,
           "FY2027E": 1.928106,
           "FY2028E": 2.040368
@@ -901,7 +901,7 @@
       "FY2025A": {
         "pe": 2.649416,
         "pbv": 0.475394,
-        "div_yield": 0.017007,
+        "div_yield": 0.034013605442176874,
         "ev_ebitda": 3.27332
       },
       "FY2026E": {
@@ -1359,8 +1359,8 @@
           "values": {
             "FY2022A": 5.0,
             "FY2023A": 4.0,
-            "FY2024A": 38.0,
-            "FY2025A": 5.0,
+            "FY2024A": 33.0,
+            "FY2025A": 10.0,
             "FY2026E": 1.787754,
             "FY2027E": 1.928106,
             "FY2028E": 2.040368,
@@ -1848,8 +1848,8 @@
           "values": {
             "FY2022A": 0.056023,
             "FY2023A": -1.735393,
-            "FY2024A": 1.580346,
-            "FY2025A": 0.045058,
+            "FY2024A": 1.372406,
+            "FY2025A": 0.090116,
             "FY2026E": 0.1,
             "FY2027E": 0.1,
             "FY2028E": 0.1,
@@ -2599,6 +2599,7 @@
         "answer": "Accepted; the s4 sentence was false and is corrected. The mechanism stated now is the one the engine runs: asset beta 1.035 [S0] re-levered with Hamada at the market block's gross-debt D/E of 20.4%, giving a levered beta of 1.1997 and a COE of 13.86% [S0]. The out-of-band COE is a gross-debt artefact, not a claim on a net-cash group: on net debt D/E is zero, the levered beta is the asset beta and the COE falls inside the 11-13% band. Both bases produce the same discount rate for the cash flows, because the debt weight and the beta uplift offset, so the WACC the engine discounts at stays inside the band on either path and the value does not move; the report now shows that reconciliation instead of asserting an equality that did not hold. No beta or premium override was applied to force a number."
       }
     ],
+    "attacked_at": "2026-11-12",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2837,6 +2838,11 @@
       "url": "https://investasi.kontan.co.id/news/avia-ctra-mtel-emtk-jsmr-raja-wifi-dikeluarkan-dari-global-small-cap-index-msci"
     }
   ],
-  "corrections": [],
+  "corrections": [
+    {
+      "date": "2026-12-28",
+      "note": "Some past dividends per share stood in the wrong year, because we had sorted them by the day of payment. For 2025 the page said Rp5; Rp10 was declared for that year. The figure for 2024 has changed too. The target does not rest on them and stays as it was."
+    }
+  ],
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used."
 }

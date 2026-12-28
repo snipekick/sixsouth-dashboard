@@ -423,7 +423,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-28T02:35:44+07:00"
+    "rendered_at": "2026-12-28T12:16:49+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -2363,7 +2363,7 @@
       },
       "value": null,
       "lt": 0.44,
-      "basis": "Opex here is selling plus general and administrative expenses less other income plus other expenses - the definition that makes gross profit less opex equal the LK's audited operating profit ('Laba Usaha'), which is struck after Rp137.4bn of other income that is mostly rent charged to tenants [S4]. Restated on that definition FY2025 was 44.1% of revenue (F52) and 9M2026 was 43.2% [S5]. FY2026E rises to 45.5% because the fourth quarter carries the full cost base on the discount-heavy sales month, matching the 54%-type fourth-quarter ratio in FY2025. Thereafter we let the ratio drift down 0.3pp a year, not hold it flat: other income grew 25.6% in FY2025 and 23.3% in 9M2026 while revenue fell [S4][S5], it is contractual rent from tenants inside the stores, and SG&A falls as outlets close, so a flat ratio would assume the fastest-growing line stops growing.",
+      "basis": "Opex here is selling plus general and administrative expenses less other income plus other expenses - the definition that makes gross profit less opex equal the LK's audited operating profit ('Laba Usaha'), which is struck after Rp137.4bn of other income that is mostly rent charged to tenants [S4]. Restated on that definition FY2025 was 44.1% of revenue [S4] and 9M2026 was 43.2% [S5]. FY2026E rises to 45.5% because the fourth quarter carries the full cost base on the discount-heavy sales month, matching the 54%-type fourth-quarter ratio in FY2025. Thereafter we let the ratio drift down 0.3pp a year, not hold it flat: other income grew 25.6% in FY2025 and 23.3% in 9M2026 while revenue fell [S4][S5], it is contractual rent from tenants inside the stores, and SG&A falls as outlets close, so a flat ratio would assume the fastest-growing line stops growing.",
       "sources": [
         "S4",
         "S5"
@@ -2468,7 +2468,7 @@
       "values": null,
       "value": 0.046,
       "lt": null,
-      "basis": "The model applies the yield to opening cash, so the comparison must use the opening balance. FY2025 finance income of Rp118.8bn on Rp2,670.2bn of opening liquid assets is a 4.45% yield; the nine months of FY2026 annualise to Rp105.9bn on opening liquid assets of Rp2,291.8bn (cash Rp1,465.4bn, deposits Rp50.0bn, short-term investments Rp776.4bn, F61-F63), a 4.6% yield [S4][S5]. We use 4.6%; the 5.18% obtained by dividing FY2025 income by the closing balance is not the basis on which the model applies the rate.",
+      "basis": "The model applies the yield to opening cash, so the comparison must use the opening balance. FY2025 finance income of Rp118.8bn on Rp2,670.2bn of opening liquid assets is a 4.45% yield; the nine months of FY2026 annualise to Rp105.9bn on opening liquid assets of Rp2,291.8bn (cash Rp1,465.4bn, deposits Rp50.0bn, short-term investments Rp776.4bn [S4]), a 4.6% yield [S4][S5]. We use 4.6%; the 5.18% obtained by dividing FY2025 income by the closing balance is not the basis on which the model applies the rate.",
       "sources": [
         "S4",
         "S5"
@@ -2734,6 +2734,7 @@
         "answer": "Section 3 and section 6 now print the FY2025 dividend ratio from the model as 111.8% on the 5,931.3m shares outstanding when it was declared, and name the 6,134.8m current count separately; the payout basis carries both arithmetics (296.6/265.3 and 306.7/265.3) and drops the 116% figure."
       }
     ],
+    "attacked_at": "2026-11-14",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2922,7 +2923,7 @@
           "id": "scenario.mirror",
           "severity": "BLOCK",
           "justified": true,
-          "message": "bear and bull shock different drivers (bear only ['a.opex_pct'], bull only [])",
+          "message": "the bear and the bull case move different inputs: only the bear case moves a.opex_pct",
           "justification": "The bear's 2pp opex shock is deliberately not mirrored in the bull. It removes the Rp42.8bn rental income from PT Milkyverse Indonesia - 31.16% of other income, up from 7.37%, and a related-party agreement with no disclosed term [S4]. Renewal on the current terms is the base case; its loss is a downside risk, not an upside case, so a mirrored bull would require a sourced upside in the same contract, which no filing gives [S4]."
         },
         {

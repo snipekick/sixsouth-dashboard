@@ -427,7 +427,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-28T02:35:13+07:00"
+    "rendered_at": "2026-12-28T12:16:04+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -2205,7 +2205,7 @@
       },
       "value": null,
       "lt": 0.08,
-      "basis": "Total audited FY2025A D&A in S10 is Rp8.26bn (10.05% of revenue): intangible amortisation Rp5.77bn (Note 10/22, F17), COGS depreciation Rp0.94bn (Note 9/22, F29), and G&A depreciation Rp1.55bn (Note 9/23, F31). The engine's restated history uses F17 (Rp5.77bn) as one da fact per period. Forecast da_pct steps down from 10.0% in FY2026E (Rp4.93bn, below both FY2025A bases) to 8.0% as the 2024-2025 IPO software and equipment base amortises.",
+      "basis": "Total audited FY2025A D&A in S10 is Rp8.26bn (10.05% of revenue): intangible amortisation Rp5.77bn (Note 10/22 [S10]), COGS depreciation Rp0.94bn (Note 9/22 [S10]), and G&A depreciation Rp1.55bn (Note 9/23 [S10]). The engine's restated history uses F17 (Rp5.77bn) as one da fact per period. Forecast da_pct steps down from 10.0% in FY2026E (Rp4.93bn, below both FY2025A bases) to 8.0% as the 2024-2025 IPO software and equipment base amortises.",
       "sources": [
         "S10"
       ],
@@ -2244,7 +2244,7 @@
       },
       "value": null,
       "lt": 0.63,
-      "basis": "Operating working capital was Rp51.8bn at end-2025 (63% of revenue, S10 p.4), driven by Rp43.13bn of advances and prepayments for project supplies (Note 7, F34) plus Rp12.04bn receivables against Rp2.75bn payables. By 30-Sep-2026, NWC rose to Rp69.32bn and cash fell to Rp2.78bn (S0), proving revenue contraction did not release cash. FY2026E nwc_pct is set at 105% (keeping NWC flat at Rp51.8bn with no phantom cash release) and normalises to 63% by FY2030E as advances are worked down.",
+      "basis": "Operating working capital was Rp51.8bn at end-2025 (63% of revenue, S10 p.4), driven by Rp43.13bn of advances and prepayments for project supplies (Note 7 [S10]) plus Rp12.04bn receivables against Rp2.75bn payables. By 30-Sep-2026, NWC rose to Rp69.32bn and cash fell to Rp2.78bn (S0), proving revenue contraction did not release cash. FY2026E nwc_pct is set at 105% (keeping NWC flat at Rp51.8bn with no phantom cash release) and normalises to 63% by FY2030E as advances are worked down.",
       "sources": [
         "S10",
         "S0"
@@ -2517,6 +2517,7 @@
         "answer": "Removed duplicate unit prefixes/suffixes (US$, Rp, bn, trn) around placeholders, replaced negative net_debt money render with cash vs debt, and named P/BV, trailing EV/EBITDA, and trailing P/E explicitly [S0, S10]."
       }
     ],
+    "attacked_at": "2026-11-16",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2634,7 +2635,7 @@
           "severity": "WARN",
           "justified": true,
           "message": "method weights differ from the industry default {'dcf_fcff': 0.6, 'ev_ebitda': 0.25, 'pbv': 0.15}",
-          "justification": "Cut P/BV weight from 15% to 5% (DCF raised to 70%) because book equity includes Rp3.112bn PSAK 16 revaluation [S10 p.75, F22] and earns ~2.2% ROE vs 12.5% COE, making peer-median 0.79x P/BV inapplicable."
+          "justification": "Cut P/BV weight from 15% to 5% (DCF raised to 70%) because book equity includes Rp3.112bn PSAK 16 revaluation [S10 p.75] and earns ~2.2% ROE vs 12.5% COE, making peer-median 0.79x P/BV inapplicable."
         }
       ],
       "calibration": {

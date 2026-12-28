@@ -408,7 +408,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-28T02:35:21+07:00"
+    "rendered_at": "2026-12-28T12:16:15+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -2652,6 +2652,7 @@
         "answer": "Corrected the summary weights from percentages of the target (0.6/0.3/0.1) to argument weights: the DCF now carries 60%, the EV/EBITDA cross-check 30% and P/E 10%, and the engine target moves accordingly."
       }
     ],
+    "attacked_at": "2026-11-15",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2800,7 +2801,7 @@
           "id": "scenario.mirror",
           "severity": "BLOCK",
           "justified": true,
-          "message": "bear and bull shock different drivers (bear only ['a.share_change'], bull only [])",
+          "message": "the bear and the bull case move different inputs: only the bear case moves a.share_change",
           "justification": "The bear carries a dilution shock and the bull does not because share issuance is one-sided in the evidence: the company has an unissued Rp1.0tn of its Rp2.0tn Sukuk Ijarah programme with no buyback mandate or treasury authority disclosed anywhere in the FY2025 accounts or the 9M-2026 LK, so a negative share change would be invented rather than mirrored [S5][S4]. The refinancing shock is mirrored at 200bp each way, anchored on the 7.75% Series A coupon the company actually pays [S5]. The revenue and margin shocks stay mirrored at 6pp and 2pp."
         },
         {

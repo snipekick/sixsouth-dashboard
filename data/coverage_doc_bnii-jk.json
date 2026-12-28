@@ -397,7 +397,7 @@
         "kind": "regulator"
       }
     },
-    "rendered_at": "2026-12-28T02:35:18+07:00"
+    "rendered_at": "2026-12-28T12:16:11+07:00"
   },
   "meta": {
     "rating": "REDUCE",
@@ -1221,7 +1221,21 @@
       "enforcement": [],
       "events": [],
       "registry_asof": "2026-10-27",
-      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months"
+      "construction": "target = fundamental 12-month value (probability-weighted business scenarios, after the liquidity discount) x the probability-weighted share of today's premium kept, (price / fundamental value today)^(1 - c) over the regime scenarios; c = share of the log gap that closes within 12 months",
+      "sources": [
+        {
+          "title": "IDX high-shareholding-concentration (HSC) list, 82 issuers as of 22 Oct 2026 (detikFinance)",
+          "publisher": "finance.detik.com",
+          "url": "https://finance.detik.com/bursa-dan-valas/d-8723936/saham-hsc-tambah-lagi-ini-daftar-lengkapnya/amp",
+          "date": "2026-10-26"
+        },
+        {
+          "title": "IDX free-float status of 956 issuers as of 31 Mar 2026: BREN in transition, DSSA compliant (Bareksa)",
+          "publisher": "www.bareksa.com",
+          "url": "https://www.bareksa.com/berita/saham/2026-05-07/bei-rilis-status-free-float-956-emiten-bren-masih-transisi-dssa-sudah-memenuhi/amp",
+          "date": "2026-05-07"
+        }
+      ]
     }
   },
   "appendix": {
@@ -2276,7 +2290,7 @@
       },
       "value": null,
       "lt": 0.0342,
-      "basis": "Calibrated on the model's own definition: the data pack's net interest income of Rp5,965bn over average LK earning assets of Rp174.5trn is 3.42%. The audited consolidated line 'Pendapatan bunga dan syariah - neto' is Rp7,221.9bn [F25/S14 p.29] and the pack's non-interest line is above the audited 'Pendapatan operasional lainnya' [F27] by a similar amount, so the two definitions differ by a reclassification inside NOII, not by missing income. The pack basis is held flat at 3.42% and the reclassified component is grown with the book through noii_growth, so total income replicates the 9M2026 gross operating income annualised (Rp7.28trn reported, +0.4% y/y [S2]).",
+      "basis": "Calibrated on the model's own definition: the data pack's net interest income of Rp5,965bn over average LK earning assets of Rp174.5trn is 3.42%. The audited consolidated line 'Pendapatan bunga dan syariah - neto' is Rp7,221.9bn [S14 p.29] and the pack's non-interest line is above the audited 'Pendapatan operasional lainnya' [S14] by a similar amount, so the two definitions differ by a reclassification inside NOII, not by missing income. The pack basis is held flat at 3.42% and the reclassified component is grown with the book through noii_growth, so total income replicates the 9M2026 gross operating income annualised (Rp7.28trn reported, +0.4% y/y [S2]).",
       "sources": [
         "S14",
         "S2",
@@ -2378,7 +2392,7 @@
       },
       "value": null,
       "lt": 0.237743,
-      "basis": "FY2026E carries a 30.5% tax rate as a judgment on the observed combined wedge: PATAMI of Rp957bn on PBT of Rp1,430bn is a 33.1% tax-plus-minority wedge at 9M2026 [S2/F35], and the FY2025 minority share of net profit (Rp44.8bn on Rp1,702bn [S14 p.29]) accounts for 2.6pp of it, which leaves 30.5% for tax rather than the 23.7% three-year average. From FY2027E the rate returns to that average as the true-up unwinds.",
+      "basis": "FY2026E carries a 30.5% tax rate as a judgment on the observed combined wedge: PATAMI of Rp957bn on PBT of Rp1,430bn is a 33.1% tax-plus-minority wedge at 9M2026 [S2], and the FY2025 minority share of net profit (Rp44.8bn on Rp1,702bn [S14 p.29]) accounts for 2.6pp of it, which leaves 30.5% for tax rather than the 23.7% three-year average. From FY2027E the rate returns to that average as the true-up unwinds.",
       "sources": [
         "S2",
         "S14",
@@ -2609,6 +2623,7 @@
         "answer": "F36 restated to the 31 Dec 2025 position of Rp14,041.7bn from the position table, not the Rp14,234.2bn average balance, and section 5 says so; the free-float deadline is cited to S17 and the index consultation to S19 in the summary and sections 2, 5 and 7 [S14][S17][S19]."
       }
     ],
+    "attacked_at": "2026-11-09",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",

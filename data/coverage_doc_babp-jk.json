@@ -505,7 +505,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-28T02:35:14+07:00"
+    "rendered_at": "2026-12-28T12:16:06+07:00"
   },
   "meta": {
     "rating": "SELL",
@@ -762,7 +762,7 @@
         "prob": 0.3,
         "tp": 0.0,
         "v0": 0.0,
-        "narrative": "The run does not stop: deposits fall a further 5pp on the base path (to roughly Rp10.7tn), LDR stays above 110% and wholesale funding squeezes NIM by 40bp while credit cost runs 1.7x our path (1.02-1.19%). Because core capital (Rp3.03tn [F22][S17]) has only a Rp30bn buffer, even a ~1-2% write-down on the Rp4.19tn low-quality bucket [F12] breaches the Rp3.0tn floor and forces a discounted rights issue (~40-75% share-count dilution if raising Rp300-500bn near market price), tested explicitly in Section 5 while keeping the four mirrored operational shocks in the engine.",
+        "narrative": "The run does not stop: deposits fall a further 5pp on the base path (to roughly Rp10.7tn), LDR stays above 110% and wholesale funding squeezes NIM by 40bp while credit cost runs 1.7x our path (1.02-1.19%). Because core capital (Rp3.03tn [S17]) has only a Rp30bn buffer, even a ~1-2% write-down on the Rp4.19tn low-quality bucket [S3] breaches the Rp3.0tn floor and forces a discounted rights issue (~40-75% share-count dilution if raising Rp300-500bn near market price), tested explicitly in Section 5 while keeping the four mirrored operational shocks in the engine.",
         "shocks": [
           {
             "target": "a.credit_cost",
@@ -2270,7 +2270,7 @@
       },
       "value": null,
       "lt": 0.03,
-      "basis": "FY2026E 2.5%: loans were Rp12.02tn at 30 September 2026 (+8.38% yoy, +3.5% vs FY2025A Rp11.61tn [F4][F1]), but LDR reached 105.83% [F13] after deposits fell to Rp11.32tn [F5]. Rather than assume an unsourced Q4 contraction back to Rp11.61tn, we model FY2026E at +2.5% (ending near Rp11.90tn, broadly flat in Q4 as funding constraints halt net expansion). From FY2027E loans track deposits, not management ambition: -3.0% in FY2027E to bring LDR back below 100%, then 2-3% a year, a fraction of the 12.67% system growth [F31] because funding, not loan demand, is the constraint.",
+      "basis": "FY2026E 2.5%: loans were Rp12.02tn at 30 September 2026 (+8.38% yoy, +3.5% vs FY2025A Rp11.61tn [S3][S13]), but LDR reached 105.83% [S3] after deposits fell to Rp11.32tn [S3]. Rather than assume an unsourced Q4 contraction back to Rp11.61tn, we model FY2026E at +2.5% (ending near Rp11.90tn, broadly flat in Q4 as funding constraints halt net expansion). From FY2027E loans track deposits, not management ambition: -3.0% in FY2027E to bring LDR back below 100%, then 2-3% a year, a fraction of the 12.67% system growth [S20] because funding, not loan demand, is the constraint.",
       "sources": [
         "S3",
         "S13",
@@ -2291,7 +2291,7 @@
       },
       "value": null,
       "lt": 0.04,
-      "basis": "FY2026E -22.4%: DPK was Rp14.69tn at 31 December 2025 [F2] and Rp11.32tn at 30 September 2026, down 17.12% yoy with time deposits alone down 24.35% [F5][F9] [S8]. We assume the base stabilises near Rp11.4tn by December rather than recovering in the fourth quarter - OJK supervision, the group's public support and the LPS guarantee are the reasons it stops falling, not a reason it rebounds [S4][S11][S12]. No October deposit print exists in the archived sources and we do not claim one; the assumption rests on the September figure alone. From FY2027E 4-5% a year: the MNC Group ecosystem and MotionBank digital channel are the only realistic deposit engines for a bank this size [S19], and a 17% run-off is not recovered in one year. Payout, not growth, is where the model is conservative: see `payout`.",
+      "basis": "FY2026E -22.4%: DPK was Rp14.69tn at 31 December 2025 [S13] and Rp11.32tn at 30 September 2026, down 17.12% yoy with time deposits alone down 24.35% [S3] [S8]. We assume the base stabilises near Rp11.4tn by December rather than recovering in the fourth quarter - OJK supervision, the group's public support and the LPS guarantee are the reasons it stops falling, not a reason it rebounds [S4][S11][S12]. No October deposit print exists in the archived sources and we do not claim one; the assumption rests on the September figure alone. From FY2027E 4-5% a year: the MNC Group ecosystem and MotionBank digital channel are the only realistic deposit engines for a bank this size [S19], and a 17% run-off is not recovered in one year. Payout, not growth, is where the model is conservative: see `payout`.",
       "sources": [
         "S3",
         "S8",
@@ -2313,7 +2313,7 @@
       },
       "value": null,
       "lt": 1.62,
-      "basis": "Reset to the balance sheet the company actually published. Total assets were Rp18,786.7bn at 30 September 2026 on gross loans of Rp12,019.6bn [F32][F4], a ratio of 1.56, not the 1.72 the first draft carried from the June figures: deposits fell Rp3.37tn in nine months and the assets went with them, so the earning-asset base is smaller than the loan book alone implies. We hold 1.56 in FY2026E (loans end the year at the December-2025 level while assets stay at the September shape) and rebuild only to 1.62 by FY2030E as a liquidity buffer is re-established - still below the 1.75 of FY2025. Loans are 57.3% of assets at end-2025 and 64.0% at September [F1][F32]; this is the observed mix, not a leverage assumption. The engine's own total_assets line grows with loan growth and therefore overstates the total by the liquidity run; NII is struck off this earning-asset line, which is the one that matters for the model.",
+      "basis": "Reset to the balance sheet the company actually published. Total assets were Rp18,786.7bn at 30 September 2026 on gross loans of Rp12,019.6bn [S14][S3], a ratio of 1.56, not the 1.72 the first draft carried from the June figures: deposits fell Rp3.37tn in nine months and the assets went with them, so the earning-asset base is smaller than the loan book alone implies. We hold 1.56 in FY2026E (loans end the year at the December-2025 level while assets stay at the September shape) and rebuild only to 1.62 by FY2030E as a liquidity buffer is re-established - still below the 1.75 of FY2025. Loans are 57.3% of assets at end-2025 and 64.0% at September [S13][S14]; this is the observed mix, not a leverage assumption. The engine's own total_assets line grows with loan growth and therefore overstates the total by the liquidity run; NII is struck off this earning-asset line, which is the one that matters for the model.",
       "sources": [
         "S14",
         "S6"
@@ -2333,7 +2333,7 @@
       },
       "value": null,
       "lt": 0.0245,
-      "basis": "Measured on average earning assets (the model's denominator), and recalibrated to the September statements after the earning-asset base was reset. FY2025 was 2.52% (Rp518.7bn of NII on average assets of Rp20.6tn), FY2024 2.55%, FY2023 3.27%. FY2026E 2.24%: nine-month NII was Rp389.76bn [F16] on average assets of about Rp19.5tn, which is 2.0% for nine months, and a fourth quarter on a smaller book at the same run-rate adds roughly Rp40bn - not the Rp90bn that the old 1.72 earning-asset ratio implied. Interest expense rose 51.05% yoy [F21] and the mix is 75% time deposits [F9][F5], so there is no cheap-funding rescue. From FY2027E a 21bp recovery to 2.45% by FY2030E: a lower LDR means more low-yielding liquidity, and a 24.9% CASA share cannot reprice down as fast as time deposits reprice up, but the Rp1.52tn of short-term borrowings [F34] is repaid as deposits return. We do not assume the 3.3% margin of FY2023 returns.",
+      "basis": "Measured on average earning assets (the model's denominator), and recalibrated to the September statements after the earning-asset base was reset. FY2025 was 2.52% (Rp518.7bn of NII on average assets of Rp20.6tn), FY2024 2.55%, FY2023 3.27%. FY2026E 2.24%: nine-month NII was Rp389.76bn [S2] on average assets of about Rp19.5tn, which is 2.0% for nine months, and a fourth quarter on a smaller book at the same run-rate adds roughly Rp40bn - not the Rp90bn that the old 1.72 earning-asset ratio implied. Interest expense rose 51.05% yoy [S2] and the mix is 75% time deposits [S3], so there is no cheap-funding rescue. From FY2027E a 21bp recovery to 2.45% by FY2030E: a lower LDR means more low-yielding liquidity, and a 24.9% CASA share cannot reprice down as fast as time deposits reprice up, but the Rp1.52tn of short-term borrowings [S14] is repaid as deposits return. We do not assume the 3.3% margin of FY2023 returns.",
       "sources": [
         "S2",
         "S14",
@@ -2354,7 +2354,7 @@
       },
       "value": null,
       "lt": 0.05,
-      "basis": "FY2026E -30%: disaggregating NOII separates volatile investment gains from recurring fees. In FY2025A, gain on sale of investments spiked to Rp82.32bn (vs Rp22.68bn in FY2024A [F52][F53][S24]), while other NOII was Rp113.81bn [F54]. In 9M2026, recurring commission/fee income grew +56.59% yoy to Rp100.3bn [F20][S2] via MotionBank traction, but securities-trading gains fell 42% yoy to Rp17.25bn [S2], pulling 9M2026 total NOII to Rp135.0bn (Q3 down to Rp15.0bn) [S0]. Against FY2025A's Rp237.4bn pack NOII [S0], -30% puts FY2026E at ~Rp166bn as trading gains normalise. From FY2027E +12% off the lower base, then 6-8%: even if recurring fees compound at 15-20%, lower normalised trading gains cap total NOII growth, and NOII is too small a share of TOI to lift ROE near COE.",
+      "basis": "FY2026E -30%: disaggregating NOII separates volatile investment gains from recurring fees. In FY2025A, gain on sale of investments spiked to Rp82.32bn (vs Rp22.68bn in FY2024A [S24]), while other NOII was Rp113.81bn [S24]. In 9M2026, recurring commission/fee income grew +56.59% yoy to Rp100.3bn [S2] via MotionBank traction, but securities-trading gains fell 42% yoy to Rp17.25bn [S2], pulling 9M2026 total NOII to Rp135.0bn (Q3 down to Rp15.0bn) [S0]. Against FY2025A's Rp237.4bn pack NOII [S0], -30% puts FY2026E at ~Rp166bn as trading gains normalise. From FY2027E +12% off the lower base, then 6-8%: even if recurring fees compound at 15-20%, lower normalised trading gains cap total NOII growth, and NOII is too small a share of TOI to lift ROE near COE.",
       "sources": [
         "S2",
         "S13",
@@ -2376,7 +2376,7 @@
       },
       "value": null,
       "lt": 0.85,
-      "basis": "Definition matters and the last draft mixed two. The engine's cti is operating expense over total operating income, EXCLUDING the credit charge, because provisions are a separate line. The reported BOPO that the company publishes is struck after provisions. FY2025 on the reported basis was 87.7% (total operating income Rp756.1bn less operating profit Rp93.26bn [S7]) and FY2024 88.5%; on the engine's opex-only basis the same year is lower, and the pack does not print a FY2025 opex line, so the input is calibrated off the nine-month expense base: operating expense of Rp450.46bn in nine months on personnel of Rp184.45bn [F19], other of Rp248.08bn [F18] and promotion of Rp17.93bn [F41] against a nine-month income pool of roughly Rp530bn. FY2026E 87.5% opex-only, held flat: no cost programme is announced and 971 staff plus the branch and ATM network do not flex. From FY2027E 86.5% to 85% by FY2030E is the operating leverage of a slowly rebuilding income line, not a restructuring we cannot source. On the reported BOPO basis the ratio is higher and rises while the normalised credit charge lands - the report states both definitions rather than claiming an improvement that the provisions offset.",
+      "basis": "Definition matters and the last draft mixed two. The engine's cti is operating expense over total operating income, EXCLUDING the credit charge, because provisions are a separate line. The reported BOPO that the company publishes is struck after provisions. FY2025 on the reported basis was 87.7% (total operating income Rp756.1bn less operating profit Rp93.26bn [S7]) and FY2024 88.5%; on the engine's opex-only basis the same year is lower, and the pack does not print a FY2025 opex line, so the input is calibrated off the nine-month expense base: operating expense of Rp450.46bn in nine months on personnel of Rp184.45bn [S2], other of Rp248.08bn [S2] and promotion of Rp17.93bn [S2] against a nine-month income pool of roughly Rp530bn. FY2026E 87.5% opex-only, held flat: no cost programme is announced and 971 staff plus the branch and ATM network do not flex. From FY2027E 86.5% to 85% by FY2030E is the operating leverage of a slowly rebuilding income line, not a restructuring we cannot source. On the reported BOPO basis the ratio is higher and rises while the normalised credit charge lands - the report states both definitions rather than claiming an improvement that the provisions offset.",
       "sources": [
         "S2",
         "S7"
@@ -2396,7 +2396,7 @@
       },
       "value": null,
       "lt": 0.006,
-      "basis": "Anchored to the multi-year historical provision series and the balance-sheet allowance. Annual provisions from S24 were Rp89.87bn in FY2022A, Rp78.38bn in FY2023A, Rp24.94bn in FY2024A and Rp78.97bn in FY2025A [F48][F49][F50][F51] \u2014 an average credit cost of ~0.64% of gross loans (0.68% in FY2025A). By contrast, in 9M2026 the allowance fell from Rp255.9bn to Rp242.2bn [F37][F36] while gross NPL rose from 4.0% to 4.64% [F10], cutting NPL coverage from 55.1% to 43.4% via a net release of Rp13.7bn (~30% of 9M2026 net profit [F14]). FY2026E 0.10% reflects the 9M reserve release plus modest Q4 provisioning; from FY2027E we normalise to 0.60-0.70%, directly in line with the FY2022A-FY2025A historical average (0.64%) and FY2025A (0.68%), to rebuild coverage toward 50% as the 34.84% low-quality bucket [F12] is worked out.",
+      "basis": "Anchored to the multi-year historical provision series and the balance-sheet allowance. Annual provisions from S24 were Rp89.87bn in FY2022A, Rp78.38bn in FY2023A, Rp24.94bn in FY2024A and Rp78.97bn in FY2025A [S24] \u2014 an average credit cost of ~0.64% of gross loans (0.68% in FY2025A). By contrast, in 9M2026 the allowance fell from Rp255.9bn to Rp242.2bn [S14] while gross NPL rose from 4.0% to 4.64% [S3], cutting NPL coverage from 55.1% to 43.4% via a net release of Rp13.7bn (~30% of 9M2026 net profit [S2]). FY2026E 0.10% reflects the 9M reserve release plus modest Q4 provisioning; from FY2027E we normalise to 0.60-0.70%, directly in line with the FY2022A-FY2025A historical average (0.64%) and FY2025A (0.68%), to rebuild coverage toward 50% as the 34.84% low-quality bucket [S3] is worked out.",
       "sources": [
         "S14",
         "S2",
@@ -2475,7 +2475,7 @@
       },
       "value": null,
       "lt": 0.2,
-      "basis": "Zero through FY2030E with the 20% long-run rate carried as `lt`, which the engine applies from FY2031E. That path cannot be paid as a distribution inside the horizon. The accumulated retained-earnings deficit was Rp489.7bn at 30 September 2026, down from Rp536.3bn [F38][S14], and the model's cumulative net profit over FY2026E-FY2035E is about Rp452bn, so even at a zero payout roughly Rp37bn of the deficit is still open at FY2035E and the legal bar on distributions while a deficit stands never lifts inside the forecast. The 20% is therefore a terminal-period rate beyond the model's horizon, not a forecast distribution: the engine prints a notional dividend per share from FY2031E and notional dividends paid from FY2032E, and those lines are a template artefact of applying `lt`, not a claim that the money can be paid. The core-capital buffer of Rp3.03tn against the Rp3tn KBMI-1 floor [F22] removes the incentive even if it were legal, and the FY2025 RUPST approved none [S13]. The report states this in sections three and four and treats the dividend-discount leg as the weakest of the three, carried at a small weight.",
+      "basis": "Zero through FY2030E with the 20% long-run rate carried as `lt`, which the engine applies from FY2031E. That path cannot be paid as a distribution inside the horizon. The accumulated retained-earnings deficit was Rp489.7bn at 30 September 2026, down from Rp536.3bn [S14], and the model's cumulative net profit over FY2026E-FY2035E is about Rp452bn, so even at a zero payout roughly Rp37bn of the deficit is still open at FY2035E and the legal bar on distributions while a deficit stands never lifts inside the forecast. The 20% is therefore a terminal-period rate beyond the model's horizon, not a forecast distribution: the engine prints a notional dividend per share from FY2031E and notional dividends paid from FY2032E, and those lines are a template artefact of applying `lt`, not a claim that the money can be paid. The core-capital buffer of Rp3.03tn against the Rp3tn KBMI-1 floor [S17] removes the incentive even if it were legal, and the FY2025 RUPST approved none [S13]. The report states this in sections three and four and treats the dividend-discount leg as the weakest of the three, carried at a small weight.",
       "sources": [
         "S14",
         "S13",
@@ -2510,7 +2510,7 @@
       "values": null,
       "value": 1.17,
       "lt": null,
-      "basis": "CAR of 24.7% [F24] on parent equity of Rp3.75-3.79tn puts risk-weighted assets at roughly Rp15.3tn; against loans of Rp13.10tn at June 2026 [F25] that is 1.17x. The density is high because the securities and interbank book also carries risk weight. Held at 1.17 throughout: the mix does not change enough to move it.",
+      "basis": "CAR of 24.7% [S18] on parent equity of Rp3.75-3.79tn puts risk-weighted assets at roughly Rp15.3tn; against loans of Rp13.10tn at June 2026 [S6] that is 1.17x. The density is high because the securities and interbank book also carries risk weight. Held at 1.17 throughout: the mix does not change enough to move it.",
       "sources": [
         "S6",
         "S18"
@@ -2625,6 +2625,7 @@
         "answer": "Extracted FY2024A-FY2025A investment gains and other NOII (F52-F54) from S24 and added the disaggregated NOII bridge in the assumptions sheet and Section 3 separating +56.6% recurring fee growth from volatile trading gains [S2][S24]."
       }
     ],
+    "attacked_at": "2026-12-01",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2727,21 +2728,21 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "a.payout moves +20.0pp from FY2026E to FY2035E: source the change or hold it",
-          "justification": "The step from zero to the long-run payout is a template step, not a forecast distribution, and the report says so. The bank has paid no dividend in any year of the data pack and the FY2025 RUPST declared none [S13][S0] because it carries an accumulated deficit of Rp489.7bn at 30 September 2026 [F38][S14] and its core capital of Rp3.03tn sits only Rp30bn above the Rp3tn KBMI-1 floor [F22][S17]. The engine applies the 20% `lt` from FY2031E, but the model's cumulative net profit over FY2026E-FY2035E is only about Rp452bn against that Rp489.7bn deficit, so roughly Rp37bn remains open at FY2035E even at a zero payout and the statutory bar on distributing while a deficit stands is never lifted inside the horizon. The printed DPS and dividends_paid lines from FY2031E/FY2032E are therefore not legally payable: they are the terminal rate the dividend-discount model needs, which is why that leg carries a small weight and the report states that its removal leaves the target unchanged. The 20% itself is retained as the long-run rate a sub-scale bank could distribute once the deficit is cleared and the capital rebuilt [S16]."
+          "justification": "The step from zero to the long-run payout is a template step, not a forecast distribution, and the report says so. The bank has paid no dividend in any year of the data pack and the FY2025 RUPST declared none [S13][S0] because it carries an accumulated deficit of Rp489.7bn at 30 September 2026 [S14] and its core capital of Rp3.03tn sits only Rp30bn above the Rp3tn KBMI-1 floor [S17]. The engine applies the 20% `lt` from FY2031E, but the model's cumulative net profit over FY2026E-FY2035E is only about Rp452bn against that Rp489.7bn deficit, so roughly Rp37bn remains open at FY2035E even at a zero payout and the statutory bar on distributing while a deficit stands is never lifted inside the horizon. The printed DPS and dividends_paid lines from FY2031E/FY2032E are therefore not legally payable: they are the terminal rate the dividend-discount model needs, which is why that leg carries a small weight and the report states that its removal leaves the target unchanged. The 20% itself is retained as the long-run rate a sub-scale bank could distribute once the deficit is cleared and the capital rebuilt [S16]."
         },
         {
           "id": "extreme_call",
           "severity": "BLOCK",
           "justified": true,
           "message": "expected return -93%: name the two or three sourced drivers that produce it and what today's price implies (reverse DCF)",
-          "justification": "The negative expected return is produced by three sourced drivers, each stated in the report. First, the funding run: DPK fell from Rp14.69tn to Rp11.32tn in nine months with time deposits down 24.35% [F2][F5][F9], LDR at 105.83% [F13] and interest expense up 51.05% [F21]. Second, asset quality: gross NPL 4.64%, net NPL 3.50% and 34.84% of the book in the low-quality bucket [F10][F11][F12], which is why the credit charge is normalised above the reported run-rate. Third, the capital floor: core capital of Rp3.03tn against the Rp3tn minimum [F22][S17] leaves no capacity to absorb losses and no room to pay a dividend while the accumulated deficit stands [S6]. Those three fix a sustainable ROE below the 12.45% cost of equity the model uses and a payout near zero, so justified P/B is a small fraction of book. What today's price implies: at Rp22, or 0.26x FY2026E book, the market capitalises a fully-distributed ROE above the 2.2% FY2025 print and above every modelled year [S0]. The gap is the mispricing, not a modelling artefact: the residual-income cross-check floors at zero, and the dividend-discount model sits 58% below the primary method on a 20% long-run payout from FY2031E \u2014 a payout the deficit bars from being paid inside the horizon, so the leg is carried at a small weight and its removal leaves the target unchanged \u2014 the two do not agree on the level, and the report says so rather than presenting them as convergent [S13][S14]."
+          "justification": "The negative expected return is produced by three sourced drivers, each stated in the report. First, the funding run: DPK fell from Rp14.69tn to Rp11.32tn in nine months with time deposits down 24.35% [S13][S3], LDR at 105.83% [S3] and interest expense up 51.05% [S2]. Second, asset quality: gross NPL 4.64%, net NPL 3.50% and 34.84% of the book in the low-quality bucket [S3], which is why the credit charge is normalised above the reported run-rate. Third, the capital floor: core capital of Rp3.03tn against the Rp3tn minimum [S17] leaves no capacity to absorb losses and no room to pay a dividend while the accumulated deficit stands [S6]. Those three fix a sustainable ROE below the 12.45% cost of equity the model uses and a payout near zero, so justified P/B is a small fraction of book. What today's price implies: at Rp22, or 0.26x FY2026E book, the market capitalises a fully-distributed ROE above the 2.2% FY2025 print and above every modelled year [S0]. The gap is the mispricing, not a modelling artefact: the residual-income cross-check floors at zero, and the dividend-discount model sits 58% below the primary method on a 20% long-run payout from FY2031E \u2014 a payout the deficit bars from being paid inside the horizon, so the leg is carried at a small weight and its removal leaves the target unchanged \u2014 the two do not agree on the level, and the report says so rather than presenting them as convergent [S13][S14]."
         },
         {
           "id": "weights.changed",
           "severity": "WARN",
           "justified": true,
           "message": "method weights differ from the industry default {'justified_pbv': 0.5, 'residual_income': 0.3, 'ddm': 0.2}",
-          "justification": "Justified P/BV carries 60%, residual income 30% and DDM 10% (vs default 50%/30%/20%) because the Rp489.7bn accumulated deficit [F38][S14] and zero FY2025 dividend [S13] legally bar distributions inside the ten-year horizon, making DDM a terminal-artefact leg that should carry minimal weight."
+          "justification": "Justified P/BV carries 60%, residual income 30% and DDM 10% (vs default 50%/30%/20%) because the Rp489.7bn accumulated deficit [S14] and zero FY2025 dividend [S13] legally bar distributions inside the ten-year horizon, making DDM a terminal-artefact leg that should carry minimal weight."
         }
       ],
       "calibration": {

@@ -9,7 +9,7 @@ const BOOKS=['INDO','GLOBAL'];                           // the South Book leads
 const HUE={INDO:'var(--south-mark)',GLOBAL:'var(--north-mark)'};
 const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAY=864e5,FRESH=6e5;                               // the published snapshot is renewed in ten-minute steps
-const M={feeds:new Map(),turn:0,key:null,at:0,place:new Map(),byLink:false,left:false};
+const M={feeds:new Map(),turn:0,key:null,at:0,place:new Map(),byLink:false,left:false,shut:null};
 
 /* ---------------------------------------------------------------- style */
 const CSS=`
@@ -147,6 +147,7 @@ const tabs=cur=>`<nav class="rnav mk-np" aria-label="Market pages">${TABS.map(([
 const head=(cur,title,intro,side)=>`<div class="pagehead"><div><h1>${esc(title)}</h1><p id="mk-intro">${intro}</p></div>${side||''}</div>${tabs(cur)}`;
 const missing=what=>{M.at=0;return empty(`${what} cannot be read right now. Please come back in a few minutes.`);};
 const startDay=async()=>{const s=isRecord(S)&&S.inception?S:await feed('summary');return s&&realDay(s.inception)?String(s.inception).slice(0,10):'';};
+const shutDays=async()=>isRecord(ST)&&isRecord(ST.closures)?ST:feed('structure');
 const crew=async()=>isRecord(RO)&&records(RO.roster).length?RO:feed('roster');
 const nameIn=(ro,role)=>(records(ro&&ro.roster).find(x=>x.role===role)||{}).persona||'';
 const person=(name,job)=>name?`<div class="mk-by">${face(name,48)}<span><b>${esc(name)}</b><span class="sub1">${esc(job)}</span></span></div>`:'';
@@ -191,7 +192,9 @@ function outcome(r){
   if(s.length===2&&s[0].v===s[1].v)return{1:'Both books beat their benchmarks','-1':'Both books fell behind their benchmarks',0:'Both books matched their benchmarks'}[s[0].v];
   return s.map(x=>`the ${bookName(x.b)} ${did[x.v]}`).join(' and ').replace(/^t/,'T');
 }
-const span=r=>{const f=BOOKS.map(b=>figure(r,b)).find(x=>realDay(x.from)&&realDay(x.to));return f?tied(`from the close of ${dayShort(f.from)} to the close of ${dayShort(f.to)}`):'';};
+// a period can start or end on a holiday: name the last day each exchange traded
+const closeOf=(d,say=dayShort)=>{const [j,n]=BOOKS.map(b=>say(tradeDay(d,b,M.shut)));return j===n?`the close of ${j}`:`the close of ${j} in Jakarta and ${n} in New York`;};
+const span=r=>{const f=BOOKS.map(b=>figure(r,b)).find(x=>realDay(x.from)&&realDay(x.to));return f?tied(`from ${closeOf(f.from)} to ${closeOf(f.to)}`):'';};
 const isTable=l=>/^\|.*\|$/.test(l.trim());
 const cells=l=>l.trim().slice(1,-1).split('|').map(c=>c.trim());
 function blocksOf(text){                                 // markdown into headings, tables, lists and paragraphs
@@ -257,7 +260,7 @@ async function reportsPage(el,kind,live){
   el.innerHTML=head('','Market reports','The fund writes a report for each week, usually out at the weekend, and one for each month once it has ended. Each sets both books against their benchmarks, on the fund’s own closing values.',
     '<div id="mk-who"></div>')+'<div id="mk-main"><div class="empty">Loading the reports…</div></div>';
   crew().then(ro=>{const w=$('mk-who');if(live()&&w)w.innerHTML=person(nameIn(ro,'OPS'),'Operations, files the reports');});
-  const start=startDay(),mr=await feed('market_reports');M.start=await soon(start)||'';if(!live())return;
+  const start=startDay(),shut=shutDays(),mr=await feed('market_reports');M.start=await soon(start)||'';M.shut=await soon(shut);if(!live())return;
   const main=$('mk-main'),all=reportRows(mr);
   if(!all.length){main.innerHTML=mr?empty('No report has been written yet. The first one appears here after the first full week.'):missing('The reports');return;}
   const r=all[0],n=narrativeOf(r),first=n.comment.find(x=>x.p),won=outcome(r),per=monthly(r)?`in ${titleOf(r)}`:`in the week to ${longDayNoYear(r.period_end)}`,bt=booksTable(r);
@@ -492,7 +495,7 @@ function balance(row){                                   // two columns of about
 }
 async function reportPage(el,id,live){
   el.innerHTML=`<div class="rcrumb mk-bar mk-np"><a href="#market">All market reports</a><nav class="mk-hop hide-s" id="mk-hop" aria-label="Neighbouring reports"></nav></div><div id="mk-main"><div class="empty">Loading the report…</div></div>`;
-  const start=startDay(),mr=await feed('market_reports');M.start=await soon(start)||'';if(!live())return;
+  const start=startDay(),shut=shutDays(),mr=await feed('market_reports');M.start=await soon(start)||'';M.shut=await soon(shut);if(!live())return;
   const main=$('mk-main'),all=reportRows(mr),r=all.find(x=>x.id===id);
   if(!r){main.innerHTML=`<h1 class="sr-only">Market report</h1>${mr?empty('There is no report at this address. The list of all reports has the ones that exist.'):missing('The report')}`;return;}
   const n=narrativeOf(r),bt=booksTable(r),word=monthly(r)?'month':'week',kin=all.filter(x=>x.kind===r.kind),k=kin.indexOf(r),won=outcome(r),later=kin[k-1],earlier=kin[k+1];
@@ -507,7 +510,7 @@ async function reportPage(el,id,live){
       // the days of the period stand at the top of the page; here they would seem to belong to the returns since the start
       const foot=items.filter(x=>small.test(x)).map(x=>x.replace(/^The returns run from [^.]*\.\s*/,'')).filter(Boolean).reverse(),body=bullets(say)+textOf(other);
       const to=BOOKS.map(b=>figure(r,b).to).find(realDay);
-      right.push(sheet(`The books since ${M.start?day(M.start):'the start'}`,`${t}${body?`<div class="pbody rbody mk-text">${body}</div>`:''}${foot.length?`<div class="pnote">${foot.map(prose).join(' ')}</div>`:''}`,to?esc(tied(`To the close of ${dayShort(to)}`)):''),tradesSheet(items,word));return;}
+      right.push(sheet(`The books since ${M.start?day(M.start):'the start'}`,`${t}${body?`<div class="pbody rbody mk-text">${body}</div>`:''}${foot.length?`<div class="pnote">${foot.map(prose).join(' ')}</div>`:''}`,to?esc(tied(`To ${closeOf(to)}`)):''),tradesSheet(items,word));return;}
     if(/^lessons/i.test(p.title)&&p.blocks.every(x=>x.items)){right.push(lessonsSheet('What the great investors did',p.blocks.flatMap(x=>x.items)));return;}
     const wide=p.blocks.some(x=>x.table),priced=p.blocks.some(x=>x.table&&x.table.head[0]==='Stock');(wide?left:right).push(sheet(p.title,`<div class="pbody rbody mk-text">${textOf(p.blocks)}</div>`,priced?UNIT:''));});
   if(isRecord(r.correction))right.splice(1,0,correctionSheet(r,n));
@@ -613,7 +616,7 @@ function rulingOf(t,ri,north){
   const cases=records(ri&&ri.theses).filter(same).map(c=>({c,on:String(c.judged||lost(c.id)||c.drafted||'').slice(0,10)})).sort((a,b)=>b.on.localeCompare(a.on));
   const card=records(ri&&ri.ideas).filter(same).sort((a,b)=>String(b.asof).localeCompare(String(a.asof)))[0],own=!!north&&north.includes(tick(t));
   if(cases.length){const {c,on}=cases[0],v=String(c.verdict||''),stock=records(ri.stocks).find(same)||{},yes=v.startsWith('PASS');
-    const why=yes&&num(c.entry)!=null&&num(c.price)!=null?`The case buys at ${money(c.entry,'USD')} or less. The share closed at ${money(c.price,'USD')}${realDay(stock.price_asof)?` on ${dayShort(stock.price_asof)}`:''}.`:tied(deskText(REASON[c.kill_reason]||c.kill_reason||'').replace(/^The thesis\b/,'The case').replace(', so its case could',', so it could'));
+    const why=yes&&num(c.entry)!=null&&num(c.price)!=null?`The case buys at ${money(c.entry,'USD')} or less. The share ${stock.price_intraday?'stood':'closed'} at ${money(c.price,'USD')}${realDay(stock.price_asof)?`${stock.price_intraday?' during trading':''} on ${dayShort(stock.price_asof)}`:''}.`:tied(deskText(REASON[c.kill_reason]||c.kill_reason||'').replace(/^The thesis\b/,'The case').replace(', so its case could',', so it could'));
     return{kind:own?'held':yes?'yes':v==='KILL'?'no':v==='REVISE'?'back':'open',tag:own?'<span class="verdict pass">Held</span>':verdictTag(c.verdict,c.size_multiplier),on,why,link:`#research/thesis/${encodeURIComponent(c.id)}`,text:'Read the case'};}
   if(card)return{kind:'card',watch:/^(WATCH|PROMOTED)$/.test(card.verdict||'')?'yes':'no',link:`#research/stock/${encodeURIComponent(card.ticker)}`};
   return null;
@@ -745,7 +748,7 @@ async function aboutPage(el,live){
       ['How often','The websites are looked through every morning. At most three new letters from each of them are read in a day.'],
       ['Keep in mind','The summary and the mood are the AI’s reading and can be wrong, so the original counts. A very long letter is read only in part, and a file that holds no text cannot be read at all.'],['On file','…','mk-f3']])}</div>
     <div class="dgrid two" id="mk-more"></div></div>`;
-  const [mr,si,mm]=await Promise.all([feed('market_reports'),feed('superinvestors'),feed('superinvestor_memos')]);if(!live())return;
+  const shut=shutDays(),[mr,si,mm]=await Promise.all([feed('market_reports'),feed('superinvestors'),feed('superinvestor_memos')]);M.shut=await soon(shut);if(!live())return;
   const all=reportRows(mr),men=records(si&&si.managers),let_=letterRows(mm),put=(id,t)=>{const e=$(id);if(e)e.innerHTML=t||'Not available right now.';},fixed=all.filter(r=>isRecord(r.correction)).length;
   const newest=(x,t)=>x?tied(`${t} Last renewed on ${day(wibDay(x.generated_at))}.`):'';
   put('mk-f1',all.length?newest(mr,`${esc(plural(all.length,'report'))}, the newest for ${esc(monthly(all[0])?titleOf(all[0]):titleOf(all[0]).replace('Week','the week'))}.${fixed?` ${fixed===all.length?'All':fixed} of them ${fixed===1&&all.length>1?'was':'were'} corrected.`:''}`):'');
@@ -755,8 +758,8 @@ async function aboutPage(el,live){
   const src=records(mm&&mm.sources),wait=records(mm&&mm.pending),f=all.length?figure(all[0],BOOKS.find(b=>realDay(figure(all[0],b).to))||BOOKS[0]):{},next=realDay(f.to)?shortDate(dayMs(f.to)+DAY):'';
   $('mk-more').innerHTML=`${src.length?sheet('Whose letters are read',`<table class="mk-tab"><thead><tr><th>Author</th><th class="num">Shown here</th><th class="num">Waiting</th><th class="hide-s">Came out</th><th><span class="sr-only">Website</span></th></tr></thead><tbody>${src.map(s=>{const mine=let_.filter(x=>x.d.source===s.key),ys=mine.map(x=>x.year).filter(Boolean),a=Math.min(...ys),z=Math.max(...ys),u=webLink(s.index);
       return`<tr><td>${esc(sourceName(s))}</td><td class="num">${mine.length||'none'}</td><td class="num">${wait.filter(p=>p.source===s.key||(!p.source&&p.author===s.author)).length||'none'}</td><td class="hide-s muted" style="white-space:nowrap">${ys.length?a===z?a:`${a} to ${z}`:''}</td><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow">Website</a>`:''}</td></tr>`;}).join('')}</tbody></table>`):''}
-    ${realDay(f.from)&&realDay(f.to)?sheet('How a period is measured',`<div class="pbody rbody mk-text"><p>Every return runs from the last close before the period to its last close. ${esc(monthly(all[0])?titleOf(all[0]):titleOf(all[0]).replace('Week','The week'))} runs from the close of ${esc(tied(day(f.from)))} to the close of ${esc(tied(day(f.to)))}.</p>
-      <p>The fund writes down its official value in the morning, from Tuesday to Saturday, and that value holds the closes of the day before. The value written on ${esc(tied(next))} therefore belongs to ${esc(tied(dayShort(f.to)))}.${fixed&&all.some(wrongDays)?' The first versions of the reports missed this and measured one day too early, which is why they were corrected.':''}</p>
+    ${realDay(f.from)&&realDay(f.to)?sheet('How a period is measured',`<div class="pbody rbody mk-text"><p>Every return runs from the last close before the period to its last close. ${esc(monthly(all[0])?titleOf(all[0]):titleOf(all[0]).replace('Week','The week'))} runs from ${esc(tied(closeOf(f.from,day)))} to ${esc(tied(closeOf(f.to,day)))}.</p>
+      <p>The fund writes down its official value in the morning, from Tuesday to Saturday, and that value holds the closes of the day before, or older ones when an exchange was shut that day. The value written on ${esc(tied(next))} therefore belongs to ${esc(tied(dayShort(f.to)))}.${fixed&&all.some(wrongDays)?' The first versions of the reports missed this and measured one day too early, which is why they were corrected.':''}</p>
       <p>A corrected report keeps its address. It opens with what the first version had said, and shows both sets of figures side by side.</p></div>`):''}`;
 }
 

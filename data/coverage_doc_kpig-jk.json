@@ -351,7 +351,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-28T02:35:35+07:00"
+    "rendered_at": "2026-12-28T12:16:37+07:00"
   },
   "meta": {
     "rating": "BUY",
@@ -2522,6 +2522,7 @@
         "answer": "A weights.changed justification with sources is added to qc_justifications, and section 6 now names the auditor (KAP Kanaka Puradiredja, Suhartono) and records that the FY2025 opinion is unmodified with no down-tier observed."
       }
     ],
+    "attacked_at": "2026-11-13",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2707,14 +2708,14 @@
           "severity": "BLOCK",
           "justified": true,
           "message": "expected return +74%: name the two or three sourced drivers that produce it and what today's price implies (reverse DCF)",
-          "justification": "Three sourced drivers produce the return: pre-revaluation book equity of Rp19,293.5bn (reported equity of Rp29,532.9bn at 30 June 2026 [S0] less the revaluation surplus of Rp10,239.4bn [S3/F10]); a peer-median P/BV of 0.335 for listed Indonesian hotel and property owners [S0 packs]; and a DCF that values the operating business at zero because recurring EBITDA of about Rp272bn cannot carry net debt above Rp4trn [S3]. The price implies a P/BV of about 0.09 on reported book, i.e. that the estate is worth a tenth of its carrying value or that the controlling family never monetises it."
+          "justification": "Three sourced drivers produce the return: pre-revaluation book equity of Rp19,293.5bn (reported equity of Rp29,532.9bn at 30 June 2026 [S0] less the revaluation surplus of Rp10,239.4bn [S3]); a peer-median P/BV of 0.335 for listed Indonesian hotel and property owners [S0 packs]; and a DCF that values the operating business at zero because recurring EBITDA of about Rp272bn cannot carry net debt above Rp4trn [S3]. The price implies a P/BV of about 0.09 on reported book, i.e. that the estate is worth a tenth of its carrying value or that the controlling family never monetises it."
         },
         {
           "id": "weights.changed",
           "severity": "WARN",
           "justified": true,
           "message": "method weights differ from the industry default {'dcf_fcff': 0.6, 'ev_ebitda': 0.25, 'pe': 0.15}",
-          "justification": "The industry default (60% DCF, 25% EV/EBITDA, 15% P/E) does not fit an asset-backed estate. Both earnings multiples are struck on FY2025A LTM metrics containing the Rp568.8bn apartment one-off [S3], so they are given no weight this revision. The asset method is the 0.70 weight, but it is applied to pre-revaluation book only: the revaluation surplus is Rp10,239.4bn of Rp29,532.9bn of equity, i.e. 65.3% of book survives [S3/F10], and 0.70 x 0.653 = 0.457 is the weight the engine carries on the P/BV whose metric is reported equity. The balance (0.543) sits with the DCF, which values the operating business at nil to equity in every state because recurring EBITDA cannot carry net debt above Rp4trn [S3]."
+          "justification": "The industry default (60% DCF, 25% EV/EBITDA, 15% P/E) does not fit an asset-backed estate. Both earnings multiples are struck on FY2025A LTM metrics containing the Rp568.8bn apartment one-off [S3], so they are given no weight this revision. The asset method is the 0.70 weight, but it is applied to pre-revaluation book only: the revaluation surplus is Rp10,239.4bn of Rp29,532.9bn of equity, i.e. 65.3% of book survives [S3], and 0.70 x 0.653 = 0.457 is the weight the engine carries on the P/BV whose metric is reported equity. The balance (0.543) sits with the DCF, which values the operating business at nil to equity in every state because recurring EBITDA cannot carry net debt above Rp4trn [S3]."
         }
       ],
       "calibration": {

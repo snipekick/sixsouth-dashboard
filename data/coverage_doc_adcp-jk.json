@@ -410,7 +410,7 @@
         "kind": "news"
       }
     },
-    "rendered_at": "2026-12-28T02:35:10+07:00"
+    "rendered_at": "2026-12-28T12:16:00+07:00"
   },
   "meta": {
     "rating": "NOT RATED",
@@ -2686,6 +2686,7 @@
         "answer": "Typed numbers replaced with engine placeholders; policy rate and FX now use deck formats, the macro-capitalisation pasted value removed, duplicate Rp and unit labels fixed, and the dividend line uses the DPS placeholder [S0]. Share count is now tied to the AR by fact F28 (share capital 2,222,222m at Rp100 par) and the cost-of-debt/cash-yield basis reconciles 4.8% observed versus 9.45% market WACC input."
       }
     ],
+    "attacked_at": "2026-11-15",
     "checklist": {
       "missing_bull_case": {
         "status": "issue",
@@ -2854,7 +2855,7 @@
           "id": "scenario.mirror",
           "severity": "BLOCK",
           "justified": true,
-          "message": "bear and bull shock different drivers (bear only ['a.share_change'], bull only [])",
+          "message": "the bear and the bull case move different inputs: only the bear case moves a.share_change",
           "justification": "The bear carries one driver the bull does not: a rescue rights issue (a.share_change +0.15, the upper bound). That asymmetry is sourced and one-sided: a developer with negative free cash flow, negative EBITDA in FY2025 [S0] and a Rp349bn equity base cannot buy back stock, while a rights issue is the standard rescue route for an IDR name with live PKPU petitions [S7]. All other drivers (presales growth, RNAV discount, development gross margin) are mirrored one-for-one."
         },
         {
