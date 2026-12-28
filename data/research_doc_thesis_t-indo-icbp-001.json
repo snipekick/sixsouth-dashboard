@@ -17,7 +17,7 @@
     "direction": "long",
     "horizon": "long",
     "archetype": "derated_compounder_rerating",
-    "status": "judged",
+    "status": "withdrawn",
     "verdict": "PASS_REDUCED",
     "size_multiplier": 0.25,
     "supersedes": null,
@@ -34,7 +34,7 @@
     "max_chase_pct": 3.0,
     "entry_mode": "limit",
     "target_rationale": "Revised 12.5% WACC DCF Rp9,654 less Rp80/sh zero-USD-cash FX stress (8.8x FY26E EV/EBIT)",
-    "price": 6975.0,
+    "price": 6925.0,
     "price_asof": "2026-12-28",
     "price_intraday": true
   },
@@ -188,14 +188,17 @@
       "at": "2026-11-30T13:03:15+07:00",
       "actor": "Gunawan",
       "role": "PM_INDO"
+    },
+    {
+      "stage": "withdrawn",
+      "at": "2026-12-28T13:03:04+07:00",
+      "actor": "Gunawan",
+      "role": "PM_INDO"
     }
   ],
   "kill_reason": null,
   "kill_outcome": null,
-  "entry_status": {
-    "state": "taken back",
-    "asof": "2026-12-28T08:46:51.996336+07:00"
-  },
+  "entry_status": null,
   "sections": [
     {
       "heading": "Priors disclosure",
@@ -265,7 +268,7 @@
     {
       "heading": "PM decision",
       "detail": null,
-      "markdown": "**2026-11-30 (Gunawan / PM_INDO) \u2014 SIZED (`pm_pct: 2.50%` NAV starter, price trigger):**\n- `the sizing engine size --thesis T-INDO-ICBP-001`: `recommended_pct: 10.0` (`kelly_full_pct: 82.28`, `kelly_quarter_pct: 20.57`, `correlation_haircut_pct: 15.4` on 9% `idr_defensive`/`domestic_cycle` load, `liquidity_cap_pct: 528.07` on `the liquidity feed` Rp57.68bn/day, `constitution_cap_pct: 10.0`, `book_heat_before_pct: 1.33`, `book_heat_after_pct: 1.83`).\n- Judge `PASS_REDUCED 0.25x` binds (`2.50%` NAV ceiling; ~Rp382.3m, `<0.01d` exit at 20% ADV); Risk Officer Voss `CLEAR_WITH_NOTES` (`+0.13%` stress-day heat -> `1.46%` live, or `~1.95%` incl. pending `CPIN`/`GJTL`/`SMSM` vs `12.0%` budget; `CONSUMER` pro-forma `13.75%` vs `30%`, `domestic_cycle` `21.63%` vs `40%` soft cap). Chosen `pm_pct: 2.50%` NAV (no further cut beyond Judge 0.25x in an 80.35%-cash / 4-live-name book). `flows stale` (`n=0`, no foreign flow estimate).\n- `entry_plan: {level: 6325, max_chase_pct: 3, mode: limit, valid_until: \"2027-02-28\"}` (max fill Rp6,514.75; last close Rp7,225.0 is `+10.90%` above max fill > `stage_within_pct: 10.0%`, so `the entry stager` holds as waiting price trigger; no order typed).\n\n*Prior (2026-11-28):* FAIL-CLOSED HOLD pending `refresh-adv` (`the liquidity feed` populated 2026-11-30)."
+      "markdown": "**2026-12-28T13:03:04+07:00 (Gunawan / PM_INDO) \u2014 WITHDRAWN (no fill; pending buy already cancelled).**\nPending ICBP.JK order (57,500 sh @ Rp6,325) was already cancelled pre-09:00 WIB by `South pre-open review` (`2026-12-28T08:46:59`); close is Rp6,925 (`2026-12-28`), `flows stale` (`n=0`). Using the exact 3y EV formula (`p_up*(up + div*3) + p_down*dn - drag`, dividends in upside only, locked `9,574 / 4,975`, `0.40/0.60`, `drag 1.0%`), Rp6,325 promises **3.63%/yr** at file `net_div_yield_pct_pa: 3.8%` (`4.04%/yr` FY26E DPS `343.8\u00d70.9`; `4.23%/yr` FY27E DPS `381\u00d70.9`) \u2014 all below both **6.00% South Book cash yield** and today's **11.31%/yr rupiah hurdle** (`10y SBN 8.12%`, `BOND_FR_MATH` par. 4, up from `10.25%` at verdict).\n\n- **Why not lower entry:** Clearing `11.31%/yr` requires **Rp5,113** (tick Rp5,100, `dn -2.45%` to kill Rp4,975, ARB-20% Rp3,980 `-22.0%`) at 240.35 net DPS, or **Rp5,202** (tick Rp5,200, `dn -4.33%`, ARB-20% `-23.5%`) at FY27E 342.90 \u2014 broken noise-stop geometry 25\u201326% below spot and below the 52w low (Rp5,475). Clearing cash (`6.00%`) at Rp5,900\u20136,000 still misses the hurdle by >5pp/yr.\n- **Why `withdrawn`, not `REVISE`:** Per `2026-12-26` `the macro regime memo` (`balance_of_payments_pressure` / `CAUTIOUS`, `BI_RATE 6.25%`, `10y SBN 8.1204%`, `USD/IDR 18,425` vs thesis `18,225`), Nov-28 WACC (`11.5%`/`12.5%`) and FX assumptions have aged. Closing as `withdrawn` matches `T-INDO-SMSM-001` / `T-INDO-GJTL-001` precedent, keeps verdict (`PASS_REDUCED 0.25x`) and levels intact for calibration, halts re-staging, and avoids a premature Bear/Judge rebuild at Rp6,925. Re-open as a fresh thesis only if price resets materially or standalone LK and challenger-share data arrive. Rules applied: none.\n\n**2026-11-30 (Gunawan / PM_INDO) \u2014 SIZED (`pm_pct: 2.50%` NAV starter, price trigger):**\n- `the sizing engine size --thesis T-INDO-ICBP-001`: `recommended_pct: 10.0` (`kelly_full_pct: 82.28`, `kelly_quarter_pct: 20.57`, `correlation_haircut_pct: 15.4` on 9% `idr_defensive`/`domestic_cycle` load, `liquidity_cap_pct: 528.07` on `the liquidity feed` Rp57.68bn/day, `constitution_cap_pct: 10.0`, `book_heat_before_pct: 1.33`, `book_heat_after_pct: 1.83`).\n- Judge `PASS_REDUCED 0.25x` binds (`2.50%` NAV ceiling; ~Rp382.3m, `<0.01d` exit at 20% ADV); Risk Officer Voss `CLEAR_WITH_NOTES` (`+0.13%` stress-day heat -> `1.46%` live, or `~1.95%` incl. pending `CPIN`/`GJTL`/`SMSM` vs `12.0%` budget; `CONSUMER` pro-forma `13.75%` vs `30%`, `domestic_cycle` `21.63%` vs `40%` soft cap). Chosen `pm_pct: 2.50%` NAV (no further cut beyond Judge 0.25x in an 80.35%-cash / 4-live-name book). `flows stale` (`n=0`, no foreign flow estimate).\n- `entry_plan: {level: 6325, max_chase_pct: 3, mode: limit, valid_until: \"2027-02-28\"}` (max fill Rp6,514.75; last close Rp7,225.0 is `+10.90%` above max fill > `stage_within_pct: 10.0%`, so `the entry stager` holds as waiting price trigger; no order typed).\n\n*Prior (2026-11-28):* FAIL-CLOSED HOLD pending `refresh-adv` (`the liquidity feed` populated 2026-11-30)."
     }
   ]
 }

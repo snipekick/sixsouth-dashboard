@@ -17,9 +17,9 @@
     "direction": "long",
     "horizon": "long",
     "archetype": "property_nav_discount_narrowing",
-    "status": "attacked",
-    "verdict": "REVISE",
-    "size_multiplier": null,
+    "status": "judged",
+    "verdict": "PASS_REDUCED",
+    "size_multiplier": 0.25,
     "supersedes": null,
     "catalyst_date": "2027-03-31",
     "estimates_committed_at": "2026-12-25T13:07:37+07:00",
@@ -28,32 +28,32 @@
     "analyst": "Dani"
   },
   "levels": {
-    "entry": 350.0,
+    "entry": 314.0,
     "target": 610.0,
-    "kill": 340.0,
+    "kill": 254.0,
     "max_chase_pct": 0.0,
     "entry_mode": "limit",
-    "target_rationale": "Revised Phase 2: 10.0% NOI cap Base Rp501 + clean retained EPS Rp242.7 x 0.45 (ex-Q326 double-count, flat 55% disc from Base; +13.6pp narrowing from Rp350)",
-    "price": 444.0,
+    "target_rationale": "Spot Base Rp501 (10.0% NOI cap, 55% disc, 30 Sep 2026 RNAV Rp1,114) leaves out 2.25y forward retained EPS (Q426+FY27E+FY28E Rp242.7 x 0.45 = +Rp109.2/sh, ex-Q326 double-count, flat 55% disc); Rp314 -> Rp501 embeds +16.8pp narrowing",
+    "price": 442.0,
     "price_asof": "2026-12-28",
     "price_intraday": true
   },
   "ev": {
     "p_up": 0.38,
-    "up_pct": 74.3,
+    "up_pct": 94.3,
     "p_down": 0.62,
-    "down_pct": -2.9,
-    "net_div_yield_pct_pa": 9.13,
+    "down_pct": -19.1,
+    "net_div_yield_pct_pa": 10.31,
     "fee_tax_drag_pct": 1.0,
-    "expected_pct": 34.1,
+    "expected_pct": 32.8,
     "horizon_years": 2.5,
-    "carry_pct": 22.83,
-    "kelly_full_pct": 909.9
+    "carry_pct": 25.78,
+    "kelly_full_pct": 137.0
   },
   "sizing": {
-    "script_pct": null,
-    "pm_pct": null,
-    "deviation_reason": null
+    "script_pct": 10.0,
+    "pm_pct": 2.5,
+    "deviation_reason": "Judge PASS_REDUCED 0.25x ceiling binds (0.25 x 10.0% = 2.50% NAV); no extra cut in 79.9%-cash book (0 property names, 0.10d exit, ARB Rp190 q-Kelly +4.2%, +0.15pp heat). Spot Rp442 is +40.8% > limit Rp314 (the entry stager holds); South pre-open review must verify 3/3 gates before any fill: (1) FY25 audit S2 pp.3-9, (2) FY26 presales >=Rp9.5trn (2027-03-31), (3) 10Y SBN <7.5% (now 8.1204%)."
   },
   "base_rate": {
     "rate": 0.38,
@@ -69,9 +69,9 @@
     {
       "metric": "price",
       "op": "<",
-      "value": 340.0,
+      "value": 254.0,
       "action": "exit_full",
-      "note": "Phase 1 Bear IV falsification level (not a stop; -25% ARB gap risk)"
+      "note": "ARB-gap floor of Bear IV Rp340 (0.75x340=255, rounded to Rp2 IDX tick); -19.1% vs Rp314; next -25% ARB lock Rp190-191"
     },
     {
       "metric": "date",
@@ -187,8 +187,8 @@
         "basis": "0.85x net dev, 10.00% cap, 0.80x assoc, 65% disc"
       },
       "base": {
-        "value": 521.0,
-        "basis": "1.00x net dev, 8.75% cap, 1.00x assoc, 55% disc"
+        "value": 501.0,
+        "basis": "1.00x net dev, 10.00% cap, 1.00x assoc, 55% disc"
       },
       "bull": {
         "value": 772.0,
@@ -232,6 +232,36 @@
       "at": "2026-12-25T13:17:21+07:00",
       "actor": "Aldrich",
       "role": "JUDGE"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-28T13:03:06+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-28T13:04:48+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-28T13:05:54+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    },
+    {
+      "stage": "risk_checked",
+      "at": "2026-12-28T13:08:13+07:00",
+      "actor": "Voss",
+      "role": "RISK_OFFICER"
+    },
+    {
+      "stage": "sized",
+      "at": "2026-12-28T13:09:30+07:00",
+      "actor": "Gunawan",
+      "role": "PM_INDO"
     }
   ],
   "kill_reason": null,
@@ -281,17 +311,27 @@
     {
       "heading": "Revision",
       "detail": "Analyst revision",
-      "markdown": "Committed `model.lines` and `estimates_committed_at` stay locked; Phase 2 levels and EV are revised below.\n\n1. **Fact-check & pipeline \u2014 Concede:** FY25 rev `Rp12,616.7bn`, NP `Rp2,663.1bn`, `18,535.7m` shares verified. `stage_log` already holds literal `draft`, not `draft_phase2`.\n2. **FR+4% hurdle \u2014 Concede:** `Rp400` (`T=Rp641`) gives `+20.2%` (`+7.63%` CAGR), trailing `8.0%` SBN and `12.0%` `SBN+4%` (`11.2%` net of 10% tax, `the base-rate library`). Re-priced to **`limit Rp350`** (`T=Rp610`, `K=Rp340`, `nd 9.13%`): EV **`+34.1%`** (`+13.65%/yr`, **`+12.46%` CAGR**) clears `12%`. **No trade** at `Rp400` or spot `Rp438` (`+2.7%` CAGR).\n3. **Cap rate, Q326 double-count & narrowing \u2014 Concede:** `8.75%` (`+75bp` over `8.0%` SBN) is too thin; `+100bp` INDONIA (`+Rp80.9bn` on `Rp8.09trn`) cuts FY27E NOI/bank-interest `1.14x->0.98x` (`F41`). `10.0%` cap trims Base `Rp521->Rp501` (`-Rp20/sh`). Removing Q326 (`0.25xFY26Ex0.75=Rp23.6`, `-Rp10.6/sh` `@0.45x`) cuts `T=Rp641->Rp610` (2.25y `+33.4%`/`+13.7%` CAGR; YAML keeps registry `hz=2.5`). Flat `55%` applies from Base `Rp501`; `Rp350` (`68.6%` disc to `Rp1,114`) embeds `+13.6pp` narrowing.\n4. **ARB gap \u2014 Concede:** `K=Rp340` (`-2.9%`, `ratio 24.9`) is falsification, not a stop, inside one `-25%` ARB lock (`Rp255`, `-27.1%`). Gap-adjusted EV drops to **`+19.1%` (`+7.2%` CAGR)**; `12%` survives one ARB gap only `<=Rp314`. Size to `ARB Rp255`.\n5. **Omitted facts \u2014 Concede / Defend:** Concede MSCI Emerging->Standalone consultation (`2027-06-30`, freeze; the company model), FY25 FCF `-Rp642.0bn` (dossier), CL `Rp7.83->7.60trn` (`F37/F36`), `<1y` debt `Rp4.0trn` (the assumptions sheet). Partially **Defend** Q426E seasonality: `Rp4,104bn` rev (`-2.9% YoY` vs 4Q25 `Rp4,225bn`), `Rp1,006bn` NP (`-3.4% YoY`), though Q3 resi `-8.43%` (`KPR 70.68%`), `BI 6.25%`, and PPN DTP lapse heighten miss risk.\n6. **Stale pack & audit \u2014 Concede:** `44d` dossier (`2026-11-11`), the report `2026-11-12` (pre-hike), the foreign-flow feed empty (`STALE`), source S2 TOC-only (no opinion text), no IDX registry.\n\n**Call:** **No trade** above `Rp350`; **conditional `PASS` at `<=Rp350`** (`<=0.25x` sized to `Rp255` ARB), gated on clean FY25 audit, FY26 presales `>=Rp9.5trn`, and `10Y SBN <7.5%`."
+      "markdown": "Committed `model.lines` and `estimates_committed_at` stay locked; Phase 2 levels and EV are revised below.\n\n1. **Fact-check & pipeline \u2014 Concede:** FY25 rev `Rp12,616.7bn`, NP `Rp2,663.1bn`, `18,535.7m` shares verified. `stage_log` already holds literal `draft`, not `draft_phase2`.\n2. **FR+4% hurdle \u2014 Concede:** `Rp400` (`T=Rp641`) gives `+20.2%` (`+7.63%` CAGR), trailing `8.0%` SBN and `12.0%` `SBN+4%` (`11.2%` net of 10% tax, `the base-rate library`). Re-priced to **`limit Rp350`** (`T=Rp610`, `K=Rp340`, `nd 9.13%`): EV **`+34.1%`** (`+13.65%/yr`, **`+12.46%` CAGR**) clears `12%`. **No trade** at `Rp400` or spot `Rp438` (`+2.7%` CAGR).\n3. **Cap rate, Q326 double-count & narrowing \u2014 Concede:** `8.75%` (`+75bp` over `8.0%` SBN) is too thin; `+100bp` INDONIA (`+Rp80.9bn` on `Rp8.09trn`) cuts FY27E NOI/bank-interest `1.14x->0.98x` (`F41`). `10.0%` cap trims Base `Rp521->Rp501` (`-Rp20/sh`). Removing Q326 (`0.25xFY26Ex0.75=Rp23.6`, `-Rp10.6/sh` `@0.45x`) cuts `T=Rp641->Rp610` (2.25y `+33.4%`/`+13.7%` CAGR; YAML keeps registry `hz=2.5`). Flat `55%` applies from Base `Rp501`; `Rp350` (`68.6%` disc to `Rp1,114`) embeds `+13.6pp` narrowing.\n4. **ARB gap \u2014 Concede:** `K=Rp340` (`-2.9%`, `ratio 24.9`) is falsification, not a stop, inside one `-25%` ARB lock (`Rp255`, `-27.1%`). Gap-adjusted EV drops to **`+19.1%` (`+7.2%` CAGR)**; `12%` survives one ARB gap only `<=Rp314`. Size to `ARB Rp255`.\n5. **Omitted facts \u2014 Concede / Defend:** Concede MSCI Emerging->Standalone consultation (`2027-06-30`, freeze; the company model), FY25 FCF `-Rp642.0bn` (dossier), CL `Rp7.83->7.60trn` (`F37/F36`), `<1y` debt `Rp4.0trn` (the assumptions sheet). Partially **Defend** Q426E seasonality: `Rp4,104bn` rev (`-2.9% YoY` vs 4Q25 `Rp4,225bn`), `Rp1,006bn` NP (`-3.4% YoY`), though Q3 resi `-8.43%` (`KPR 70.68%`), `BI 6.25%`, and PPN DTP lapse heighten miss risk.\n6. **Stale pack & audit \u2014 Concede:** `44d` dossier (`2026-11-11`), the report `2026-11-12` (pre-hike), the foreign-flow feed empty (`STALE`), source S2 TOC-only (no opinion text), no IDX registry.\n\n**Call:** **No trade** above `Rp350`; **conditional `PASS` at `<=Rp350`** (`<=0.25x` sized to `Rp255` ARB), gated on clean FY25 audit, FY26 presales `>=Rp9.5trn`, and `10Y SBN <7.5%`.\n\n### Revision 2 \u2014 Dani (2026-12-28)\nRebuilt frontmatter to Judge Aldrich's checklist (`status: attacked`, `verdict: REVISE` held for Drew/Aldrich; `estimates_committed_at` and `model.lines` locked; prior attacks/verdict verbatim).\n\n- **Refreshed state (`2026-12-28`):** the CTRA dossier refreshed (`fundamentals_complete: true`); spot `Rp442.0` (`the price snapshot`, prev `440.0`, `stale: false`, `0.33x` BVPS `Rp1,334`, `3.17x` FY27E P/E, `60.3%` RNAV disc); ADV `Rp18.11bn/d` (`the liquidity feed`, <1d exit). Macro (`the macro regime memo` `2026-12-26`): `balance_of_payments_pressure / CAUTIOUS`, `BI_RATE 6.25%`, `PHEI` 5y `8.05%`/10y `8.1204%` (the government bond curve, `2026-12-23`, `needed_pct_a_year: 11.31%`), `INDO rate-sensitive (property): AVOID`. The CTRA coverage file adds only minor `2026-12-27` stimulus note (`Rp31.7tn` 2027).\n- **Valuation & target (`base Rp501`):** `model.valuation.base` reset to **`Rp501`** (`10.0%` NOI cap: `rec 5,871bn`, RNAV `Rp20,641bn` / `Rp1,114/sh` @ `55%` disc; Bear `Rp340` verified at `339.7`). Spot `Rp501` omits `2.25y` forward retained EPS (`Q426+FY27E+FY28E = Rp242.7 \u00d7 0.45 = +Rp109.2/sh`, ex-Q326 double-count, flat `55%` disc) \u2192 **`exit_plan.target: 610`**.\n- **Entry, kill, clean DPS & EV:** Valid `Rp2` IDX ticks: **`entry Rp314`** (`71.8%` RNAV disc, `0.24x` P/BV, `+16.8pp` narrowing to `Rp501`) / **`kill Rp254`** (`<=Rp255`, Bear IV `Rp340` ARB floor, `-19.1%`). Clean non-overlapping `2.25y` DPS (`0.25\u00d731.4+34.9+38.2=Rp80.95` gross, `Rp72.86` net) = `Rp32.38/yr` net (**`10.31%/yr`** on `Rp314`). V5.4 EV (`hz=2.5y`, `p_up=0.38`, `drag=1.0%`): **`+32.8%`** (`+13.11%/yr` simple, **`+12.01%/yr` CAGR** \u2014 clears `11.31%` & `12.0%` gross). Conservative `2.5y`-spread DPS (`Rp29.14/yr` net, `9.28%`): EV `+31.8%` (`+12.72%` simple, `+11.67%` CAGR \u2014 clears `11.31%`; `<=Rp312` clears `12.0%`). Raw `up/|down|=4.93` (V5.4 `5.92` vs lib `1.69`; own q-Kelly `+6.9%` vs lib `+0.34%` \u2014 cap size). One `-25%` ARB lock below `Rp254` (`Rp190\u2013191`, `-39.5%`) cuts EV to `+20.1%` (`+7.62%` CAGR). Spot `Rp442` EV (`7.33%` net) is `-6.0%` vs `K=Rp254` (`+6.1%` vs `Rp340`).\n- **3 gates (`2026-12-28`, 0/3 cleared):** (1) source S2 FY25 audit pages: **FAIL** (unchanged since `2026-11-11`, TOC-only); (2) FY26 presales `>=Rp9.5trn`: **PENDING** (prints `2027-03-31`); (3) `10Y SBN <7.5%`: **FAIL** (`8.1204%`). **No trade today**; re-submit for `PASS_REDUCED <=0.25x` only once all 3 gates clear."
     },
     {
       "heading": "Bear re-attack",
       "detail": null,
-      "markdown": "### Drew (`BEAR`) re-attack \u2014 2026-12-25T13:15:57+07:00\n1. **Construction defect `[MATERIAL]`:** `entry Rp350` vs `kill Rp340` (`-2.9%`) yields `up/|down|=24.92` (lib `1.69`); 1-day IDX noise fires the exit. Under one `-25%` ARB lock (`Rp255`, `-27.1%`), `Rp350` EV drops `+34.1%->+19.1%` (**`+7.23%` CAGR**, below `8.0%` SBN). `12.0%` CAGR survives `ARB Rp255` only at **`<=Rp314`** (`+32.8%`, `+12.03%` CAGR).\n2. **Gates fail today `[MATERIAL]`:** `S2` lacks FY25 audit pages; FY26 presales (`>=Rp9.5trn`) print `2027-03-31`; `10y SBN` is `>=8.0%` (`>7.5%`). None clears on `2026-12-25`.\n3. **Q426E defense thin `[MINOR]`:** Q4 share rises to `35.4%` rev / `43.2%` NP (vs Q425 `33.5%` / `39.1%`) \u2014 a `+7.9pp` rev / `+15.1pp` NP YoY rebound off `9M26` (`-10.8%` / `-18.5%`) into Q3 resi `-8.43%`, `BI 6.25%`, and falling CL (`Rp7.83->7.60trn`).\n4. **Hygiene `[MINOR]`:** `stage_log` L18 retro-edited `draft_phase2`->`draft` (QC flag; order intact).\n\n**Final recommendation: `REVISE` (construction defect)** \u2014 no ticket at `Rp350`/`-2.9%` kill; conditional **`PASS_REDUCED <=0.25x` only at `<=Rp314`** (ARB-sized `Rp255`) *after* all 3 gates clear."
+      "markdown": "### Drew (`BEAR`) re-attack \u2014 2026-12-25T13:15:57+07:00\n1. **Construction defect `[MATERIAL]`:** `entry Rp350` vs `kill Rp340` (`-2.9%`) yields `up/|down|=24.92` (lib `1.69`); 1-day IDX noise fires the exit. Under one `-25%` ARB lock (`Rp255`, `-27.1%`), `Rp350` EV drops `+34.1%->+19.1%` (**`+7.23%` CAGR**, below `8.0%` SBN). `12.0%` CAGR survives `ARB Rp255` only at **`<=Rp314`** (`+32.8%`, `+12.03%` CAGR).\n2. **Gates fail today `[MATERIAL]`:** `S2` lacks FY25 audit pages; FY26 presales (`>=Rp9.5trn`) print `2027-03-31`; `10y SBN` is `>=8.0%` (`>7.5%`). None clears on `2026-12-25`.\n3. **Q426E defense thin `[MINOR]`:** Q4 share rises to `35.4%` rev / `43.2%` NP (vs Q425 `33.5%` / `39.1%`) \u2014 a `+7.9pp` rev / `+15.1pp` NP YoY rebound off `9M26` (`-10.8%` / `-18.5%`) into Q3 resi `-8.43%`, `BI 6.25%`, and falling CL (`Rp7.83->7.60trn`).\n4. **Hygiene `[MINOR]`:** `stage_log` L18 retro-edited `draft_phase2`->`draft` (QC flag; order intact).\n\n**Final recommendation: `REVISE` (construction defect)** \u2014 no ticket at `Rp350`/`-2.9%` kill; conditional **`PASS_REDUCED <=0.25x` only at `<=Rp314`** (ARB-sized `Rp255`) *after* all 3 gates clear.\n\n### Drew (`BEAR`) re-attack 2 \u2014 2026-12-28T13:04:48+07:00\n1. **Horizon & DPS trim `[MINOR]`:** Verified `base Rp501` (`10.0%` cap, RNAV `Rp1,113.6/sh`), `entry Rp314`, `kill Rp254` (`-19.1%`, `Rp2` tick), `target Rp610` (`+21.8%` via `2.25y` retained EPS `+Rp109.2/sh`, ex-Q326). Running a `2.25y` target (`Dec 2028`, ~`2.01y` fwd) over `hz=2.5y` with `2.25y`-annualized DPS (`10.31%/yr`, `Rp32.38`) adds `+2.57pp` to up-leg (`+0.98pp` EV). Spread over `2.5y` (`9.28%`, `Rp29.14/yr`), EV is `+31.8%` (`+11.67%` CAGR \u2014 clears `11.31%`, misses `12.0%` gross above `Rp310`).\n2. **ARB gap tail `[MATERIAL]`:** One `-25%` ARB lock below `Rp254` (`Rp190`, `-39.5%`) cuts EV `+32.8%` (`+12.01%` CAGR) to `+20.1%` (`+7.61%` CAGR; `+7.26%` at `9.28%` nd) \u2014 below `10Y SBN 8.1204%`. Positive `q-Kelly` (`+4.2%`): shrinks size, not a kill.\n3. **Spot & gates `[MATERIAL]`:** Spot `Rp442.0` (`ADV Rp18.11bn/d`) is `+40.8%` above `entry/max_fill 314` (`max_chase_pct: 0`), giving `-6.0%` EV vs `K=254`. Gates stay `0/3`: source S2 pp.3\u20139 blank (no opinion), FY26 presales pending (`2027-03-31`), `10Y SBN 8.1204%` (`FAIL`), macro `AVOID`.\n\n**Verdict: `SURVIVES_WITH_SCARS`.** Rebuild cures Aldrich's geometry defects with no fatal flaw; strongest objection is `Rp442` sits `+40.8%` above limit, `0/3` gates clear, and `ARB Rp190` trims CAGR to `+7.61%`. Stop-objecting: **`<=Rp310\u2013314`** (`<=0.25x`) once all 3 gates clear."
     },
     {
       "heading": "Judge verdict",
       "detail": null,
-      "markdown": "### Aldrich (`JUDGE`) \u2014 2026-12-25T13:17:21+07:00\n**VERDICT: `REVISE` (Rule 6a construction defect; `status: attacked`, no kill row, no cooldown).** `the calibration report` `n=0`; `the kill ledger` `n=65` (0 prior `CTRA.JK`). Standing correction against inception over-killing (35/40 kills, 12/28 leaving gains) amid `79.9%` INDO cash (`6/8` names, 0 property developers, `dd -2.85%`, `governor: NONE`): Rule 6a defects return rather than kill. `the thesis linter` PASS; `stage_log` monotonic. `draft_phase2`\u2192`draft` was an orchestrator enum normalization matching T-INDO-BBNI-001 precedent, timestamps untouched \u2014 minor QC note, not a `process` breach.\n\n1. **Broken payoff geometry:** Frontmatter pairs `entry Rp350` with `kill Rp340` (`-2.9%`, `up/|down| 24.92\u00d7` vs lib `1.69\u00d7`, quarter-Kelly `+230%`). Routine Rp10 noise fires `exit_full`; one `-25%` ARB lock (`Rp255`, `-27.1%`) drops EV `+34.1%\u2192+19.1%` (`+7.23%` CAGR < `8.0%` SBN). `12.0%` `SBN+4%` survives `ARB Rp255` only at `\u2264Rp314` (`+32.8%`, `+12.03%` CAGR).\n2. **Inconsistent frontmatter:** `model.valuation.base` remains `Rp521` (`8.75%` cap, `+75bp` over `8.0%` SBN) while `exit_plan.target: 610` uses `10.0%` cap Base `Rp501` plus clean `2.25y` retained EPS (`Rp242.7\u00d70.45`); `net_div_yield_pct_pa: 9.13%` keeps overlapping `Rp35.52` DPS.\n3. **Gates, macro & base rate:** All three conceded gates fail today (`S2` lacks FY25 audit pages, FY26 presales `\u2265Rp9.5trn` print `2027-03-31`, `10Y SBN \u22658.0%`). `p_up 0.38` matches `property_nav_discount_narrowing` (`n=12`); coverage (`BUY Rp651`/`Rp615`) is reconciled. Live macro (`BI 6.25%`, Q3 resi `-8.43%`, MSCI Standalone consultation `2027-06-30`) supersedes stale deck `5.75%/7.45%`.\n4. **Why not `KILL`:** No dispositive flaw \u2014 FY25 numbers verified, 0 manipulation flags, net cash `+Rp407bn`, FX debt nil, `adtv_3m Rp13.32bn/d`. Drew's strongest line \u2014 `Rp350` fails under one `-25%` ARB gap and all three gates fail today \u2014 defeats `PASS`, not CTRA's investability.\n\n**Rebuild:** Set `entry \u2264Rp314`/`kill \u2264Rp255`, `base Rp501` (`10%` cap), clean DPS/EV; re-submit once gates clear.\n**Close:** 1 judged (`0 PASS`, `0 PASS_REDUCED`, `1 REVISE`, `0 KILL`); passable (`\u22640.25\u00d7` at `\u2264Rp314`/`ARB Rp255`) once rebuilt."
+      "markdown": "### Aldrich (`JUDGE`) \u2014 2026-12-25T13:17:21+07:00\n**VERDICT: `REVISE` (Rule 6a construction defect; `status: attacked`, no kill row, no cooldown).** `the calibration report` `n=0`; `the kill ledger` `n=65` (0 prior `CTRA.JK`). Standing correction against inception over-killing (35/40 kills, 12/28 leaving gains) amid `79.9%` INDO cash (`6/8` names, 0 property developers, `dd -2.85%`, `governor: NONE`): Rule 6a defects return rather than kill. `the thesis linter` PASS; `stage_log` monotonic. `draft_phase2`\u2192`draft` was an orchestrator enum normalization matching T-INDO-BBNI-001 precedent, timestamps untouched \u2014 minor QC note, not a `process` breach.\n\n1. **Broken payoff geometry:** Frontmatter pairs `entry Rp350` with `kill Rp340` (`-2.9%`, `up/|down| 24.92\u00d7` vs lib `1.69\u00d7`, quarter-Kelly `+230%`). Routine Rp10 noise fires `exit_full`; one `-25%` ARB lock (`Rp255`, `-27.1%`) drops EV `+34.1%\u2192+19.1%` (`+7.23%` CAGR < `8.0%` SBN). `12.0%` `SBN+4%` survives `ARB Rp255` only at `\u2264Rp314` (`+32.8%`, `+12.03%` CAGR).\n2. **Inconsistent frontmatter:** `model.valuation.base` remains `Rp521` (`8.75%` cap, `+75bp` over `8.0%` SBN) while `exit_plan.target: 610` uses `10.0%` cap Base `Rp501` plus clean `2.25y` retained EPS (`Rp242.7\u00d70.45`); `net_div_yield_pct_pa: 9.13%` keeps overlapping `Rp35.52` DPS.\n3. **Gates, macro & base rate:** All three conceded gates fail today (`S2` lacks FY25 audit pages, FY26 presales `\u2265Rp9.5trn` print `2027-03-31`, `10Y SBN \u22658.0%`). `p_up 0.38` matches `property_nav_discount_narrowing` (`n=12`); coverage (`BUY Rp651`/`Rp615`) is reconciled. Live macro (`BI 6.25%`, Q3 resi `-8.43%`, MSCI Standalone consultation `2027-06-30`) supersedes stale deck `5.75%/7.45%`.\n4. **Why not `KILL`:** No dispositive flaw \u2014 FY25 numbers verified, 0 manipulation flags, net cash `+Rp407bn`, FX debt nil, `adtv_3m Rp13.32bn/d`. Drew's strongest line \u2014 `Rp350` fails under one `-25%` ARB gap and all three gates fail today \u2014 defeats `PASS`, not CTRA's investability.\n\n**Rebuild:** Set `entry \u2264Rp314`/`kill \u2264Rp255`, `base Rp501` (`10%` cap), clean DPS/EV; re-submit once gates clear.\n**Close:** 1 judged (`0 PASS`, `0 PASS_REDUCED`, `1 REVISE`, `0 KILL`); passable (`\u22640.25\u00d7` at `\u2264Rp314`/`ARB Rp255`) once rebuilt.\n\n### Aldrich (`JUDGE`) ruling 2 \u2014 2026-12-28T13:05:54+07:00\n**VERDICT: `PASS_REDUCED` (`size_multiplier: 0.25`, `reason_tag: null`, `status: judged`, resting limit `Rp314`, kill `Rp254`, target `Rp610`).** `the thesis linter` PASS; `stage_log` monotonic; `the kill ledger` has 0 `CTRA.JK` rows (70 total). Applying the standing correction against over-killing amid `79.9%` INDO cash (`6/8` names, 0 property developers, DD `-2.8%`, `governor: NONE`): uncertainty and high spot shrink size via a resting limit, not kill.\n\n1. **Defects cured:** `entry Rp314`/`kill Rp254` (`-19.1%`, `Rp2` ticks, Bear IV `Rp340` ARB floor) ends `-2.9%` noise stops. `model.valuation.base: 501` (`10.0%` cap, `Rp1,114` RNAV @`55%` disc) matches `target: 610` (`+2.25y` retained EPS `Rp242.7\u00d70.45=+Rp109.2/sh`, ex-Q326). Clean `2.25y` DPS (`10.31%/yr` net) gives `+32.8%` EV (`+12.01%` CAGR); `2.5y`-spread (`9.28%` net) gives `+31.8%` (`+11.67%` CAGR) \u2014 both clear `11.31%/yr` (the government bond curve, `2026-12-23`).\n2. **Scars:** One `-25%` ARB lock (`Rp190`, `-39.5%`) trims CAGR to `+7.61%` (`+7.26%` @`9.28%` nd; `q-Kelly +4.2%`). Spot `Rp442.0` (`the liquidity feed Rp18.11bn/d`) is `+40.8%` above `314` (`-6.0%` EV vs `K=254`).\n3. **Voss/PM conditions:** Starter `0.25\u00d7` max, `max_chase_pct: 0`, resting `Rp314` (`the entry stager` holds `>10%` below spot). Keep gated on 0/3 items: FY25 audit (`S2` pp.3\u20139), FY26 presales `\u2265Rp9.5trn` (`2027-03-31`), `10Y SBN <7.5%` (macro `AVOID`).\n4. **Why not `KILL`:** Drew's strongest line \u2014 `+40.8%` over limit, 0/3 gates, `ARB Rp190` < SBN \u2014 shrinks size, not value (verified FY25, 0 flags, net cash `+Rp407bn`, FX nil, house `ADD/BUY Rp615`).\n\n**Close:** 1 judged (`0 PASS`, `1 PASS_REDUCED`, `0 REVISE`, `0 KILL`); passable at `0.25\u00d7` resting `Rp314`."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "### Voss (`RISK_OFFICER`) \u2014 2026-12-28T13:08:13+07:00\n**Verdict: `CLEAR_WITH_NOTES` (Layer 1 PASS; cap `<=2.50%` NAV / `Rp375.2m`, `1,195,000` sh @ `Rp314`).**\n\n- **Fail-closed:** `_dossier_frozen` absent; dossier `2026-12-28` (`fundamentals_complete: true`); `the price snapshot` `Rp442.0` (`2026-12-28`, `stale: false`); `the liquidity feed` `Rp18.11bn/d`; `the market-cap feed` `Rp8.12trn` (`2026-12-19`, non-blocking); INDO `governor: NONE` (`dd -2.84%` official / `-2.80%` indicative).\n- **Tags & concentration:** `PROPERTY` / `property_rates` / `domestic_cycle` (valid closed taxonomy). Pro-forma (`6` live `20.08%` + pending `AALI 4.76%`, `AKRA 2.43%` + `LPPF <=2.50%` + `CTRA 2.50%`): gross `32.27%`, cash `67.73%`, `PROPERTY 2.50%` (`<<30%`), `property_rates 2.50%`, `domestic_cycle 17.59%` (`<<40%` soft / `60%` hard).\n- **Heat, headroom & liquidity:** `the sizing engine`: `recommended_pct 10.0%` (`haircut 16.9%`), Judge `0.25x`=`2.50%`. Stress-day `+0.15pp` (`-Rp22.5m` @ `-6.0%`); heat `1.33%\u21921.48%` (`2.06%` pro-forma) vs `12.0%` budget. Headroom: `5.16pp` to `-8%` REVIEW / `12.16pp` to `-15%` DEGROSS. Exit @`20%` ADV=`0.10d` (`<<7d`). Ticks valid (`314/254` mod `2`, `610` mod `5`). Kill `Rp254` (`-19.1%`)=`-0.48%` NAV (`-Rp71.7m`); 1\u00d7 `-25%` ARB (`Rp190`, `-39.5%`)=`-0.99%` NAV (`-Rp148.2m`).\n- **PM notes:** 5/5 kills machine-monitorable. Spot `Rp442` is `+40.8%` >`314` (`max_chase_pct: 0`; `the entry stager` holds `>10%` away). **0/3 Judge gates:** source S2 pp.3\u20139 blank (un-OCR'd audit), FY26 presales (`2027-03-31`), `10Y SBN 8.1204%` (`>7.5%`, macro `AVOID`). `flow_regime: STALE`; MSCI Standalone consultation `2027-06-30`. PM may hold `pm_pct: null` pending gates or rest `<=2.50%` @`Rp314` (`valid_until: 2027-03-31`)."
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "### Gunawan (`PM_INDO`) \u2014 2026-12-28T13:09:30+07:00\n**Decision: `SIZED` at `2.50%` NAV (`Rp375.2m`), full Judge `0.25x` starter; waiting price trigger (`limit Rp314`, `max_chase_pct: 0`, `valid_until: \"2027-03-31\"`).** Unlike LPPF's Dec-26 hard Voss VETO, CTRA carries Voss `CLEAR_WITH_NOTES` (the CTRA dossier complete, `the price snapshot` `Rp442.0` fresh, `the liquidity feed` `Rp18.11bn/d`). `the sizing engine size` returns `recommended_pct: 10.0` (`constitution_cap`; Kelly `100%/25%`, `16.9%` factor correlation haircut on `['property_rates','domestic_cycle']`, `168.96%` liquidity cap, heat `1.33%\u21921.93%` vs `12.0%` budget). Judge `PASS_REDUCED 0.25x` caps sizing at **`2.50%` NAV** (`+0.15pp` stress-day heat `1.33%\u21921.48%`, `0.10d` exit at `20%` ADV, kill `Rp254` = `-0.48%` NAV / `-Rp71.7m`, 1\u00d7 `-25%` ARB lock `Rp190` = `-0.99%` NAV / `-Rp148.2m`).\n\nNo extra downward cut below `0.25x`: INDO sits at `79.9%` cash (`20.08%` gross, `6` live names, `0` property developers, DD `-2.8%`, `governor: NONE`; pending `AALI.JK 5.0%`, `AKRA.JK 2.5%`; `LPPF-001` sized `2.5%`; `ICBP-001` withdrawn), and `ARB Rp190` gap-adjusted q-Kelly is `+4.2%` (`>2.50%`). **Flows stale** (no flow claim); IDR-domestic earner (FX debt nil post-SGD payoff); MSCI Standalone consultation `2027-06-30` monitored. **Gate check before any fill (currently `0/3`):** Spot `Rp442.0` is `+40.8%` above `max_fill Rp314`, so `the entry stager` holds without staging; if `CTRA.JK` trades within `10%` (`<=Rp345.4`), `South pre-open review` must verify (1) full FY25 audit (source S2 pp.3\u20139), (2) FY26 presales `>=Rp9.5trn` (`2027-03-31`), and (3) `10Y SBN <7.5%` (now `8.1204%`, `the macro regime memo` `balance_of_payments_pressure / CAUTIOUS`, property `AVOID`). `rules_applied: [LESSON-0004, LESSON-0005]`."
     }
   ]
 }
