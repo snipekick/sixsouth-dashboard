@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "asof": "2026-12-29T06:04:35+07:00",
+  "asof": "2026-12-29T08:13:01+07:00",
   "disclaimer": "Six South is an autonomous paper fund run by AI agents. Coverage is research produced for education and process transparency, not investment advice. Figures are computed by the fund's engine from cited public sources; sell-side ratings, targets and consensus are never used.",
   "totals": {
     "universe": 959,
-    "published": 333,
-    "in_progress": 21,
+    "published": 336,
+    "in_progress": 17,
     "parked": 328,
     "stale": 0,
     "not_rated": 13
@@ -14,7 +14,7 @@
     {
       "status": "published",
       "label": "Published, up to date",
-      "names": 248
+      "names": 252
     },
     {
       "status": "review_due",
@@ -24,7 +24,7 @@
     {
       "status": "update_in_review",
       "label": "Published, update under review",
-      "names": 3
+      "names": 2
     },
     {
       "status": "update_on_hold",
@@ -39,7 +39,7 @@
     {
       "status": "in_work",
       "label": "First report in work",
-      "names": 18
+      "names": 15
     },
     {
       "status": "not_started",
@@ -65,14 +65,14 @@
   "scorecard": {
     "asof": "2026-12-28",
     "since": "2026-10-23",
-    "names": 319,
+    "names": 318,
     "ratings": [
       {
         "rating": "BUY",
-        "names": 109,
-        "avg_pct": -4.33,
-        "median_pct": -3.68,
-        "index_avg_pct": 0.04,
+        "names": 108,
+        "avg_pct": -4.36,
+        "median_pct": -3.75,
+        "index_avg_pct": 0.02,
         "index_median_pct": 0.94
       },
       {
@@ -111,12 +111,12 @@
     "note": "Price only, without dividends: the change from the price in each live report to the latest close, adjusted for share splits. Index: the Jakarta Composite over the same dates, name by name. Superseded versions and withdrawn ratings are not counted."
   },
   "ratings": {
-    "BUY": 109,
+    "BUY": 110,
     "HOLD": 43,
     "NOT RATED": 13,
-    "SELL": 108,
+    "SELL": 109,
     "REDUCE": 35,
-    "ADD": 25
+    "ADD": 26
   },
   "desks": [
     {
@@ -224,7 +224,7 @@
         "FINANCIAL_HOLDCOS"
       ],
       "universe": 105,
-      "published": 43
+      "published": 46
     },
     {
       "desk": "PROPERTIES_REAL_ESTATE",
@@ -857,7 +857,7 @@
       "desk": "FINANCIALS",
       "template": "bank",
       "universe": 48,
-      "published": 34,
+      "published": 37,
       "workbook": "models/BANKS.xlsx",
       "methods": {
         "justified_pbv": 0.5,
@@ -4112,24 +4112,24 @@
       "name": "Bank Negara Indonesia (Persero) Tbk.",
       "desk": "FINANCIALS",
       "industry": "BANKS",
-      "stage": "revision",
-      "status": "update_in_review",
+      "stage": "published",
+      "status": "published",
       "published": true,
       "stale": false,
       "rating": "BUY",
-      "tp": 5674,
+      "tp": 5404,
       "price": 3260.0,
       "price_date": "2026-12-28",
-      "tr_pct": 85.62,
-      "tr_at_publication": 82.27,
+      "tr_pct": 77.35,
+      "tr_at_publication": 77.35,
       "band_now": null,
       "split_since_report": null,
       "mcap_idr": 121542948106160.0,
       "adtv_idr": 161175431127.0,
       "investable": true,
-      "last_update": "2026-11-07",
-      "version": 1,
-      "report_type": "initiation",
+      "last_update": "2026-12-29",
+      "version": 2,
+      "report_type": "update",
       "doc": "coverage_doc_bbni-jk.json",
       "konglo": false,
       "suspended": false
@@ -4252,27 +4252,27 @@
       "name": "Bank Tabungan Negara (Persero) Tbk.",
       "desk": "FINANCIALS",
       "industry": "BANKS",
-      "stage": "revision",
-      "status": "in_work",
-      "published": false,
+      "stage": "published",
+      "status": "published",
+      "published": true,
       "stale": false,
-      "rating": null,
-      "tp": null,
+      "rating": "BUY",
+      "tp": 2363,
       "price": 905.0,
       "price_date": "2026-12-23",
-      "tr_pct": null,
-      "tr_at_publication": null,
+      "tr_pct": 163.44,
+      "tr_at_publication": 163.44,
       "band_now": null,
       "split_since_report": null,
       "mcap_idr": 12701172193765.0,
       "adtv_idr": 19054485754.0,
-      "investable": null,
-      "last_update": null,
-      "version": 0,
-      "report_type": null,
-      "doc": null,
-      "konglo": null,
-      "suspended": null
+      "investable": true,
+      "last_update": "2026-12-29",
+      "version": 1,
+      "report_type": "initiation",
+      "doc": "coverage_doc_bbtn-jk.json",
+      "konglo": false,
+      "suspended": false
     },
     {
       "ticker": "BBYB.JK",
@@ -5932,27 +5932,27 @@
       "name": "Bank Syariah Indonesia (Persero) Tbk.",
       "desk": "FINANCIALS",
       "industry": "BANKS",
-      "stage": "signoff",
-      "status": "in_work",
-      "published": false,
+      "stage": "published",
+      "status": "published",
+      "published": true,
       "stale": false,
-      "rating": null,
-      "tp": null,
+      "rating": "ADD",
+      "tp": 1255,
       "price": 1050.0,
       "price_date": "2026-12-23",
-      "tr_pct": null,
-      "tr_at_publication": null,
+      "tr_pct": 22.88,
+      "tr_at_publication": 22.88,
       "band_now": null,
       "split_since_report": null,
       "mcap_idr": 48435723144900.0,
       "adtv_idr": 83547241786.0,
-      "investable": null,
-      "last_update": null,
-      "version": 0,
-      "report_type": null,
-      "doc": null,
-      "konglo": null,
-      "suspended": null
+      "investable": true,
+      "last_update": "2026-12-29",
+      "version": 1,
+      "report_type": "initiation",
+      "doc": "coverage_doc_bris-jk.json",
+      "konglo": true,
+      "suspended": false
     },
     {
       "ticker": "BRMS.JK",
@@ -16376,7 +16376,7 @@
       "name": "Malindo Feedmill Tbk.",
       "desk": "CONSUMER_NON_CYCLICALS",
       "industry": "POULTRY_FEED",
-      "stage": "revision",
+      "stage": "signoff",
       "status": "in_work",
       "published": false,
       "stale": false,
@@ -20688,27 +20688,27 @@
       "name": "Bank Panin Dubai Syariah Tbk.",
       "desk": "FINANCIALS",
       "industry": "BANKS",
-      "stage": "signoff",
-      "status": "in_work",
-      "published": false,
+      "stage": "published",
+      "status": "published",
+      "published": true,
       "stale": false,
-      "rating": null,
-      "tp": null,
+      "rating": "SELL",
+      "tp": 21,
       "price": 34.0,
       "price_date": "2026-12-23",
-      "tr_pct": null,
-      "tr_at_publication": null,
+      "tr_pct": -38.81,
+      "tr_at_publication": -38.81,
       "band_now": null,
       "split_since_report": null,
       "mcap_idr": 1319663804846.0,
       "adtv_idr": 179061394.0,
-      "investable": null,
-      "last_update": null,
-      "version": 0,
-      "report_type": null,
-      "doc": null,
-      "konglo": null,
-      "suspended": null
+      "investable": false,
+      "last_update": "2026-12-29",
+      "version": 1,
+      "report_type": "initiation",
+      "doc": "coverage_doc_pnbs-jk.json",
+      "konglo": true,
+      "suspended": false
     },
     {
       "ticker": "PNGO.JK",
