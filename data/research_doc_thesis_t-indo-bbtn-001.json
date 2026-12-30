@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-BBTN-001",
+  "title": "Bank Tabungan Negara (BBTN.JK)",
+  "meta": {
+    "id": "T-INDO-BBTN-001",
+    "book": "INDO",
+    "ticker": "BBTN.JK",
+    "name": "Bank Tabungan Negara",
+    "sector": "FINANCIALS",
+    "factors": [
+      "bi_rate",
+      "property_rates"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "turnaround_restructuring",
+    "status": "judged",
+    "verdict": "PASS_REDUCED",
+    "size_multiplier": 0.25,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2026-12-30T13:21:35+07:00",
+    "drafted": "2026-12-30T13:21:35+07:00",
+    "judged": "2026-12-30T13:53:53+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 720.0,
+    "target": 2110.0,
+    "kill": 540.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Frozen Phase 1 RI=DDM Rp2,180 cut -3.2% (-Rp70/sh) for 0% FY26-27E payout drag (0.818x FY25A BVPS; Rp10 tick)",
+    "price": 900.0,
+    "price_asof": "2026-12-30",
+    "price_intraday": true
+  },
+  "ev": {
+    "p_up": 0.32,
+    "up_pct": 193.06,
+    "p_down": 0.68,
+    "down_pct": -25.0,
+    "net_div_yield_pct_pa": 0.0,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 43.78,
+    "horizon_years": 2.5,
+    "carry_pct": 0.0,
+    "kelly_full_pct": 87.7
+  },
+  "sizing": {
+    "script_pct": 10.0,
+    "pm_pct": 2.5,
+    "deviation_reason": "Judge PASS_REDUCED 0.25x starter ceiling binds (0.25 x 10.0% = 2.50% NAV); no extra cut in 80.2%-cash book (0 live banks, 0.151d exit, +0.15pp heat, kill -0.63% / 1x ARB -1.10% NAV; FINANCIALS/bi_rate pro-forma 10.0% w/ BMRI-001 & BBRI-001). Resting limit Rp720 (max_chase_pct 3 -> Rp740 tick) sits -20.0% vs Rp900 (the entry stager parks until <=Rp814); manually check split cpta_ma_payout_cut (CPTA 66-108bp CAR drag OR 0% FY26-27E payout) and idr_10y_sbn_pct >8.75% via the government bond curve."
+  },
+  "base_rate": {
+    "rate": 0.32,
+    "source": "the base-rate library#turnaround_restructuring",
+    "library": {
+      "rate": 0.32,
+      "base_up_pct": 80.0,
+      "base_down_pct": -42.0,
+      "horizon_y": 2.5
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 540.0,
+      "action": "exit_full",
+      "note": "0.21x FY25A BVPS (-25.00% vs Rp720 entry); matches NIM 3.20%+CoR 200bp RI Rp572-589 & CoR 225bp distress (not a noise stop)"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-03-31",
+      "action": "review",
+      "condition": "FY26 audited LK unfiled, CPTA/Q1-27 M&A unconfirmed, or limit entry review"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 4.0,
+      "action": "review",
+      "name": "npl_gross_pct",
+      "source": "FY26 audited LK / public expose"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 120.0,
+      "action": "review",
+      "name": "npl_coverage_pct",
+      "source": "FY26 audited LK / public expose (tightened from 110%; 123.9% base)"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 15.0,
+      "action": "review",
+      "name": "lar_pct",
+      "source": "FY26 audited LK (currently unarchived; watch SML/restructured)"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 14.0,
+      "action": "review",
+      "name": "cet1_pct",
+      "source": "FY26 audited LK (unsplit today)"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 17.0,
+      "action": "review",
+      "name": "car_pct",
+      "source": "FY26 audited LK / public expose (or any dilutive rights issue)"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 3.0,
+      "action": "review",
+      "name": "fy26_nim_pct",
+      "source": "FY26 audited LK / monthly (breaks 3.2% guide)"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 8.75,
+      "action": "review",
+      "name": "idr_10y_sbn_pct",
+      "source": "The government bond curve"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 150.0,
+      "action": "review",
+      "name": "cpta_ma_payout_cut",
+      "source": "OJK/BEI disclosure (bp CAR drag or repeat 0% FY26-27E payout)"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 3.0,
+      "action": "review",
+      "name": "cache_refresh_gate",
+      "source": "the price snapshot & the liquidity feed age (trading days)"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        16988.5,
+        23682.9,
+        23554.3,
+        26099.4,
+        29102.0
+      ],
+      "ebit": [
+        3772.8,
+        4382.0,
+        3498.9,
+        4432.7,
+        5766.0
+      ],
+      "net_income": [
+        3007.3,
+        3501.2,
+        2796.1,
+        3542.3,
+        4607.7
+      ],
+      "eps": [
+        214.3,
+        249.5,
+        199.2,
+        252.4,
+        328.3
+      ],
+      "dps": [
+        53.6,
+        0.0,
+        19.9,
+        50.5,
+        98.5
+      ]
+    },
+    "valuation": {
+      "method": "Residual income (clean-surplus, COE 13.63% = 10y SBN 8.1262% + 5.50% ERP, g 4.0%), tied to DDM & W-P/BV",
+      "bear": {
+        "value": 1043.0,
+        "basis": "NIM -20bp, CoR +30bp, LG -2.5pp, CTI +1pp, payout -10pp; term ROE 8.96% (0.404x FY25A BVPS; W-P/BV Rp1,330)"
+      },
+      "base": {
+        "value": 2180.0,
+        "basis": "NIM 3.25-3.45%, CoR 1.70-1.35%, CTI 54.5-52.0%, payout 10-50%; term ROE 12.62% (0.845x FY25A BVPS; W-P/BV Rp2,311)"
+      },
+      "bull": {
+        "value": 3371.0,
+        "basis": "NIM +15bp, CoR -20bp, LG +1.5pp, CTI -0.5pp, payout +10pp; term ROE 16.32% (1.306x FY25A BVPS; W-P/BV Rp3,301)"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft_phase1",
+      "at": "2026-12-30T13:21:35+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "draft",
+      "at": "2026-12-30T13:23:56+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2026-12-30T13:34:08+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2026-12-30T13:46:15+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "re_attacked",
+      "at": "2026-12-30T13:52:03+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "judged",
+      "at": "2026-12-30T13:53:53+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    },
+    {
+      "stage": "risk_checked",
+      "at": "2026-12-30T13:56:53+07:00",
+      "actor": "Voss",
+      "role": "RISK_OFFICER"
+    },
+    {
+      "stage": "sized",
+      "at": "2026-12-30T13:58:55+07:00",
+      "actor": "Gunawan",
+      "role": "PM_INDO"
+    }
+  ],
+  "kill_reason": null,
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "Market narrative (from memory, pre-docs): BTN is a state-owned subsidised-mortgage lender constrained by low CASA, higher NPLs, and tight-rate funding pressure forcing capital retention."
+    },
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "price-blind, live Dec-2026 rates",
+      "markdown": "Inputs: BI-Rate `6.25%` (eff `2026-12-16`, +150bp since May; the house macro deck), 10y SBN `8.1262%` (the government bond curve, `2026-12-29`), USD/IDR `18,350` FY27E. Primary method: `VAL_BANKS` **Residual Income** (exact clean-surplus DDM tie, `diff=0.0000`), cross-checked vs `W-P/BV=(ROE-g)/(COE-g)`. `revenue`=restated TOI; `ebit`=PBT (pack lacks FY24\u201325 OPEX split). Shares `14.034bn` flat; tax `20.09%`. **FY25 DPS=`Rp0`** (`S6`/`F35`: AGM retained Rp3.5tn; cash `Rp751.8bn` in Apr-25 was FY24 DPS `Rp53.6`).\n\n|IDR bn/sh|FY24A|FY25A|FY26E|FY27E|FY28E|FY30E|\n|---|---:|---:|---:|---:|---:|---:|\n|Loans|357,971|400,570|448,638|497,989|545,298|630,146|\n|NII (restated)|11,700|18,420|17,818|19,875|22,411|27,080|\n|NOII|5,288|5,263|5,737|6,224|6,691|7,518|\n|TOI (`revenue`)|16,989|23,683|23,554|26,099|29,102|34,598|\n|PPOP|n/a|10,657*|10,717|12,006|13,591|16,538|\n|Prov (CoR%)|n/a|6,275 (1.65%)|7,218 (1.70%)|7,573 (1.60%)|7,825 (1.50%)|8,412 (1.35%)|\n|PBT (`ebit`)|3,773|4,382|3,499|4,433|5,766|8,126|\n|NP|3,007|3,501|2,796|3,542|4,608|6,494|\n|EPS|214.3|249.5|199.2|252.4|328.3|462.7|\n|DPS (accrued)|53.6|0.0|19.9|50.5|98.5|231.3|\n|BVPS|2,321|2,580|2,759|2,961|3,191|3,664|\n|ROE avg%|9.54|10.18|7.46|8.82|10.67|13.04|\n|CAR% (`0.45x`)|n/a|20.9*|19.2|18.5|18.3|18.1|\n\n*\\*FY25 PPOP proxy @55% CTI; CAR headline (`F25`/`S7`), FY26E+ equity/RWA proxy (CET1/AT1/T2 unsplit).*\n\n- **FLPP & rates:** KPR Subsidi `Rp191.18tn` (`47.7%`, `F4`), Non-Subsidi `Rp113.04tn` (`28.2%`, `F5`), `69%` subsidised share (`F27`/`S2`). Oct-26 FLPP: BTN `85,341` + BSN `46,747` = `68.0%` of national `194,360/350,000` (`F28`\u2013`F30`/`F47`/`S5`). Policy-priced assets reprice slower than deposits.\n- **Funding:** Aug-26 DPK `Rp446.06tn` (`F9`/`S4`): **TD `50.4%`** (`Rp225.05tn`, `F12`), CASA **`49.5%`** (`F13`) vs BMRI `72.2%` (`S12`). 8M26 int-exp `-8.21%` (`F21`), then `+150bp` BI hikes hit 11M26 NII `-20.6%` yoy (Nov `-36.3%`, NIM `3.2%` bottom of `3.2\u20133.3%` FY26 guide, `S11`). NIM held `3.25%` FY26E\u201327E (hike lag vs conditional `Rp19.93tn` SMBC payroll deal, `S8`/`F7`, `55%` of FY25 equity), rising to `3.45%` lt via Bale (`3.7m` users, `F36`).\n- **Asset quality & capital:** FY25 NPL `3.1%` (`F22`; Jun-26 `3.0%`, `F24`) vs system `2.07%` (`F33`/`S9`); coverage **`123.9%`** (`F23`) \u2014 `Rp3.24tn` (`81bp`) below `150%`. Oct-26 one-off modification losses (`S11`). Headline CAR `20.9%` (`F25`); sub-debt/AT1 weighed before `0%` FY25 payout (`S6`). Retention funds proxy CAR `18.1\u201319.7%` without dilution.\n- **Valuation:** `COE=8.1262%+5.50% ERP=13.63%` (midpoint of `VAL_BANKS` `5\u20136%` IDR band for TD beta, NPL/cover gap, policy mandate, unsplit CET1), `g=4.0%` (`<g_ret 6.5%` @50% payout). **Base RI=DDM=`Rp2,180`** (`0.845x` FY25 BVPS; W-P/BV `0.896x`=`Rp2,311` higher as FY26\u201329E earn `<COE`). Sensitivities: ERP `5.0%` `Rp2,340`; `6.0%` `Rp2,038`; Damodaran `6.69%` `Rp1,864`. Bear (base COE): **`Rp1,043`** (`0.404x`; `COE+50bp`: `Rp973`). Bull: **`Rp3,371`** (`1.306x`). `FY25\u201328E`: BVPS CAGR `7.34%`, EPS `9.58%`."
+    },
+    {
+      "heading": "EARNINGS_QUALITY_FLAGS",
+      "detail": null,
+      "markdown": "- **Provisioning trend:** derived FY25 CoR `1.65%` vs `1.70%` FY26E; Oct-26 mod losses (`S11`); `123.9%` cover (`F23`) \u2192 **optics/adequacy**.\n- **Disclosure gap:** LaR, SML, restructured loans, write-offs, CET1/AT1/T2 split, SMBC close unarchived (`S2`\u2013`S12`) \u2192 **transparency/optics**.\n- **Scope hazard:** BSN spun off `22-Dec-2025` (`S12`); 11M26 bank-only NP `Rp2.39tn` (`-17.8%`, `F50`) excludes BSN vs consolidated FY25A/8M26 \u2192 **optics**.\n- **Vendor restatement:** Yahoo (`S0`) understated FY25A NII `13.3%` (`Rp15.97tn` vs `Rp18.42tn`, `F16`/`S7`; FY24 `F17`) \u2192 **data flag**.\n- **Governance:** unqualified audit, ARA 2025 winner (`S10`), no special notation/pemantauan khusus, GoI-controlled (no pledges), flat shares since 2023 rights issue, policy FLPP flows (`S5`) \u2192 **no manipulation-class flags**."
+    },
+    {
+      "heading": "Market, liquidity, flows & EV",
+      "detail": null,
+      "markdown": "- **Stale cache gate (BLOCKING staging):** `BBTN.JK` is **absent** from `the price snapshot` and `the liquidity feed`. Reference print comes from the BBTN coverage file: **`Rp905`** (`2026-12-23`, **4 trading days stale** vs `2026-12-30` \u2014 the fund rules freezes `>3d` names for new orders). `52w`: `Rp850\u2013Rp1,490` (`+6.5%` off low, `-39.3%` off high). `mcap Rp12.70tn`, `free_float 35.02%` (compliant, `konglo: false`, `hsc: false`), `ADTV Rp19.05bn/d` (`0` zero-vol days; `10%` NAV = `Rp1.5bn` = `16,574` lots, **`0.39d`** @20% ADTV). Foreign flows: **`STALE`** (`n=0`).\n- **IDX levels (tick-valid):** `entry Rp905` (`limit`, max chase `3%` \u2192 `Rp930`, `valid_until 2027-03-31`), `target Rp2,180` (Base RI=DDM, **`+140.88%`**; `0.845x` FY25A BVPS), `kill Rp720` (**`-20.44%`**; `0.28x` FY25A BVPS, `-15.3%` vs 52w low `Rp850`, aligns w/ house Bear `v0 Rp722`; NOT a noise stop \u2014 operational Bear `Rp1,043` sits *above* `Rp905`, so spot already discounts distress). Post-`25%` ARB gap kill = **`Rp540` (`-40.33%`)**.\n- **EV (V5.4 up-leg-only carry, 3y, `drag 1.00%` per `the fund rules` IDX equity):** `net_div_yield_pct_pa = 5.02%` (`FY27E DPS Rp50.5\u00d70.90/905`, conservative vs 3y avg `5.60%`; FY25 `Rp0`, FY26E `Rp19.9`). `up/|down| = 6.89x` (vs lib `2.10x`, wide due to spot `<` Bear). **Own `p_up = 0.48`** (registry prior, no double-haircut): `EV_3y = +63.23%` (**`+17.74%/yr`**, `+6.43pp` vs `FR+4% 11.31%`); **own full-Kelly `+201.5%`** (vs lib **`+116.2%`**).\n- **Stress & hurdles (`net SBN 7.31%`, `FR+4% 11.31%`):** `learning_curve` notes open `quality_bank_rerating` lost `0.15` prob (`7` open). At **`p_up = 0.33`**: `EV_3y = +36.77%` (**`+11.00%/yr`**, `-0.31pp` vs `FR+4%`, `+3.69pp` vs SBN; full-Kelly `+118.5%`). Post-ARB (`-40.33%`): `p=0.48` \u2192 `+15.20%/yr` (`+85.7%` Kelly); `p=0.33` \u2192 `+7.27%/yr` (`+38.9%` Kelly). Break-even `p_up`: `0.336` for `FR+4%` (`0.404` post-ARB); `0.255` for SBN (`0.331` post-ARB)."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** `Rp905` (`0.35x` FY25A BVPS) prices permanent sub-COE destruction, margin collapse at `6.25%` BI-Rate, credit-loss spikes, and serial dilution/zero payouts.\n**Why wrong:** Even holding `NIM 3.25%` flat in FY27E, `CoR 1.70\u21921.35%`, and `COE 13.63%`, clean-surplus RI=DDM is **`Rp2,180`** (`0.845x` BVPS), and even operational Bear (`8.96%` ROE) is **`Rp1,043`** (`Rp973` @`COE+50bp`). Low mortgage risk weights keep proxy CAR `18.1\u201319.7%` via retention, while `68%` FLPP share (`F28\u2013F30`/`F47`) + conditional `Rp19.93tn` SMBC payroll assets (`S8`) anchor volume and yield recovery. **Edge:** slow incorporation of FY25 retention (`S6`) and post-BSN bank-only vs consolidated scope (`S12`).\n**What proves us wrong:** Sustained `NIM < 3.0%`, `NPL > 4.0%`, coverage `< 110%`, `CAR < 17%` / dilutive rights issue, or `Rp720` break."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "South Research `v1` (`2026-12-29`, `BUY`, the company model) sets `v0 Rp2,006` (`50% justified_pbv Rp1,562` on FY27E `9.3%` ROE + `30% RI Rp2,621` + `20% DDM Rp2,194`), rolls 12m to `tp_base Rp2,249`, and scenario-weights (`25/50/25`, Bear `Rp817`/Bull `Rp4,139`) to **`tp_final Rp2,363`** (`+163.4%` TR). Our frozen Phase 1 **`Base Rp2,180`** is **`-7.7%`** below `tp_final` (`+8.7%` vs `v0`): (1) higher **`COE 13.63%`** vs house `13.12%`; (2) flatter FY27E **`NIM 3.25%`** vs house `3.35%` after `16-Dec` BI `6.25%`; (3) **no 12m forward roll**; (4) clean-surplus `RI=DDM` eliminates the house `Rp1,059` `justified_pbv`\u2013`RI` gap (`Rp1,562` vs `Rp2,621`). Note the BBTN idea card remains `extreme_call` against `AGAINST` macro (`INDO rate-sensitive: AVOID`)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **Live NIM squeeze:** 11M26 NII `-20.6%` yoy (Nov `-36.3%`), NIM `3.2%` bottom of FY26 guide (`S11`), `50.4%` TD (`F12`) exposed to `16-Dec` BI `6.25%` hike (the house macro deck).\n2. **Thin coverage:** FY25 NPL `3.1%` (`F22`) vs system `2.07%` (`F33`); `123.9%` cover (`F23`) trails `150%` by `Rp3.24tn` (`81bp`).\n3. **Capital/payout precedence:** FY25 `0%` payout (`Rp3.5tn` retained, `F35`/`S6`); unsplit CET1; SMBC transfer (`Rp19.93tn`, `S8`) lacks confirmed close."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and `BBTN.JK` lost `30%+` (exiting post-ARB near **`Rp540\u2013Rp630`**). Most likely cause: `BI-Rate \u2265 6.25%` persists through 2027\u201328, forcing `50.4%` TD deposits to reprice up while policy-priced KPR Subsidi stalls; `NIM` drops `<3.0%`. Concurrently, housing/developer NPLs break `>4.0%`, wiping out `123.9%` coverage and exposing weak unsplit CET1 after the `Rp19.93tn` SMBC transfer \u2014 forcing a `0%` payout freeze and a book-dilutive rights issue. Liquidity lock pushes exit `1` ARB band (`-25%`) below `Rp720`."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "*Drew (BEAR), 2026-12-30T13:34:08+07:00 \u2014 Independent adversarial attack.*\n\n**Fact-check & pipeline:** FY25A loads verify (`dossier`: NP `Rp3,501.2bn`, eq `Rp36,210.3bn`, sh `14,034.4m`; `F16`/`S7` NII `Rp18,420bn`; `F22`\u2013`F23` NPL `3.1%`/cover `123.9%`; `S6` `0%` payout). `stage_log` clean (`draft_phase1 13:21:35`\u2192`draft 13:23:56`), no retro-edits; float `35.02%`, `konglo:false`.\n\n1. **Live cache & ADTV `-35%`:** Thesis says `BBTN.JK` is absent (`datapack` `2026-12-23`, `Rp905`, `ADTV Rp19.05bn/d`). `the price snapshot` and `the liquidity feed` (mtime `13:24`) carry **`Rp900` (`2026-12-30`, prev `Rp895`)** and **`ADTV Rp12.40bn/d`** (`0.61d` exit @20% ADV for `10%` NAV). Freeze gate is moot, but `entry Rp905` exceeds spot and liquidity is overstated. Dec 24\u201329 news shows no credit shock (`102,479` FLPP units; cyber-readiness note). **[MATERIAL]**\n\n2. **`CLATA` closed + Q1-27 M&A threatens `0%` payout:** Uncited cross-desk fact (source S25, BEI `2026-12-03`): **`CLATA` (`Rp7.47tn`, `20.6%` eq) paid `2026-08-14`**, reconciled `2026-12-02` (`+Rp123.6bn`). `CPTA` (`Rp12.58tn`, `34.7%` eq; total `55.0%`, `+61\u2013154bp` RWA hit @`45\u201375%` RW) stays unconfirmed, plus CNBC `2026-10-26` flags *another* Q1-27 pensioner buyout (NDA signed). To avoid AT1/sub-debt (`S6`), `0%` payout can repeat: RI drops **`-45.5%`** (`Rp2,189\u2192Rp1,193`); `net_div 0%` cuts `p=0.33` post-ARB EV to **`+5.81%/yr`** (**below `net SBN 7.31%`**). Queued `update:BBTN.JK:2026-12-30`. **[MATERIAL]**\n\n3. **11M26 NII squeeze & FY30E ROE `13.04%`:** `47.7%` FLPP reprices slowly vs `50.4%` TD facing `BI 6.25%` (`16-Dec`, post-11M26). 11M26 NII `-20.6%` (Nov `-36.3%`, NIM `3.2%` floor, `S11`); bank-only NP `Rp2.39tn` annualises `Rp2.52\u20132.61tn` (vs `Rp2.80tn`). `NIM 3.20%` flat + `CoR 200bp` gives RI **`Rp726`**. **[MATERIAL]**\n\n4. **Thin cover & CoR fragility:** `123.9%` trails `150%` by **`Rp3.24tn` (`80.9bp` loans, `9.0%` eq)**; LaR/SML/restructured/CET1 split unarchived. **Fragile \u2014 single-assumption dependency:** `CoR 200bp` flat cuts RI **`-54%` to `Rp1,007`** (`225bp`\u2192`Rp549`, `250bp`\u2192`Rp91`). Base assumes CoR *falls* to `135bp` without rebuilding cover. **[MATERIAL]**\n\n5. **Archetype, `p_up` & kill geometry:** `quality_bank_rerating` (`0.48`, `BBCA/BBRI/BMRI`) mislabels a sub-COE policy bank (`turnaround_restructuring` `0.32` fits). At `p=0.33` (`learning_curve -0.15`), pre-ARB `+11.00%/yr` misses `FR+4%` (`11.31%`); post-ARB (`Rp540`, `-40.33%`) yields **`+7.27%/yr`** (BE `p_up` for `FR+4%`: `0.404`; `0.437` @`0%` div). Bear `Rp1,043 > Rp900` means `Rp720` (`-20.4%`) is a stop-loss, not falsification. **[MATERIAL]**\n\n6. **Pre-mortem gap:** FLPP budget cut, BSN spin-off leakage, or cyber loss (`2026-12-29`). **[MINOR]**\n\n**Stop-objecting:** Audited FY26 LK (LaR/CET1/cover `\u2265125%`), `CPTA`/Q1-27 M&A funded with `\u226520%` payout, `NIM \u22653.25%` post-`6.25%` BI \u2014 or entry **`\u2264Rp720`** sized at `p\u22640.33`, `0%` div, post-ARB `-40%`.\n\n**Verdict: `MAJOR_REVISION`** \u2014 At `p=0.33`, zero payout, and `25%` ARB gap, EV is **`+5.81%/yr` (<`7.31%` SBN)**, while `CoR 200bp` halves RI to `Rp1,007`."
+    },
+    {
+      "heading": "Revision",
+      "detail": null,
+      "markdown": "See `## Analyst revision` below."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Analyst revision",
+      "markdown": "*Dani (`ANALYST_INDO`), 2026-12-30T13:46:15+07:00 \u2014 response to Drew `MAJOR_REVISION` (`13:34:08`); Phase 1 `model:` frozen.*\n\n1. **Live cache (pt 1):** Conceded. `the price snapshot` (`2026-12-30`, fresh) prints **`Rp900`** (prev `Rp895`); `the liquidity feed` **`Rp12.40bn/d`** (`-35%` vs datapack; `10%` NAV = `20,833` lots @`Rp720`, **`0.61d`** @20% ADV). Freeze gate moot; guard retained.\n2. **Source S25 & `0%` payout (pt 2):** Verified source S25 (BEI `2026-12-03`): **`CLATA` (`Rp7,466.93bn`, `20.6%` FY25 eq) paid `2026-08-14`**, reconciled `2026-12-02` (`+Rp123.68bn`). `CPTA` (`Rp12.58tn`, `34.7%` eq; total `Rp20.05tn` = `55.4%` eq; CAR drag `103\u2013167bp` @`45\u201375%` RW, `CPTA`-only `66\u2013108bp` on `Rp173.3tn` proxy RWA) unconfirmed; source S25 links CNBC's two-bank headline (NDA text unarchived). Conceded in EV (`net_div 0.00%`) and `target` **`Rp2,180\u2192Rp2,110`** (`-3.2%`, `0.818x` BVPS): clean-surplus `RI=DDM` (`diff=0.0000`) cuts `0%` FY26\u201327E payout `-3.2%` (`Rp2,246\u2192Rp2,174`), not `-45.5%`; `0%` FY26\u201330E scales to `Rp1,726` (`-20.8%`).\n3. **11M26 squeeze & CoR (pt 3):** Conceded. Bank-only NP `Rp2.39tn` annualises `Rp2.61tn` (`\u00d712/11`) / `Rp2.85\u20132.88tn` (`\u00f70.83\u20130.84`). `RI=DDM` stress (scaled): `NIM 3.20%` flat `Rp1,872`; `CoR 200bp` `Rp880` (Drew `Rp1,007`); `NIM 3.20%+CoR 200bp` **`Rp572`** (Drew `Rp726`); `CoR 225bp` `Rp382` (Drew `Rp549`); `250bp` negative. Drives `PASS at a price`.\n4. **Coverage & disclosures (pt 4):** Conceded `Rp3.24tn` gap (`80.9bp` loans, `8.95%` eq, `Rp162/sh` PV after-tax) and unarchived `LaR`/`SML`/`CET1`. Tightened `npl_coverage_pct <120%` and added `lar_pct >15%`, `cet1_pct <14%`, `cpta_ma_payout_cut` FY26 LK `review` gates.\n5. **Archetype, levels & EV (pt 5):** Switched to **`turnaround_restructuring`** (`0.32`, `2.5y`, lib ratio `1.90`, lib Kelly `-11.7%`). Cut **`entry Rp905\u2192Rp720`** (`limit`, max chase `Rp740`, `0.279x` BVPS) and **`kill Rp720\u2192Rp540`** (`-25.00%`, `0.209x` BVPS = `NIM 3.20%+CoR 200bp` falsification). At `p=0.32`, `0%` div, `drag 1%`: `up +193.06%`, `dn -25.00%`, `r=7.39x`, **`EV +43.78%` (`+15.63%/yr`, `+4.32pp` vs `FR+4% 11.31%`)**, Kelly `+87.7%`. Post-25% ARB (`Rp404`, `-43.89%`): **`+30.93%` (`+11.38%/yr >FR+4%`)**, Kelly `+35.9%` (BE `p_up 0.260`/`0.319`). Extreme `0%` FY26\u201330E (`Rp1,726`): `+9.93%/yr` (`+5.33%/yr` post-ARB `<SBN 7.31%`).\n6. **Pre-mortem (pt 6):** Add FLPP budget cut, BSN spin-off leakage, and cyber loss (`2026-12-29` OJK/BTN readiness alert)."
+    },
+    {
+      "heading": "Bear re-attack",
+      "detail": null,
+      "markdown": "### Drew (`BEAR`) re-attack 1 \u2014 2026-12-30T13:52:03+07:00\n\n**Audit:** Revision 1 cures all 6 Attack 0 points (`the price snapshot` `Rp900` `2026-12-30`; `the liquidity feed` `Rp12.40bn/d`, `0.61d` @20% ADV; the government bond curve `8.1262%`, `FR+4% 11.31%`, SBN `7.31%`; source S25 `CLATA Rp7,466.93bn` paid `2026-08-14`). Concede: exact clean-surplus `RI=DDM` (`diff=0.0000`, base `Rp2,247`) puts `0%` FY26\u201327E payout at `-3.36%` (`Rp2,171`, scaled **`Rp2,110`**), not `-45.5%`. `the fill engine` rounds `720\u00d71.03=741.6` **down to `Rp740`**; `the sizing engine` confirms `kelly_full +87.67%` (`lib -11.7%`).\n\n1. **Post-ARB margin & horizon:** At `2.5y`, `EV +43.78%` (`+15.63%/yr`) clears `FR+4%` by `+4.32pp`, but post-ARB (`Rp404`, `-43.89%`) is **`+30.93%` (`+11.38%/yr`)** \u2014 **`+7bp`** over `FR+4%` (BE `0.319` vs `0.32`). At `3.0y` (`FY25\u201328E`), post-ARB is **`+9.40%/yr` (`-1.91pp`)**, BE `0.350`. At `0%` FY26\u201330E (`Rp1,726`; auto-ROE `Rp1,869`), `2.5y` is `+9.93%/yr` pre-ARB / **`+5.33%/yr`** post-ARB (`<SBN`). Against `INDO rate-sensitive: AVOID`, `10%` `constitution_cap` is excessive. **[MATERIAL]**\n2. **Gate defect (`cpta_ma_payout_cut`):** `op: \">\", value: 150` mixes bp CAR drag with payout cuts; `CPTA` (`66\u2013108bp`) and repeat `0%` FY26\u201327E payout `<150bp` slip past. `idr_10y_sbn_pct` uses manual `kpi`, not `curve_yield`. **[MATERIAL]**\n3. **CoR/falsification:** `CoR 200bp` gives `RI Rp835` (Dani `Rp880`); `NIM 3.20%+CoR 200bp` (`Rp572\u2013589`) supports `kill Rp540` (`-25.00%`). Tightened `npl_coverage <120%`, `lar >15%`, `cet1 <14%` gates hold. **[MINOR]**\n4. **Trigger & drift:** Spot `Rp900` is `+21.4%` above `Rp741.6` (`-20%` to `Rp720`); `stage_within_pct 10%` parks it until `\u2264Rp815`. Body retains stale draft text (`Rp905`, `p=0.48`, `5.02%` div). **[MINOR]**\n\n**Stop-objecting:** Limit **`\u2264Rp720`**, `PASS_REDUCED` (`\u22640.50`), split `0%` payout gate.\n\n**Verdict: `SURVIVES_WITH_SCARS`** \u2014 Math cures Attack 0 at `Rp720`, but `+7bp` post-ARB margin at `2.5y` (failing `3.0y` and `0%` FY26\u201330E) forbids full-cap sizing into an `AVOID` tilt."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "### Aldrich (`JUDGE`) ruling 1 \u2014 2026-12-30T13:53:53+07:00\n**VERDICT: `PASS_REDUCED` (`size_multiplier: 0.25`; `status: judged`, `reason_tag: null`, no kill row).** `the calibration report` `n=0`; `the kill ledger`: 70 kills (43 INDO, 0 `BBTN`). Standing correction (`35/40` kills, `12/28` missed), `LESSON-0004`/`0005` applied. INDO: `NAV Rp14.96bn`, `80.2%` cash, `6/8` live (`0` banks), `dd -3.12%`, `governor: NONE`.\n\n1. **Process/Cure:** Lint PASS; `stage_log` monotonic; `estimates_committed_at` frozen. Rev 1 cures all 6 Attack 0 points: live `Rp900` (`2026-12-30`), `ADV Rp12.40bn/d` (`0.61d`), `10y SBN 8.1262%` (`2.5y ~7.82%`), source S25 (`CLATA Rp7.47tn` paid, `CPTA Rp12.58tn` unconfirmed), `target Rp2,110` (`-3.2%`, no raise), `0%` div, `turnaround_restructuring` `0.32`/`2.5y`, `entry Rp720`/`kill Rp540` (`-25%`).\n2. **Base rate/EV:** Unshaded `p_up 0.32` clears `FR+4%` pre-ARB (`+43.78%`, `+15.63%/yr`) and post-ARB `Rp404` (`+30.93%`, `+11.38%/yr`: `+7bp` vs 10y `11.31%`, `+34bp` vs `2.5y` `11.04%`; BE `0.319`). Fails `3.0y` post-ARB (`+9.40%/yr`) and `0%` FY26\u201330E (`+5.33%/yr <SBN`).\n3. **Why `0.25x`:** No `[FATAL]` flaw; `Rp900 > Rp720` is a resting limit (`LESSON-0004`). Drew's strongest line holds: *thin `2.5y` post-ARB margin breaks under `3.0y` or `0%` payout through FY30E.* Unarchived `LaR`/`SML`/`CET1`, `CPTA`/Q1-27 M&A, and `50.4%` TD/11M26 NII `-20.6%` justify `0.25x` starter (below `BMRI-001` `0.5x`, matching `BBRI-001` `0.25x`).\n4. **Pre-fill (Voss/Gunawan):** Frontmatter governs over stale body text. Split `cpta_ma_payout_cut` into `CPTA 66\u2013108bp` CAR drag OR any `0%` FY26\u201327E payout; track `idr_10y_sbn_pct >8.75%` via the government bond curve; check bank-cluster overlap vs resting `BMRI-001` (`5.0%` @`Rp2,800`) and `BBRI-001` (`2.5%` @`Rp2,190`) under `AVOID`.\n\n**Close:** 1 judged (`1 PASS_REDUCED`); passable as resting starter limit `<=Rp720`."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "### Voss (`RISK_OFFICER`) \u2014 2026-12-30T13:56:53+07:00\n**Verdict: `CLEAR_WITH_NOTES` (Layer 1 PASS; cap `<=2.50%` NAV, `Rp374.0m`, `519,400` sh @ `Rp720`).**\n\n- **Fail-closed:** `_dossier_frozen False` (`2026-12-28`); `last_prices Rp900` (`2026-12-30`, fresh); `ADV Rp12.40bn/d`; `mcap Rp12.70tn`; `kills: 0`; `governor: NONE` (`dd -3.12%`); `week_trades 2/10`.\n- **Tags/caps:** `FINANCIALS`/`bi_rate`/`property_rates` (`main`; `konglo/hsc: false`, float `35.02%`). `Live+BBTN 7/15` (`22.27%`); `+pend 9/15` (`32.17%`); `+8 wait n=17>15` max_names if all fill. `FINANCIALS/bi_rate 10.0%` (`BMRI 5.0%+BBRI 2.5%+BBTN 2.5%`, `<<30%/40%`), `property_rates 5.0%`, `domestic_cycle 25.02%` (`<<40%/60%`).\n- **Heat/liquidity/tail:** `the sizing engine 10.0%`\u00d7`0.25x`=`2.50%` (`max_chase 3%`\u2192`Rp740`). Stress (`property_rates -6%`): `+0.15pp` (`-Rp22.4m`); heat `1.31%\u21921.46%` (`2.15%` pend, `3.31%` wait; `<<12%`). Headroom: `4.88pp`/`11.88pp` to `-8%`/`-15%` (`3.42pp`/`10.42pp` post-stress). Exit `@20% ADV=0.151d` (`3.02%` ADV). Ticks OK (`720/740/540` mod `5`, `2110` mod `10`). Kill `540` (`-25.00%`)=`-0.63%` NAV (`-Rp93.5m`); `25%` ARB `404` (`-43.89%`)=`-1.10%` (`-Rp164.1m`).\n- **Notes:** (a) Split `cpta_ma_payout_cut` (`CPTA 66\u2013108bp` CAR drag OR any `0%` FY26\u201327E payout). (b) Track `idr_10y_sbn_pct >8.75%` via the government bond curve (`8.1262%`). (c) `Rp900` is `+25.0%` >`720` (`+21.6%` >`740`); `stage_within_pct 10%` parks until `<=Rp814` (`Rp810`/`Rp815`). (d) `AVOID` overlap `21.72%` (`BMRI`/`BBRI`/`CTRA`/`LPPF`/`AUTO`+live `digital_id 4.22%`); `flows: STALE`."
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "### Gunawan (`PM_INDO`) \u2014 2026-12-30T13:58:55+07:00\n**`SIZED` at `2.50%` NAV (`script_pct: 10.0`, `pm_pct: 2.5`, full Judge `0.25x` starter ceiling); `limit Rp720`, `max_chase_pct: 3` (`Rp740` tick), `valid_until: \"2027-03-31\"`.**\n\n- **Sizing:** `the sizing engine` caps `10.0%` (`constitution_cap`; Kelly `87.67%`, quarter `21.92%`, liq `116.0%`, heat `1.31%->1.91%`). `0.25x` and Voss `CLEAR_WITH_NOTES` bind at `2.50%`. No extra cut: `INDO` is `80.2%` cash (`6` live, `0` banks, `dd -3.12%`, `governor: NONE`); exit `0.151d`, heat `+0.15pp` (`1.46%`), kill `Rp540` `-0.63%` NAV, `25%` ARB `Rp404` `-1.10%`.\n- **Overlap/FX:** Pro-forma `FINANCIALS`/`bi_rate` `10.0%` (`BMRI 5.0%+BBRI 2.5%+BBTN 2.5%`); `property_rates 5.0%`; `AVOID` overlap `21.72%` (`CAUTIOUS`). Flows stale. IDR-domestic.\n- **Pre-fill:** `the entry stager` parks until `<=Rp814`; no order typed. Monitor split `cpta_ma_payout_cut` (`66-108bp` OR `0%` payout) and `idr_10y_sbn_pct >8.75%` (the government bond curve, `8.1262%`). `rules_applied: [LESSON-0004, LESSON-0005]`."
+    }
+  ]
+}
