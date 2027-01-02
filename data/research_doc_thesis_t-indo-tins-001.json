@@ -17,7 +17,7 @@
     "direction": "long",
     "horizon": "long",
     "archetype": "commodity_capex_turnaround",
-    "status": "judged",
+    "status": "withdrawn",
     "verdict": "PASS_REDUCED",
     "size_multiplier": 0.5,
     "supersedes": null,
@@ -45,7 +45,7 @@
     "down_pct": -45.0,
     "net_div_yield_pct_pa": 2.0,
     "fee_tax_drag_pct": 1.5,
-    "expected_pct": 3.6,
+    "expected_pct": 0.1,
     "horizon_years": 3.0,
     "carry_pct": 6.0,
     "kelly_full_pct": 0.4
@@ -212,16 +212,17 @@
       "at": "2026-11-05T16:32:09+07:00",
       "actor": "Gunawan",
       "role": "PM_INDO"
+    },
+    {
+      "stage": "withdrawn",
+      "at": "2027-01-02T18:08:12+07:00",
+      "actor": "Gunawan",
+      "role": "PM_INDO"
     }
   ],
   "kill_reason": null,
   "kill_outcome": null,
-  "entry_status": {
-    "state": "waiting",
-    "asof": "2026-12-31T08:45:15+07:00",
-    "gap_pct": 234.6,
-    "max_fill": 819.0
-  },
+  "entry_status": null,
   "sections": [
     {
       "heading": "Bottom-up estimates",
@@ -297,6 +298,11 @@
       "heading": "PM sizing \u2014 V5.4",
       "detail": null,
       "markdown": "**SIZED \u2014 0.045% NAV (~IDR 6.8m).** Script anchor 0.09% NAV (binding: quarter-Kelly after the 9% nickel_ev/energy correlation haircut); Judge PASS_REDUCED 0.50 applied unsoftened \u2192 pm_pct 0.045%, no further deviation. Ticket: 8,300 sh (83 lots), limit 780, max fill 819. Max fill sits ~77.8% below the 3,510 tape, so this remains a waiting price trigger, not an executable path at spot; the entry stager tickets only if the market comes within range. I would re-price only on a fresh through-cycle tin anchor or new primary valuation, not on price alone. Flows stale. Economically trivial; no thesis view added."
+    },
+    {
+      "heading": "PM decision",
+      "detail": "2027-01-02 \u2014 withdrawn",
+      "markdown": "**WITHDRAWN \u2014 entry plan expired unfilled (`plan_ended: 2026-12-31`).** Per `the session brief` `entry_plan_expired_asks`, checked afresh against today's hurdle and tape:\n- **Price gap:** `entry_plan.level: 780` (max fill `819`) sits `-71.5%` below `2026-12-30` spot **`Rp2,740.0`** (spot `+251.3%` above limit). No executable path exists without a >70% collapse.\n- **Hurdle failure:** V5.4 carry-on-up expected return at the `780` entry is **`0.04%/yr`** (`1.19%/yr` pre-V5.4 headline `expected_pct: 3.6% / 3y`) \u2014 far below both today's **`11.32%/yr` rupiah hurdle** (`10y SBN 8.14%`, `2026-12-30`) and the **`6.00%/yr` cash proxy**. Even a hypothetical re-price upward would worsen EV further.\n- **Economic immateriality:** Sized at **`0.045%` NAV** (`~Rp6.7m`, `8,300 sh`). Leaving an unhittable, sub-cash-EV stub open clutters the waiting list with zero portfolio value.\n- **Disposition:** Set `status: withdrawn`, append `{stage: withdrawn}` to `stage_log`, stamp `last_reviewed: \"2027-01-02\"`. Restated `ev_math.expected_pct` from pre-V5.4 `3.6` to V5.4 carry-on-up `0.1` (`0.42\u00d7(60+6) + 0.58\u00d7(\u221245) \u2212 1.5 = 0.12`; `0.04%/yr`) per Voss's `2026-11-05` note so `the thesis linter` passes (lint only grandfathers pre-V5.4 `expected_pct` on `judged`/`live`/`exited`/`postmortem`, not `withdrawn`). **`verdict: PASS_REDUCED 0.50` and all valuation/entry/kill/target levels preserved untouched** for calibration. Zero ledger rows and zero pending orders to cancel. Re-open only via a fresh analyst thesis anchored to an updated primary through-cycle tin deck (the house metals deck tin spot `44,151` vs `FY27E 37,000`). Flows stale (`n=0`)."
     }
   ]
 }

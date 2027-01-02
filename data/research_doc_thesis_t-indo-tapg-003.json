@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-TAPG-003",
+  "title": "Triputra Agro Persada (TAPG.JK)",
+  "meta": {
+    "id": "T-INDO-TAPG-003",
+    "book": "INDO",
+    "ticker": "TAPG.JK",
+    "name": "Triputra Agro Persada",
+    "sector": "PLANTATION",
+    "factors": [
+      "cpo",
+      "idr_defensive"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "commodity_capex_turnaround",
+    "status": "judged",
+    "verdict": "PASS_REDUCED",
+    "size_multiplier": 0.5,
+    "supersedes": "T-INDO-TAPG-002",
+    "catalyst_date": "2027-03-15",
+    "estimates_committed_at": "2027-01-02T17:57:43+07:00",
+    "drafted": "2027-01-02T17:58:57+07:00",
+    "judged": "2027-01-02T18:03:01+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 1360.0,
+    "target": 2635.0,
+    "kill": 1050.0,
+    "max_chase_pct": 1.0,
+    "entry_mode": "limit",
+    "target_rationale": "Phase-1 Base DCF + USTP JV 90% DDM (IDR 2,637/sh rounded; WACC 13.2%, g 2.5%, progressive BK+PE wedge, adj. net cash Rp1,500bn)",
+    "price": 1805.0,
+    "price_asof": "2026-12-30",
+    "price_intraday": false
+  },
+  "ev": {
+    "p_up": 0.42,
+    "up_pct": 93.8,
+    "p_down": 0.58,
+    "down_pct": -22.8,
+    "net_div_yield_pct_pa": 10.5,
+    "fee_tax_drag_pct": 1.1,
+    "expected_pct": 38.3,
+    "horizon_years": 3.0,
+    "carry_pct": 31.5,
+    "kelly_full_pct": 129.0
+  },
+  "sizing": {
+    "script_pct": 10.0,
+    "pm_pct": 3.5,
+    "deviation_reason": "Judge PASS_REDUCED 0.5x halves script_pct 10.0% to 5.00% ceiling; extra -1.50pp cut to 3.5% because the sizing engine omits pending AALI.JK (4.76% NAV, 4.91% max fill) from CPO/idr_defensive haircuts (incl. AALI: idr_defensive 10.92%->18.2% haircut, kelly_q 20.45%, combined CPO 10.02% at 5.0% vs 8.52% at 3.5% sharing B50/BK+PE/PT DSI/El Nino beta). Also prices thin +9bp comp hurdle cushion (+11.4%/yr vs 11.32%/yr; +11.2% at Nov-26 $1,086/t spot) and USTP cash div -18.1% YoY. Avoids 2.5% starter cut given 80.2% cash, 4.11x asymmetry at -24.7% discount limit, and 0.20d exit."
+  },
+  "base_rate": {
+    "rate": 0.42,
+    "source": "the base-rate library commodity_capex_turnaround (rate 0.42, +75/-35, 3y, n=40)",
+    "library": {
+      "rate": 0.42,
+      "base_up_pct": 75.0,
+      "base_down_pct": -35.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 1050.0,
+      "action": "exit_full",
+      "note": "Below 52w low (1,255, -16.3%) and inside ARB-tail bear repricing; falsifies value floor (revised per Bear #5)"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-03-31",
+      "action": "review",
+      "condition": "FY26 audited results or final DPS misses 70% payout without sourced capex/M&A reason"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 22.0,
+      "action": "review",
+      "name": "net_margin_pct",
+      "source": "TAPG.JK FY26/Q127 audited/quarterly LK"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 25.0,
+      "action": "review",
+      "name": "dsi_export_fee_usd_t",
+      "source": "Kemendag / Danantara PT DSI tariff decree"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        9671.5,
+        11402.2,
+        12553.1,
+        14309.5,
+        14670.4
+      ],
+      "ebit": [
+        3044.6,
+        3543.3,
+        4379.9,
+        5764.0,
+        5780.1
+      ],
+      "net_income": [
+        3120.3,
+        3702.3,
+        4418.4,
+        5580.2,
+        5604.7
+      ],
+      "eps": [
+        157.2,
+        186.5,
+        222.6,
+        281.1,
+        282.3
+      ],
+      "dps": [
+        152.0,
+        180.0,
+        178.0,
+        224.9,
+        225.9
+      ]
+    },
+    "valuation": {
+      "method": "DCF (WACC 13.2%, g 2.5%) + USTP JV 90% dividend DDM",
+      "bear": {
+        "value": 1570.0,
+        "basis": "CPO -20%, vol -6% El Nino, DSI $8/t, capex 1.3x D&A, JV 0.9x (USD 10,232/ha)"
+      },
+      "base": {
+        "value": 2637.0,
+        "basis": "The house agri deck CPO deck, smooth progressive BK+PE wedge, 2.5% IDR escalation (USD 17,409/ha)"
+      },
+      "bull": {
+        "value": 3193.0,
+        "basis": "B50 tightness CPO +15%, vol +4%, capex 0.9x D&A, JV 1.05x (USD 21,152/ha)"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2027-01-02T17:58:57+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2027-01-02T18:00:43+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2027-01-02T18:02:11+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "judged",
+      "at": "2027-01-02T18:03:01+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    },
+    {
+      "stage": "risk_checked",
+      "at": "2027-01-02T18:04:46+07:00",
+      "actor": "Voss",
+      "role": "RISK_OFFICER"
+    },
+    {
+      "stage": "sized",
+      "at": "2027-01-02T18:06:06+07:00",
+      "actor": "Gunawan",
+      "role": "PM_INDO"
+    }
+  ],
+  "kill_reason": null,
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 Phase-1 immutable audit: the file of first estimates",
+      "markdown": "Committed strictly price-blind at `2027-01-02T17:57:43+07:00` before viewing market prices. Full financial model, earnings-quality gate (zero manipulation-class flags; accruals FY23A\u2013LTM Q326 `+0.01%` to `+3.80%`; clean EY audit, S2 p.241), and operating tables live in the file of first estimates.\n- **Through-cycle NAV (`VAL_COMMODITY_CYCLICAL`):** Base DCF **Rp2,637/sh** (EV/ha **USD 17,409**; FY23\u201325 Pink Sheet avg **$952/t** marker S14 \u2192 **Rp2,207/sh** / USD 14,516/ha; real-flat Nov-26 spot **$1,086/t** \u2192 **Rp2,606/sh**; WACC 12.2\u201314.2% \u2192 Rp2,903\u20132,416/sh). First-quartile cost/yield moat: **24.3 t/ha FFB**, **23.3% OER**, 82.7% prime 7\u201320yr trees across 159.7 kha (S2 p.12, p.100); net cash **Rp1,500bn** (Q326 less Rp75.8bn Dec-08 acq, N22), net-debt/trough-EBITDA **\u22120.72\u00d7** (FY23A EBITDA Rp2,075bn).\n- **Complex tilt (`LESSON-0001`):** Carries spot ($1,086/t Nov-26, FCPO $1,139/t Dec-24) and B50/El Ni\u00f1o deck ($1,240/t FY27E, the house agri deck) with weak-IDR tailwind (`18,350\u219219,000`, the house macro deck); progressive BK+PE wedge calibrated to S7/S8/S10 absorbs spikes and cushions troughs.\n- **Dividend anchor:** 100% domestic sales (S2 Note 27); FY26E\u201328E DPS (80% payout) **Rp178 / Rp225 / Rp226** is **1.21\u20131.24\u00d7 covered** by FCFF + USTP JV cash dividends (FY25A Rp958.8bn, investing CF)."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "I believe the market views TAPG as a high-yield, low-cost upstream planter backed by prime tree age and B50 demand, capped by CPO volatility, export-tax policy risk, and thin float."
+    },
+    {
+      "heading": "Market data, microstructure & flows",
+      "detail": null,
+      "markdown": "- **Price & liquidity:** Spot **Rp1,805** (`2026-12-30`, +6.18% d/d from Rp1,700; 2026 monthly range Rp1,445\u20132,100; Dec-26 close Rp1,685). ADV **Rp12.78bn/d** (10% participation = Rp1.28bn/d; 20% = Rp2.56bn/d). **Limit entry Rp1,760** (`max_chase_pct: 3`, cap Rp1,813) avoids chasing the thin-session +6.18% spike.\n- **Ex-div (`LESSON-0006`):** FY26 interims of **Rp130/sh** (Rp60 Aug + Rp70 Nov) are **paid/ex-div**. Forward 12m cash DPS from Jan-27 (FY26 final ~Rp48 + FY27 interims ~Rp130) \u2248 **Rp178 gross / Rp160.2 net of 10% WHT** (**9.1%** yield at Rp1,760); FY27\u201328E run-rate net \u2248 **11.5%**. Modeling **`net_div_yield_pct_pa: 9.0%`**.\n- **Ownership & flows:** 17.84% public float; Triputra/Persada/DAM/TP Rachmat hold 82.16% (S2 p.77); Regular Board, zero notations. **The foreign-flow feed: STALE (n=0)** \u2014 no flow narrative claimed."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At Rp1,805 (**6.4\u00d7 FY27E EPS**, **11.2% net FY27E yield**), TAPG prices CPO collapsing toward sub-$950/t while ignoring the USTP JV (equity-accounted, missing from EV/EBITDA and Yahoo D&A defect) and misreading its payout as unfunded.\n**Why wrong:** (1) Primary filings confirm **1.21\u20131.24\u00d7 total cash coverage** (FCFF + Rp959bn USTP dividend) \u2014 not an unfunded payout; (2) Indonesia's **progressive BK+PE schedule** automatically cushions domestic realizations if CPO falls (FY23\u201325 avg $952/t still yields **Rp2,207/sh**!); (3) **B50** (17.4 Mt CPO in 2027, S7) + weak IDR (`18,350\u219219,000`) lift rupiah earnings despite stagnant national output. **What is NEW vs `T-INDO-TAPG-002` (killed 2026-10-12 at Rp2,010):** spot is **\u221210.2% cheaper** (below old Rp1,840 limit); **S2 Annual Report** closed the estate/yield/JV primary-source gap; **Q326 beat** (9M26 NP Rp3,505.6bn, 40.8% Q3 net margin vs `<22%` kill); archetype fixed to **`dividend_income_anchor`** (replacing mismatched `commodity_capex_turnaround`); **EV clears the rupiah hurdle**.\n**What proves us wrong:** Audited FY26 final DPS cut below 70% payout, Q127 net margin `<22%`, or a PT DSI tariff `>$25/t`.\n\n**EV, symmetry & hurdle check (`SIZING_EV_BASE_RATES`, V5.4 up-leg-only carry):**\n`up = (2,635/1,760\u22121) = +49.7%`, `down = (1,440/1,760\u22121) = \u221218.2%` (**`up/|down| = 2.73\u00d7`** vs library **`1.67\u00d7`**). `p_up = 0.60` (exact `dividend_income_anchor` prior, zero haircut); drag `1.1%` (IDX fees + PPh + base/impact slippage).\n`expected_pct = 0.60\u00d7(49.7 + 9.0\u00d72.5) + 0.40\u00d7(\u221218.2) \u2212 1.1 = +35.0%` (**+14.0%/yr simple, +12.7%/yr compounded** vs **`11.32%/yr`** PHEI 10y SBN rupiah hurdle!). *Kelly:* own price-only Kelly **`249.5%`** (tot **`274.6%`**) vs library **`240.0%`**; ARB-gap stress (`Rp1,224`, \u221230.5%) keeps EV **`+30.0%`** and Kelly **`+116.6%`**."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Published the company model (`2026-12-30`): **`BUY`**, **`v0` Rp2,633**, **`tp_final` Rp2,797** (vs `px 1,685`; 75% DCF Rp3,055 / 15% EV/EBITDA Rp1,697 / 10% P/BV Rp871). Our Base **Rp2,637** matches `v0` within Rp4 (**\u22125.7% vs 12m `tp_final`**). Five deltas: (1) **WACC 13.2%** (beta 1.0, `rf 8.138%`) vs coverage 11.86% (beta 0.82); (2) **Progressive BK+PE wedge** (`FY27E 0.754` vs flat $246.36/t `0.801`); (3) **No JV double-tax** (taxing EBIT+NII only lifts FY26E DPS to Rp178 vs `dps12 Rp160.5`); (4) **Dec-25 the house agri deck vintage** + **100% DCF/DDM** (multiples miss USTP); (5) **80% payout** (vs 75%) and **\u2212Rp75.8bn Dec-08 acq**."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **Q326 FFB dip & inventory build:** Dry weather cut Q326 FFB volumes (S5) while inventory jumped +29.5% FY25\u2192Q326 (Rp1,443\u21921,869bn, the data pack), risking Q4 fertilizer/cost catch-up.\n2. **Nov-26 CPO below deck:** Pink Sheet Nov-26 **$1,086/t** sits \u221212.4% below FY27E `$1,240/t` (the house agri deck S14); Q1\u2013Q326 LK are unaudited.\n3. **Policy & concentration:** Unannounced **PT DSI** fee from Jan-27 (N21; `$7/t = \u2212Rp46/sh`), top-3 domestic customers **52.32% of rev** (S2 Note 27), and RP purchases **4.24% of COGS** (Note 35).\n4. **Macro regime & float:** `balance_of_payments_pressure` / `CAUTIOUS` (`10y SBN 8.138%`, `BI 6.25%`) caps IDX multiples; 17.84% float limits exit speed (`Rp12.78bn/d` ADV)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is mid-2029 and this position is down 30% (ARB-gapped through `Rp1,440` toward `Rp1,224`). Most likely: B50 funding failed on lower oil prices (Brent `$87`), CPO broke below `$900/t`, El Ni\u00f1o cut 2027 FFB `>6%` while replanting capex spiked, **PT DSI** imposed a punitive fee (`>$25/t`), and the payout was cut below 50% \u2014 breaking the dividend anchor."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "**Bear attack \u2014 Drew (BEAR)**\n\n1. **Fact-check & V5.4 math.** S2 confirms estates (`159.7 kha`, `82.7%` prime, `24.3 t/ha` FFB, `23.3%` OER), D&A `Rp707.9bn`, EBIT `Rp3,543.3bn`, top-3 `52.32%` (Note 27), RP `Rp292.7bn` (Note 35), float `17.84%`, cash JV div `Rp958.8bn`, and ex-div `Rp130` interim (`LESSON-0006`). V5.4 EV reconciles: `0.60\u00d7(49.7+22.5)+0.40\u00d7(\u221218.2)\u22121.1 = +34.9%` (`14.0%/yr` simple, `12.7%/yr` comp). Line 74 Kelly omits drag (`274.6%` vs `254.9%`; ARB `116.6%` vs `133.9%`). Stage-log clean (`17:57:43 < 17:58:57`); 60d cooldown elapsed. [MINOR]\n\n2. **Archetype switch manufactures `+18pp` `p_up`.** `TAPG-002` used `commodity_capex_turnaround` (`0.42`). `the base-rate library` scopes `dividend_income_anchor` (`0.60`) to SOE cash cows (`BBRI/BMRI/PTBA`), not a CPO cyclical (NP `\u221246%` FY22\u219223, `+130%` FY23\u219225). At `p_up=0.42` (`hz=2.5`), EV drops `+35.0% \u2192 +18.7%` (`7.5%/yr` simple, `7.1%/yr` comp) \u2014 failing `11.32%/yr` (`p=0.50`: `10.4%/yr`). [FATAL]\n\n3. **Fragile CPO dependency.** `FY27E $1,240/t` sits `+14.2%` above Nov spot `$1,086/t` and `+30.3%` above FY23\u201325 avg `$952/t`. At `$952/t` (`Rp2,207/sh`, FY23\u201325 avg DPS `7.2%` net at `1,760`), EV falls to `+17.7%` (`7.1%/yr`) at `p=0.60` and `+6.6%` (`2.6%/yr`) at `p=0.42` (FY23 trough DPS `4.7%`: `+3.9%`). Single-assumption dependency. [FATAL]\n\n4. **NEW fact \u2014 USTP over-distributes; cash div `\u221218.1%`.** S2 Note 14a/42: FY25/24 JV dividends (`Rp1,373.0bn/1,170.0bn`) hit `128%/131%` of profit share, shrinking book `\u221210.3%` (`Rp2,944.7\u21922,640.2bn`). Cash fell `\u221218.1%` YoY (`Rp1,170.0\u2192958.8bn`), plugged by `Rp414.2bn` non-cash marketable securities. Coverage rests on a shrinking leg. [MATERIAL]\n\n5. **Rule 6a noise-kill, spike chase & Q3 peak.** Kill `Rp1,440` (`\u221218.2%`) is `0.39\u03c3` of `46.88%` vol and Rp5 below `1,445` 2026 low \u2014 a stop, not falsification (`002`: `1,240`). `max_chase_pct: 3` (`1,813`) clears the `+6.18%` spike (`1,805`). Q3 `40.8%` NI margin (`0.91\u00d7` CFO/NI; Q2 `0.74\u00d7`) met `+29.5%` inventory build and lower FFB. [MATERIAL]\n\n6. **Policy, concentration, EUDR/PKH & aging.** Unpriced Jan-27 PT DSI fee (`$0/t` base), top-3 buyers `52.32%`, B50 fiscal risk (`Brent $87`), S2 EUDR/`Penertiban Kawasan Hutan` risks, `5.97%` (`9.5 kha`) trees `>20yr` as `82.7%` prime cohort ages. [MATERIAL]\n\n7. **INDO CPO concentration.** Book holds `LSIP.JK` (`0.3%`) + pending `AALI.JK` (the AALI.JK order, `4.76%` NAV) = `5.06%` CPO before `TAPG`. [MATERIAL]\n\n8. **Pre-mortem & stop-objecting price.** Avoided tail: USTP trims cash payout as CPO hits `$900/t` and PT DSI sets `$25/t`, ARB-gapping to `Rp1,050\u20131,224`. **Stop objecting \u2264`Rp1,380/sh`.**\n\n**Verdict: KILL_RECOMMENDED** \u2014 Re-labeling a CPO cyclical as `dividend_income_anchor` (`0.42\u21920.60`) manufactured the hurdle clear; at `p_up=0.42` or `$952/t` CPO, EV misses `11.32%/yr`."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Dani (ANALYST_INDO)",
+      "markdown": "1. **Math/Kelly (conceded).** Noted Kelly drag omission; fixed below. Phase-1 estimates untouched (the file of first estimates).\n2. **Archetype (conceded \u2192 cut).** Reverted to `commodity_capex_turnaround` (`0.42`, `3y`): cyclical NP swings (`\u221246%` FY22\u219223, `+130%` FY23\u219225) break the SOE-anchor fit. At `Rp1,760` and `0.42`, EV fails `11.32%/yr`; lower entry required.\n3. **CPO sensitivity (partly rebutted).** At `Rp1,360`, spot **`$1,086/t`** (`Rp2,606`) gives EV `+37.4%` (`+12.5%/yr` simp, `+11.2%/yr` comp). FY23\u201325 avg **`$952/t`** (`Rp2,207`, `9.3%` div) drops to `+23.6%` (`+7.9%/yr`, sub-hurdle), though `LESSON-0001` notes `$952/t` omits B50 (`+4 Mt`) and weak IDR.\n4. **USTP Note 14a/42 (partial rebuttal).** Verified S2 p.356: `Rp414.2bn` marketable securities are non-cash; cash div fell `\u221218.1%` (`Rp1,170\u2192958.8bn`), total `Rp1,373bn` = `128%` of JV profit. Yet Phase-1 **modeled 90% cash (`Rp958.8bn`)**, leaving FY25A payout `1.05\u00d7` cash-covered.\n5. **Noise-kill & chase (conceded \u2192 cuts).** Entry cut `1,760\u21921,360` (`max_chase_pct: 1`, cap `1,374`, no spike chase). Kill widened `1,440\u21921,050` (`\u221222.8%`, `\u221216.3%` below `1,255` 52w low). Q3 inventory stays a watch item.\n6. **Policy/EUDR/aging (accepted).** Unpriced PT DSI (`$7/t = \u2212Rp46/sh`), top-3 `52.32%`, EUDR/PKH, and `5.97%` trees `>20yr` monitored; `>$25/t` DSI triggers review.\n7. **CPO concentration (conceded).** Book holds `5.06%` (`LSIP 0.3%`, pending `AALI 4.76%`); warrants conservative sizing.\n8. **Posture \u2014 patient `PASS at a price` (`\u22641,360`).** Target `2,635` untouched; `up=+93.8%`, `down=\u221222.8%` (`4.11\u00d7` vs lib `2.14\u00d7`), `net_div=10.5%` (`9.3%` hist / `11.8%` 12m fwd), `drag=1.1%` \u2192 **EV `+38.3%` (`+12.8%/yr` simp / `+11.4%/yr` comp, clears `11.32%/yr`)**. Kelly `122.4%` px / `138.0%` tot vs lib `42.7%`."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Aldrich (JUDGE)",
+      "markdown": "**Verdict: PASS_REDUCED (`size_multiplier: 0.5`) \u2014 resting limit `Rp1,360` (`max_chase_pct: 1`, cap `Rp1,374`).**\n\n*Calibration:* Standing correction against the 35/40 kill record (70 ledger kills; INDO at 80.2% cash, 6/8 live names). `the thesis linter` passed (`problems: []`, word-count warn only); `stage_log` monotonic (`17:57:43 < 17:58:57 < 18:00:43 < 18:02:11`), actors clean, 60d cooldown elapsed.\n\n1. **Drew\u2019s strongest point & ruling.** *Restated:* at an honest 0.42 cyclical prior and below-deck CPO, TAPG misses the rupiah hurdle while its USTP cash payout erodes. Revision cured every fatal construction defect: reverted to `commodity_capex_turnaround` (`0.42`, `3y`), cut entry `1,760\u21921,360` (`\u22641,380` stop-objecting line, no spike chase), widened kill `1,440\u21921,050` (`\u221216.3%` below `1,255` 52w low), target `2,635` untouched.\n2. **EV & hurdle (`LESSON-0005`).** V5.4 up-leg-only EV `+38.3%/3y` (`+12.8%/yr` simple, `+11.4%/yr` comp) clears `11.32%/yr` (after-tax 10y SBN `7.32% + 4.0%`). `up/|down| 4.11\u00d7` vs library `2.14\u00d7`; Revision Kelly omits drag (drag-adj `+129.1%`, immaterial \u2014 script sizes).\n3. **`T-INDO-TAPG-002` re-test (`LESSON-0004`).** Old gaps are cured: S2 verifies estates/yields/EY audit; Q326 net margin `40.8%` cleared `<22%` KPI; Base `2,637` reconciles to house `BUY` (`v0 2,633`, `tp_final 2,797`).\n4. **Why `0.5\u00d7` (real scars, not KILL).** (a) Thin `+9bp` compounded cushion (spot `$1,086/t`: `+11.2%/yr` comp; `$952/t` omits B50/weak-IDR per `LESSON-0001` but drops to `+7.3%/yr`). (b) USTP Note 14a/42: cash div `\u221218.1%` YoY (`Rp958.8bn`), `128%` total payout shrank book `\u221210.3%` \u2014 real durability scar, though Phase-1 already modeled cash (`1.05\u00d7` covered). (c) Unpriced Jan-27 PT DSI fee (`$7/t = \u2212Rp46/sh`), top-3 buyers `52.32%`, ARB-gap `\u221235%` (`+9.5%/yr` comp), and `5.06%` INDO CPO concentration (`LSIP` + pending `AALI`).\n5. **Kill / monitoring.** Hold `1,050` price kill, FY26 DPS `<70%` review, net margin `<22%`, PT DSI `>$25/t`.\n\n*Session close:* 1 chain judged \u2014 `1 PASS_REDUCED (0.5x)`; passable at revised resting limit `1,360`."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "**`CLEAR_WITH_NOTES` \u2014 VOSS (`2027-01-02T18:04:46+07:00`; PM ceiling `5.00%` NAV = `0.5x` Judge `PASS_REDUCED` of `10.0%` `script_pct`).**\n- **L1 (ALL PASS):** `governor: NONE` (`dd -3.07%`, peak `Rp15,442.4m`, NAV `Rp14,967.6m`, cash `80.21%`, `6` live names, `week_trades 2/10` + `2` pending). `TAPG.JK`: `the INDO universe` (`PLANTATION`, `cpo`/`idr_defensive`, `mid`, `main`), dossier `2026-12-28` (`5d < 60d`, complete), `the price snapshot` `Rp1,805.0` (`2026-12-30`, fresh, `+6.18%` d/d, `>= Rp50`), `the liquidity feed` `Rp12.78bn/d` (`2027-01-02`, `>= Rp2bn`), `the market-cap feed` `Rp33.35T` (`2026-12-19`, `14d`, `>= Rp1T`). Cooldown: `T-INDO-TAPG-002` killed `2026-10-12` (`82d > 30d`, `supersedes:` set).\n- **L2 (numbers):**\n  1. **Factor/sector caps (`PLANTATION` / `cpo`):** Tags closed-taxonomy and accurate (pure-play planter, primary `cpo -6.0%`). Live `LSIP.JK` `0.25%` (`Rp37.5m`) + pending `AALI.JK` the AALI.JK order `4.76%` (`84,900 @ 8,400 = Rp713.2m`; `4.91%` at max fill `8,652`) = **`5.02%`** pre-`TAPG` (thesis `5.06%` reflects prior NAV denominator). Adding `TAPG 5.00%` (`Rp748.4m`) brings `PLANTATION`/`cpo` to **`10.02%`** (`10.16%` at `AALI` max fill) \u2014 **`19.98pp` below `30.0%` sector cap**, **`29.98pp` below `40.0%` factor soft cap**, **`49.98pp` below `60.0%` hard cap**. Secondary `idr_defensive`: `6.15%` live (`CPIN+JPFA+LSIP`) + `4.76%` `AALI` + `5.00%` `TAPG` = **`15.92%`** (`<< 40%` soft). *Disguised concentration:* all 3 CPO names share Indonesian B50, progressive BK+PE, PT DSI fee, El Nino, and rupiah CPO beta (Nov-26 `$1,086/t` `-12.4%` vs FY27E `$1,240`).\n  2. **Stress & governor headroom (max-factor convention):** Live heat `1.31%` (`Rp196.0m`). `+ TAPG 5.00%` (`+0.30pp`): **`1.61%` (`Rp240.9m`)**, post-DD `-4.63%` (**`3.37pp` to `-8% REVIEW` / `10.37pp` to `-15% DEGROSS`**). Incl. pending `AALI` (`+0.29pp`) + `UNTR` (`4.74% \u00d7 8% = +0.38pp`): **`2.27%` (`Rp340.5m` << `12.0%` budget)**, post-DD `-5.28%` (**`2.72pp` / `9.72pp`** headroom). Gross post-all = `34.30%` (`9` names, max `15`), cash `65.70%`.\n  3. **Liquidity & staging notes:** `5.00%` (`~550,200` sh @ `1,360`) / `20%` ADV (`Rp2.56bn/d`) = **`0.29d`** (`0.59d` at `10.0%`; `<< 7d`). Combined CPO stack (`Rp1,499.0m`) exits `0.02\u20130.31d` per name (`17.84%` float, `52.32%` top-3 buyers watch). **Staging gate:** spot `1,805` sits **`+31.4%`** above max fill `1,373.60` (`1,360 \u00d7 1.01`) > `stage_within_pct 10.0%` \u2014 waits as price trigger until `2027-02-15` (not staged today).\n  4. **Kills, sizing & norms:** Kills machine-monitorable (`<1,050`, DPS `<70%` by `2027-03-31`, `net_margin_pct < 22`, `dsi_export_fee_usd_t > 25`). `the sizing engine` raw **`10.0%`** (`constitution_cap` binding; `kelly_quarter 25.0%`, `haircut 10.3%` omits pending `AALI`, `liquidity_cap 119.56%`) \u00d7 `0.5` = **`5.00%` NAV max** (`<= max_single_trade_pct_nav 5.0%`). Norms flagged (non-blocking): cash `80.2% > 40%`, `6` live names `< 8`, short-horizon gap."
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "**GUNAWAN (`PM_INDO`, 2027-01-02) \u2014 SIZED `3.5%` NAV (`script_pct: 10.0`, Judge `0.5x` ceiling `5.0%`, `-1.50pp` cut).** Pending `AALI.JK` (`4.76%`) raises omitted `idr_defensive` haircut to `18.2%` (`kelly_q 20.45%`) and `cpo` (`LSIP+AALI+TAPG`) to `10.02%` at `5.0%` vs `8.52%` at `3.5%` (`14.42%` `idr_defensive`). Budgets shared B50/PT DSI/El Ni\u00f1o beta, thin `+9bp` comp hurdle cushion (`+11.4%/yr` vs `11.32%/yr`), and USTP cash div `\u221218.1%`, without over-cutting a `4.11\u00d7` `0.5x` setup at `80.2%` cash (`0.20d` exit, kill `\u22120.80%` NAV, `+0.21pp` heat). `entry_plan` confirmed (`Rp1,360`, `1%` chase, `2027-02-15`); `LESSON-0006` clean (`Rp130` interim ex-div). No order placed; `the entry stager` parks trigger."
+    }
+  ]
+}

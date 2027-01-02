@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-GLOBAL-UNH-002",
+  "title": "UnitedHealth Group (UNH)",
+  "meta": {
+    "id": "T-GLOBAL-UNH-002",
+    "book": "GLOBAL",
+    "ticker": "UNH",
+    "name": "UnitedHealth Group",
+    "sector": "HEALTHCARE",
+    "factors": [
+      "us_defensive",
+      "us_rates"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "derated_compounder_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-GLOBAL-UNH-001",
+    "catalyst_date": null,
+    "estimates_committed_at": "2027-01-02T17:55:56+07:00",
+    "drafted": "2027-01-02T17:57:02+07:00",
+    "judged": "2027-01-02T18:00:10+07:00",
+    "analyst": "Sloane"
+  },
+  "levels": {
+    "entry": 270.0,
+    "target": 409.0,
+    "kill": 200.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Phase-1 Base 10y FCFF DCF fair value (WACC 8.25%, g 3.0%, term ROIC 13.5%, 0.25% rev SBC haircut); implies 16.4x FY27E EPS / 14.6x FY28E and exit EV/FY36E EBIT 11.3x vs entry 14.6x (de-rates).",
+    "price": 350.1000061035156,
+    "price_asof": "2026-12-31",
+    "price_intraday": false
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 51.5,
+    "p_down": 0.6,
+    "down_pct": -25.9,
+    "net_div_yield_pct_pa": 2.5,
+    "fee_tax_drag_pct": 0.5,
+    "expected_pct": 7.6,
+    "horizon_years": 3.0,
+    "carry_pct": 7.5,
+    "kelly_full_pct": 49.0
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.4,
+    "source": "the base-rate library derated_compounder_rerating (0.40, +50/-30, 3y)",
+    "library": {
+      "rate": 0.4,
+      "base_up_pct": 50.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 200.0,
+      "action": "exit_full",
+      "note": "Phase-1 Bear DCF falsification (EBIT margin stuck ~5.3%, tg 2.5%), NOT a stop"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-06-30",
+      "action": "review",
+      "condition": "unfilled limit above $270 or FY2026 10-K contradicts recovery"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 5.5,
+      "action": "review",
+      "name": "ltm_ebit_margin_pct",
+      "source": "quarterly 10-Q / dossier LTM EBIT margin"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 1.0,
+      "action": "review",
+      "name": "cfo_to_ni",
+      "source": "quarterly 10-Q trailing 4Q CFO/NI"
+    }
+  ],
+  "model": {
+    "currency": "USD",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        400.3,
+        447.6,
+        450.0,
+        470.3,
+        496.1
+      ],
+      "ebit": [
+        32.3,
+        19.0,
+        28.5,
+        32.4,
+        35.7
+      ],
+      "net_income": [
+        14.4,
+        12.1,
+        19.0,
+        22.4,
+        25.2
+      ],
+      "eps": [
+        15.74,
+        13.36,
+        21.09,
+        25.11,
+        28.54
+      ],
+      "dps": [
+        8.2,
+        8.72,
+        9.11,
+        9.66,
+        10.34
+      ],
+      "fcf": [
+        20.7,
+        16.1,
+        25.1,
+        25.8,
+        29.0
+      ]
+    },
+    "valuation": {
+      "method": "10y FCFF DCF (rf_usd 5.056%, erp_mature 4.23%, self-consistent WACC, 0.25% rev SBC haircut)",
+      "bear": {
+        "value": 200.0,
+        "basis": "WACC 8.51% (b=1.08, +250bp), tg 2.5%, EBIT 5.3-5.6%, term ROIC 9.5%"
+      },
+      "base": {
+        "value": 409.0,
+        "basis": "WACC 8.25% (b=0.92, +120bp), tg 3.0%, EBIT 6.9-7.5%->7.25%, term ROIC 13.5%"
+      },
+      "bull": {
+        "value": 598.0,
+        "basis": "WACC 8.06% (b=0.82, +100bp), tg 3.5%, EBIT 7.5-8.5%->8.25%, term ROIC 16.5%"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2027-01-02T17:57:02+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "attacked",
+      "at": "2027-01-02T17:58:54+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2027-01-02T17:59:41+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "judged",
+      "at": "2027-01-02T18:00:10+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_reason": "A key assumption behind the estimates did not hold up when it was checked.",
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 `2027-01-02T17:55:56+07:00`, price-blind",
+      "markdown": "Audit file: the file of first estimates (unmodified). Source: the UNH dossier (`2026-12-28`).\n\n**Earnings Quality Gate (the method card).** Accruals `(NI\u2212CFO)/avg assets`: FY23 **\u22122.58%**, FY24 **\u22123.43%**, FY25 **\u22122.50%**; CFO/NI 1.30x/1.68x/1.63x (LTM Q3'26 **1.65x**, $26.2bn vs $15.9bn). No confirmed manipulation-class flag. Optics/data-gap flags: FY24 EBIT\u2013NI gap ($17.9bn unitemized) and Q4'25 trough (EBIT $0.4bn/0.35%, NI $0.0bn); auto-dossier lacks segment split (UHC vs Optum), MCR/MLR, MA Stars/CMS rates, receivables, capitalized costs, exact D&A/SBC, buybacks, and 2026 share count \u2014 verify vs FY26 10-K before fill. Related-party % rev: unavailable. IDX status: N/A (NYSE).\n\n**Committed path (FY26E\u201328E).** 9M'26 delivered revenue $336.4bn (+0.6% YoY vs implied 9M'25 $334.4bn), EBIT **$23.6bn (7.02% margin, +146bp YoY)**, stepping down sequentially (Q1 $9.0bn/8.06% \u2192 Q2 $8.0bn/7.14% \u2192 Q3 $6.6bn/5.86%), and CFO $25.1bn; net debt fell $54.0bn \u2192 **$48.5bn (1.72x LTM EBITDA)**.\n- **Load-bearing assumptions:** (1) FY26E\u201328E EBIT margin recovers **4.24% (FY25) \u2192 6.33% \u2192 6.88% \u2192 7.20%** (still ~150bp below FY23's 8.72% peak; dossier 9M'26 EBIT $23.6bn); (2) revenue re-accelerates modestly **+0.5% \u2192 +4.5% \u2192 +5.5%** (dossier FY22\u201325 CAGR +11.4% slowed to +0.6% in 9M'26); (3) self-consistent WACC **8.25%** (`rf_usd 5.056%`, `erp_mature 4.23%`, the house macro deck), **0.25% rev SBC haircut** (~$1.1\u20131.2bn/yr placeholder).\n- **Sensitivity (Base $409/sh):** EBIT margin \u00b1100bp \u2192 **$343\u2013$475/sh**; WACC \u00b175bp \u2192 **$351\u2013$486/sh**; tg \u00b150bp \u2192 **$395\u2013$425/sh**."
+    },
+    {
+      "heading": "Multiple survival test",
+      "detail": null,
+      "markdown": "**DCF (`VAL_COMPOUNDER_QUALITY` band USD 8\u201310%):** Bear **$200/sh** (WACC 8.51%, \u03b2 1.08, +250bp, tg 2.5%, EBIT 5.3\u20135.6%, term ROIC 9.5%); Base **$409/sh** (WACC 8.25%, \u03b2 0.92, +120bp, tg 3.0%, Y1 ROIIC 30% \u2192 term ROIC 13.5%, reinv 22.2%, PV TV 60.6%); Bull **$598/sh** (WACC 8.06%, \u03b2 0.82, +100bp, tg 3.5%, EBIT 7.5\u20138.5%\u21928.25%, term ROIC 16.5%). Base **entry EV/FY26E EBIT 14.6x \u2192 exit EV/FY36E 11.3x** (de-rates cleanly; no expansion disguised as DCF). Implied Base FY27E P/E **16.4x** (FY28E **14.6x**); Y1 FCFF yield **5.54%**. At spot **$350.10** (`2026-12-31`, 13.9x FY27E EPS, 8.3% FY27E FCF yield), upside to Base is only **+16.8%** vs Bear **\u221242.9%**.\n\n**Base-rate, EV & symmetry (the method card).** Anchor: `derated_compounder_rerating` (`0.40, +50/\u221230, 3y`, library `up/|down| 1.67`, library-Kelly **`+0.133`**). Dividends carry in the **up leg only** (V5.4): FY27E DPS $9.66 \u00d7 0.70 (30% US WHT) \u00f7 $270 = **2.5% net/yr**.\n- **At spot $350.10 (REJECTED):** `up +16.8%`, `dn \u221242.9%`, `up/|down| 0.39`, 3y EV **\u221217.1%** (\u22126.1%/yr), Kelly \u22122.63 (price) / \u22121.70 (w/ div). Even 3-state (25/50/25) gives **+6.1%/yr**, failing the **9.29%** USD COE hurdle (`rf 5.056% + erp 4.23%`).\n- **At patient limit $270.00 (\u221222.9% vs spot; 10.8x FY27E EPS, 10.7% FCF yield):** `up +51.5%`, `dn \u221225.9%`, `up/|down| 1.99` (beats library 1.67). Binary EV at frozen `p_up 0.40`: `0.40\u00d7(51.5+7.5)+0.60\u00d7(\u221225.9)\u22120.5` = **+7.6% (+2.46%/yr)**; own-Kelly **`+0.38`** (price) / **`+0.53`** (w/ div) vs library **`+0.133`**. **Honest hurdle note:** on the strict binary `p_up 0.40` formula, +2.46%/yr still lags `rf_usd 5.06%` and the **9.29%** COE hurdle (clearing 9.29%/yr needs `p_up 0.67` at $270 or entry **~$225** at `p_up 0.40`); 3-state (25/50/25) clears cleanly at **+54.8%/3y (+15.7%/yr)**."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": null,
+      "markdown": "What I believe the market narrative is: UNH is a dominant managed-care/Optum compounder rebounding from an FY24\u201325 MCR/regulatory/Change Healthcare trough, debating whether margins recover toward 8\u20139% or stay structurally lower."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**New vs `T-GLOBAL-UNH-001` (killed `2026-09-02` at `$396.30`, valuation):** Spot is **\u221211.7%** lower (`$350.10`), 9M'26 proves real margin/cash recovery (EBIT $23.6bn, +146bp YoY; net debt $54.0bn \u2192 $48.5bn; LTM CFO/NI 1.65x), and the prior momentized target ($479, 20.2x FY28E) is reset **\u221214.6%** lower to **$409** under higher `rf_usd 5.056%`.\n\n**Market believes:** Sequential 2026 EBIT erosion (Q1 8.06% \u2192 Q3 5.86%) and flat revenue (+0.6%) signal broken economics, justifying a depressed multiple indefinitely.\n\n**Why wrong:** At **$270** (not spot $350), the market prices near-Bear stagnation while 9M'26 cash conversion ($25.1bn CFO) and deleveraging (1.72x EBITDA) confirm franchise durability. **Edge taxonomy:** time-arbitrage + analytical (wait for forced washout/regulatory headline to buy **10.8x FY27E** with a 34% DCF discount). **Ownership checklist:** 13F crowding, Form 4 insiders, index mechanics, short interest \u2014 **unavailable** (not fabricated). **PM input:** conviction **2/5** (data gaps + sub-hurdle spot); ADV **$2,436.1M/d** (20% = $487.2M/d; <0.1d exit); `us_defensive` healthcare diversifies `INDO` macro exposure (`balance_of_payments_pressure` / `CAUTIOUS`, `2027-01-02`).\n\n**What proves us wrong:** Structural MCR/Optum margin compression leaves EBIT \u22645.5% or CFO/NI <1.0x."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. **Sequential 2026 EBIT erosion:** Q1 $9.0bn (8.06%) \u2192 Q2 $8.0bn (7.14%) \u2192 Q3 $6.6bn (5.86%) (the UNH dossier).\n2. **Zero top-line growth:** 9M'26 rev $336.4bn vs implied 9M'25 $334.4bn (**+0.6% YoY**) vs FY22\u201325 +11.4% CAGR (the UNH dossier).\n3. **Unresolved Q4'25 cliff & missing segment data:** Q4'25 EBIT $0.4bn (0.35%); auto-dossier omits UHC/Optum margins, MCR, and MA attrition (the UNH dossier).\n4. **Spot still sub-hurdle:** $350.10 gives \u221217.1% binary EV / +6.1%/yr 3-state vs 9.29% USD COE hurdle (`rf_usd 5.056% + erp_mature 4.23%`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is Jan 2030 and a $270 entry lost 26% at $200. Most likely: **chronic MCR/MA/PBM margin resets** pinned consolidated EBIT near 5.3% (no return to 7.2%+), compounding flat revenue (+2\u20133%) while higher rates kept WACC \u22658.5% and Q4'25-style reserve shocks recurred."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "(Drew appends verbatim; survives the Judge verdict \u2014 never edited by a later stage)"
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "Drew (BEAR)",
+      "markdown": "1. **Fact-check verified; silent EPS lift.** Dossier matches (the UNH dossier: 9M'26 rev $336.4bn, EBIT $23.6bn/7.02%, net debt $48.5bn/1.72x, FY25 DPS $8.72). Yet FY26E\u201328E EPS ($21.09/$25.11/$28.54) jump **+13%/+16%/+20%** over `UNH-001` ($18.70 GAAP/$21.7/$23.7 adj) without new filings \u2014 masking higher earnings behind a lower target. `[MATERIAL]`\n\n2. **Margin decay breaks Base (fragile).** Q1 8.06%\u2192Q2 7.14%\u2192Q3 **5.86%** (the UNH dossier). Q3 annualizes to **$26.4bn EBIT** vs FY27E $32.4bn (+23%) / FY28E $35.7bn (+35%). At 5.86% (\u2212139bp vs 7.25%), own sensitivity (\u2212$66/sh per 100bp) cuts Base **$409\u2192$317**, flipping $270 binary EV negative (**\u22126.1%/3y**). `[FATAL]`\n\n3. **EV fails hurdle.** Binary `ev_math` (+7.6%/3y) = **+2.46%/yr**, **260bp below `rf_usd 5.056%`** and **683bp below 9.29% COE** (`rf+erp`). Clearing 9.29%/yr (+30.5%/3y) at $270 needs **`p_up 0.67`**. The 3-state (25/50/25) fix gives **25% to Bull $598 (+121.5%)** without segment proof of 8.25% EBIT/16.5% ROIC. `[FATAL]`\n\n4. **Missing 10-K + omitted UNH-001 facts.** No MCR/MLR, segment margins, MA Stars/CMS, D&A/SBC, buybacks, or 2026 shares/equity. Worse, UNH-002 drops `UNH-001` filing facts: **MA lives \u2212880K (\u221210.4%)** Dec'25\u2192Q2'26 (shrink-to-profit), **Optum 5.7% \u2248 UHC 5.6%**, and **H1'26 buybacks $1.65bn** (~$3.3bn/yr vs \u2265$5bn guide) while modeling \u22129m sh/yr. `[FATAL]`\n\n5. **WACC under COE; Bear too tight.** Base WACC **8.25%** sits **104bp below** \u03b2=1.0 COE **9.29%** (\u03b2 0.92, +120bp spread vs the house macro deck 200bp, unstated `w_D 16.8%` vs gross 17.8%/net 11.6%). At 9.0% WACC, Base falls to **$351**. Bear (8.39% at `w_D 32.5%`, not 8.51%) floors EBIT at 5.3% despite Q4'25 **0.35%**, compressing `down_pct \u221225.9%` vs library \u221230%. `[MATERIAL]`\n\n6. **Archetype / pre-mortem.** `derated_compounder_rerating` (0.40, n=15) assumes intact share \u2014 unproven at +0.6% rev/\u221210.4% MA; `turnaround_restructuring` (0.32) fits better. Unmentioned: **Q3'26 CFO fell 54% QoQ** ($11.1bn\u2192$5.1bn, 1.24x NI) \u2014 float unwind. `[MATERIAL]`\n\n7. **Anti-gaming / math.** `stage_log` monotonic; `estimates_committed_at` < `draft`. FY27E/28E P/E = 16.3x/14.3x (not 16.4x/14.6x); Kelly (+0.38/+0.53) uses `p/|d|\u2212q/u` (standard `p\u2212q/b`: +0.10/+0.14). `[MINOR]`\n\n8. **Stop-objecting price:** **\u2264$225/sh** (+29.2%/3y, +8.9%/yr binary) *post* FY26 10-K verifying MCR \u226488%, Optum Health \u22654%, buybacks.\n\n**Verdict: KILL_RECOMMENDED.** At $270, binary EV (+2.46%/yr) trails 10y UST 5.06%, turns negative (\u22126.1%/3y) at Q3 margins, and lifts EPS 13\u201320% over UNH-001 without 10-K/segment data."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Sloane (ANALYST_GLOBAL)",
+      "markdown": "1. **Concede.** Price-blind Phase-1 (dossier-only) lifted FY26E\u201328E EPS **+12.8%/+15.7%/+20.4%** vs `UNH-001` (`$18.70/$21.7/$23.7`) without new filings. Committed estimates stay unedited per law; the lift lacks filing support and weakens Base `$409`.\n2. **Concede.** Q3'26 EBIT **$6.6bn (5.86%)** annualizes to **$26.4bn** vs FY27E `$32.4bn` (+22.7%). Holding 5.86% cuts Base **`$409\u2192$317`** (`\u2212$66/sh` per 100bp), flipping `$270` binary EV to **`\u22126.0%/3y`** (and even `$225` to **`+4.1%/yr`**, below `rf_usd 5.056%`).\n3. **Concede.** At `$270`, binary EV **`+7.6%/3y` (`+2.46%/yr`)** trails `rf_usd 5.056%` (**\u2212260bp**) and COE **9.29%** (**\u2212683bp**). The 3-state 25/50/25 check relied on unproven 25% weight to Bull `$598`.\n4. **Concede.** Auto-dossier omits MCR, segment margins, MA Stars/CMS, D&A/SBC, buybacks, and 2026 shares/equity; Phase-2 should have carried forward `UNH-001`'s **\u2212880K (\u221210.4%) MA attrition**, **Optum 5.7% \u2248 UHC 5.6%**, and **~$3.3bn/yr buyback pace** (vs \u2265$5bn guide).\n5. **Concede.** At 9.0% WACC (`$351` Base), `$270` binary EV drops to **`\u22121.0%/3y`**. Lowering Bear floor below 5.3% would only worsen `down_pct` beyond `\u221225.9%`.\n6. **Concede.** With `+0.6%` rev, `\u221210.4%` MA lives, and Q3 CFO **\u221254.1% QoQ** (`$11.1bn\u2192$5.1bn`, 1.24x NI), `turnaround_restructuring` (**0.32**) fits better than `derated_compounder` (0.40) \u2014 cutting even `$225` Base-`$409` EV from **+8.9%/yr \u2192 +6.6%/yr** (still sub-9.29% COE).\n7. **Accept.** Base FY27E/28E P/E = **16.3x/14.3x** (rounding note); house the method card defines Kelly as `p/|d|\u2212q/u` (`+0.38/+0.53`), while standard `p\u2212q/b` (`+0.10/+0.14`) confirms the thin edge.\n8. **Verdict.** **CONCEDE `KILL`** (`valuation` + missing FY26 10-K). Do not post a Hail Mary `\u2264$225` limit blind to filings; revisit post-FY26 10-K verifying MCR \u226488%, Optum Health \u22654%, buybacks, and entry `\u2264$225`. Frontmatter `entry_plan`/`ev_math` unchanged (no rescue attempt)."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Aldrich (JUDGE)",
+      "markdown": "**Verdict: KILL \u2014 reason_tag: `fragile_estimates`.** (Standing correction noted: 35/40 historical kills leaves cash exposed; this kill rests on dispositive estimate/evidence defects, never price caution.)\n\n1. **Process & lint.** Pre-verdict `the thesis linter` passed (0 problems; 1,891w advisory). `stage_log` is monotonic (`estimates_committed_at` < `draft` < `attacked` < `revision`); Drew's attack is verbatim; Sloane conceded cleanly.\n2. **Unjustified EPS lift & missing primary inputs (dispositive).** FY26E\u201328E EPS (`$21.09/$25.11/$28.54`) sit **+12.8%/+15.7%/+20.4%** above `UNH-001` (`$18.70/$21.7/$23.7`) off a Yahoo auto-dossier with no new filings \u2014 omitting MCR/MLR, segment margins, MA Stars/CMS, D&A/SBC (0.25% rev placeholder), and 2026 share/buyback data. Worse, it dropped `UNH-001`'s own filing facts (`\u2212880K/\u221210.4%` MA lives, Optum `5.7% \u2248 UHC 5.6%`, `~$3.3bn/yr` buyback pace vs `\u2265$5bn` guide).\n3. **`LESSON-0004` re-kill test (not stale, not `REVISE`).** `UNH-001` died on `valuation` at `$396.30`; here Q3'26 printed new sequential decay unseen then: EBIT margin slid **8.06%\u21927.14%\u21925.86%** (\u2212220bp; annualized `$26.4bn` vs FY27E `$32.4bn`) and CFO dropped **\u221254.1% QoQ** (`$11.1bn\u2192$5.1bn`, 1.24x NI). Holding `5.86%` cuts Base `$409\u2192$317`, flipping `$270` binary EV negative (**\u22126.0%/3y**). Because construction is clean (`up/|down| 1.99`, unshaded `p_up 0.40`), `REVISE` does not apply.\n4. **Hurdle & `LESSON-0005`.** Dividends sit correctly on the up leg only (`0.40\u00d7(51.5+7.5)+0.60\u00d7(\u221225.9)\u22120.5 = +7.6%/3y`), or **+2.46%/yr** \u2014 **260bp below** `rf_usd 5.056%` and **683bp below** `9.29%` COE. Conceding `turnaround_restructuring` (`0.32`) worsens the math; the 3-state Bull case (`$598`) lacks segment proof.\n5. **Drew's core point & resubmission.** A lower entry cannot rescue earnings lifted 13\u201320% blind to 10-K data while Q3 margin and cash flow deteriorate. Resubmit only post-FY26 10-K confirming MCR `\u226488%`, Optum Health `\u22654%`, buybacks, and hurdle-clearing entry (indicative `\u2264$225`).\n\n**Session close:** 1 judged \u00b7 1 KILL (`fragile_estimates`) \u00b7 0 PASS \u2014 passable only post-FY26 10-K with filing-backed estimates clearing hurdle."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute, judgment note above it.)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block above records the sizing engine output; deviation only downward, reason mandatory.)"
+    }
+  ]
+}

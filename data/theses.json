@@ -121,6 +121,27 @@
   },
   {
     "meta": {
+      "id": "T-GLOBAL-JPM-002",
+      "book": "GLOBAL",
+      "ticker": "JPM",
+      "horizon": "long",
+      "status": "judged",
+      "verdict": "KILL",
+      "archetype": "quality_bank_rerating",
+      "sleeve": "kill_revisit",
+      "catalyst_date": null,
+      "last_reviewed": null
+    },
+    "analyst": "Sloane",
+    "attacked_by": "Drew",
+    "judged_by": "Aldrich",
+    "excerpt": {
+      "variant_perception": "**Market believes:** At **`$305.29`** (`2026-12-31`, `2.07x` FY26E BVPS `$147.26`, `13.0x` FY26E norm EPS), JPM still prices in near-peak margins and sub-10% COE despite a `+50bp` Fed hike cycle (`3.63% \u2192 4.14%`) and `+29bp` higher 10y UST (`4.77% \u2192 5.056%`) since `T-GLOBAL-JPM-001` (`2026-09-05`).\n\n**What changed vs `T-GLOBAL-JPM-001` (killed `2026-09-05`, `$353.56`):** Spot is `-13.7%` lower (`$305.29`), and Q3'26 (`$50.2bn` rev / `$14.9bn` NI, `29.7%` margin) confirmed durable post-Q2 earnings. Yet COE jumped `+76bp` (`9.3% \u2192 10.06%`), cutting warranted multiples across both bases: our total-equity Base is `$258` (`1.75x`, 3y RI `$270`, 12m roll `$278`), and re-running `001`'s Q2'26-10-Q TBV cross-check (`ROTCE 20.5%`, `g 3.5%`, `TBVPS ~$113.35`) at `10.06%` COE drops warranted P/TBV from `2.9\u20133.3x` to `2.59x` (`~$294\u2013305` on year-end TBV). **Spot `$305.29` remains a firm NO-BUY** (`EV -16.5%/3y`, `-5.5%/yr` vs cash `4.14%`).\n\n**Why wrong (only at `$205.00`):** A panic drawdown to `$205.00` (`1.39x` FY26E BVPS, `8.7x` norm EPS, `-20.6%` below Base `V0 $258`, `-32.9%` vs spot) would price JPM near a `~13.0%` perpetual ROE \u2014 over-discounting cyclical credit normalization in a bank with `+92bp` curve slope and `~66\u201368%` capital return. **Edge taxonomy: (a) analytical** (valuation discipline around `COE 10.06%` + buyback-aware compounding) and **(c) time-arbitrage** (3y BVPS roll to `$187.09` at spot-price buybacks, target `$328.00` at `1.754x` \u2014 zero wrong-signed accretion).\u2026",
+      "kill_criteria": "- Price below $140: sell the whole position. Widened to -20.0% below $175 entry (Drew #6, Rule 6a noise-kill spacing; below Phase-1 Bear V0 $174). Thesis-invalidating level, NOT a stop.\n- After 2029-12-31: review the case. Review if normalized average-equity ROE has not held >=14.5% or warranted P/BV has not reached 1.75x by horizon end.\n- normalized ROE avg eq below 13: review the case."
+    }
+  },
+  {
+    "meta": {
       "id": "T-GLOBAL-MRK-001",
       "book": "GLOBAL",
       "ticker": "MRK",
@@ -221,6 +242,26 @@
   },
   {
     "meta": {
+      "id": "T-GLOBAL-MUFG-002",
+      "book": "GLOBAL",
+      "ticker": "MUFG",
+      "horizon": "long",
+      "status": "judged",
+      "verdict": "KILL",
+      "archetype": "quality_bank_rerating",
+      "catalyst_date": null,
+      "last_reviewed": "2027-01-02"
+    },
+    "analyst": "Sloane",
+    "attacked_by": "Drew",
+    "judged_by": "Aldrich",
+    "excerpt": {
+      "variant_perception": "**Market believes:** At `$18.78` (`1.55x BV0`), MUFG already discounts BoJ `1.50%`, `~\u00a52.8tn` earnings, and `~40%` dividends \u2014 leaving fair-to-tight forward returns (`+8.9%` to `$20.46`).\n**Why wrong (only on pullback):** If macro risk-off, yen volatility, or JGB-loss headlines push MUFG to **`$13.50`** (`1.11x FY26 BV0` / `1.05x FY27E BV`), the market would price sustainable ROE near `8.5\u20139.0%` despite delivered `11.3%` FY26 and `12.4%` FY27E run-rate under `1.50%` BoJ rates. Edge: `(a)` analytical (lagged deposit-beta NII), `(c)` time-arbitrage. **No edge at spot `$18.78`.**\n**What proves us wrong:** Credit costs `>40bp` (SME/CRE turn), BoJ reversal below `1.50%`, Morgan Stanley earnings collapse, or sustained U.S./J-GAAP convergence below `\u00a52.0tn` NI.",
+      "kill_criteria": "- Price below $11.39: sell the whole position. Bear RI falsification (0.94x FY26 BV0, COE 8.50%, ROE 8.0%); NOT a stop.\n- After 2027-06-30: review the case. Review if H2 FY27 credit costs >35bp ann., BoJ cuts below 1.50%, or U.S. GAAP NI trails J-GAAP by >25%\n- consolidated npl or credit costs bps above 40: review the case."
+    }
+  },
+  {
+    "meta": {
       "id": "T-GLOBAL-NOC-001",
       "book": "GLOBAL",
       "ticker": "NOC",
@@ -269,7 +310,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "derated_compounder_rerating",
       "catalyst_date": null,
-      "last_reviewed": null
+      "last_reviewed": "2027-01-02"
     },
     "analyst": "Sloane",
     "attacked_by": "Drew",
@@ -430,7 +471,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "momentum_continuation",
       "catalyst_date": "2027-01-14",
-      "last_reviewed": null
+      "last_reviewed": "2027-01-02"
     },
     "analyst": "Sloane",
     "attacked_by": "Drew",
@@ -498,6 +539,27 @@
     "excerpt": {
       "variant_perception": "**Market believes:** UNH is a sub-5%-margin insurer that \"already recovered\" (mom12 +40%); the 2025 earnings collapse was the first wave of a structural medical-cost problem, so the ~20x multiple is fair and the political overhang caps any re-rating.\n\n**Why wrong:** The market prices UNH as a pure insurer, but ~60% of revenue and the growth engine is Optum (care delivery, pharmacy, data) \u2014 Optum H1'26 EFO $7,345M at 5.7% margin, up from 3.5% FY25. The 2025 collapse was a discrete MLR spike + cyberattack, not share loss. As MCR normalizes to ~88% (Q2'26 already 86.7%) and Optum Health margin recovers (4.9% H1'26 vs \u22120.3% FY25), EPS compounds ~9\u201310%/yr with a \u2265$5B buyback. At 20x FY26E adj EPS the market pays a trough multiple for a recovering compounder \u2014 the derated_compounder_rerating pattern. DCF mid-case ~$479 (COE 9.5%, growth fade 10%\u21924%, terminal g 4%) vs entry $396 = ~17% discount.\n\n**What proves us wrong:** MCR re-accelerates above ~89% (medical-cost inflation returns); Optum Health margin stalls below ~4%; UHC membership attrition accelerates (already \u2212525K sequentially in Q2'26); or a structural MA Star Ratings revenue cut compresses the multiple below ~16x.\n\n**Edge taxonomy:** analytical (primary \u2014 market mis-models the mix, pricing UNH as an insurer rather than a health-services compounder where Optum is the growth engine) + time-arbitrage (market can't hold a 3y MCR-normalization + Optum-margin-recovery view through political/regulatory noise).",
       "kill_criteria": "- Price below $280: sell the whole position. Thesis-invalidating level (~14x FY26E adj EPS), NOT a stop; consistent with down_pct -29\n- medical care ratio above 89: review the case.\n- optum health operating margin below 4: review the case."
+    }
+  },
+  {
+    "meta": {
+      "id": "T-GLOBAL-UNH-002",
+      "book": "GLOBAL",
+      "ticker": "UNH",
+      "horizon": "long",
+      "status": "judged",
+      "verdict": "KILL",
+      "archetype": "derated_compounder_rerating",
+      "sleeve": "kill_revisit",
+      "catalyst_date": null,
+      "last_reviewed": null
+    },
+    "analyst": "Sloane",
+    "attacked_by": "Drew",
+    "judged_by": "Aldrich",
+    "excerpt": {
+      "variant_perception": "**New vs `T-GLOBAL-UNH-001` (killed `2026-09-02` at `$396.30`, valuation):** Spot is **\u221211.7%** lower (`$350.10`), 9M'26 proves real margin/cash recovery (EBIT $23.6bn, +146bp YoY; net debt $54.0bn \u2192 $48.5bn; LTM CFO/NI 1.65x), and the prior momentized target ($479, 20.2x FY28E) is reset **\u221214.6%** lower to **$409** under higher `rf_usd 5.056%`.\n\n**Market believes:** Sequential 2026 EBIT erosion (Q1 8.06% \u2192 Q3 5.86%) and flat revenue (+0.6%) signal broken economics, justifying a depressed multiple indefinitely.\n\n**Why wrong:** At **$270** (not spot $350), the market prices near-Bear stagnation while 9M'26 cash conversion ($25.1bn CFO) and deleveraging (1.72x EBITDA) confirm franchise durability. **Edge taxonomy:** time-arbitrage + analytical (wait for forced washout/regulatory headline to buy **10.8x FY27E** with a 34% DCF discount). **Ownership checklist:** 13F crowding, Form 4 insiders, index mechanics, short interest \u2014 **unavailable** (not fabricated). **PM input:** conviction **2/5** (data gaps + sub-hurdle spot); ADV **$2,436.1M/d** (20% = $487.2M/d; <0.1d exit); `us_defensive` healthcare diversifies `INDO` macro exposure (`balance_of_payments_pressure` / `CAUTIOUS`, `2027-01-02`).\n\n**What proves us wrong:** Structural MCR/Optum margin compression leaves EBIT \u22645.5% or CFO/NI <1.0x.",
+      "kill_criteria": "- Price below $200: sell the whole position. Phase-1 Bear DCF falsification (EBIT margin stuck ~5.3%, tg 2.5%), NOT a stop\n- After 2027-06-30: review the case. Unfilled limit above $270 or FY2026 10-K contradicts recovery\n- ltm ebit margin % below 5.5: review the case.\n- cfo to ni below 1: review the case."
     }
   },
   {
@@ -822,6 +884,26 @@
   },
   {
     "meta": {
+      "id": "T-INDO-CMRY-001",
+      "book": "INDO",
+      "ticker": "CMRY.JK",
+      "horizon": "long",
+      "status": "judged",
+      "verdict": "PASS_REDUCED",
+      "archetype": "neglected_midcap_discovery",
+      "catalyst_date": null,
+      "last_reviewed": null
+    },
+    "analyst": "Dani",
+    "attacked_by": "Drew",
+    "judged_by": "Aldrich",
+    "excerpt": {
+      "variant_perception": "**Market believes:** At **`Rp4,230`** (`2026-12-30`, the idea screen, `m12 \u221223.4%`, `off52 \u221224.2%`), margin compression from WMP (`US$5,615/t`), beef, weak IDR (`18,475`), and BoP tightening (`BI 6.25%`, `SBN 8.138%`) justify treating CMRY as a fading growth story with thin cash (`Rp899bn`).\n**Why wrong:** Market/data feeds miss **`Rp2,097.7bn` (`Rp264/sh`)** in liquid non-current USD/IDR government bonds (`S5 Note 9`, providing an FX hedge on `Rp1,948.5bn` USD bonds!) and over-extrapolate one-off `Rp95.2bn` fire loss + peak `7%` capex. Dairy volume surged `+50.6%` in 9M26 (`S5`).\n**What proves us wrong:** Dairy YoY drops `<10%`, GM stays `<42.0%`, or related-party leakage emerges (`>3%` sales).",
+      "kill_criteria": "- Price below Rp2,260: sell the whole position. 1-ARB (-25%) below Bear DCF 3,022 (rounded to Rp10 tick), not a stop or noise kill\n- After 2027-06-30: review the case. FY26 audited LK / 1Q27 fail GM >= 42.5% or Dairy YoY >= 12% before fill\n- gross margin % below 42: review the case.\n- dairy sales yoy % below 10: review the case.\n- rp sales % above 3: review the case."
+    }
+  },
+  {
+    "meta": {
       "id": "T-INDO-CPIN-001",
       "book": "INDO",
       "ticker": "CPIN.JK",
@@ -830,7 +912,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "washout_rebound",
       "catalyst_date": null,
-      "last_reviewed": "2026-12-26"
+      "last_reviewed": "2027-01-02"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -1031,7 +1113,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "neglected_midcap_discovery",
       "catalyst_date": "2026-10-31",
-      "last_reviewed": "2026-12-26"
+      "last_reviewed": "2027-01-02"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -1212,7 +1294,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "neglected_midcap_discovery",
       "catalyst_date": null,
-      "last_reviewed": "2026-12-26"
+      "last_reviewed": "2027-01-02"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -1393,7 +1475,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "holdco_discount_narrowing",
       "catalyst_date": null,
-      "last_reviewed": "2026-12-26"
+      "last_reviewed": "2027-01-02"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -1433,7 +1515,7 @@
       "verdict": "PASS_REDUCED 0.60",
       "archetype": "commodity_capex_turnaround",
       "catalyst_date": null,
-      "last_reviewed": "2026-12-26"
+      "last_reviewed": "2027-01-02"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -1513,7 +1595,7 @@
       "verdict": "PASS_REDUCED",
       "archetype": "commodity_capex_turnaround",
       "catalyst_date": null,
-      "last_reviewed": "2026-12-26"
+      "last_reviewed": "2027-01-02"
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
@@ -1585,6 +1667,26 @@
   },
   {
     "meta": {
+      "id": "T-INDO-SSMS-002",
+      "book": "INDO",
+      "ticker": "SSMS.JK",
+      "horizon": "long",
+      "status": "judged",
+      "verdict": "KILL",
+      "archetype": "commodity_capex_turnaround",
+      "catalyst_date": null,
+      "last_reviewed": null
+    },
+    "analyst": "Dani",
+    "attacked_by": "Drew",
+    "judged_by": "Aldrich",
+    "excerpt": {
+      "variant_perception": "**Market believes:** At **Rp990** (`2026-12-30`), SSMS is an un-investable HSC/konglo vehicle weighed down by `Rp12.0tn` gross debt, `-Rp2.44tn` 9M26 OCF, CBUT DHE encumberment, and the post-FTSE liquidity drop (`Rp3.42bn/d`).\n**Why wrong:** **9M26 parent NP rose +58.4% YoY** (`Rp1.59tn`, `S7`), CPO/B50 fundamentals support FY27E EBITDA `Rp5.79tn`, and CBUT's `Rp3.30tn` DHE *legally matches* its ST loan upon unwind. Applying `VAL_KONGLO_REGIME` (`px 990 / V0 2,136 = 0.463`, HSC `+0.05` \u2192 `0.5712` kept) to 12m-rolled Base (`~Rp2,350`) gives **Rp1,340/sh** (bear `Rp849`, base `Rp1,320`, bull `Rp1,795`). Resting a limit at **Rp850** (`Rp849` konglo bear) captures asymmetric recovery **if and only if** cash conversion normalizes \u2014 yet **even at Rp850, 3y EV falls short of the 11.32%/yr rupiah hurdle**.\n**What proves us wrong:** CPO breaks `<$980/t` (the house agri deck), DSI fee exceeds `$8/t`, another debt-funded CBI RPT, or CBUT refinancing distress.",
+      "kill_criteria": "- Price below Rp520: sell the whole position. 25% IDX ARB gap below Rp692 Bear fundamental DCF falsification\n- After 2027-06-30: review the case. MSCI Indonesia Standalone decision and FY26 audited LK reviewed without ex-CBUT OCF payout cover or float catalyst\n- cpo benchmark usd t below 980: review the case."
+    }
+  },
+  {
+    "meta": {
       "id": "T-INDO-TAPG-001",
       "book": "INDO",
       "ticker": "TAPG.JK",
@@ -1625,22 +1727,22 @@
   },
   {
     "meta": {
-      "id": "T-INDO-TINS-001",
+      "id": "T-INDO-TAPG-003",
       "book": "INDO",
-      "ticker": "TINS.JK",
+      "ticker": "TAPG.JK",
       "horizon": "long",
       "status": "judged",
-      "verdict": "PASS_REDUCED 0.50",
+      "verdict": "PASS_REDUCED",
       "archetype": "commodity_capex_turnaround",
-      "catalyst_date": null,
+      "catalyst_date": "2027-03-15",
       "last_reviewed": null
     },
     "analyst": "Dani",
     "attacked_by": "Drew",
     "judged_by": "Aldrich",
     "excerpt": {
-      "variant_perception": "**Market believes:** TINS is an over-extended spot-tin momentum name \u2014 the re-rate (+285.64% 12m as screened) already prices the Indonesian supply-discipline and AI-solder story, leaving a hot, crowded SOE trade with no through-cycle margin of safety.\n**Why wrong:** The market prices spot continuation where durable value is through-cycle NAV. Indonesia controls a dominant share of global tin supply via RKAB quotas and export licensing, and the 2024-26 record (export pullbacks, unlicensed-mine seizure, permit tightening) is genuine supply discipline, not demand speculation \u2014 the same structure as the macro desk's favored nickel tilt, transferred to tin. Tin's AI/data-center/electrification solder demand is structural and the through-cycle incentive price has re-rated up on it plus disciplined supply; at ~$25-26k/MT through-cycle vs ~$54k spot, the house method values the name on the former and treats the latter as timing. The screen-factor mismatch (nickel_ev on a tin name) may leave TINS under-owned by fundamentals-aware buyers.\n**What proves us wrong:** (a) Indonesian supply discipline reverses (RKAB loosened, exports normalize) \u2192 cycle mean-reverts below the anchor; (b) through-cycle LME tin settles sustainably <$18k/MT \u2014 the AI/solder floor overestimated; (c) realized-price gap to LME widens via a new export tax beyond the modeled ~4%.",
-      "kill_criteria": "- Price below Rp430: sell the whole position. Thesis-invalidating level, NOT a stop: the bear/falsification NAV at the $18k/MT LME KPI (through-cycle NI ~0, trough ~0.4x book). ~45% below the 780 entry as the Judge's Revision directed. IDX ARB gap risk NOT folded into the two-point down_pct (a PM sizing input).\n- After 2027-12-31: review the case. Through-cycle tin anchor falsified (LME tin sustainably <$18k/MT) without a supply-discipline repair \u2014 re-underwrite\n- realized tin price usd mt below 18,000: review the case."
+      "variant_perception": "**Market believes:** At Rp1,805 (**6.4\u00d7 FY27E EPS**, **11.2% net FY27E yield**), TAPG prices CPO collapsing toward sub-$950/t while ignoring the USTP JV (equity-accounted, missing from EV/EBITDA and Yahoo D&A defect) and misreading its payout as unfunded.\n**Why wrong:** (1) Primary filings confirm **1.21\u20131.24\u00d7 total cash coverage** (FCFF + Rp959bn USTP dividend) \u2014 not an unfunded payout; (2) Indonesia's **progressive BK+PE schedule** automatically cushions domestic realizations if CPO falls (FY23\u201325 avg $952/t still yields **Rp2,207/sh**!); (3) **B50** (17.4 Mt CPO in 2027, S7) + weak IDR (`18,350\u219219,000`) lift rupiah earnings despite stagnant national output. **What is NEW vs `T-INDO-TAPG-002` (killed 2026-10-12 at Rp2,010):** spot is **\u221210.2% cheaper** (below old Rp1,840 limit); **S2 Annual Report** closed the estate/yield/JV primary-source gap; **Q326 beat** (9M26 NP Rp3,505.6bn, 40.8% Q3 net margin vs `<22%` kill); archetype fixed to **`dividend_income_anchor`** (replacing mismatched `commodity_capex_turnaround`); **EV clears the rupiah hurdle**.\n**What proves us wrong:** Audited FY26 final DPS cut below 70% payout, Q127 net margin `<22%`, or a PT DSI tariff `>$25/t`.\n\n**EV, symmetry & hurdle check (`SIZING_EV_BASE_RATES`, V5.4 up-leg-only carry):**\n`up = (2,635/1,760\u22121) = +49.7%`, `down = (1,440/1,760\u22121) = \u221218.2%` (**`up/|down| = 2.73\u00d7`** vs library **`1.67\u00d7`**). `p_up = 0.60` (exact `dividend_income_anchor` prior, zero haircut); \u2026",
+      "kill_criteria": "- Price below Rp1,050: sell the whole position. Below 52w low (1,255, -16.3%) and inside ARB-tail bear repricing; falsifies value floor (revised per Bear #5)\n- After 2027-03-31: review the case. FY26 audited results or final DPS misses 70% payout without sourced capex/M&A reason\n- net margin % below 22: review the case.\n- dsi export fee usd t above 25: review the case."
     }
   },
   {

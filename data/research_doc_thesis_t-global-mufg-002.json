@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-GLOBAL-MUFG-002",
+  "title": "Mitsubishi UFJ Financial (ADR) (MUFG)",
+  "meta": {
+    "id": "T-GLOBAL-MUFG-002",
+    "book": "GLOBAL",
+    "ticker": "MUFG",
+    "name": "Mitsubishi UFJ Financial (ADR)",
+    "sector": "FINANCIALS",
+    "factors": [
+      "japan_reflation",
+      "us_rates"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "quality_bank_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-GLOBAL-MUFG-001",
+    "catalyst_date": null,
+    "estimates_committed_at": "2027-01-02T17:56:32+07:00",
+    "drafted": "2027-01-02T17:58:05+07:00",
+    "judged": "2027-01-02T18:02:09+07:00",
+    "analyst": "Sloane"
+  },
+  "levels": {
+    "entry": 13.5,
+    "target": 20.46,
+    "kill": 11.39,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Exact Phase-1 Base 3y+Term RI (\u00a53,334/sh at 162.98 JPY/USD, 1.69x FY26 BV0 / 1.63x GG P/TBV $19.21); 3y.",
+    "price": 18.780000686645508,
+    "price_asof": "2026-12-31",
+    "price_intraday": false
+  },
+  "ev": {
+    "p_up": 0.4,
+    "up_pct": 51.6,
+    "p_down": 0.6,
+    "down_pct": -15.6,
+    "net_div_yield_pct_pa": 4.11,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 15.2,
+    "horizon_years": 3.0,
+    "carry_pct": 12.33,
+    "kelly_full_pct": 145.6
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.48,
+    "source": "the base-rate library quality_bank_rerating (n=20, EM easing); shrunk -8pp to 0.40 for DM hiking mismatch + V5.X learning_curve note (-0.16 prob drift, 7 open) + no catalyst.",
+    "library": {
+      "rate": 0.48,
+      "base_up_pct": 42.0,
+      "base_down_pct": -20.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 11.39,
+      "action": "exit_full",
+      "note": "Bear RI falsification (0.94x FY26 BV0, COE 8.50%, ROE 8.0%); NOT a stop."
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-06-30",
+      "action": "review",
+      "condition": "review if H2 FY27 credit costs >35bp ann., BoJ cuts below 1.50%, or U.S. GAAP NI trails J-GAAP by >25%"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 40.0,
+      "action": "review",
+      "name": "consolidated_npl_or_credit_costs_bps",
+      "source": "MUFG quarterly Financial Highlights (IR/6-K)"
+    }
+  ],
+  "model": {
+    "currency": "JPY",
+    "unit": "bn",
+    "years": [
+      "FY25_Mar25A",
+      "FY26_Mar26A",
+      "FY27E_Mar27",
+      "FY28E_Mar28",
+      "FY29E_Mar29"
+    ],
+    "lines": {
+      "revenue": [
+        6838.4,
+        7417.2,
+        8650.0,
+        9150.0,
+        9500.0
+      ],
+      "nii": [
+        2876.6,
+        3006.2,
+        3850.0,
+        4250.0,
+        4450.0
+      ],
+      "nop": [
+        1591.2,
+        2377.2,
+        3250.0,
+        3600.0,
+        3750.0
+      ],
+      "credit_costs": [
+        108.7,
+        355.8,
+        280.0,
+        370.0,
+        400.0
+      ],
+      "net_income": [
+        1862.9,
+        2427.2,
+        2850.0,
+        3050.0,
+        3150.0
+      ],
+      "eps": [
+        161.9,
+        215.0,
+        252.5,
+        270.2,
+        279.1
+      ],
+      "dps": [
+        64.0,
+        86.0,
+        101.0,
+        108.1,
+        111.6
+      ],
+      "bvps": [
+        1783.4,
+        1973.3,
+        2104.6,
+        2239.7,
+        2379.3
+      ]
+    },
+    "valuation": {
+      "method": "3y+Term Residual Income (JPY, COE 7.80%, g 2.25%, sust ROE 11.0%) + GG P/TBV; FX 162.98",
+      "bear": {
+        "value": 11.39,
+        "basis": "RI \u00a51,856/sh (0.94x BV0; GG P/TBV 0.96x $11.31); COE 8.50%, g 1.50%, ROE 8.0%"
+      },
+      "base": {
+        "value": 20.46,
+        "basis": "RI \u00a53,334/sh (1.69x BV0; GG P/TBV 1.63x $19.21); COE 7.80%, g 2.25%, ROE 11.0%"
+      },
+      "bull": {
+        "value": 29.48,
+        "basis": "RI \u00a54,804/sh (2.43x BV0; GG P/TBV 2.33x $27.46); COE 7.30%, g 2.75%, ROE 13.0%"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2027-01-02T17:58:05+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "attacked",
+      "at": "2027-01-02T17:59:53+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2027-01-02T18:00:38+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "judged",
+      "at": "2027-01-02T18:02:09+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_reason": "At the planned entry price the expected return was only 15.2% over 3 years, too little for the risk.",
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "Immutable Phase-1 record: the file of first estimates (`estimates_committed_at: \"2027-01-02T17:56:32+07:00\"`). Sources: the MUFG dossier (`2026-12-28`), `the market-parameter file` (`JPY 1.50%` eff `2026-12-21`, `USD 4.14%` eff `2026-12-29`), the house macro deck (`rf_usd 5.056%`), Dec-29\u201331 macro prints (`10y JGB 2.785%`, `USD/JPY 162.98`), MUFG Form 20-F (Mar-26) and 6-K (Sep-26).\n\n- **FY labeling & ADR:** `FY26 (Mar-26 end)` = dossier `FY2026` = MUFG IR `FY2025`. 1 ADS (`MUFG`) = 1 common share; `11,287.6m` sh; `BV0 = \u00a522,274.0bn` (`\u00a51,973.3` / `$12.11`); `TBV0_ex_gw = \u00a521,707.5bn` (`\u00a51,923.1` / `$11.80`).\n- **Load-bearing drivers:** BoJ `1.50%` lifts J-GAAP NII `\u00a53,006.2bn` (FY26) \u2192 `\u00a53,850 / 4,250 / 4,450bn` (FY27\u201329E) against deposit beta `0.35 \u2192 0.50` and moderating USD yields. H1 FY27 (pre-Dec hike) already delivered NII `\u00a51,850bn`, NOP `\u00a51,617.4bn`, NI `\u00a51,630.9bn` (58.2% of raised `\u00a52,800bn` target). Morgan Stanley (23.9% stake) contributed `\u00a5845.5bn` equity-method FY26 (`34.8%` of NI) and `\u00a5473.2bn` H1 FY27; Base normalizes to `\u00a5900 / 860 / 880bn`. Credit costs normalize from benign `\u00a570.9bn` H1 (~11bp) to `\u00a5280 / 370 / 400bn` (`21\u201330bp` Base; `45\u201352bp` Bear).\n- **Valuation (JPY RI, USD @ `162.98`):** `COE_JPY = 2.785% + 5.00% = 7.80%`, `g = 2.25%` (USD Fisher parity: `10.056% \u2212 4.521% = 5.535%` vs `5.55%`), `sust ROE 11.0%` (below FY27\u201329E J-GAAP `12.1\u201312.4%` for U.S. GAAP gap). **Bear `$11.39`** (`0.94x BV0`; GG `$11.31`), **Base `$20.46`** (`1.69x BV0`; GG `$19.21`; Fisher USD `$19.14`; `-\u00a51.6tn` intang. `$19.44`), **Bull `$29.48`** (`2.43x BV0`; GG `$27.46`). Payout: `40%` cash div (`\u00a5101.0\u2013111.6`) + `8\u201310%` buybacks (`\u00a5200bn` Nov-26 auth).\n- **EQ gate:** Bank (Sloan inapplicable). No manipulation/VIE/HFCAA flags. **Optics-class (HIGH):** H1 FY27 J-GAAP NI (`\u00a51,630.9bn`) exceeded U.S. GAAP (`\u00a51,324.1bn`) by `\u00a5306.8bn` (`18.8%`), with U.S. GAAP credit provisions `2.1\u00d7` J-GAAP (`\u00a5146.5bn` vs `\u00a570.9bn`). CET1 `12.65%` Sep-26 (`12.47%` / `11.0%` ex-unrealized Mar-26)."
+    },
+    {
+      "heading": "New evidence",
+      "detail": "vs T-GLOBAL-MUFG-001 (killed 2026-08-24, $22.04, `valuation`)",
+      "markdown": "Four material updates since Aug-2026: (1) **Spot is `-14.8%` lower** (`$18.78` vs `$22.04`), yet real FY26 `BV/ADR` is **`$12.11`**, exposing `MUFG-001`'s `~$26 BV/ADR` / `0.85x P/BV` error \u2014 MUFG actually trades at **`1.55x FY26 BV0`** (`1.59x TBV0`, `12.1x FY27E EPS`). (2) **BoJ delivered `1.50%`** (`2026-12-21`, vs `1.00%` Aug-26), already visible in H1 FY27 NII `+\u00a5411.2bn` y/y. (3) **Primary dossier & filings replace uncited inputs**: FY27E target raised to `\u00a52,800bn` NI / `\u00a5100` DPS (`\u00a5200bn` buyback), vs `MUFG-001`'s stale `~\u00a51.5tn` NI. (4) **V5.X warning:** open `quality_bank_rerating` forecasts lost `0.16` target probability beyond market move (`2026-12-31`), reinforcing probability shrinkage."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "Market views MUFG as a Japan rate-hike and buyback winner, tempered by peak Morgan Stanley earnings, yen weakness, and JGB unrealized-loss risk."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At `$18.78` (`1.55x BV0`), MUFG already discounts BoJ `1.50%`, `~\u00a52.8tn` earnings, and `~40%` dividends \u2014 leaving fair-to-tight forward returns (`+8.9%` to `$20.46`).\n**Why wrong (only on pullback):** If macro risk-off, yen volatility, or JGB-loss headlines push MUFG to **`$13.50`** (`1.11x FY26 BV0` / `1.05x FY27E BV`), the market would price sustainable ROE near `8.5\u20139.0%` despite delivered `11.3%` FY26 and `12.4%` FY27E run-rate under `1.50%` BoJ rates. Edge: `(a)` analytical (lagged deposit-beta NII), `(c)` time-arbitrage. **No edge at spot `$18.78`.**\n**What proves us wrong:** Credit costs `>40bp` (SME/CRE turn), BoJ reversal below `1.50%`, Morgan Stanley earnings collapse, or sustained U.S./J-GAAP convergence below `\u00a52.0tn` NI."
+    },
+    {
+      "heading": "Phase-2 EV, hurdle & symmetry check",
+      "detail": null,
+      "markdown": "3y avg DPS `\u00a5106.9 / 162.98 = $0.656` gross \u2192 **`$0.555/yr` net** of `15.315%` WHT.\n- **At spot `$18.78` (HARD PASS):** `up +8.9%`, `dn -39.4%`, net div `2.96%`, `p_up 0.40` \u2192 **`EV = \u221217.5%` (`\u22126.2%/yr`)**, `up_leg/down_leg = 0.42`, quarter-Kelly **`0.00%`**.\n- **At patient limit `$13.50` (`\u221228.1%` vs spot):** `up +51.6%` to Base `$20.46`, `dn \u221215.6%` to Bear `$11.39` (real falsification gap), net div `4.11%/yr`, drag `1.0%`. V5.4 `EV = 0.40\u00d7(51.6 + 12.33) + 0.60\u00d7(\u221215.6) \u2212 1.0 = +15.2%` (**`+4.83%/yr`**). Ratio `62.9/16.6 = 3.79` (vs library `2.10`). Own binary qK `= 6.0%`.\n- **Hurdle test (`9.3\u201310.1%` USD COE):** **`+4.83%/yr` clears `4.14%` USD cash (`+0.7pp/yr`) but trails `9.3\u201310.1%` USD COE by `4.5\u20135.3pp/yr`.** Clearing `9.3\u201310.1%` strictly mathematically requires `$11.66\u2013$11.92` (`<5%` above the `$11.39` kill \u2014 uninvestable noise margin). Two-point EV omits the Bull right tail (`$29.48`, `+118%`), flagged for Judge \u2014 not inflated into `target`."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. **J-GAAP / U.S. GAAP gap (`18.8%`):** H1 FY27 U.S. GAAP NI `\u00a51,324.1bn` vs J-GAAP `\u00a51,630.9bn` (Sep-26 6-K); credit provisions `2.1\u00d7` higher under CECL.\n2. **Morgan Stanley concentration:** FY26 equity-method income `\u00a5845.5bn` = `34.8%` of consolidated NI (Form 20-F); US capital-markets cycle drives a third of earnings.\n3. **JGB MTM vs CET1:** 10y JGB hit `2.785%` (Dec-30-26, 31-yr high); CET1 drops `1.5pp` ex-unrealized gains (`12.47% \u2192 11.0%`, Mar-26). Bond-vs-equity AFS split missing.\n4. **H1 credit trough:** `\u00a570.9bn` (~11bp ann., Sep-26 6-K) benefits from bank reversals vs `\u00a5355.8bn` (27bp) in FY26.\n5. **No edge at spot + V5.X drift:** Spot `$18.78` (`1.55x BV0`) yields `\u22126.2%/yr` EV; open `quality_bank_rerating` theses lost `0.16` target probability (`2026-12-31`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "By end-2029, a fill at `$13.50` lost ~16% to `$11.39`: BoJ `1.50%` stressed domestic SME/CRE loans past `45bp` credit costs while deposit beta spiked past `0.60`, erasing NII expansion. Concurrently, US equities fell, cutting Morgan Stanley equity-method income below `\u00a5600bn`, and JGB yields above `3.2%` eroded AFS capital \u2014 pinning MUFG below `1.0x BV` without a dated catalyst."
+    },
+    {
+      "heading": "Ownership & activity checklist",
+      "detail": null,
+      "markdown": "- **13F / Institutional:** ~`39.9%` institutional (BlackRock, Vanguard, Norges Bank, Fisher; Coinglass/Investing.com 2026); ~`13.9%` corporate/strategic. Not a crowded HF hotel.\n- **Insider activity:** UNAVAILABLE (TSE filings not ingested).\n- **Index/passive:** Core TOPIX (~`3.5\u20133.6%`) and MSCI Japan (~`4.4\u20134.5%`) heavyweight; no pending add/delete.\n- **Short interest:** `4.55M` ADR sh (`~0.04\u20130.05%` float, `1.1d` cover, Dec-15-26 settlement, MarketBeat/Coinglass; `+27.6%` vs mid-Nov).\n- **Sizing input (for PM):** Liquidity ample (`$74.2M/d` ADV; `<1%` ADV for typical ticket, `<0.1d` exit @ `20%`). Conviction **2/5** (price-blind quality high, spot valuation poor, no catalyst). Uncorrelated with INDO holdings."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "Drew (BEAR)",
+      "markdown": "**Verdict: `KILL_RECOMMENDED` (2027-01-02).**\n\n1. **Fact-check.** the MUFG dossier verifies FY26 rev `\u00a57,417.2bn`, NI `\u00a52,427.2bn`, equity `\u00a522,274.0bn` (`$12.11/ADR`), H1 FY27 NI `\u00a51,630.9bn`; `the market-parameter file` verifies `JPY 1.50%`/`USD 4.14%`. Caveat: `\u00a586.0` DPS implies `\u00a5970.7bn` vs dossier cash div paid `\u00a5848.4bn`. `[MINOR]`\n2. **Sub-hurdle EV at `-28.1%` limit.** Spot `$18.78` fails (`-6.2%/yr`). Even at `$13.50` (`1.11x BV0`), `+15.2%/3y` = **`+4.83%/yr`**, only `+0.7pp/yr` over `4.14%` cash and **`4.5\u20135.3pp/yr` below `9.3\u201310.1%` USD COE** (clearing requires `p_up 0.59\u20130.63` or `$11.66\u2013$11.92`, `<5%` above `$11.39` kill). Uninvestable; omitting Bull cannot rescue negative excess return. `[FATAL]`\n3. **J-GAAP vs U.S. GAAP & credit fragility.** H1 FY27 J-GAAP NI exceeded U.S. GAAP by `\u00a5306.8bn` (`18.8%`) with CECL provisions `2.1x` J-GAAP (`\u00a5146.5bn` vs `\u00a570.9bn`), yet FY27E cuts credit costs `-21.3%` (`\u00a5280bn` vs `\u00a5355.8bn` FY26) and lifts NII `+28.1%`. Thesis shaves only `~11%` (`12.4%\u219211.0%` ROE); full `18.8%` haircut (`10.07%` ROE) cuts GG P/TBV to `$16.62`, EV `+3.8%/3y` (`+1.25%/yr`) \u2014 fragile. `[FATAL]`\n4. **Rule 6a noise-kill & FX.** `$11.39` kill is just **`-15.6%`** below `$13.50` (unhedged `JPY=162.98`). A `\u00b110%` FX swing shifts Base `$18.60\u2013$22.73` and Bear `$10.35\u2013$12.65` (`-23.3%`), stopping out FX noise before falsification. `[MATERIAL]`\n5. **BoJ `1.50%` & MS concentration.** Deposit beta `>0.50` squeezes NII; `2.785%` 10y JGB hits AFS bonds (split missing; CET1 `-1.5pp` ex-gains) as SME/CRE NPLs normalize. Morgan Stanley (`23.9%` stake) drove **`34.8%` FY26 NI** (`29.0%` H1 FY27). `[MATERIAL]`\n6. **Base rate & V5.X drift.** `quality_bank_rerating` (`0.48`, `n=20`, `the base-rate library`) is EM easing, not DM hiking. Applying V5.X `-0.16` drift (`2026-12-31`, 7 open) cuts `p_up 0.40\u21920.24`: EV falls to **`+2.5%/3y` (`+0.81%/yr`)**, **`3.3pp/yr` below cash**. `[FATAL]`\n7. **New disconfirming facts.** Peer `SMFG` NPL rose `0.67%\u21920.97%` (T-GLOBAL-SMFG-003/`MUFG-001`, killed 3\u00d7; at its `8.3%` COE, MUFG GG `1.45x` cuts Base to `$17.07`, EV `+5.1%/3y`). Dossier cash fell **`-17.5%`** FY26 (`\u00a5109.1tn\u2192\u00a590.0tn`, `CFO -\u00a523.1tn`). `[MATERIAL]`\n8. **Steelman & anti-gaming.** Credit turn + deposit beta + JGB losses self-cancel BoJ's tailwind without a catalyst. Stamps clean (`17:56:32 < 17:58:05`), Phase-1 price-free. `[MINOR]`\n\n**Stop-objecting:** USD-hedged `\u2264$10.70` (`0.88x BV0`), or COE-clearing U.S. GAAP ROE `\u226511%` with AFS split.\n\n**Strongest sentence:** *A `-28%` dream fill earns `+4.83%/yr` (`+0.81%/yr` post `-0.16` drift) vs `9.3\u201310.1%` USD COE on J-GAAP NI `18.8%` above U.S. GAAP, with an unhedged noise-band kill.*"
+    },
+    {
+      "heading": "Revision",
+      "detail": "Sloane (ANALYST_GLOBAL)",
+      "markdown": "**Concession: `KILL_RECOMMENDED` (`valuation`).** Draft frontmatter unchanged (clearing USD COE needs `$11.66\u2013$11.92`, `<5%` above `$11.39` kill).\n\n1. **Fact-check.** Accepted. `\u00a586.0` DPS is declared/accrual; cash `\u00a5848.4bn` reflects payment lag (`FY25` final + `FY26` interim).\n2. **Sub-hurdle EV (`[FATAL]`).** Conceded. At `$13.50`, `+15.2%/3y` (`+4.83%/yr`) misses `9.3\u201310.1%` USD COE by `4.5\u20135.3pp/yr` (clearing needs `p_up 0.59\u20130.63` or `$11.66\u2013$11.92`). Right-tail Bull cannot rescue negative excess return.\n3. **J-GAAP/U.S. GAAP & credit (`[FATAL]`).** Conceded. FY27E `\u00a5280bn` already raises H2 to `\u00a5209bn` (~`31bp` ann.), yet the `18.8%` gap (`2.1x` CECL) is unverified. Full haircut (`10.07%` ROE) cuts GG P/TBV to `$16.62`, EV `+3.8%/3y` (`+1.26%/yr`).\n4. **FX noise-kill.** Conceded. At unhedged `162.98 JPY/USD`, `+10%` weaker JPY (`179.28`) shifts Bear to `$10.35` (`-23.3%` vs `$13.50`); FX noise alone trips the `-15.6%` kill.\n5. **BoJ `1.50%` & MS.** Conceded. Missing AFS bond/equity split (`CET1 -1.5pp` ex-gains) and `34.8%` FY26 MS share (`29.0%` H1 FY27) add unpriced downside.\n6. **Base rate & V5.X (`[FATAL]`).** Conceded: `-0.16` off `0.48` base (`p_up 0.32`) = `+8.8%/3y` (`+2.87%/yr`, `-1.3pp/yr` vs cash); off `0.40` (`0.24`) = `+2.5%/3y` (`+0.82%/yr`).\n7. **New disconfirming facts.** Conceded on `SMFG` NPL (`0.67%\u21920.97%`) and `8.3%` COE (`$17.07` Base, `+5.1%/3y`, `+1.69%/yr`). Bank `CFO -\u00a523.1tn`/cash `-17.5%` is balance-sheet deployment, not operating burn.\n8. **Steelman/anti-gaming.** Accepted. Stamps clean; absent catalyst and FX hedge, credit/deposit-beta/JGB MTM offset BoJ's tailwind. **Route to Judge for `KILL` (`valuation`); revisit only USD-hedged `\u2264$10.70` or U.S. GAAP ROE `\u226511%` with AFS split.**"
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Aldrich (JUDGE)",
+      "markdown": "**VERDICT: `KILL` \u2014 `reason_tag: valuation` (`size_multiplier: null`).** Calibration (`the calibration report n=0`, 70 kill-ledger rows; `MUFG-001` logged `other` for prose `valuation`): standing anti-overkill correction applied \u2014 `GLOBAL` holds `0/8` names, so killing carries real cash-drag cost. Lint passes (`1967w` warning), chain monotonic, actors correct, Phase-1 price-free.\n\n1. **`LESSON-0004` / `MUFG-001` re-test:** Stale reasons retired \u2014 filings cure `MUFG-001`'s uncited inputs, BoJ hit `1.50%` (`>=1.25%` KPI met), no KPI fired. Not a price-only re-kill: fixing `MUFG-001`'s 2x `BV/ADR` error (`$12.11` vs `~$26`) puts spot `$18.78` at `1.55x BV0` (`+5.3%/yr` even at `p_up=1.0`), and Sep-26 6-K prints an `18.8%` J-GAAP/U.S. GAAP NI gap (`2.1x` CECL provisions) \u2014 printed earnings-quality impairment (`fragile_estimates` co-present).\n2. **Drew's strongest sentence survives:** *A `-28%` fill earns `+4.83%/yr` (`+0.81%/yr` post `-0.16` drift) vs `9.3\u201310.1%` USD COE on J-GAAP NI `18.8%` above U.S. GAAP, with an unhedged noise-band kill.* `p_up 0.40` (`-8pp` off `0.48`) is honestly argued, no unflagged raise. Under `LESSON-0005` (V5.4 up-leg carry `4.11%/yr`), `$13.50` returns `+15.2%/3y` (`+4.83%/yr`) \u2014 `+0.69pp` vs `4.14%` EFFR, `-0.23pp` vs `10y UST 5.056%`, `-4.2\u20135.3pp` vs `9.06\u201310.1%` hurdle/COE (`3y UST` uncited). U.S. GAAP haircut (`10.07%` ROE, `$16.62`) drops EV to `+1.25%/yr`; V5.X `-0.16` drift cuts `0.40\u21920.24` (`+0.81%/yr`) and `0.48\u21920.32` (`+2.86%/yr`), below cash.\n3. **No `PASS_REDUCED` or `REVISE`:** Clearing `9.06\u201310.1%` needs `$11.66\u2013$12.00` (`2.4\u20135.4%` above `$11.39` Bear kill) \u2014 uninvestable noise band, unhedged at `162.98 JPY/USD` (`+10%` FX shifts Bear to `$10.35`, `-23.3%`). Widening the kill lowers EV further; `REVISE` is futile. Missing AFS split (`CET1 -1.5pp` ex-gains at `2.785%` JGB) and `34.8%` MS NI compound risk.\n4. **Resubmit & close:** Revisit only USD-hedged with U.S. GAAP ROE `>=11%` and AFS split, or re-anchored lower Bear/entry. Session close: 1 judged, `1 KILL` (not passable as built)."
+    }
+  ]
+}

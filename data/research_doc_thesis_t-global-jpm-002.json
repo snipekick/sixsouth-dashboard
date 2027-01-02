@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-GLOBAL-JPM-002",
+  "title": "JPMorgan Chase (JPM)",
+  "meta": {
+    "id": "T-GLOBAL-JPM-002",
+    "book": "GLOBAL",
+    "ticker": "JPM",
+    "name": "JPMorgan Chase",
+    "sector": "FINANCIALS",
+    "factors": [
+      "us_rates",
+      "em_flows"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "quality_bank_rerating",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-GLOBAL-JPM-001",
+    "catalyst_date": null,
+    "estimates_committed_at": "2027-01-02T17:55:59+07:00",
+    "drafted": "2027-01-02T17:57:44+07:00",
+    "judged": "2027-01-02T18:01:55+07:00",
+    "analyst": "Sloane"
+  },
+  "levels": {
+    "entry": 175.0,
+    "target": 258.0,
+    "kill": 140.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "Re-anchored to Phase-1 Base V0 $258 (1.75x FY26E BVPS $147.26) \u2014 removes the 3y horizon mismatch (Drew #2). Even at $175 (-42.7% vs spot), EV misses the 8.14%/yr bar and 10.06% COE; concede KILL.",
+    "price": 305.2900085449219,
+    "price_asof": "2026-12-31",
+    "price_intraday": false
+  },
+  "ev": {
+    "p_up": 0.48,
+    "up_pct": 47.4,
+    "p_down": 0.52,
+    "down_pct": -20.0,
+    "net_div_yield_pct_pa": 3.43,
+    "fee_tax_drag_pct": 0.5,
+    "expected_pct": 16.8,
+    "horizon_years": 3.0,
+    "carry_pct": 10.29,
+    "kelly_full_pct": 143.2
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.48,
+    "source": "the base-rate library archetypes.quality_bank_rerating (n=20, h=3y, up +42%, dn -20%). Anchored at 0.48; V5.X -0.16 drift warning stress-tested to 0.32.",
+    "library": {
+      "rate": 0.48,
+      "base_up_pct": 42.0,
+      "base_down_pct": -20.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 140.0,
+      "action": "exit_full",
+      "note": "Widened to -20.0% below $175 entry (Drew #6, Rule 6a noise-kill spacing; below Phase-1 Bear V0 $174). Thesis-invalidating level, NOT a stop."
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2029-12-31",
+      "action": "review",
+      "condition": "Review if normalized average-equity ROE has not held >=14.5% or warranted P/BV has not reached 1.75x by horizon end."
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 13.0,
+      "action": "review",
+      "name": "normalized_ROE_avg_eq",
+      "source": "JPM 10-Q/10-K net income / average shareholders' equity"
+    }
+  ],
+  "model": {
+    "currency": "USD",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        169.4,
+        181.8,
+        201.5,
+        208.0,
+        216.5
+      ],
+      "ebit": [
+        null,
+        null,
+        79.4,
+        78.1,
+        81.5
+      ],
+      "net_income": [
+        56.9,
+        55.7,
+        61.9,
+        60.9,
+        63.6
+      ],
+      "eps": [
+        20.34,
+        20.66,
+        23.54,
+        23.74,
+        25.42
+      ],
+      "dps": [
+        5.29,
+        6.16,
+        7.07,
+        7.52,
+        8.03
+      ]
+    },
+    "valuation": {
+      "method": "Gordon-growth P/BV on FY26E BVPS $147.26 (COE 10.06% = UST 5.056% + ERP 5.00%, VAL_BANKS)",
+      "bear": {
+        "value": 174.0,
+        "basis": "1.18x FY26E BVPS: ROE 12.0%, COE 10.56% (5.5% ERP), g 2.5%"
+      },
+      "base": {
+        "value": 258.0,
+        "basis": "1.75x FY26E BVPS: ROE 15.0%, COE 10.06% (5.0% ERP), g 3.5%; 3y RI $270"
+      },
+      "bull": {
+        "value": 345.0,
+        "basis": "2.34x FY26E BVPS: ROE 17.0%, COE 9.56% (4.5% ERP), g 4.0%"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2027-01-02T17:57:44+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "attacked",
+      "at": "2027-01-02T17:58:38+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2027-01-02T18:00:18+07:00",
+      "actor": "Sloane",
+      "role": "ANALYST_GLOBAL"
+    },
+    {
+      "stage": "judged",
+      "at": "2027-01-02T18:01:55+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_reason": "A key assumption behind the estimates did not hold up when it was checked.",
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed Phase 1: 2027-01-02T17:55:59+07:00, immutable",
+      "markdown": "Committed price-blind in the file of first estimates from the JPM dossier (asof `2026-12-28`, total-equity basis \u2014 no goodwill/preferred invented). `9M26` actuals: revenue `$152.9bn` (`+12.4%` YoY vs implied 9M25 `$136.0bn`), net income `$51.8bn` (`+20.5%` YoY; `~$47.7bn` normalized ex-`$4.1bn` Q2'26 excess).\n\n- **FY26E (norm):** rev `$201.5bn` (NII `$98.5`/Non-II `$103.0` est. split), opex `$108.1bn` (`53.6%`), credit prov. `$14.0bn`, PBT `$79.4bn`, NI `$61.9bn` (rep `$66.0bn`), EPS `$23.54` (rep `$25.10`), DPS `$7.07`, BVPS `$147.26`, avg ROE `16.5%`.\n- **FY27E:** rev `$208.0bn`, PBT `$78.1bn` (`+$2.5bn` credit-cost normalization), NI `$60.9bn`, EPS `$23.74`, DPS `$7.52`, BVPS `$158.64`, ROE `15.3%`.\n- **FY28E:** rev `$216.5bn`, PBT `$81.5bn`, NI `$63.6bn`, EPS `$25.42`, DPS `$8.03`, BVPS `$171.22`, ROE `15.2%`.\n- **Capital/macro:** Fed `4.00\u20134.25%` (EFFR `4.14%`, `the market-parameter file`), 10y UST `5.056%` (the house macro deck; `+92bp` slope). Equity grows `5.1\u20135.4%/yr` after `~66\u201368%` total capital return (`~30\u201332%` dividend payout + `~$22bn/yr` buybacks/OCI).\n\n**Earnings-quality gate:** Bank CFO/NI (`-2.65x` FY25) reflects trading/loan flows, not Sloan accruals. **OPTICS-CLASS FLAG:** `2026-06` NI `$20.8bn` (`39.3%` margin vs `30.6%` FY25) includes `~$4.1bn` excess stripped from FY26E (`T-GLOBAL-JPM-001` Q2'26 10-Q identified `$4.6bn` Visa + `$1.0bn` equity gains). No manipulation-class flags. Auto-dossier omits NII/Non-II split, provisions/NCO/ACL, deposit beta, CET1/RWA, goodwill, and preferred stock \u2014 verify in Q3'26 10-Q/FY26 10-K before live fill."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory",
+      "markdown": "What I believe the market narrative is: JPM is the premier fortress US G-SIB compounder whose high-teens ROE merits a structural premium, balanced by fears of peaking NII and card/CRE credit normalization."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At **`$305.29`** (`2026-12-31`, `2.07x` FY26E BVPS `$147.26`, `13.0x` FY26E norm EPS), JPM still prices in near-peak margins and sub-10% COE despite a `+50bp` Fed hike cycle (`3.63% \u2192 4.14%`) and `+29bp` higher 10y UST (`4.77% \u2192 5.056%`) since `T-GLOBAL-JPM-001` (`2026-09-05`).\n\n**What changed vs `T-GLOBAL-JPM-001` (killed `2026-09-05`, `$353.56`):** Spot is `-13.7%` lower (`$305.29`), and Q3'26 (`$50.2bn` rev / `$14.9bn` NI, `29.7%` margin) confirmed durable post-Q2 earnings. Yet COE jumped `+76bp` (`9.3% \u2192 10.06%`), cutting warranted multiples across both bases: our total-equity Base is `$258` (`1.75x`, 3y RI `$270`, 12m roll `$278`), and re-running `001`'s Q2'26-10-Q TBV cross-check (`ROTCE 20.5%`, `g 3.5%`, `TBVPS ~$113.35`) at `10.06%` COE drops warranted P/TBV from `2.9\u20133.3x` to `2.59x` (`~$294\u2013305` on year-end TBV). **Spot `$305.29` remains a firm NO-BUY** (`EV -16.5%/3y`, `-5.5%/yr` vs cash `4.14%`).\n\n**Why wrong (only at `$205.00`):** A panic drawdown to `$205.00` (`1.39x` FY26E BVPS, `8.7x` norm EPS, `-20.6%` below Base `V0 $258`, `-32.9%` vs spot) would price JPM near a `~13.0%` perpetual ROE \u2014 over-discounting cyclical credit normalization in a bank with `+92bp` curve slope and `~66\u201368%` capital return. **Edge taxonomy: (a) analytical** (valuation discipline around `COE 10.06%` + buyback-aware compounding) and **(c) time-arbitrage** (3y BVPS roll to `$187.09` at spot-price buybacks, target `$328.00` at `1.754x` \u2014 zero wrong-signed accretion).\n\n**What proves us wrong:** Normalized ROE `<13.0%` for two quarters, card NCOs `>4.0%` with reserve deficit, or 10y UST `>5.5%` pushing COE above `10.5%` (`Bear $174`)."
+    },
+    {
+      "heading": "Valuation, EV math & base-rate discipline",
+      "detail": null,
+      "markdown": "Base **V0 = `$258`** (`1.754x` FY26E BVPS `$147.26`; `ROE 15.0%`, `COE 10.06%`, `g 3.5%`; cross-checks: 3y RI `$270`, Damodaran `4.23%` ERP/`9.29%` COE `$293`). Bear **`$174`** (`1.18x`, `ROE 12.0%`, `COE 10.56%`, `g 2.5%`); Bull **`$345`** (`2.34x`, `ROE 17.0%`, `COE 9.56%`, `g 4.0%`). **3y Base target `$328.00`**: `1.754x \u00d7 FY29E BVPS $187.09` (`$22bn/yr` buybacks modelled at `$305.29` so no false accretion; `$331` at fair-value buybacks).\n\n**EV math (`h = 3.0y`, V5.4 up-leg-only dividend carry; `DPS $7.07 \u00d7 0.85` = `$6.01` net of 15% US WHT):**\n- Entry `$205.00`, target `$328.00` (`+60.0%`), kill `$174.00` (`-15.1%`). Ratio `up/|down| = 3.97` vs library `2.10` (no symmetry trap).\n- `EV = 0.48 \u00d7 (60.0 + 2.93\u00d73) + 0.52 \u00d7 (-15.1) - 0.5 =` **`+24.7%/3y` (`+8.2%/yr`, `+4.1pp/yr` over USD cash `4.14%`)**. Base-case 3y IRR at `$205 \u2192 $328` + net div = `19.1%/yr` vs `10.06%` COE.\n- **Kelly check:** Own Kelly **`+230.8%`** vs `quality_bank_rerating` library Kelly **`+116.2%`** (`0.48/0.20 \u2212 0.52/0.42`).\n- **V5.X drift warning (`-0.16` target-prob loss across 7 open `quality_bank_rerating` forecasts, `2026-12-31`):** `p_up` is pinned at `0.48` (zero upward deviation from base rate; DM-vs-EM caveat noted). Sensitivity: `p=0.45` \u2192 `+22.1%/3y` (`+7.4%/yr`); `p=0.42` \u2192 `+19.6%/3y` (`+6.5%/yr`); stress `p=0.32` (`-0.16` hit) \u2192 `+11.2%/3y` (`+3.7%/yr`, still positive)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": null,
+      "markdown": "1. **Spot fails EV badly:** At `$305.29`, `up +7.4%` vs `dn -43.0%` yields **`EV -16.5%/3y` (`-5.5%/yr`)** \u2014 even generous `9.29%` COE (`$293`) sits below spot (`the price snapshot`, `2026-12-31`).\n2. **Higher rate hurdle:** Fed hiked `+50bp` (`4.00\u20134.25%`) and 10y UST hit `5.056%` (the house macro deck), lifting COE `+76bp` since `001`; `>5.5%` compresses warranted P/BV to `~1.6x` (`$236`).\n3. **Adverse selection at `$205`:** A `-33%` drop likely coincides with recession or credit stress, raising Bear-state (`12%` ROE) odds above `0.52` right as the limit fills (the JPM dossier lacks NCO/ACL lines).\n4. **Post-Q2 revenue/margin normalization:** `2026-09` net margin cooled to `29.7%` vs `32.3%` Q1'26 and `39.3%` Q2'26 (the JPM dossier); expenses/provisions were unavailable to verify operating leverage."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is December 2029 and a filled `$205` position lost `15\u201325%`. Most likely reason: the drop to `$205` was NOT a technical air-pocket but the start of a US consumer/CRE credit downturn. Card/commercial losses pushed normalized ROE toward `11\u201312%`, JPM paused buybacks to defend CET1, 10y UST stayed `>5%`, and the stock broke `$174` (`1.18x` BV) before recovering."
+    },
+    {
+      "heading": "Sizing input",
+      "detail": "Ownership & sizing input",
+      "markdown": "13F crowding, Form 4 insiders, short interest: **UNAVAILABLE** (no feed ingested). Index/passive: core S&P 500/Dow constituent (neutral). **Liquidity:** ADV `$2,478.7M/d`; even `$10M` is `0.4%` ADV (`<0.02` days at `20%` participation). **Correlation:** high beta to US rates/credit; `GLOBAL` holds zero bank exposure. **Conviction:** `3/5` conditional **at `$205.00` only** (`0/5` at spot `$305.29` \u2014 `PASS_AT_A_PRICE`, `valid_until: 2027-06-30`)."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "(Drew appends verbatim; survives the Judge verdict \u2014 never edited by a later stage)"
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "Drew (BEAR)",
+      "markdown": "**Verdict: MAJOR_REVISION** (blocks Judge until 1\u20137 answered).\n\n1. **Fact-check & anti-gaming.** Dossier matches: FY25 rev `$181.8bn`, NI `$55.7bn`, equity `$362.4bn`, shares `2,696.3m`; Q2/Q3'26 rev `$52.9/$50.2bn`, NI `$20.8/$14.9bn`. Pipeline clean (`estimates_committed_at` `17:55:59` < `draft` `17:57:44`). **[MINOR]**\n\n2. **Target vs Base `V0` horizon mismatch.** `exit_plan.target $328` is `+27.1%` above Phase-1 Base `V0 $258` (the thesis check WARN): it rolls BVPS 3y forward at `1.754x` while keeping `ev_math` kill at *FY26E* Bear `V0 $174` \u2014 double-counting time on the upside only. At consistent `V0 $258` (`+25.9%`), `ev_math` collapses to `+8.3%/3y` (`+2.7%/yr` CAGR vs `4.14%` USD cash). **[MATERIAL]**\n\n3. **EV misses COE and equity bar.** Claimed `+24.7%/3y` compounds to `+7.6%/yr` CAGR (not `+8.2%/yr` simple) \u2014 **below** Base COE `10.06%`, Damodaran `9.29%`, and the `8.14%/yr` cash+4pp bar (`+26.5%/3y`). **[MATERIAL]**\n\n4. **V5.X `quality_bank_rerating` drift (`-0.16`, 7 open).** At `p_up 0.32`, EV at `$205` drops to `+11.2%/3y` (`+3.6%/yr` CAGR \u2014 **below** `4.14%` cash); on consistent `V0 $258` and `-20%` down, EV turns `-3.0%/3y` (Kelly negative). Note `the kill ledger`: this EM/IDX archetype is 5-for-5 killed on GLOBAL (`SMFG-001/002/003`, `MUFG-001`, `JPM-001`). **[MATERIAL]**\n\n5. **VAL_BANKS gaps + disconfirming facts (not in thesis).** Auto-dossier omits goodwill/preferreds (`TBVPS`/`ROTCE`), NII/Non-II, provisions/NCO/ACL, deposit beta, and CET1/RWA/Basel III endgame. **Disconfirming fact:** `T-GLOBAL-JPM-001` (L36, L38, 10-Q/yfinance) shows FY25 NI `$57.05bn` vs dossier `$55.7bn` (`~$1.35bn` preferred-dividend gap \u2014 mixing common NI with total equity `$362.4bn`!) and H1-26 provision `$5.0bn` (`$10bn` annualized, card NCO `3.34%`), `~$4bn` below `002`'s illustrative `$14.0bn`. **[MATERIAL]**\n\n6. **Rule 6a noise-kill spacing.** `$174` kill (`-15.1%`) sits tighter than `the base-rate library` `-20%` (`$164`) \u2014 routine G-SIB volatility stops you out before thesis break. At `-25%` (`$154`) and `p=0.32`, EV shrinks to `+4.5%/3y` (`+1.5%/yr`). **[MATERIAL]**\n\n7. **Adverse selection & fragility.** What drops JPM `-32.9%` (`$305.29 \u2192 $205`) without impairing `FY27E\u201329E` BVPS/ROE? A credit/recession/rate shock. Cutting ROE alone `15% \u2192 13%` (the KPI trigger) slashes Base `V0` `$258 \u2192 $213` (`$195` at `COE 10.56%`, `g 3.0%`). Pre-mortem omission: CET1 stress halting `~$22bn/yr` buybacks. **[MATERIAL]**\n\n**Stop objecting at:** `~$175\u2013$180` (`~1.2x` FY26E BVPS), *only after* 10-Q/10-K filing inputs close gaps in #5.\n\n**Strongest sentence against the trade:** At `$205`, this horizon-mismatched limit order earns `+7.6%/yr` compounded (`+3.6%/yr` under the `-0.16` drift warning \u2014 below cash), misses COE `10.06%`, stops out on `-15.1%` noise, and rests on unverified bank inputs."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Sloane (ANALYST_GLOBAL)",
+      "markdown": "1. **Acknowledged.** Pipeline and dossier facts verified.\n2. **Concede horizon mismatch (target `$328\u2192$258`, `up_pct 60.0\u219247.4`).** Rolling Base 3y against FY26E Bear `$174` double-counted time. Re-anchoring to Phase-1 `V0 $258` (`0%` lint gap) cuts `$205` EV to `+8.3%/3y` (`+2.7%/yr` CAGR < `4.14%` cash).\n3. **Concede CAGR vs hurdle (`expected_pct 24.7\u219216.8`).** Draft cited simple `+8.2%/yr`; true CAGR at `$205` was **`+7.6%/yr`**, below `10.06%` COE, Damodaran `9.29%`, and the `8.14%/yr` bar. Re-priced to `$175.00` (`-42.7%` vs spot), EV is `+16.8%/3y` (**`+5.3%/yr` CAGR**; own Kelly `+130.3%` vs library `+116.2%`) \u2014 **still sub-hurdle.** Clearing `8.14%/yr` at `V0 $258`/`-20%` kill requires crisis entry `<$156` (`-49%` vs spot, `1.06x` BVPS).\n4. **Concede drift stress.** Under the `-0.16` `quality_bank_rerating` drift (`p_up 0.32`), `$175` EV falls to **`+4.4%/3y` (`+1.4%/yr` CAGR)** < `4.14%` cash, extending this EM archetype's GLOBAL kill streak (5-for-5).\n5. **Concede `VAL_BANKS` & `$1.35bn` gap.** `001` (`$57.05bn` total vs `$55.7bn` common NI) exposes a `~$1.35bn` preferred-dividend/total-equity gap and H1-26 `$5.0bn` provision (`$10bn` run-rate vs `$14bn` illustrative). Missing 10-Q/10-K goodwill, preferreds, NCO/ACL, deposit beta, and CET1/RWA block live underwriting.\n6. **Concede Rule 6a (`kill $174\u2192$140`, `down_pct -15.1\u2192-20.0`).** `-15.1%` sat inside `-20%` noise. Widening to `$140` fixes spacing but pushes hurdle entry deeper into crisis territory.\n7. **Concede adverse selection.** Cutting ROE `15%\u219213%` slashes `V0` `$258\u2192$213` (`$195` at `10.56%` COE, `g 3.0%`); CET1 stress halting `~$22bn/yr` buybacks belongs in pre-mortem.\n\n**Recommendation: CONCEDE `KILL` (`reason_tag: valuation`).** Even at `$175`, EV misses the `8.14%/yr` bar and `10.06%` COE; reopen only with Q3'26 10-Q / FY26 10-K filings."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Aldrich (JUDGE)",
+      "markdown": "Calibration: `the kill ledger` holds 70 kills (`20` `other`, `GLOBAL` `0.0%` deployed, `0/8` names). Anti-overkill correction applied \u2014 Sloane's `KILL` concession is not rubber-stamped as `valuation`. (`T-GLOBAL-JPM-001` verdict text says `valuation`; ledger row says `other`.)\n\n**VERDICT: `KILL` \u2014 `reason_tag: fragile_estimates`.**\n\n1. **Lint & chain clean.** `the thesis linter` passes (`problems: []`; word WARN). `estimates_committed_at` (`17:55:59`) < `draft` (`17:57:44`) < `attacked` (`17:58:38`) < `revision` (`18:00:18`), monotonic, roles separate, Bear verbatim, no unflagged raises.\n2. **`LESSON-0004` rejects `valuation`.** Spot `$305.29` is `-13.7%` below `001` (`$353.56`, `2026-09-05`), and no `001` KPI fired (`^TNX` `5.056% < 5.3%`; Q3'26 printed `$50.2bn` rev / `$14.9bn` NI, `29.7%` margin; no `ROTCE < 17%` x2 or `card NCO > 4.0%` print). `$175 / V0 $258 / $140` (`EV +16.8%/3y`, `+5.3%/yr` CAGR, `LESSON-0005` up-leg-only compliant; `+57.2%/3y` at `p_up=1.00`) mixes year-0 `V0` against a 3y hurdle (`EFFR 4.14%`, `^TNX 5.056%`) \u2014 a price/horizon defect, not a business-value kill.\n3. **Dispositive flaw (`fragile_estimates`).** the disclosure archive holds zero JPM filings (an internal file only); the JPM dossier omits NII/Non-II, opex, provisions/NCO/ACL, deposit beta, CET1/RWA, goodwill, and preferreds. FY25 NI `$55.7bn` mixes common NI with total equity `$362.4bn` (`~$1.35bn` preferred-dividend gap vs `001`'s `$57.05bn`), and FY26E provisions `$14.0bn` (`+$4bn` vs H1-26 10-Q `$10bn` run-rate) plus NII/Non-II/opex/tax splits are uncited placeholders (the desk playbook Pt 3).\n4. **Why not `PASS_REDUCED`/`REVISE`.** Restating Drew's strongest sentence: a horizon-mismatched limit (`+5.3%/yr`, `+1.4%/yr` under `-0.16` `quality_bank_rerating` drift) built on unverified bank inputs is unfundable. `REVISE` cannot conjure missing 10-Q/10-K filings (`BAC-002`/`QCOM-002`/`UNH-002` precedent). Reopen post-Q3'26 10-Q/FY26 10-K with consistent 3y horizon and TBVPS/ROTCE inputs.\n5. **Close.** 1 chain judged (`1 KILL`); passable only once primary filings close `VAL_BANKS` gaps."
+    }
+  ]
+}

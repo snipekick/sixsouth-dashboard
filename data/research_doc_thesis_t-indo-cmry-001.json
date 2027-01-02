@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-CMRY-001",
+  "title": "Cisarua Mountain Dairy (CMRY.JK)",
+  "meta": {
+    "id": "T-INDO-CMRY-001",
+    "book": "INDO",
+    "ticker": "CMRY.JK",
+    "name": "Cisarua Mountain Dairy",
+    "sector": "CONSUMER",
+    "factors": [
+      "idr_defensive",
+      "domestic_cycle"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "neglected_midcap_discovery",
+    "status": "judged",
+    "verdict": "PASS_REDUCED",
+    "size_multiplier": 0.25,
+    "supersedes": null,
+    "catalyst_date": null,
+    "estimates_committed_at": "2027-01-02T17:56:18+07:00",
+    "drafted": "2027-01-02T17:58:09+07:00",
+    "judged": "2027-01-02T18:01:57+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 2690.0,
+    "target": 4640.0,
+    "kill": 2260.0,
+    "max_chase_pct": 0.0,
+    "entry_mode": "limit",
+    "target_rationale": "Spot Base PV (4,646 rounded down to Rp10 IDX tick 4,640); 14.8x FY27E EPS 314.5, 11.3x EV/EBIT \u2014 zero roll-forward or gross/net DPS mix",
+    "price": 4230.0,
+    "price_asof": "2026-12-30",
+    "price_intraday": false
+  },
+  "ev": {
+    "p_up": 0.44,
+    "up_pct": 72.5,
+    "p_down": 0.56,
+    "down_pct": -16.0,
+    "net_div_yield_pct_pa": 8.21,
+    "fee_tax_drag_pct": 0.6,
+    "expected_pct": 31.4,
+    "horizon_years": 2.5,
+    "carry_pct": 20.53,
+    "kelly_full_pct": 204.5
+  },
+  "sizing": {
+    "script_pct": 10.0,
+    "pm_pct": 2.5,
+    "deviation_reason": "Judge PASS_REDUCED 0.25x starter ceiling binds script_pct 10.0% to 2.50% NAV; no further cut given 80.2% cash / 6 live names / 0.19d exit / +0.125pp stress heat"
+  },
+  "base_rate": {
+    "rate": 0.44,
+    "source": "the base-rate library neglected_midcap_discovery (n=30, hz=2.5y, up +55%, down -30%)",
+    "library": {
+      "rate": 0.44,
+      "base_up_pct": 55.0,
+      "base_down_pct": -30.0,
+      "horizon_y": 2.5
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 2260.0,
+      "action": "exit_full",
+      "note": "1-ARB (-25%) below Bear DCF 3,022 (rounded to Rp10 tick), not a stop or noise kill"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-06-30",
+      "action": "review",
+      "condition": "FY26 audited LK / 1Q27 fail GM >= 42.5% or Dairy YoY >= 12% before fill"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 42.0,
+      "action": "review",
+      "name": "gross_margin_pct",
+      "source": "IDX quarterly LK"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 10.0,
+      "action": "review",
+      "name": "dairy_sales_yoy_pct",
+      "source": "IDX quarterly LK / investor deck"
+    },
+    {
+      "metric": "kpi",
+      "op": ">",
+      "value": 3.0,
+      "action": "review",
+      "name": "rp_sales_pct",
+      "source": "IDX LK Note 29"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        9025.7,
+        10724.0,
+        13469.3,
+        15355.1,
+        17120.9
+      ],
+      "ebit": [
+        1670.6,
+        2268.0,
+        2396.7,
+        2994.2,
+        3475.5
+      ],
+      "net_income": [
+        1519.3,
+        2032.8,
+        2148.3,
+        2495.7,
+        2877.4
+      ],
+      "eps": [
+        191.5,
+        256.2,
+        270.7,
+        314.5,
+        362.6
+      ],
+      "dps": [
+        150.0,
+        200.0,
+        211.2,
+        245.3,
+        282.9
+      ]
+    },
+    "valuation": {
+      "method": "10y value-driver FCFF DCF (WACC 11.20%, net cash Rp2,915.1bn incl. S5 Note 9 non-current gov bonds)",
+      "bear": {
+        "value": 3022.0,
+        "basis": "FY27-30E g 7.0->4.5%, GM 42.0-42.2%, tg 3.5%/tROIC 18%; exit 8.2x EV/EBIT"
+      },
+      "base": {
+        "value": 4646.0,
+        "basis": "FY27-30E g 14.0->7.5%, GM 43.2-44.0%, tg 4.5%/tROIC 25% (reinv 18%); exit 9.6x EV/EBIT"
+      },
+      "bull": {
+        "value": 6176.0,
+        "basis": "FY27-30E g 20.0->10.5%, GM 44.2-45.3%, tg 4.5%/tROIC 30%; exit 10.0x EV/EBIT"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2027-01-02T17:58:09+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2027-01-02T18:00:28+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2027-01-02T18:01:15+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "judged",
+      "at": "2027-01-02T18:01:57+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    },
+    {
+      "stage": "risk_checked",
+      "at": "2027-01-02T18:03:50+07:00",
+      "actor": "Voss",
+      "role": "RISK_OFFICER"
+    },
+    {
+      "stage": "sized",
+      "at": "2027-01-02T18:05:30+07:00",
+      "actor": "Gunawan",
+      "role": "PM_INDO"
+    }
+  ],
+  "kill_reason": null,
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "Full Phase-1 audit: the file of first estimates (immutable; `2027-01-02T17:56:18+07:00`). Primary filings: source S5 (9M26 LK), source S6 (FY25 AR, EY-audited), source S7 (9M26 deck). Method card: the method card.\n\n**Dossier corrections:** Audited FY25 EBIT is **`Rp2,268.0bn`** (21.1%, `S6 p.12`), not the dossier's impossible `5,070.8bn`; FY24\u201325 COGS signs fixed (`4,942.8/5,869.9bn`, `S6 p.101`); FY25 fixed-asset D&A is **`203.0bn`** + `10.6bn` ROU (`S6 p.282`); declared EPS payout (`S7 p.20`) is **78%** (`FY24 Rp150`, `FY25 Rp200`), explaining the `97.6%` calendar-2025 cash payout distortion. **Balance-sheet catch:** `S5 Note 9` holds **`Rp2,097.7bn`** non-current government bonds (`USD 1,948.5bn` at 4.10\u20135.40%, \u226421m; `IDR 149.2bn` at 6.13%) alongside cash (`341.0bn`) and current securities (`558.1bn`). Net of leases (`0.5bn`), employee benefits (`80.9bn`), NCI (`0.3bn`) = **`Rp2,915.1bn` (`Rp367.4/sh`)** \u2014 **`+Rp264.4/sh`** omitted by the data pack.\n\n**Operating path & valuation:** `9M26A` revenue **`9,929.5bn`** (+26.1% YoY; Dairy **`+50.6%`**, Foods **`+11.8%`**), GM `42.9%` (WMP `US$5,615/t`, beef `US$3,987/t`, `S7 p.23`), S&M `21.6%` (+99bp YoY), EBIT `1,861.7bn` (ex-`Rp95.2bn` June fire: `1,956.8bn`). WACC = `(8.138%\u22121.62%) + 0.70\u00d7(4.23%+2.46%) =` **`11.20%`** (the house macro deck, inside IDR 11\u201313% band). Operating ROIC fades from `58.5%` (FY25A)/`47.0%` (FY26E) to moat-justified terminal ROIC (`25%` Base; 236k outlets, 11.3k Miss Cimory agents, `S7 p.22`), with honest `tg/tROIC` reinvestment (`18.0%`). Bear/Base/Bull PV: **`3,022 / 4,646 / 6,176`**. Owner earnings (FY26\u201328E): `1,748 / 2,431 / 2,822bn` (levered FCF `1,074 / 1,801 / 2,257bn`). *3-assumption sensitivity (Base):* WACC `11.7%/12.2%` \u2192 `4,331/4,056`; GM `\u00b1150bp` \u2192 `4,969/4,323`; rev `g \u00b13pp` \u2192 `5,076/4,248`.\n\n**EQ gate:** Zero manipulation-class flags; optics-class only \u2014 9M26 ann. accruals `+7.6%` (`CFO/NI 0.71x`; AR/inv/AP lagged +26.1% sales), unbooked fire claim (`S5 Note 7`), Sutantio family control, RP sales **`0.56%`** (`S5 Note 29`)."
+    },
+    {
+      "heading": "Multiple survival test",
+      "detail": null,
+      "markdown": "At `Rp4,646` Base PV, implied FY27E **EV/EBIT is `11.3x`**, P/E **`14.8x`**, contracting to **`9.6x`** terminal exit EV/EBIT (`FY2036E`). Target **`Rp5,400`** (2.5y WACC-rolled Base ex-dividends: `Y0 4,646 \u2192 Y1 4,955 \u2192 Y2 5,265 \u2192 Y2.5 5,410`, rounded down to `Rp25` IDX tick) implies **`13.3x` FY29E EPS `405.1`** and **`10.2x` FY29E EV/EBIT** \u2014 zero multiple expansion assumed, well below historical 22\u201332x P/E (the data pack) and UNVR-class >30x de-rating trap (`VAL_COMPOUNDER_QUALITY`). Moat evidence: `236,364` outlets (`+15%` YoY) and `11,274` Miss Cimory agents (`+12%`, `S7 p.22`) sustaining double-digit volume growth without price-war collapse."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Published South Research (`2026-11-08`, the company model): **`ADD`, target `Rp4,975`** (working the company model, `2026-12-30`: **`ADD`, `tp_final Rp4,789`** vs `px 4,320`). Our pure-DCF Base **`Rp4,646`** sits `\u2212Rp329` (`\u22126.6%`) vs published `Rp4,975` and `\u2212Rp143` (`\u22123.0%`) vs revalued `Rp4,789` due to four offsetting items: (1) we add **`Rp2,097.7bn` (`+Rp264/sh`)** non-current gov bonds missed in coverage's `-Rp898.6bn` net debt (`S5 Note 9`); (2) we use pure `WACC 11.20%` (`rf_idr 8.138%`, zero float overlay) vs coverage `11.68%` (`+50bp` float premium, `\u2212Rp315/sh`); (3) coverage claimed 9M26 S&M fell (`21.6%` vs `22.1%`) \u2014 `S5` actually rose **`+99bp`** (`20.6%\u219221.6%`); (4) coverage blends `P/E 4,703` (30%) + `EV/EBITDA 4,409` (10%) and rolls forward 12m (`tp_base 4,772`), whereas our `Rp4,646` is spot PV. Queue the coverage queue for Note 9 bonds + S&M error."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: Cimory is viewed as a high-growth Indonesian dairy/processed-meat compounder (Kanzler, Miss Cimory) typically commanding a staples quality premium."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At **`Rp4,230`** (`2026-12-30`, the idea screen, `m12 \u221223.4%`, `off52 \u221224.2%`), margin compression from WMP (`US$5,615/t`), beef, weak IDR (`18,475`), and BoP tightening (`BI 6.25%`, `SBN 8.138%`) justify treating CMRY as a fading growth story with thin cash (`Rp899bn`).\n**Why wrong:** Market/data feeds miss **`Rp2,097.7bn` (`Rp264/sh`)** in liquid non-current USD/IDR government bonds (`S5 Note 9`, providing an FX hedge on `Rp1,948.5bn` USD bonds!) and over-extrapolate one-off `Rp95.2bn` fire loss + peak `7%` capex. Dairy volume surged `+50.6%` in 9M26 (`S5`).\n**What proves us wrong:** Dairy YoY drops `<10%`, GM stays `<42.0%`, or related-party leakage emerges (`>3%` sales)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. **Gross margin compressed \u2212249bp YoY in 9M26** (`45.4%\u219242.9%`, `S5 p.6`; `3Q26 42.1%`) as WMP rose to `US$5,615/t` vs FY24 `4,562/t` (`S7 p.23`) under weak IDR (`18,475`, the house macro deck).\n2. **S&M rose +99bp YoY in 9M26** (`20.6%\u219221.6%`, `S5 p.6`), showing zero S&M leverage during peak dairy expansion.\n3. **9M26 annualized accruals jumped to +7.6%** (`CFO/NI 0.71x`, `S5 p.9`) alongside `7.0%` peak capex (`FY26E` FCF `<` 78% dividend, drawing net cash down `Rp601bn`).\n4. **High customer & register concentration:** Indomaret + Alfamart exceed `27%` of 9M26 sales (`S5 Note 23`); insider ownership `80.72%`, free float `18.46%` (the data pack)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": "EV, Hurdle, Microstructure & Pre-mortem",
+      "markdown": "**Microstructure & cache gap (flag for Voss):** `the price snapshot` and `the liquidity feed` **omit `CMRY.JK`**; spot `Rp4,230` (`2026-12-30`) and `ADV Rp9.94bn/d` come from the idea screen (the data pack 3m ADTV `Rp10.42bn/d`, `0` zero-vol days, `18.46%` float, `7.09%` institutional). The foreign-flow feed is **STALE (`n=0`)** \u2014 no flow narrative claimed. At 20% participation (`Rp1.99bn/d`), a `10%` book exits cleanly in `<1d` (no liquidity trap).\n\n**EV & hurdle (`neglected_midcap_discovery`, `rate 0.44`, `hz 2.5y`, unshaded):**\n- **At spot `Rp4,230`:** `up +27.7% / down \u221228.6%` (`u/|d| 0.97`, `dy 5.22%`) \u2192 **`EV +1.3%` (`+0.52%/yr`)** \u2014 **sub-hurdle; refuse to chase.**\n- **Patient limit `Rp3,250` (`\u221223.2%` vs spot, `\u221217.9%` vs 52w low `3,960`):** `T=5,400 (+66.2%)`, `K=3,020 (\u22127.1%)`, `u/|d|=9.35`, FY27E net `DPS 220.8` (`6.79%/yr` after 10% WHT, up-leg only V5.4), drag `0.60%` \u2192 **`EV +32.0%` (`+11.75%/yr` vs `11.32%/yr` rupiah hurdle, `+43bp`)**.\n- **Kelly & ARB disclosure:** Library-Kelly **`+44.8%`**; own-Kelly **`+554.4%`** (price-only `+537.1%`) is artificially inflated by tight `\u22127.1%` gap to Bear `3,020`. Under **1-ARB (`\u221225%`) gap-down fill** at `Rp2,265` (`\u221230.3%`), EV drops to **`+19.0%` (`+7.21%/yr`, sub-hurdle!)**, own-Kelly **`+77.8%`** \u2014 PM should cap size conservatively. Edge claimed: thin coverage (`NEGLECTED #5`) + slow incorporation of `Note 9` USD/IDR bond cushion."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is mid-2029 and this position lost 30% (1-ARB gap fill at `Rp2,265`). The most likely reason is WMP staying `>$5,500/t` while USD/IDR breaks `>19,500`, locking GM near `41%` just as dairy growth fades to `<6%`, S&M stays elevated to fight local challengers, and a `18.5%`-float BoP sell-off triggers ARB-locked exits."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log",
+      "markdown": "(Drew appends verbatim; survives the Judge verdict \u2014 never edited by a later stage)"
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "Drew (BEAR)",
+      "markdown": "1. **Fact-check (clean):** `S5 p.6` confirms 9M26 rev `Rp9,929.5bn`, GM `42.9%` (`-249bp`), S&M `21.6%` (`+99bp`), EBIT `Rp1,861.7bn` (fire loss `Rp95.2bn`, Note 7); `Note 9` confirms `Rp2,097.7bn` non-current bonds. Dossier FY25 EBIT (`5,070.8bn`) is corrupt. No fabrication. `[MINOR]`\n2. **Noise-kill defect (`-7.1%`):** Kill `3,020` sits just `0.19` annual \u03c3 (`37.8%` vol, screen CSV) / `0.65` monthly \u03c3 below `3,250` \u2014 narrower than one IDX `-25%` ARB gap (`2,437.5`). Confirmation rules (the fund rules) risk gapping straight to `2,265` (`-30.3%`, 1-ARB below Bear). `[FATAL]`\n3. **Sub-hurdle EV once kill is fixed:** `+11.75%/yr` beats `11.32%/yr` by just `+43bp` via artificial `u/|d|=9.35` (`own-Kelly +554%`), keeping `neglected_midcap_discovery` `rate 0.44` while cutting its `-30%` downside to `-7.1%`. Holding `T=5,400`, `p_up=0.44`, `dy=6.79%`: `K=2,600 (-20%)` = **`+9.26%/yr`**, `K=2,437.5 (-25%)` = **`+8.27%/yr`**, `K=2,265 (-30.3%)` = **`+7.21%/yr`** (`-206` to `-411bp` vs hurdle). `[FATAL]`\n4. **Target `5,400` vs Base `4,646` (+16% WARN):** `4,646\u00d71.112^2.5 \u2212 FV(DPS 648) = 5,410`, so `5,400` is ex-dividend (no full `dy` double-count). Still, it assumes zero 2.5y de-rating and mixes gross `FV(DPS) 648` with net `552` (`Rp96/sh` gap). On spot `V0=4,646`: EV drops to `+8.21%/yr` (`K=3,020`) and `+3.43%/yr` (`K=2,265`). `[MATERIAL]`\n5. **Margin & cash-conversion squeeze:** S&M rose `+99bp` (`20.6%\u219221.6%`) despite `+50.6%` Dairy growth. `CFO/NI` hit `0.71x`; cash capex incl. advances (`Rp692.2bn`, `S5 p.9`) left FCF `524.5bn` vs `1,587.0bn` dividends (`-1,062.6bn`; cash `-64%` to `341.0bn`). **New (`S7 p.23`):** 6-month advance buying delays `$5,615/t` WMP / `IDR 18,478` pain into 2027. At `-150bp` GM, Base = `4,323`. `[MATERIAL]`\n6. **Note 9 bonds \u2260 operating FX hedge:** `92.9%` is USD (`1,948.5bn`, \u226421m); `149.2bn` IDR runs `112m` (`9.3y`), amortized cost, no disclosed market value (`S5 Note 9`). **New (`S5 Note 34`):** zero formal FX hedge; `5%` IDR move swings 9M26 PBT `Rp131.6bn`. Bonds offset translation, not USD COGS or IDR dividends. `[MATERIAL]`\n7. **Archetype, pre-mortem & cache gap:** Phase-1 stamped `idr_defensive` (invalid key), swapped to `neglected_midcap_discovery` (no `catalyst_date`; prior `INDO-CMRY` discarded `2026-11-10`). Unmentioned risk: Indomaret/Alfamart (`>27%`, Note 23) rebate squeeze under BoP tightening (`BI 6.25%`, `SBN 8.138%`). `the price snapshot` and `the liquidity feed` omit `CMRY.JK` (blocks Voss). `[MATERIAL]`\n8. **Stop-objecting price & verdict:** **`\u2264Rp2,960`** (clears `11.32%/yr` at `T=5,400, K=2,265`) or **`\u2264Rp2,707`** at `V0=4,646`, post cache refresh. **`KILL_RECOMMENDED`** \u2014 a `+43bp` hurdle margin manufactured by a `-7.1%` noise kill collapses to `+7.21%/yr` (`+3.43%/yr` at `V0`) at honest downside."
+    },
+    {
+      "heading": "Revision",
+      "detail": "Dani (ANALYST_INDO)",
+      "markdown": "1. **Accepted:** Primary-filing checks clean; dossier FY25 EBIT (`5,070.8bn`) remains flagged.\n2. **Conceded (`FATAL`):** `\u22127.1%` kill `3,020` sat inside noise/1-ARB risk. Widened kill **`3,020 \u2192 2,260`** (1-ARB `\u221225%` below Bear `3,022`, `\u221216.0%` from new entry).\n3. **Conceded (`FATAL`):** Re-priced entry **`3,250 \u2192 2,690`** (`\u221236.4%` vs spot `4,230`, below Drew's `Rp2,707`). At `T=4,640`, `K=2,260`, unshaded `p_up=0.44`, `dy=8.21%` (FY27E net `220.8/2,690`), drag `0.60%` \u2192 **`EV +31.4%` (`+11.53%/yr` vs `11.32%`, `+21bp`)**, `u/|d|=4.53`, own-Kelly **`+215.0%`** vs library **`+44.8%`**.\n4. **Conceded (`MATERIAL`):** Cut target **`5,400 \u2192 4,640`** (Phase-1 `V0=4,646` at `Rp10` tick), clearing the `+16%` WARN and gross/net `FV(DPS)` mix.\n5. **Partially conceded:** Phase-1 estimates stay locked; S&M `+99bp` and `S7 p.23` 6m advance buying threaten 2027 margins, and 9M26 cash fell `\u221264.0%` (`947.9\u2192341.0bn`; `OCF 1,216.7 \u2212 capex+adv 691.8 = 524.9bn` vs `1,587.0bn` divs, `S5 p.9`). At `\u2212150bp` GM (`V0=4,323`), `2,690` earns `+9.75%/yr` \u2014 gated by `GM < 42.0%` KPI review.\n6. **Conceded:** `Note 9` USD bonds (`92.9%`, `1,948.5bn`, \u226421m) and `IDR 149.2bn` (`\u2264112m`) are treasury assets, not operating COGS/dividend FX hedges (`Note 34` unhedged), though they remain **`+Rp264/sh`** vs the data pack.\n7. **Conceded:** `idr_defensive` was a basket tag; `neglected_midcap_discovery` matches the sleeve (catalyst: FY26 LK / 1Q27 print). Indomaret/Alfamart (`>27%`, `Note 23`) rebate risk noted; `lp`/`adv` omission blocks Voss until refreshed.\n8. **Counter-proposal:** Fresh name, zero manipulation flags, real `Note 9` `+Rp264/sh` discovery. Request **`PASS_REDUCED` (`0.25x`) at limit `\u2264Rp2,690`** post cache refresh (**never** spot `4,230`, `EV \u221216.7%`)."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": null,
+      "markdown": "(Aldrich; also sets verdict: frontmatter. PASS_REDUCED states the size fraction, e.g. 0.5x.)"
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Aldrich (JUDGE)",
+      "markdown": "**VERDICT: `PASS_REDUCED` (`size_multiplier: 0.25`, starter) \u2014 resting limit `\u2264Rp2,690` ONLY (never spot `4,230`, `EV \u221216.7%`); contingent on Voss cache refresh.**\n\n*Calibration note:* Standing correction applied (inception\u20132026-10-15: 35/40 kills, 0 fills; ledger now 70 rows; INDO sits at 6 live names / 19.79% gross vs 8-name minimum). Uncertainty shrinks size; it does not kill. Fresh name, no prior kill cooldown.\n\n1. **Process & lint clean:** `the thesis linter` PASS (`problems: []`; word-count warning only). `stage_log` monotonic (`estimates_committed_at` `17:56:18` \u2192 `draft` `17:58:09` \u2192 `attacked` `18:00:28` \u2192 `revision` `18:01:15`), separate Bear verbatim. Un-updated Phase-2 prose (`5,400` / `3,250`) is stale; frontmatter governs.\n2. **Drew's `[FATAL]` defects cured:** Re-priced `entry 2,690` (below Drew's `2,707`), `target 4,640` (spot Base PV `4,646`, clearing `+16%` roll-forward WARN and gross/net DPS mix), `kill 2,260` (1-ARB `-25.2%` below Bear `3,022`, `-16.0%` from entry). V5.4 up-leg-only carry (`LESSON-0005`; FY27E net `DPS 220.8`, `8.21%`) yields **`EV +31.4%` (`+11.53%/yr`)**, clearing 10y SBN net+4% (`11.32%/yr`, `+21bp`) and 5y (`11.28%`).\n3. **Prior & citations verified:** Unshaded `p_up=0.44` matches `neglected_midcap_discovery` (`n=30, hz=2.5y`); `u/|d|=4.53`, own-Kelly `+215.0%` vs library `+44.8%`. Zero fabrication; `S5/S6/S7` and `Note 9` (`+Rp264/sh`) verified. House coverage reconciled (file the coverage queue for `Note 9` + S&M error).\n4. **Why `0.25x` (not `PASS` or `KILL`):** Hurdle buffer is only `+21bp` \u2014 `GM -150bp` (`V0=4,323`) drops EV to `+9.75%/yr` (FY26E DPS: `+11.11%/yr`). Real scars remain: S&M `+99bp`, `6m` advance WMP/beef buying (`S7 p.23`) delaying 2027 cost pain, `CFO/NI 0.71x` (cash `-64%`), unhedged FX (`Note 34`), Indomaret/Alfamart (`>27%`), and `last_prices`/`adv` omission (Voss pre-stage gate). Re-test on FY26 LK / 1Q27 (`2027-06-30` review gate).\n\n*Session close:* 1 chain judged (`1 PASS_REDUCED`, 0 `KILL`, 0 `REVISE`); passable as rebuilt at `\u2264Rp2,690`."
+    },
+    {
+      "heading": "Risk check",
+      "detail": "Risk Review \u2014 Voss (RISK_OFFICER, 2027-01-02)",
+      "markdown": "**Verdict: `CLEAR_WITH_NOTES` (L1 gates PASS; ceiling `<=2.50%` NAV = `Rp374.2m`, `139,100` sh @ `Rp2,690`; waiting price trigger, not stageable today).**\n\n- **L1 hard checks (PASS):** the CMRY dossier `asof: 2026-12-28` (`5d` old, `fundamentals_complete: true`; `_dossier_frozen()` = `False`). `the price snapshot` and `the liquidity feed` previously omitted `CMRY.JK` (same gap as `2026-12-26` `LPPF.JK`, which would have forced `VETO`), but `the sizing engine._fetch_new()` refreshed both at `2027-01-02T18:02:55+07:00`: `the price snapshot` = `Rp4,230.0` (`2026-12-30`, `stale: false`, matches the idea screen), `the liquidity feed` = `Rp9.94bn/d` (`4.97x` `Rp2.0bn/d` floor). `the market-cap feed` = `Rp32.93T` (`2026-12-19`, `14d`, `32.9x` `Rp1.0T` floor). `the INDO universe`: `CONSUMER`, `idr_defensive`/`domestic_cycle`, `main` (valid `factor_taxonomy`). Kill ledger: clean. Governor `NONE` (DD `-3.07%`, `week_trades: 2/10`). Spot `Rp4,230` sits `+57.2%` above `limit Rp2,690` (`+52.7%` vs `max_fill Rp2,770.7`, past `stage_within_pct 10%`) \u2014 `the entry stager` holds as waiting trigger.\n- **Sizing ceiling:** `the sizing engine` raw `recommended_pct: 10.0%` (`hard_max_pct: 10.0%`, `kelly_full 100.0%`, `kelly_quarter 25.0%`, `corr_haircut 16.9%` on `10%` existing factor load, `liq_cap 92.99%`, binding `constitution_cap 10.0%`). Judge `PASS_REDUCED 0.25x` caps PM at **`<=2.50%` NAV** (`Rp374,190,170`; `139,100` sh @ `Rp2,690` = `Rp374,179,000`). PM deviates downward only.\n- **Concentration (pro-forma `2.50%`; live `6->7`, `9/15` w/ pending `AALI`/`UNTR`):** `CONSUMER` `10.12%->12.62%` (`CPIN 1.91%`, `JPFA 3.99%`, `ERAA 4.22%`; cap `30%`). `domestic_cycle` `10.12%->12.62%` (`17.36%` w/ `UNTR 4.74%`). `idr_defensive` `6.15%->8.65%` (`13.42%` w/ `AALI 4.76%`; caps `40%/60%`). Gross `19.79%->22.29%` (`31.79%` w/ pending). *Disguised concentration:* shares weak-IDR imported COGS + `BI_RATE 6.25%` / `SBN 8.138%` pressure with `CPIN`/`JPFA` (USD grains/feed) and `ERAA` (USD handsets/credit), plus unhedged FX (`Note 34`) and `Indomaret/Alfamart >27%` (`Note 23`).\n- **Heat, headroom & liquidity:** Stress-day book heat (worst-factor `-5%` on `CMRY`): **`1.310%->1.435%`** live at `2.50%` (`+0.125pp`; raw `10%` = `1.810%`), `2.100%` incl. pending (`<<12.0%` budget). Headroom from DD `-3.07%`: **`4.93pp` to `-8%` REVIEW / `11.93pp` to `-15%` DEGROSS** (`3.50pp`/`10.50pp` post-stress live+`CMRY`; `2.83pp`/`9.83pp` incl. pending). Exit: **`0.19d`** at 20% ADV (`0.75d` at `10%`, `<<7d` cap; fill `0.38d` at 10% ADV). Tail: `kill Rp2,260` = `-0.400%` NAV; 1-ARB `-25%` = `-0.625%` NAV.\n- **Hygiene & NORMs:** Kills (`price<2260`, `2027-06-30` LK/1Q27, `GM<42.0%`, `dairy_yoy<10.0%`, `rp_sales>3.0%`) are machine-monitorable. Note dossier FY25 EBIT scrape error (`5,070.8bn` vs audited `2,268.0bn`), stale Phase-2 draft prose (`3,250/5,400/3,020`; frontmatter governs), the foreign-flow feed STALE (`n=0`), and open `NORM` flags (cash `80.2%`, `6` names, short-horizon gap \u2014 unforced)."
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "**PM_INDO (Gunawan), 2027-01-02:** Sized at **`2.50%` NAV** (`139,100` sh / `1,391` lots, `Rp374.18m`), the full Judge `PASS_REDUCED 0.25x` ceiling (`script_pct 10.0%`). No further cut: INDO holds `80.2%` cash (`6` live names), exit is `0.19d` at `20%` ADV (`Rp9.94bn/d`), heat adds `+0.125pp` (`1.31%\u21921.44%`), kill `-16.0%` = `-0.40%` NAV. Tightened `max_chase_pct: 3\u21920` (`\u2264Rp2,690` only; `Rp2,770` clears only `+10.23%/yr`, `-109bp` sub-hurdle). Flows stale. **No order placed** (`spot Rp4,230`, `+57.2%` above limit; `the entry stager` parks). **LESSON-0006:** No declared cum/ex-div today (FY26 interim `Rp100` paid `2026-09-18`); re-check before fill / Apr-27 AGMS final FY26 dividend (`S5 Note 21`)."
+    }
+  ]
+}

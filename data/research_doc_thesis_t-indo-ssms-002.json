@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "kind": "thesis",
+  "id": "T-INDO-SSMS-002",
+  "title": "Sawit Sumbermas Sarana (SSMS.JK)",
+  "meta": {
+    "id": "T-INDO-SSMS-002",
+    "book": "INDO",
+    "ticker": "SSMS.JK",
+    "name": "Sawit Sumbermas Sarana",
+    "sector": "PLANTATION",
+    "factors": [
+      "cpo",
+      "idr_defensive"
+    ],
+    "instrument": "equity",
+    "direction": "long",
+    "horizon": "long",
+    "archetype": "commodity_capex_turnaround",
+    "status": "judged",
+    "verdict": "KILL",
+    "size_multiplier": null,
+    "supersedes": "T-INDO-SSMS-001",
+    "catalyst_date": null,
+    "estimates_committed_at": "2027-01-02T17:57:19+07:00",
+    "drafted": "2027-01-02T17:58:43+07:00",
+    "judged": "2027-01-02T18:03:28+07:00",
+    "analyst": "Dani"
+  },
+  "levels": {
+    "entry": 850.0,
+    "target": 1340.0,
+    "kill": 520.0,
+    "max_chase_pct": 3.0,
+    "entry_mode": "limit",
+    "target_rationale": "12m-rolled konglo-compressed Base DCF (Rp2,350 x 0.5712 HSC lens per VAL_KONGLO_REGIME); p_up 0.42 unshaded, does not double-count HSC",
+    "price": 990.0,
+    "price_asof": "2026-12-30",
+    "price_intraday": false
+  },
+  "ev": {
+    "p_up": 0.42,
+    "up_pct": 57.6,
+    "p_down": 0.58,
+    "down_pct": -38.8,
+    "net_div_yield_pct_pa": 7.0,
+    "fee_tax_drag_pct": 1.0,
+    "expected_pct": 9.5,
+    "horizon_years": 3.0,
+    "carry_pct": 21.0,
+    "kelly_full_pct": 30.8
+  },
+  "sizing": {
+    "script_pct": null,
+    "pm_pct": null,
+    "deviation_reason": null
+  },
+  "base_rate": {
+    "rate": 0.42,
+    "source": "the base-rate library commodity_capex_turnaround (n=40, 3y, base_up +75%, base_down -35%)",
+    "library": {
+      "rate": 0.42,
+      "base_up_pct": 75.0,
+      "base_down_pct": -35.0,
+      "horizon_y": 3.0
+    }
+  },
+  "kill_criteria": [
+    {
+      "metric": "price",
+      "op": "<",
+      "value": 520.0,
+      "action": "exit_full",
+      "note": "25% IDX ARB gap below Rp692 Bear fundamental DCF falsification"
+    },
+    {
+      "metric": "date",
+      "op": ">",
+      "value": "2027-06-30",
+      "action": "review",
+      "condition": "MSCI Indonesia Standalone decision and FY26 audited LK reviewed without ex-CBUT OCF payout cover or float catalyst"
+    },
+    {
+      "metric": "kpi",
+      "op": "<",
+      "value": 980.0,
+      "action": "review",
+      "name": "cpo_benchmark_usd_t",
+      "source": "The house agri deck"
+    }
+  ],
+  "model": {
+    "currency": "IDR",
+    "unit": "bn",
+    "years": [
+      "2024A",
+      "2025A",
+      "2026E",
+      "2027E",
+      "2028E"
+    ],
+    "lines": {
+      "revenue": [
+        10366.8,
+        14813.2,
+        19631.8,
+        23237.5,
+        23518.8
+      ],
+      "ebit": [
+        1640.4,
+        2436.1,
+        3793.4,
+        5164.2,
+        4981.5
+      ],
+      "net_income": [
+        819.5,
+        1160.7,
+        2187.3,
+        2956.8,
+        2780.9
+      ],
+      "eps": [
+        86.04,
+        121.86,
+        229.64,
+        310.42,
+        291.96
+      ],
+      "dps": [
+        47.24,
+        83.99,
+        114.82,
+        155.21,
+        145.98
+      ]
+    },
+    "valuation": {
+      "method": "DCF (WACC 12.66%, g 2.5%, Cap-MI 9.5%, DHE counted); EV/EBITDA & div-yield cross-checks",
+      "bear": {
+        "value": 692.0,
+        "basis": "CPO $1,030->980->1,020->1,050/t, DSI $8/t, opex 21.5%, CoD 9.5%, MI 10.5%, WACC 13.50% (ex-DHE Rp356; $950 trough ex-DHE Rp140)"
+      },
+      "base": {
+        "value": 2136.0,
+        "basis": "Decks CPO $1,127->1,240->1,210->1,180->1,173/t, FX 17,570->19,093, DSI $5/t, 50% FFB-linked COGS, CoD 8.25%, DHE counted"
+      },
+      "bull": {
+        "value": 3168.0,
+        "basis": "El Nino CPO $1,320->1,280->1,240->1,230/t, SML ramp 1,190kt, DSI $3/t, opex 19.5%, CoD 7.5%, MI 8.5%, WACC 12.11%"
+      }
+    }
+  },
+  "stage_log": [
+    {
+      "stage": "draft",
+      "at": "2027-01-02T17:58:43+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "attacked",
+      "at": "2027-01-02T18:00:23+07:00",
+      "actor": "Drew",
+      "role": "BEAR"
+    },
+    {
+      "stage": "revision",
+      "at": "2027-01-02T18:01:56+07:00",
+      "actor": "Dani",
+      "role": "ANALYST_INDO"
+    },
+    {
+      "stage": "judged",
+      "at": "2027-01-02T18:03:28+07:00",
+      "actor": "Aldrich",
+      "role": "JUDGE"
+    }
+  ],
+  "kill_reason": "At the planned entry price the expected return was only 9.5% over 3 years, too little for the risk.",
+  "kill_outcome": null,
+  "entry_status": null,
+  "sections": [
+    {
+      "heading": "Bottom-up estimates",
+      "detail": "committed first \u2014 timestamp above, before any market number",
+      "markdown": "Phase-1 audit file: the file of first estimates (`2027-01-02T17:57:19+07:00`). Anchored to the house agri deck (CPO FY26E\u201330E `$1,127/1,240/1,210/1,180/1,173`, lt `$1,150`, Nov-26 spot `$1,086`) and the house macro deck (USD/IDR `17,570->19,093`, `rf_idr 8.138%`, `BI 6.25%`). Volume ramps `1,045->1,135kt` post-SML (`11,046 ha`, 10th mill, `S4,S5,S14`). Realization `0.95` calibrated on actuals (Nov-26 BK+PE `$246.36/t`, B50 reaffirmed, `S29`), minus Jan-2027 PT DSI export fee `$5/t` (~Rp99bn/yr, `S30`). Unit COGS splits `50%` CPO-linked (`516kt` third-party FFB + resale, `S11,F59`) / `50%` CPI `2.5%`. Opex `20.5%`, tax `25.0%`, MI `9.5%`, CoD `8.25%` (`~Rp992bn/yr`), cash yield `4.5%`.\n\nPre-lens DCF (`WACC 12.66%`, `Ke 16.54%` incl. +150bp small-cap/RPT/audit-gap risk premium, `g 2.5%`, EV `Rp31,791bn`, post-BS Rp500bn dividend added to ND `Rp8,425.3bn`, Cap-MI `9.5%`): **Base Rp2,136/sh** (ex-DHE **Rp1,800**; DHE 50% **Rp1,967**; spot `$1,086` **Rp1,516**; 4.5\u20135.0x avg FY27\u201330E EBITDA **Rp1,493\u20131,757**; 10\u201312% div yield **Rp1,200\u20131,440**). **Bear Rp692/sh** (ex-DHE `$980`: `Rp356`; `$950` trough ex-DHE: `Rp140`). **Bull Rp3,168/sh**."
+    },
+    {
+      "heading": "What changed vs `T-INDO-SSMS-001`",
+      "detail": null,
+      "markdown": "1. **Unfunded 14% dividend fixed:** Prior draft broke on `14.0%/yr` (`~Rp1.28tn/yr`) unfunded carry. We cut forward net yield to **`7.0%/yr` at Rp850** (`Rp630bn/yr` gross), covered by FY25A FCF (`Rp622bn`) and LTM ex-DHE OCF (`Rp635.8bn`). **Ex-div (`LESSON-0006`):** Rp52.49 FY26 interim (`S3`) went ex-div `2026-11-11` and paid `2026-12-02` \u2014 zero credit in forward carry.\n2. **CBUT & 9M26 OCF verified upfront:** the CBUT coverage file (`F13,F14,F16,F22`) proves SSMS owns **70.22% of CBUT** (now **`HOLD`** as of `2026-12-30`, upgraded from `SELL`), holding **Rp3.30tn restricted DHE cash collateralizing Rp5.24tn ST loans** (up from `Rp1.22tn` FY25A), driving SSMS's consolidated **LTM OCF `-Rp2,564.2bn`** (`+27.9%` accruals). DHE offsets debt economically but is encumbered, not free payout cash.\n3. **Post-FTSE clearing:** The **21-Dec-2026 FTSE deletion** executed (`Rp990` close `2026-12-30` vs `Rp970` at kill); **ADV dropped to Rp3.42bn/d** (from `Rp6.1\u20136.4bn/d`).\n4. **Richer COGS/CoD realism:** Base EBIT cut `-6.8%` vs house (`50%` CPO-linked COGS + `$5/t` DSI fee), NP_p `-14.7%` (`8.25%` CoD)."
+    },
+    {
+      "heading": "Priors disclosure",
+      "detail": "one sentence, from memory, written before document work",
+      "markdown": "What I believe the market narrative is: Mid-tier CBI-controlled Central Kalimantan planter with solid mill efficiency, burdened by high debt, affiliate deals, and HSC exclusions."
+    },
+    {
+      "heading": "Variant perception",
+      "detail": null,
+      "markdown": "**Market believes:** At **Rp990** (`2026-12-30`), SSMS is an un-investable HSC/konglo vehicle weighed down by `Rp12.0tn` gross debt, `-Rp2.44tn` 9M26 OCF, CBUT DHE encumberment, and the post-FTSE liquidity drop (`Rp3.42bn/d`).\n**Why wrong:** **9M26 parent NP rose +58.4% YoY** (`Rp1.59tn`, `S7`), CPO/B50 fundamentals support FY27E EBITDA `Rp5.79tn`, and CBUT's `Rp3.30tn` DHE *legally matches* its ST loan upon unwind. Applying `VAL_KONGLO_REGIME` (`px 990 / V0 2,136 = 0.463`, HSC `+0.05` \u2192 `0.5712` kept) to 12m-rolled Base (`~Rp2,350`) gives **Rp1,340/sh** (bear `Rp849`, base `Rp1,320`, bull `Rp1,795`). Resting a limit at **Rp850** (`Rp849` konglo bear) captures asymmetric recovery **if and only if** cash conversion normalizes \u2014 yet **even at Rp850, 3y EV falls short of the 11.32%/yr rupiah hurdle**.\n**What proves us wrong:** CPO breaks `<$980/t` (the house agri deck), DSI fee exceeds `$8/t`, another debt-funded CBI RPT, or CBUT refinancing distress."
+    },
+    {
+      "heading": "House coverage reconciliation",
+      "detail": null,
+      "markdown": "Published report (the company model, `2026-11-14`): **`BUY`, `tp_final` Rp1,407**, FV `Rp2,651` / 12m FV `Rp2,917` (revalued the company model, `2026-12-30`: **`BUY`, `tp_final` Rp1,396**, FV `Rp2,548` / 12m FV `Rp2,818`). Our Base FV (**Rp2,136/sh**, **-16.2%** vs revalued `Rp2,548`) differs because: (1) `50%` CPO-linked COGS + `$5/t` PT DSI fee (`FY27E EBIT Rp5,164` vs `Rp5,541bn`); (2) `8.25%` CoD / `4.5%` cash yield (`FY27E NP_p Rp2,957` vs `Rp3,466bn`); (3) higher WACC (`12.66%` vs `11.39%`); (4) post-BS `Rp500bn` dividend + `9.5%` Cap-MI (`-Rp261/sh` vs BS MI, vs house's `Rp390.9bn` SML bridge item). Applying the identical HSC lens yields **Rp1,340/sh** (**-4.8%** vs published `Rp1,407`, **-4.0%** vs revalued `Rp1,396`)."
+    },
+    {
+      "heading": "Disconfirming facts",
+      "detail": ">=3, observable, current, each citing a dossier/filing line",
+      "markdown": "1. **Acute cash-conversion & CBUT DHE lockup:** the data pack shows LTM OCF **`-Rp2,564.2bn`** (`+27.9%` accruals), inventory `+122%` YTD (`Rp1,340->2,974bn`), receivables `+59%` (`Rp896->1,422bn`). The CBUT coverage file (`F13,F14,F16`) confirms 70.22%-owned CBUT pledged `Rp3.30tn` DHE for `Rp5.24tn` ST debt.\n2. **Leverage vs trough EBITDA:** 30-Sep-2026 gross debt `Rp12,029.3bn` (current `Rp6,855.0bn`, the data pack), ND/trough FY23A EBITDA (`Rp1,136bn`) is **7.41x** (ex-DHE **10.23x**).\n3. **HSC / MSCI & RPT overhang:** HSC-listed (`2026-12-03`), FTSE deleted (`2026-12-21`), MSCI Standalone decision due `2027-06-30` (the conglomerate lens); Nov-25 `Rp1.6tn` debt-funded SML buy from CBI (`62.3%` owner, `S5,S13`); no archived audited LK/RPT footnotes (`S6`)."
+    },
+    {
+      "heading": "Pre-mortem",
+      "detail": null,
+      "markdown": "It is Jan 2030 and this position lost >30%: CPO slid toward `$950\u2013980/t` while B50 funding pressured export levies (`S29`) and DSI charged `>$8/t`. `BI-Rate 6.25%` / `SBN 8.138%` raised CBUT's ST-loan rollover cost above `9.5%`, forcing a dividend cut. With MSCI Standalone unresolved and thin `Rp3.42bn/d` ADV, shares gapped through Bear DCF `Rp692` on a **25% IDX ARB lock** to **`Rp520` (`-38.8%` vs `Rp850`)**."
+    },
+    {
+      "heading": "Flow, ownership & EV / hurdle check",
+      "detail": null,
+      "markdown": "- **Flows / float / liquidity:** the foreign-flow feed **stale** (`n=0`). CBI owns `62.30%` (`F17`); BEI free float `29.16%` (compliant \u226515%, the conglomerate lens). **ADV `Rp3.42bn/d`** (`2026-12-30`): 7d exit @ 20% caps size at **Rp4.8bn**.\n- **EV & Kelly (`commodity_capex_turnaround`: prior `0.42`, `3y`, lib `up/|down| 2.14`, lib-Kelly `+42.7%` / qK `+10.7%`):** At **`Rp850` limit / `Rp1,340` target / `Rp520` ARB kill**, `p_up=0.42` (unshaded), `up +57.6%`, `dn -38.8%`, **up-leg-only net div `7.0%/yr` (`V5.4`)**, drag `1.0%` \u2192 **EV `+9.5%` (`+3.07%/yr`)**, `up/|down| = 1.48` px (`2.03` total), **own-Kelly `+34.5%` (qK `+8.6%`)**. Pre-ARB `Rp690` kill: EV `+21.1%` (`+6.59%/yr`). **Spot `Rp990`:** EV `+3.9%` (`+1.28%/yr`) pre-ARB / `-6.1%` ARB.\n- **Rupiah hurdle (`11.32%/yr`, `PHEI 10y SBN 8.138%`):** At `Rp850`, **+3.07%/yr fails the 11.32%/yr hurdle by `-8.25pp/yr`** (even 12m lens `+3.6%` fails; hurdle clears only from **`<=Rp664`** down on these odds \u2014 below Bear DCF `Rp692`). Conviction **2/5** \u2014 **do NOT chase `Rp990`; patient `Rp850` limit awaits Bear/Judge scrutiny vs the rupiah hurdle**."
+    },
+    {
+      "heading": "Bear attack",
+      "detail": "log Bear attack \u2014 Drew (BEAR)",
+      "markdown": "0. **Fact-check:** FY25A rev `Rp14,813.2bn`, NI `Rp1,160.7bn`, debt `Rp8,423.1bn` (the SSMS dossier); 9M26 debt `Rp12,029.3bn`, ST `Rp6,855.0bn`, LTM OCF `-Rp2,564.3bn` (the SSMS coverage file); 70.22% `CBUT`, `Rp3.30tn` DHE pledging `Rp5.24tn` ST loans (the CBUT coverage file F13,F14,F16) verify. Error: `L72` cites `11.39%` WACC for revalued the company model (`2026-12-30`), actually **`11.98%`** (`Ke 17.34%`). `[MATERIAL]`\n1. **Estimates/sub-cash EV:** **Fragile \u2014 dead on hurdle and cash.** `+9.5%/3y` = **`+3.08%/yr`**, missing `11.32%/yr` rupiah hurdle (`-8.24pp/yr`) AND `6.00%/yr` cash yield (`the market-parameter file`, `-2.92pp/yr`). Ex-div EV is `+0.69%/3y` (`+0.23%/yr`); cutting div to `5%/0%` net under `Rp6.86tn` ST rollover (`BI 6.25%`, `SBN 8.138%`) drops EV to `+7.0%/+0.7%`. Hurdle clears only `<=Rp664` (<Bear DCF `Rp692`). `[FATAL]`\n2. **Variant:** Fair risk pricing. `ND/trough EBITDA 7.41x` (`10.23x` ex-DHE), `LTM OCF -Rp2,564bn` (`+27.9%` accruals), `CBUT`'s encumbered DHE, and Nov-25's `Rp1.6tn` SML RPT with `62.3%` CBI warrant the discount. `[MATERIAL]`\n3. **Catalyst:** Negative path. `FTSE` deleted `SSMS` `2026-12-21` (ADV `6.1-6.4 -> 3.42bn/d`); `MSCI` Standalone decision hangs to `2027-06-30`; zero float catalyst. `[MATERIAL]`\n4. **Base rate:** `commodity_capex_turnaround` (`0.42`) ignores HSC lock-in (`holdco_discount_narrowing` `0.33`). At `p_up 0.33`, EV flips **`-1.1%/3y`** (`-8.0%` ex-div). `[FATAL]`\n5. **Sizing/HSC:** `L84` misstates Kelly (`+34.5%/qK +8.6%` vs `the sizing engine`: **`30.79%/qK 7.70%`**, `6.91%` net). HSC `0.5712x` (`x Rp2,350 = Rp1,342`) uses `Rp990` spot, not `Rp850` entry (`0.5143x = Rp1,209`, EV **`+3.0%/+1.00%/yr`**), mixes unrolled `2,136` for quoted `Rp849` bear (`Rp934` rolled), and mismatches 12m compression (`-37%` vs `2,136`) against `3y` `ev_math`. `[FATAL]`\n6. **New facts:** the company model flags `nwc.balance_sheet` (`-Rp3,143bn` uncaptured step: `7,578` vs `4,434`); the data pack shows `80.69%` insider + `12.19%` institutional (tighter float than `29.16%` registry). `[MATERIAL]`\n7. **Pre-mortem:** Fails to cure `SSMS-001` \u2014 swaps unfunded `14%` yield for a **sub-cash-yield** bet with identical `CBUT` rollover and `25%` ARB-gap (`Rp520`) risk. `[MATERIAL]`\n8. **Anti-gaming:** `estimates_committed_at` (`17:57:19`) < `draft` (`17:58:43`); monotonic, clean Phase-1 separation. `[MINOR]`\n9. **Grades:** 3 FATAL (#1,#4,#5), 5 MATERIAL (#0,#2,#3,#6,#7), 1 MINOR (#8). `[MINOR]`\n10. **Stop-objecting:** **`<=Rp664/sh`**, conditional on FY26 audited LK proving ex-CBUT OCF covers `>=7%` net yield debt-free. `[MATERIAL]`\n11. **Verdict:** **`KILL_RECOMMENDED`** \u2014 `+3.08%/yr` loses to cash (`-2.92pp/yr`) and hurdle (`-8.24pp/yr`) before fixing `Rp850` HSC target (`Rp1,209`, `+1.0%/yr`) or `CBUT`'s encumbered DHE trap. `[FATAL]`"
+    },
+    {
+      "heading": "Revision",
+      "detail": "Dani (ANALYST_INDO)",
+      "markdown": "**Conceding `KILL_RECOMMENDED`.** Draft frontmatter and the file of first estimates untouched.\n\n0. **Fact-check \u2014 conceded.** the company model confirms revalued WACC **`11.98%`** (not `11.39%`); our `12.66%` stays `+68bp` higher.\n1. **Sub-cash EV \u2014 conceded `[FATAL]`.** `+9.5%/3y` (`+3.07%/yr`) trails `11.32%` hurdle (`-8.25pp/yr`) and **`6.00%` cash** (`-2.93pp/yr`); ex-div `+0.69%` (`+0.23%/yr`). With `Rp6.86tn` ST debt rolling at `BI 6.25%`/`SBN 8.138%`, sub-cash EV fails.\n2. **Variant \u2014 conceded.** `7.41x` ND/trough EBITDA (`10.23x` ex-DHE), `-Rp2.56tn` LTM OCF, `CBUT` DHE lock, and `Rp1.6tn` SML RPT justify the discount.\n3. **Catalyst \u2014 conceded.** Post-FTSE ADV fell to `Rp3.42bn/d`; MSCI Standalone runs to `2027-06-30`, zero float catalyst.\n4. **Base rate \u2014 conceded `[FATAL]`.** `holdco_discount_narrowing` (`p_up 0.33`) drops EV at `Rp1,340` to **`-1.1%/3y`** (`-8.0%` ex-div).\n5. **Sizing/HSC \u2014 conceded `[FATAL]`.** `the sizing engine` confirms **`30.79%/qK 7.70%` (`6.91%` net)** vs `+34.5%/+8.6%` hand math. At `Rp850`, HSC `0.5143x \u00d7 Rp2,350` = **`Rp1,209` (`+42.2%`)**: EV **`+3.0%` (`+1.00%/yr`)** at `p_up 0.42`, **`-6.2%/3y`** with `p_up 0.33`. Unrolled `Rp849`/12m-vs-3y mismatch acknowledged.\n6. **New facts \u2014 conceded.** Verified the company model (`-Rp3,143bn` NWC step) and the data pack (`80.69%` insider / `12.19%` inst. \u2014 tighter than `29.16%` registry).\n7. **Pre-mortem \u2014 accepted.** Same `CBUT` rollover and `Rp520` ARB-gap risk at sub-cash return.\n8. **Anti-gaming \u2014 noted.** `17:57:19 < 17:58:43`; monotonic log.\n9. **Grades \u2014 accepted** (3 FATAL, 5 MATERIAL, 1 MINOR).\n10. **Stop-objecting \u2014 accepted.** Revisit `<=Rp664` post-audited FY26 LK proving ex-`CBUT` OCF covers `\u22657%` net yield debt-free.\n11. **Verdict \u2014 concede `KILL_RECOMMENDED`.** Corrected EV is `-1.1%` to `-6.2%`; no viable `PASS` path."
+    },
+    {
+      "heading": "Judge verdict",
+      "detail": "Aldrich (JUDGE)",
+      "markdown": "**VERDICT: `KILL`** (`reason_tag: valuation`; `status: judged`, `size_multiplier: null`).\n\n`the calibration report` `n=0`; `the kill ledger`: 70 kills (`SSMS-001` killed `2026-11-30` at `Rp970`, `fragile_estimates`, 33d ago). Applying the standing correction (`35/40` inception kills, `12/28` missed) amid `80.2%` INDO cash (`6/8` live names, `NAV Rp14.97bn`, `dd -3.07%`, `governor: NONE`): I do not kill lightly, yet a clean concession on negative honest-level EV leaves no `PASS` or `REVISE` path.\n\n1. **Process & base rate:** `estimates_committed_at` (`17:57:19`) precedes `draft` (`17:58:43`); `stage_log` is monotonic (`draft -> attacked -> revision -> judged`), actors distinct. `the thesis linter` passes (0 problems). Using `holdco_discount_narrowing` (`p_up 0.33`) alongside `commodity_capex_turnaround` (`0.42`) prices HSC/MSCI discount stickiness.\n2. **`LESSON-0004` / `LESSON-0005` satisfied:** Re-testing `SSMS-001`'s stale `14%` yield and `SELL`-rated `CBUT` (`HOLD` since `2026-12-30`), spot `Rp990` exceeds `Rp970` kill (`Rp850` vs `Rp860` entry, not materially lower), and **printed impairment persists**: LTM OCF `-Rp2,564.3bn` (`+27.9%` accruals), `Rp6,855.0bn` ST debt (the data pack/L451), 70.22%-owned `CBUT`'s `Rp3.30tn` DHE pledging `Rp5.24tn` ST loans (the CBUT coverage file F13\u2013F14/F16), `ND/trough EBITDA 7.41x` (`10.23x` ex-DHE), and `-Rp3,143bn` uncaptured NWC step (the company model). Up-leg-only carry vs `11.32%/yr` sovereign hurdle (`PHEI 10y SBN 8.138%`, `2026-12-30`): draft `+9.5%/3y` (`+3.08%/yr`) trails hurdle (`-8.24pp/yr`) and `6.00%` cash (`-2.92pp/yr`; ex-div `+0.69%/3y`).\n3. **Dispositive flaw (negative EV at honest levels):** `p_up 0.33` flips EV to **`-1.1%/3y`**; re-centering HSC on `Rp850` (`0.5143x \u00d7 Rp2,350 = Rp1,209`) cuts EV to **`+1.00%/yr`** (`-6.1%/3y` combined). Fixing the company model WACC (`11.98%`) and `the sizing engine` (`30.79%/qK 7.70%`, `6.91%` net) leaves `Rp664` hurdle clearance below `Rp692` Bear DCF \u2014 no buyable entry works (Rule 6a `REVISE` rejected). House `BUY` (`tp_final Rp1,407`/`Rp1,396`) reconciles via WACC, COGS, DSI fee, and unmodelled CBUT/OCF strain.\n4. **Resubmission bar:** Audited FY26 LK proving ex-CBUT OCF covers payout debt-free with positive hurdle-clearing EV.\n\nSession close: 1 judged, 0 PASS / 1 KILL; not passable as built or rebuilt today."
+    },
+    {
+      "heading": "Risk check",
+      "detail": null,
+      "markdown": "(Voss; deterministic VETO is absolute, judgment note above it.)"
+    },
+    {
+      "heading": "PM decision",
+      "detail": null,
+      "markdown": "(sizing block above records the sizing engine output; deviation only downward, reason mandatory.)"
+    }
+  ]
+}
