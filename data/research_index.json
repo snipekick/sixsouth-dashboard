@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "asof": "2027-01-02T18:10:50+07:00",
+  "asof": "2027-01-02T18:15:43+07:00",
   "counts": {
     "theses": 100,
     "ideas": 102,
     "stocks": 114,
     "dossiers": 197,
-    "ic": 4,
+    "ic": 5,
     "daily": 89,
     "lessons": 6,
     "postmortems": 0
@@ -23,16 +23,16 @@
     }
   },
   "kill_scorecard": {
-    "n": 70,
-    "scored": 70,
+    "n": 74,
+    "scored": 74,
     "avoided": 45,
-    "missed": 25,
-    "avg_move_pct": -2.9,
-    "scored_rel": 70,
+    "missed": 29,
+    "avg_move_pct": -2.7,
+    "scored_rel": 74,
     "avoided_rel": 32,
-    "missed_rel": 38,
-    "avg_bench_pct": -5.2,
-    "avg_rel_pct": 2.3,
+    "missed_rel": 42,
+    "avg_bench_pct": -4.9,
+    "avg_rel_pct": 2.2,
     "rows": [
       {
         "thesis_id": "T-GLOBAL-NVO-001",
@@ -1013,6 +1013,62 @@
         "move_pct": -1.0,
         "bench_pct": -0.4,
         "rel_pct": -0.6
+      },
+      {
+        "thesis_id": "T-GLOBAL-JPM-002",
+        "ticker": "JPM",
+        "book": "GLOBAL",
+        "killed": "2027-01-02",
+        "px_at_kill": 305.2900085449219,
+        "reason": "fragile_estimates",
+        "px_now": 305.2900085449219,
+        "px_asof": "2026-12-31",
+        "px_stale": false,
+        "move_pct": 0.0,
+        "bench_pct": 0.0,
+        "rel_pct": 0.0
+      },
+      {
+        "thesis_id": "T-GLOBAL-MUFG-002",
+        "ticker": "MUFG",
+        "book": "GLOBAL",
+        "killed": "2027-01-02",
+        "px_at_kill": 18.780000686645508,
+        "reason": "valuation",
+        "px_now": 18.780000686645508,
+        "px_asof": "2026-12-31",
+        "px_stale": false,
+        "move_pct": 0.0,
+        "bench_pct": 0.0,
+        "rel_pct": 0.0
+      },
+      {
+        "thesis_id": "T-GLOBAL-UNH-002",
+        "ticker": "UNH",
+        "book": "GLOBAL",
+        "killed": "2027-01-02",
+        "px_at_kill": 350.1000061035156,
+        "reason": "fragile_estimates",
+        "px_now": 350.1000061035156,
+        "px_asof": "2026-12-31",
+        "px_stale": false,
+        "move_pct": 0.0,
+        "bench_pct": 0.0,
+        "rel_pct": 0.0
+      },
+      {
+        "thesis_id": "T-INDO-SSMS-002",
+        "ticker": "SSMS.JK",
+        "book": "INDO",
+        "killed": "2027-01-02",
+        "px_at_kill": 990.0,
+        "reason": "valuation",
+        "px_now": 990.0,
+        "px_asof": "2026-12-30",
+        "px_stale": false,
+        "move_pct": 0.0,
+        "bench_pct": -0.0,
+        "rel_pct": 0.0
       }
     ]
   },
@@ -1198,7 +1254,7 @@
       "kill_reason": "At the planned entry price the expected return was only 9.5% over 3 years, too little for the risk.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-indo-ssms-002",
-      "kill_move_pct": null
+      "kill_move_pct": 0.0
     },
     {
       "id": "T-INDO-CMRY-001",
@@ -1351,7 +1407,7 @@
       "kill_reason": "At the planned entry price the expected return was only 15.2% over 3 years, too little for the risk.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-global-mufg-002",
-      "kill_move_pct": null
+      "kill_move_pct": 0.0
     },
     {
       "id": "T-GLOBAL-JPM-002",
@@ -1403,7 +1459,7 @@
       "kill_reason": "A key assumption behind the estimates did not hold up when it was checked.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-global-jpm-002",
-      "kill_move_pct": null
+      "kill_move_pct": 0.0
     },
     {
       "id": "T-GLOBAL-UNH-002",
@@ -1455,7 +1511,7 @@
       "kill_reason": "A key assumption behind the estimates did not hold up when it was checked.",
       "kill_criteria": null,
       "doc": "research_doc_thesis_t-global-unh-002",
-      "kill_move_pct": null
+      "kill_move_pct": 0.0
     },
     {
       "id": "T-INDO-BBTN-001",
@@ -6247,7 +6303,7 @@
       "max_chase_pct": 5.0,
       "target": 1250.0,
       "kill": 430.0,
-      "price": 2740.0,
+      "price": null,
       "expected_pct": 0.1,
       "p_up": 0.42,
       "kelly_full_pct": 0.4,
@@ -12757,8 +12813,8 @@
         "kind": "auto",
         "doc": "research_doc_dossier_tins-jk"
       },
-      "price": 2740.0,
-      "price_asof": "2026-12-30",
+      "price": null,
+      "price_asof": null,
       "price_intraday": false,
       "latest_verdict": "PASS_REDUCED",
       "kill": null
@@ -14473,6 +14529,11 @@
     }
   ],
   "ic": [
+    {
+      "month": "2027-01",
+      "title": "Investment committee memo \u2014 2027-01",
+      "doc": "research_doc_ic_2027-01"
+    },
     {
       "month": "2026-12",
       "title": "Investment committee memo \u2014 2026-12",
